@@ -12,14 +12,14 @@
 <meta property="og:title" content="6 steps with Alissonerdx&#39;s LoRA">
 <meta property="og:description" content="This LoRA by Alissonerdx (work in progress) lets MAGI-2 finish in 6 steps instead of 16. It is a fast preview, not equal to 16 steps: shadows get darker,...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?a7e89446">
-<script src="../site.js?a7e89446" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?23763d3c">
+<script src="../site.js?23763d3c" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.1.1</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.1.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -99,7 +99,7 @@
 <div class="get"><a class="button" href="magi2_home_lora_6_steps.json" download aria-label="Download workflow magi2_home_lora_6_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_lora_6_steps.json</code> </span></div><a class="shot" href="../pictures/magi2_home_lora_6_steps-large.webp"><img src="../pictures/magi2_home_lora_6_steps.webp" width="3000" height="966" alt="magi2_home_lora_6_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>Download <code>magi2_dmd2_v3_4-6step_WIP_g0042.safetensors</code> from <a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main/loras">Alissonerdx's page</a> into <code>models/loras</code>.</li>
+<li>Download <a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors">magi2_dmd2_v3_4-6step_WIP_g0042.safetensors, 184 MB</a> into <code>models/loras</code>. Our clips with <code>skip_layers</code> at <code>0,1</code> were made with this first version of the file. The <a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main/loras">current one</a>, 113 MB, has the same name and lacks layers 0, 1, 38 and 39.</li>
 <li>Open the workflow. In <em>MAGI-2 Home Load LoRA</em>, check the two settings below.</li>
 <li>Press Run.</li>
 </ol>
@@ -121,7 +121,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>skip_layers</code></td>
 <td role="cell" data-column="Node"><em>Load LoRA</em></td>
-<td role="cell" data-column="What to do"><code>0,1,38,39</code>: the LoRA then leaves these layers of the model unchanged. Alissonerdx's file of 29 December, 113 MB, already lacks them; the older one, 184 MB, needs them skipped</td>
+<td role="cell" data-column="What to do"><code>0,1</code>: the LoRA then leaves these layers of the model unchanged</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>steps</code></td>
@@ -135,18 +135,20 @@
 </tr>
 </tbody>
 </table></div>
-<p>At 1280×720 use 6 steps, too, and leave out layers 0, 1, 38 and 39. In our test scene, both clips with 4 steps failed: a person appeared twice, a cake smeared. With the whole LoRA, a man's head disappeared for more than a second. 4 steps also failed in a crowd at 896×512.</p>
-<p>In this scene, a street market, all four 6-step clips with the LoRA's layers 0 and 1 failed. Of the four without them, three are right; in one, a man in the background is see-through. It is one scene, not a general rule.</p>
+<p>At 1280×720 use 6 steps, too. With 4 steps, both clips of our street market failed: a person appeared twice, a cake smeared. 4 steps also failed in a crowd at 896×512.</p>
+<p>With the LoRA's layers 0 and 1, all four 6-step clips of our street market failed; without these two layers, both looked right. Over all scenes, six of our seven clips looked right without them; a fast dance failed.</p>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
-<p>An RTX 5090 with 24 GB in use, 32 GB of RAM and an SSD at 3.5 GB/s took 3 min 45 s for 5 seconds at 896×512; 16 steps took 6 min 56 s. <a href="several-clips.html">Four prompts in one run</a> took 1 min 10 s per clip. <a href="time-estimate.html">Time estimate</a> calculates it for your PC.</p>
+<p>An RTX 5090 with 24 GB in use, 32 GB of RAM and an SSD at 3.5 GB/s took 3 min 45 s for 5 seconds at 896×512; 16 steps took 6 min 56 s. <a href="several-clips.html">Four prompts in one run</a> took 1 min 10 s per clip. With an SSD at 11.4 GB/s, it was 1 min 16 s for one clip and 49 s per clip for four. <a href="time-estimate.html">Time estimate</a> calculates it for your PC.</p>
 <h2 id="what-we-saw">What we saw<a class="anchor" href="#what-we-saw" aria-label="Link to this section">#</a></h2>
-<p>Crowds are the weak spot. Three of four clips made in one run came out right: a moose, a chess game and a fox. In the fourth, a crowded station, a second man wore the same suit. We judged the picture of these four, not the sound. Of three other clips of the station, one came out right, one was too dark, and in one the woman never waved. A fast dance failed. <a href="../results.html#what-was-judged">Results</a></p>
+<p>With <code>skip_layers</code> at <code>0,1</code>, these clips looked right, each made alone: a moose, a chess game, two of a crowded station and two of a street market. In a fast dance, the turns skip. We judged still frames, not the sound.</p>
+<p>Two runs of four prompts were made without layers 0, 1, 38 and 39; five of the eight clips looked right. In the others, a second man wore the same suit, a fox had five legs in some frames, and a boy walked towards the camera instead of running across. <a href="../results.html#what-was-judged">Results</a></p>
 <h2 id="other-loras">Other LoRAs<a class="anchor" href="#other-loras" aria-label="Link to this section">#</a></h2>
 <p><em>MAGI-2 Home Load LoRA</em> takes LoRAs made for MAGI-2. Put several in a row to combine them. The weights file is not changed. For ComfyUI's <em>KSampler</em>, use <em>MAGI-2 Home Load LoRA (KSampler)</em>.</p>
 <h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Too much black, or people change.</strong> Lower <code>strength_model</code>.</li>
 <li><strong>A person appears twice in a crowd.</strong> Try another seed, or 16 steps without the LoRA.</li>
+<li><strong>Very fast turns can break with 6 steps.</strong> If they do, try another seed or 16 steps.</li>
 <li><strong>Several clips in one run stop before the first step,</strong> for example with &quot;not enough values to unpack&quot;. This is a fault in version 2.1.0. Update to 2.1.1: run <code>git pull</code> in <code>custom_nodes/ComfyUI-MAGI2-Mamad</code> and restart ComfyUI.</li>
 <li><strong>&quot;… is not a LoRA for MAGI-2&quot;</strong> The file was made for another model.</li>
 </ul>

@@ -107,7 +107,7 @@ function finder() {
   const run = (r, card, ram) => {
     const other = [same(card, r) ? "" : "card", Math.abs(ram.gb - r.ram_n) > 8 && !(ram.gb === 96 && r.ram_n > 72) ? "RAM" : ""].filter(Boolean);
     const detail = r.workflow.includes(": ") ? r.workflow.split(": ")[1].replace(/^\d+$/, "$& clips") + "; " : "";
-    return `<p class="time">${esc(r.time)}</p><p class="small">${esc(r.card)}, ${esc(r.memory)}, ${esc(r.ram)} of RAM, SSD ${esc(r.ssd)}; ${esc(detail)}${esc(r.length)} at ${esc(r.size)}, ${esc(r.steps)} steps.${other.length ? ` <b>Other ${other.join(" and ")} than yours.</b>` : ""}${generation(r) > card.kind && r.ssd_n > 5 && (card.kind < 40 || r.card === "RTX 5090") ? " Your card is older and takes longer." : ""}</p>`;
+    return `<p class="time">${esc(r.time)}</p><p class="small">${esc(r.card)}, ${esc(r.memory)}, ${esc(r.ram)} of RAM, SSD ${esc(r.ssd)}; ${/^\d/.test(detail) && !detail.startsWith("4-bit") ? `<b>${esc(detail.slice(0, -2))} in one run</b>; ` : esc(detail)}${esc(r.length)} at ${esc(r.size)}, ${esc(r.steps)} steps.${other.length ? ` <b>Other ${other.join(" and ")} than yours.</b>` : ""}${generation(r) > card.kind && r.ssd_n > 5 && (card.kind < 40 || r.card === "RTX 5090") ? " Your card is older and takes longer." : ""}</p>`;
   };
   const show = () => {
     const want = data.wants[form.want.value], card = data.cards[form.card.value], ram = data.rams[form.ram.value], weights = data.weights[form.weights.value];
@@ -117,7 +117,8 @@ function finder() {
       const same_size = runs(want, weights, want.size);
       const all = (same_size.length || !weights.run || want.size !== "896×512" ? same_size : runs(want, weights, "640×368")).map(r => [distance(card, ram, r), r]).sort((a, b) => a[0] - b[0]);
       // The same PC with a fast and a slow SSD, or with one and several clips: both are shown.
-      const near = all.filter(([d, r]) => d === all[0][0] && r.card === all[0][1].card).map(a => a[1]).filter((r, i, l) => l.findIndex(o => o.ssd === r.ssd && o.workflow === r.workflow) === i).slice(0, 2);
+      const near = all.filter(([d, r]) => d === all[0][0] && r.card === all[0][1].card).map(a => a[1]).filter((r, i, l) => l.findIndex(o => o.ssd === r.ssd && o.workflow === r.workflow) === i)
+        .sort((a, b) => a.workflow.length - b.workflow.length || b.ssd_n - a.ssd_n).slice(0, 4);
       time = near.length ? `<div><h4>Measured on the closest PC</h4>${near.map(r => run(r, card, ram)).join("")}</div>`
         : `<div><h4>Time</h4><p class="small">Not measured ${weights.run ? "with this weight file" : "for this workflow"}. ${want.time && !weights.run ? `<a href="${esc(want.url)}#time">What we know</a>` : ""}</p></div>`;
       const note = data.notes.find(({ when: w }) => card.gb >= (w.card_min ?? 0) && card.gb <= (w.card_max ?? 999) && ram.gb >= (w.ram_min ?? 0) && ram.gb <= (w.ram_max ?? 999));

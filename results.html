@@ -12,14 +12,14 @@
 <meta property="og:title" content="Results">
 <meta property="og:description" content="What we measured and saw, with the failures. 29 December 2026.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?a7e89446">
-<script src="./site.js?a7e89446" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?23763d3c">
+<script src="./site.js?23763d3c" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.1.1</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.1.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -89,7 +89,7 @@
 
 <p>What we measured and saw, with the failures. 29 December 2026.</p>
 <h2 id="clips">Clips<a class="anchor" href="#clips" aria-label="Link to this section">#</a></h2>
-<p>5 seconds at 12.5 frames per second, with sound, seed 42, the full Wan 2.2 decoder. The time runs from Run to the finished MP4, for the first clip after a start of ComfyUI. We checked still frames of every clip. They came out right, with one small fault: in the clip from the 4-bit file, a briefcase changes hands.</p>
+<p>5 seconds at 12.5 frames per second, with sound, seed 42, the full Wan 2.2 decoder. The time runs from Run to the finished MP4, for the first clip after a start of ComfyUI. We checked still frames of every clip. Those with 16 steps came out right, with one small fault: in the clip from the 4-bit file, a briefcase changes hands. Of the clips with 6 steps, some failed: see <a href="#what-was-judged">What was judged</a>.</p>
 <div class="table many" tabindex="0" role="region" aria-label="Table: Card, Card memory, RAM, SSD, Size, Length, Steps, Workflow, Time, Per step"><table role="table">
 <thead>
 <tr role="row">
@@ -287,6 +287,30 @@
 <td role="cell" data-column="Per step">—</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">24 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">11.4 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">6</td>
+<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">1 min 16 s</td>
+<td role="cell" data-column="Per step">9.4 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">24 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">11.4 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">6</td>
+<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA: 4 prompts</td>
+<td role="cell" data-column="Time">3 min 15 s</td>
+<td role="cell" data-column="Per step">—</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Card">RTX PRO 4000</td>
 <td role="cell" data-column="Card memory">24 GB</td>
 <td role="cell" data-column="RAM">24 GB</td>
@@ -390,7 +414,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="What">Your own sound</td>
-<td role="cell" data-column="What we saw">kept, and the model makes a video for it: a ball falls through the net with its loud hit</td>
+<td role="cell" data-column="What we saw">kept, and the model makes a video with it: a ball falls through the net with its loud hit</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="What">Reference picture</td>
@@ -401,8 +425,20 @@
 <td role="cell" data-column="What we saw">in two of three clips the robot follows the dancer's turns for 3.4 seconds. None follows her sudden change of direction</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="What">Alissonerdx's LoRA, strength 1, <code>skip_layers</code> 0,1,38,39</td>
-<td role="cell" data-column="What we saw">6 steps: moose, chess and fox are right; of four clips of a crowd, one is right, one too dark, one misses an action, one has a second man in the same suit; a fast dance fails. 4 steps fail in a crowd. One scene at 1280×720, two seeds: with 6 steps nobody appears twice, but a man in the background is see-through in one clip; 4 steps fail with both</td>
+<td role="cell" data-column="What">Alissonerdx's LoRA, 6 steps, strength 1, <code>skip_layers</code> 0,1</td>
+<td role="cell" data-column="What we saw">six of seven clips looked right: moose, chess, two of the station, two of a street market at 1280×720. A fast dance failed: turns skip. Judged from still frames, not the sound</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">The same with <code>skip_layers</code> 0,1,38,39</td>
+<td role="cell" data-column="What we saw">moose and chess are right. Of two clips of a fox, one is right, one has five legs in some frames. Of five clips of the station, two are right, one is too dark, one misses an action, one has a second man in the same suit. At a crossing, a boy walks towards the camera instead of running across. A fast dance fails. Of two clips of the street market, one is right; in the other, a man in the background is see-through</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">The same with the LoRA's layers 0 and 1</td>
+<td role="cell" data-column="What we saw">all four clips of the street market fail</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Alissonerdx's LoRA, 4 steps</td>
+<td role="cell" data-column="What we saw">fails in the station and in both clips of the street market</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="What">640×368, with our file and with Alissonerdx's</td>

@@ -209,7 +209,7 @@
    "widgets_values": [
     "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
     1.0,
-    "0,1,38,39"
+    "0,1"
    ]
   },
   {
@@ -483,7 +483,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "A fast preview: 6 steps instead of 16, with a LoRA by Alissonerdx. Dark parts get darker, and some clips fail.\n\n*skip_layers* 0,1,38,39 is for this LoRA. For others, empty it and set *steps* back to 16. Several LoRAs: one node behind the other.\n\nPut magi2_dmd2_v3_4-6step_WIP_g0042.safetensors into models/loras: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main/loras\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+    "A fast preview: 6 steps instead of 16, with a LoRA by Alissonerdx. Dark parts get darker, and some clips fail.\n\n*skip_layers* 0,1 is for this LoRA. For others, empty it and set *steps* back to 16. Several LoRAs: one node behind the other.\n\nPut the LoRA into models/loras. Our clips with *skip_layers* 0,1 were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
    ]
   }
  ],

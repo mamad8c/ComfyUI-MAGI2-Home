@@ -475,7 +475,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "**Load Audio**: the clip keeps this sound, and the model makes a video for it. Describe the sound in the prompt too.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+    "**Load Audio**: the clip keeps this sound, and the model makes a video with it. Describe the sound in the prompt too.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
    ]
   }
  ],

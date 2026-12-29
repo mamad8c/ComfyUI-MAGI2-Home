@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Follow a person, object, place or voice · MAGI-2 Home</title>
-<meta name="description" content="Choose your own video in Load Video first; without one, ComfyUI stops with &#34;Is a directory&#34;.">
+<meta name="description" content="A picture shows who or what appears in the clip. A video shows a movement. A sound gives a voice to imitate. Experimental.">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/references.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Follow a person, object, place or voice">
-<meta property="og:description" content="Choose your own video in Load Video first; without one, ComfyUI stops with &#34;Is a directory&#34;.">
+<meta property="og:description" content="A picture shows who or what appears in the clip. A video shows a movement. A sound gives a voice to imitate. Experimental.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?a7e89446">
-<script src="../site.js?a7e89446" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?23763d3c">
+<script src="../site.js?23763d3c" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.1.1</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.1.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -94,21 +94,20 @@
 </ul>
 </details><div class="text">
 
-<p>Choose your own video in <em>Load Video</em> first; without one, ComfyUI stops with &quot;Is a directory&quot;.</p>
 <p>A picture shows who or what appears in the clip. A video shows a movement. A sound gives a voice to imitate. Experimental.</p>
 <div class="get"><a class="button" href="magi2_home_references.json" download aria-label="Download workflow magi2_home_references.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_references.json</code> </span></div><a class="shot" href="../pictures/magi2_home_references-large.webp"><img src="../pictures/magi2_home_references.webp" width="3100" height="1032" alt="magi2_home_references.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <p>The workflow is set up for a video. The two purple nodes, for a picture, are switched off.</p>
 <p><strong>A video</strong></p>
 <ol>
-<li>In <em>Load Video</em>, choose a video of someone who moves, 2 to 30 seconds long.</li>
+<li>In <em>Load Video</em>, choose your own video of someone who moves, 2 to 30 seconds long.</li>
 <li>In the prompt, call it <code>ref_1</code>. The workflow holds an example: a robot that dances exactly the movements of the dancer in <code>ref_1</code>.</li>
 <li>Press Run.</li>
 </ol>
 <p><strong>A video and a picture</strong></p>
 <ol>
 <li>Select both purple nodes and press Ctrl+B to switch them on.</li>
-<li>Choose the picture in <em>Load Image</em>, call it <code>ref_2</code> in the prompt and press Run.</li>
+<li>Choose the picture in <em>Load Image</em>, of any size, call it <code>ref_2</code> in the prompt and press Run.</li>
 </ol>
 <p><strong>Only a picture</strong></p>
 <ol>

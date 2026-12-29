@@ -12,14 +12,14 @@
 <meta property="og:title" content="Clips with different settings in one run">
 <meta property="og:description" content="Every clip has its own prompt, size, length, steps, seed and sampler. The clips share the reading from the SSD. If only prompts or seeds differ, Several...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?23763d3c">
-<script src="../site.js?23763d3c" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?4b56ba8b">
+<script src="../site.js?4b56ba8b" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.1.2</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.2.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -47,12 +47,13 @@
    <ul>
     <li><a href="text-to-video.html">Text to video</a></li>
     <li><a href="720p.html">1280×720</a></li>
-    <li><a href="first-picture.html">Start with your picture</a></li>
+    <li><a href="first-picture.html">Start or end with your picture</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="references.html">Follow a person, object, place or voice</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
     <li><a href="different-clips.html" aria-current="page">Clips with different settings in one run</a></li>
     <li><a href="lora-6-steps.html">6 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="attention.html">Cheaper attention</a></li>
     <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
@@ -95,7 +96,7 @@
 </details><div class="text">
 
 <p>Every clip has its own prompt, size, length, steps, seed and sampler. The clips share the reading from the SSD. If only prompts or seeds differ, <a href="several-clips.html">Several clips in one run</a> is simpler.</p>
-<div class="get"><a class="button" href="magi2_home_generations.json" download aria-label="Download workflow magi2_home_generations.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_generations.json</code> </span></div><a class="shot" href="../pictures/magi2_home_generations-large.webp"><img src="../pictures/magi2_home_generations.webp" width="3196" height="1400" alt="magi2_home_generations.json as it looks in ComfyUI"><span>Open large picture</span></a><p>With two clips: 5 seconds at 896×512 and 8 seconds at 640×368.</p>
+<div class="get"><a class="button" href="magi2_home_generations.json" download aria-label="Download workflow magi2_home_generations.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_generations.json</code> </span></div><a class="shot" href="../pictures/magi2_home_generations-large.webp"><img src="../pictures/magi2_home_generations.webp" width="3000" height="1316" alt="magi2_home_generations.json as it looks in ComfyUI"><span>Open large picture</span></a><p>With two clips: 5 seconds at 896×512 and 8 seconds at 640×368.</p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <p>Open the workflow, change what you like and press Run. To add a clip, copy a <em>Generation</em> with its prompt and latent, paste with Ctrl+Shift+V, which keeps the wires, and connect it to <em>Run Together</em>.</p>
 <p>To build your own:</p>

@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Development · MAGI-2 Home</title>
-<meta name="description" content="Run them in the folder of the pack, with ComfyUI&#39;s Python. None needs the model files.">
+<meta name="description" content="Run them in the folder of the pack, with ComfyUI&#39;s Python. Only test_sound.py needs a model file.">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/reference/development.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Development">
-<meta property="og:description" content="Run them in the folder of the pack, with ComfyUI&#39;s Python. None needs the model files.">
+<meta property="og:description" content="Run them in the folder of the pack, with ComfyUI&#39;s Python. Only test_sound.py needs a model file.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?23763d3c">
-<script src="../site.js?23763d3c" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?4b56ba8b">
+<script src="../site.js?4b56ba8b" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.1.2</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.2.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -47,12 +47,13 @@
    <ul>
     <li><a href="../workflows/text-to-video.html">Text to video</a></li>
     <li><a href="../workflows/720p.html">1280×720</a></li>
-    <li><a href="../workflows/first-picture.html">Start with your picture</a></li>
+    <li><a href="../workflows/first-picture.html">Start or end with your picture</a></li>
     <li><a href="../workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="../workflows/references.html">Follow a person, object, place or voice</a></li>
     <li><a href="../workflows/several-clips.html">Several clips in one run</a></li>
     <li><a href="../workflows/different-clips.html">Clips with different settings in one run</a></li>
     <li><a href="../workflows/lora-6-steps.html">6 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="../workflows/attention.html">Cheaper attention</a></li>
     <li><a href="../workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="../workflows/other-packs.html">With other MAGI-2 nodes</a></li>
     <li><a href="../workflows/time-estimate.html">Know the time before you start</a></li>
@@ -120,15 +121,27 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Place"><code>engine/inputs.py</code>, <code>engine/references.py</code></td>
-<td role="cell" data-column="Content">first picture, own sound, references</td>
+<td role="cell" data-column="Content">first and last picture, own sound, references</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>attention_node.py</code>, <code>engine/sparse.py</code></td>
+<td role="cell" data-column="Content"><em>Attention</em>: Spark and Sol</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>engine/frames.py</code>, <code>engine/ear_vae.py</code>, <code>engine/rescue.py</code></td>
+<td role="cell" data-column="Content">decoding pictures and sound, saving a clip whose decoding failed</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Place"><code>engine/session.py</code></td>
 <td role="cell" data-column="Content">one run: checks, planning, new tries, what stays in RAM</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Place"><code>engine/settings.py</code></td>
+<td role="cell" data-column="Place"><code>engine/settings.py</code>, <code>engine/plan.py</code></td>
 <td role="cell" data-column="Content">what fits the PC, bits per step</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>engine/parts.py</code></td>
+<td role="cell" data-column="Content">a clip computed in pieces</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Place"><code>engine/loader.py</code>, <code>engine/pieces.py</code></td>
@@ -173,7 +186,7 @@
 </tbody>
 </table></div>
 <h2 id="tests">Tests<a class="anchor" href="#tests" aria-label="Link to this section">#</a></h2>
-<p>Run them in the folder of the pack, with ComfyUI's Python. None needs the model files.</p>
+<p>Run them in the folder of the pack, with ComfyUI's Python. Only <code>test_sound.py</code> needs a model file.</p>
 <div class="table" tabindex="0" role="region" aria-label="Table: Test, Needs"><table role="table">
 <thead>
 <tr role="row">
@@ -201,6 +214,42 @@
 <tr role="row">
 <td role="cell" data-column="Test"><code>python tests/test_lora.py</code></td>
 <td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_attention.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_last.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_plan.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_parts.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_repeat.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_ready.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_frames.py COMFYUI</code></td>
+<td role="cell" data-column="Needs">ComfyUI's folder</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_rescue.py COMFYUI</code></td>
+<td role="cell" data-column="Needs">ComfyUI's folder</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_sound.py COMFYUI ear_vae.pyt</code></td>
+<td role="cell" data-column="Needs">ComfyUI's folder and the sound decoder</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Test"><code>python tests/test_files.py FOLDER</code></td>

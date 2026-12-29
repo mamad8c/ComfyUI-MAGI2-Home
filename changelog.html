@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Changelog · MAGI-2 Home</title>
-<meta name="description" content="Fixed">
+<meta name="description" content="New">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/changelog.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Changelog">
-<meta property="og:description" content="Fixed">
+<meta property="og:description" content="New">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?23763d3c">
-<script src="./site.js?23763d3c" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?4b56ba8b">
+<script src="./site.js?4b56ba8b" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.1.2</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.2.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -47,12 +47,13 @@
    <ul>
     <li><a href="workflows/text-to-video.html">Text to video</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
-    <li><a href="workflows/first-picture.html">Start with your picture</a></li>
+    <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
     <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
     <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
     <li><a href="workflows/lora-6-steps.html">6 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
@@ -86,6 +87,7 @@
 <p class="where help">Help</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#220">2.2.0</a></li>
 <li class="l2"><a href="#212">2.1.2</a></li>
 <li class="l2"><a href="#211">2.1.1</a></li>
 <li class="l2"><a href="#210">2.1.0</a></li>
@@ -93,6 +95,28 @@
 </ul>
 </details><div class="text">
 
+<h2 id="220">2.2.0<a class="anchor" href="#220" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li>The nodes choose the fastest way that fits your card, RAM, size and length. A clip that does not fit on the card is computed in pieces, and its data can wait in RAM. The steps give the same result, bit for bit. <a href="your-pc.html#how-the-nodes-use-your-memory">Your memory</a></li>
+<li>If the card fills up during a clip, only the current step is repeated</li>
+<li><code>piece_tokens</code>, <code>waiting_tokens</code> and <code>trunk_from_ssd</code> in <em>Load Model</em>, to decide it yourself</li>
+<li>Experimental: <code>last_frame</code> in <em>Empty Latent</em> ends the clip on your picture. Workflow: <code>magi2_home_first_last_frame_lora_6_steps</code>. <a href="workflows/first-picture.html#the-last-picture">The last picture</a></li>
+<li>Experimental: <em>Attention</em>, with Spark and Sol. It saves time only when the card, not the SSD, sets the pace. Workflow: <code>magi2_home_attention</code>. <a href="workflows/attention.html">Cheaper attention</a></li>
+<li>Experimental: a workflow for up to 8 reference pictures, several prompts in one run and 6 steps, <code>magi2_home_references_lora_prompts</code></li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>A clip is finished about 11 s sooner, on our RTX 5090 with 32 GB of RAM: prompts and reference pictures are read 8 to 10 s faster, and step 1 starts 18 instead of 30 s after Run. The clip stays the same, bit for bit</li>
+<li><em>Decode</em> needs no more card memory for long clips than for short ones. On a small or full card, it decodes the picture in overlapping parts, which changes it a little</li>
+<li>If decoding fails, the clip is saved, and <em>Load Latent</em> opens it</li>
+<li>A missing VAE or sound decoder stops the run before step 1, not after the last</li>
+<li><em>Time Estimate</em> reads the size and length of your references from their files, and counts them when a <em>Reference</em> node in the chain is switched off</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>With a 32 GB card and little free RAM, a longer clip after a short one could stop with &quot;The size of tensor a (0) must match&quot;</li>
+</ul>
 <h2 id="212">2.1.2<a class="anchor" href="#212" aria-label="Link to this section">#</a></h2>
 <p><strong>Fixed</strong></p>
 <ul>
@@ -157,6 +181,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#220">2.2.0</a></li>
 <li class="l2"><a href="#212">2.1.2</a></li>
 <li class="l2"><a href="#211">2.1.1</a></li>
 <li class="l2"><a href="#210">2.1.0</a></li>

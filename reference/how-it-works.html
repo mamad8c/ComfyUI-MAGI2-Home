@@ -12,14 +12,14 @@
 <meta property="og:title" content="How it works">
 <meta property="og:description" content="What happens between Run and the clip.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?23763d3c">
-<script src="../site.js?23763d3c" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?4b56ba8b">
+<script src="../site.js?4b56ba8b" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.1.2</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.2.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -47,12 +47,13 @@
    <ul>
     <li><a href="../workflows/text-to-video.html">Text to video</a></li>
     <li><a href="../workflows/720p.html">1280×720</a></li>
-    <li><a href="../workflows/first-picture.html">Start with your picture</a></li>
+    <li><a href="../workflows/first-picture.html">Start or end with your picture</a></li>
     <li><a href="../workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="../workflows/references.html">Follow a person, object, place or voice</a></li>
     <li><a href="../workflows/several-clips.html">Several clips in one run</a></li>
     <li><a href="../workflows/different-clips.html">Clips with different settings in one run</a></li>
     <li><a href="../workflows/lora-6-steps.html">6 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="../workflows/attention.html">Cheaper attention</a></li>
     <li><a href="../workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="../workflows/other-packs.html">With other MAGI-2 nodes</a></li>
     <li><a href="../workflows/time-estimate.html">Know the time before you start</a></li>
@@ -132,8 +133,9 @@
 <ol>
 <li><strong>Plan.</strong> The first step reads every expert at 1 bit. In each later step, every expert gets 1, 2 or 4 bits, by what it added to this clip one step earlier. The average is set by <code>quality</code>: 1.58 by default.</li>
 <li><strong>Read.</strong> 64 threads read the pieces from the SSD, head by head, ahead of the card and past the system's file cache. The experts of evenly spread heads stay in RAM and on the card. About 90% of what is kept is used again in the next step.</li>
-<li><strong>Compute.</strong> The card unpacks each head to 8 bits and computes it. Attention is full and runs in 8-bit math.</li>
-<li><strong>Trunk layers that do not fit on the card</strong> wait in RAM. Each is copied to the card one layer ahead.</li>
+<li><strong>Compute.</strong> The card unpacks each head to 8 bits and computes it. Attention runs in 8-bit math and is full, unless you choose <a href="../workflows/attention.html">a cheaper one</a>.</li>
+<li><strong>Trunk layers that do not fit on the card</strong> wait in RAM. Each is copied to the card one layer ahead. Those that do not fit in RAM are read from the SSD in every step, two layers ahead.</li>
+<li><strong>A clip that does not fit on the card</strong> goes through every layer in pieces, with the same kernels in the same order, so the result is the same to the last bit. If needed, its data waits in RAM: 49 KB per token.</li>
 </ol>
 <p>The noise falls as in Sand.ai's code: 16 steps, <em>euler</em>, shift 7 for the picture and 3 for the sound.</p>
 <p>Before the steps, Qwen3.5-27B encodes the prompt, one layer at a time, with about 1 GB of card memory. After them, the full Wan 2.2 decoder makes the pictures and EAR_VAE the sound.</p>

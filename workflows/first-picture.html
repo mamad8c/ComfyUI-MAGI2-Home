@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Start with your picture · MAGI-2 Home</title>
+<title>Start or end with your picture · MAGI-2 Home</title>
 <meta name="description" content="The first frame of the clip is your picture; the model makes the rest.">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/first-picture.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Start with your picture">
+<meta property="og:title" content="Start or end with your picture">
 <meta property="og:description" content="The first frame of the clip is your picture; the model makes the rest.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?23763d3c">
-<script src="../site.js?23763d3c" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?4b56ba8b">
+<script src="../site.js?4b56ba8b" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.1.2</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.2.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -47,12 +47,13 @@
    <ul>
     <li><a href="text-to-video.html">Text to video</a></li>
     <li><a href="720p.html">1280×720</a></li>
-    <li><a href="first-picture.html" aria-current="page">Start with your picture</a></li>
+    <li><a href="first-picture.html" aria-current="page">Start or end with your picture</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="references.html">Follow a person, object, place or voice</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
     <li><a href="lora-6-steps.html">6 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="attention.html">Cheaper attention</a></li>
     <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
@@ -84,12 +85,13 @@
  <main id="content" tabindex="-1">
 <article>
 <p class="where workflows">Workflows</p>
-<h1 id="start-with-your-picture">Start with your picture</h1>
+<h1 id="start-or-end-with-your-picture">Start or end with your picture</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
+<li class="l2"><a href="#the-last-picture">The last picture</a></li>
 </ul>
 </details><div class="text">
 
@@ -137,7 +139,54 @@
 <li><strong>A movement breaks.</strong> Try another seed.</li>
 <li><strong>Your picture is cut.</strong> Set the clip to the picture's shape, or <code>frame_fit</code> to <code>pad</code>.</li>
 </ul>
-<p>Ending with a given picture is on the <a href="../roadmap.html">roadmap</a>. To show a person without starting from the picture, use <a href="references.html">references</a>.</p>
+<h2 id="the-last-picture">The last picture<a class="anchor" href="#the-last-picture" aria-label="Link to this section">#</a></h2>
+<p><strong>Experimental:</strong> the model was not made for it. 2 of our 5 test clips came out right.</p><figure class="one"><img src="../pictures/node_empty_latent.webp" width="768" height="796" loading="lazy" alt="Empty Latent with a picture on first_frame and one on last_frame"></figure>
+<div class="get"><a class="button" href="magi2_home_first_last_frame_lora_6_steps.json" download aria-label="Download workflow magi2_home_first_last_frame_lora_6_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_first_last_frame_lora_6_steps.json</code> </span></div><a class="shot" href="../pictures/magi2_home_first_last_frame_lora_6_steps-large.webp"><img src="../pictures/magi2_home_first_last_frame_lora_6_steps.webp" width="3000" height="1270" alt="magi2_home_first_last_frame_lora_6_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<ol>
+<li>Choose your pictures in <em>First picture</em> and <em>Last picture</em>. A last picture alone works less well.</li>
+<li>In the prompt, say how the scene gets from the first picture to the last.</li>
+<li>Make several seeds, for example with <code>batch_size</code>, and keep the best.</li>
+</ol>
+<p>The workflow makes <a href="lora-6-steps.html">6 steps with Alissonerdx's LoRA</a>. For 16 steps, bypass <em>MAGI-2 Home Load LoRA</em> and set <code>steps</code> to 16. In a workflow of your own, connect the picture to <code>last_frame</code> of <em>MAGI-2 Home Empty Latent</em>.</p>
+<p>Our tests, at 640×368 with 16 steps and without the LoRA:</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Given, Scene, seed, Result"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Given</th>
+<th role="columnheader">Scene, seed</th>
+<th role="columnheader">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Given">first and last</td>
+<td role="cell" data-column="Scene, seed">dancer, 42</td>
+<td role="cell" data-column="Result">right: she spins and lands in the given pose</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Given">first and last</td>
+<td role="cell" data-column="Scene, seed">station, 42</td>
+<td role="cell" data-column="Result">wrong: a second man in the same suit gets the hug</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Given">last</td>
+<td role="cell" data-column="Scene, seed">station, 42</td>
+<td role="cell" data-column="Result">right</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Given">last</td>
+<td role="cell" data-column="Scene, seed">station, 7</td>
+<td role="cell" data-column="Result">wrong: they hug at the start too</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Given">last</td>
+<td role="cell" data-column="Scene, seed">dancer, 42</td>
+<td role="cell" data-column="Result">wrong: a cut to the picture at the very end</td>
+</tr>
+</tbody>
+</table></div>
+<p>With a last picture alone, the model often shows it at the beginning too. All pictures came from our own clips; photos are not tested.</p>
+<p>To show a person without starting from the picture, use <a href="references.html">references</a>.</p>
 
 </div>
 <nav class="turn" aria-label="Previous and next page">
@@ -149,6 +198,7 @@
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
+<li class="l2"><a href="#the-last-picture">The last picture</a></li>
 </ul>
 </aside> </main>
 </div>

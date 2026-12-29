@@ -12,14 +12,14 @@
 <meta property="og:title" content="Troubleshooting">
 <meta property="og:description" content="Search this page for the message on your screen. &#34;…&#34; stands for the part that changes. The message itself often says what to do; here is the rest.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?23763d3c">
-<script src="./site.js?23763d3c" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?4b56ba8b">
+<script src="./site.js?4b56ba8b" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.1.2</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.2.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -47,12 +47,13 @@
    <ul>
     <li><a href="workflows/text-to-video.html">Text to video</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
-    <li><a href="workflows/first-picture.html">Start with your picture</a></li>
+    <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
     <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
     <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
     <li><a href="workflows/lora-6-steps.html">6 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
@@ -90,6 +91,8 @@
 <li class="l2"><a href="#the-card">The card</a></li>
 <li class="l2"><a href="#ram-and-ssd">RAM and SSD</a></li>
 <li class="l2"><a href="#size-and-length">Size and length</a></li>
+<li class="l2"><a href="#decoding">Decoding</a></li>
+<li class="l2"><a href="#cheaper-attention">Cheaper attention</a></li>
 <li class="l2"><a href="#prompts-and-samplers">Prompts and samplers</a></li>
 <li class="l2"><a href="#references">References</a></li>
 <li class="l2"><a href="#lora">LoRA</a></li>
@@ -142,6 +145,8 @@
 <h2 id="files">Files<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <h3 id="-was-not-found-download-it-from-">… was not found: download it from …<a class="anchor" href="#-was-not-found-download-it-from-" aria-label="Link to this section">#</a></h3>
 <p>The file is missing, or in another folder than the message names. Check the folder, then refresh the page. The commands are in the <a href="index.html#your-first-clip">README</a>.</p>
+<h3 id="-was-not-found-choose-another-file-in-load-vae-the-clip-needs-">… was not found. Choose another file in 'Load VAE': the clip needs ….<a class="anchor" href="#-was-not-found-choose-another-file-in-load-vae-the-clip-needs-" aria-label="Link to this section">#</a></h3>
+<p>The workflow names a VAE that is not on your PC. Choose <code>wan2.2_vae.safetensors</code> in <em>Load VAE</em>.</p>
 <h3 id="-is-incomplete--of--gb-download-it-again">… is incomplete: … of … GB. Download it again.<a class="anchor" href="#-is-incomplete--of--gb-download-it-again" aria-label="Link to this section">#</a></h3>
 <p>The download stopped early. Run the same command again.</p>
 <h3 id="-cannot-be-read-as-a-safetensors-file">… cannot be read as a safetensors file<a class="anchor" href="#-cannot-be-read-as-a-safetensors-file" aria-label="Link to this section">#</a></h3>
@@ -167,10 +172,16 @@
 <p>Update the driver and restart the PC.</p>
 <h3 id="the-self-test-failed--computes-different-results-than-ours--the-clip-may-be-noise-trying-anyway">The self-test failed: … computes different results than ours (…). The clip may be noise. Trying anyway.<a class="anchor" href="#the-self-test-failed--computes-different-results-than-ours--the-clip-may-be-noise-trying-anyway" aria-label="Link to this section">#</a></h3>
 <p>Undo any overclocking, install the newest driver and restart ComfyUI. If it fails again, please <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">open an issue</a> with this line.</p>
+<h3 id="by-our-calculation--gb-of-card-memory--is-missing-trying-anyway">By our calculation … GB of card memory … is missing. Trying anyway.<a class="anchor" href="#by-our-calculation--gb-of-card-memory--is-missing-trying-anyway" aria-label="Link to this section">#</a></h3>
+<p>Even in pieces, the clip may not fit. If it stops, make it smaller or shorter, or close other programs that use the card.</p>
 <h3 id="by-our-calculation-this-needs--gb-of-the-card-and--gb-is-free-trying-anyway">By our calculation this needs … GB of the card, and … GB is free. Trying anyway.<a class="anchor" href="#by-our-calculation-this-needs--gb-of-the-card-and--gb-is-free-trying-anyway" aria-label="Link to this section">#</a></h3>
 <p>If the clip then stops, make it smaller or shorter, or close other programs that use the card. The end of the message says how many seconds should fit at this size.</p>
 <h3 id="the-card-ran-out-of-memory-in-step-">The card ran out of memory in step ….<a class="anchor" href="#the-card-ran-out-of-memory-in-step-" aria-label="Link to this section">#</a></h3>
-<p>Make the clip smaller or shorter, or close other programs that use the card. If another program took memory during the clip, raise <code>keep_free_gb</code> in <em>Load Model</em>. If you set <code>trunk_layers</code> or <code>card_gb</code> yourself, set them back to -1.</p>
+<p>Make the clip smaller or shorter, or close other programs that use the card. If another program took memory during the clip, raise <code>keep_free_gb</code> in <em>Load Model</em>. If you set <code>trunk_layers</code> or <code>card_gb</code> yourself, set them back to -1. With <em>Attention</em>, set <code>method</code> to <code>full</code>: the clip can then go on in pieces.</p>
+<h3 id="the-cards-memory-ran-out-in-step--the-finished-steps-are-kept-and-this-one-is-computed-again-with-less-on-the-card">The card's memory ran out in step …. The finished steps are kept, and this one is computed again with less on the card<a class="anchor" href="#the-cards-memory-ran-out-in-step--the-finished-steps-are-kept-and-this-one-is-computed-again-with-less-on-the-card" aria-label="Link to this section">#</a></h3>
+<p>Nothing to do. The clip stays the same. If it happens often, another program uses the card: close it, or raise <code>keep_free_gb</code> in <em>Load Model</em>.</p>
+<h3 id="the-cards-memory-ran-out-in-step--the-clip-goes-on-from-there-">The card's memory ran out in step …. The clip goes on from there …<a class="anchor" href="#the-cards-memory-ran-out-in-step--the-clip-goes-on-from-there-" aria-label="Link to this section">#</a></h3>
+<p>Nothing to do. From this step on, the clip is computed <a href="your-pc.html#how-the-nodes-use-your-memory">in pieces</a> or its data waits in RAM. It stays the same clip.</p>
 <h3 id="the-card-is-fuller-than-expected-trying-again-with-a-smaller-share-for-the-experts">The card is fuller than expected: trying again with a smaller share for the experts<a class="anchor" href="#the-card-is-fuller-than-expected-trying-again-with-a-smaller-share-for-the-experts" aria-label="Link to this section">#</a></h3>
 <p>Nothing to do. The clip starts again by itself, up to three times.</p>
 <h2 id="ram-and-ssd">RAM and SSD<a class="anchor" href="#ram-and-ssd" aria-label="Link to this section">#</a></h2>
@@ -180,15 +191,35 @@
 <p>The clip will be right, only slow. See <a href="your-pc.html#a-slow-ssd">A slow SSD</a>.</p>
 <h3 id="ram_gb-is--but-this-clip-needs-at-least--gb-of-ram">ram_gb is …, but this clip needs at least … GB of RAM.<a class="anchor" href="#ram_gb-is--but-this-clip-needs-at-least--gb-of-ram" aria-label="Link to this section">#</a></h3>
 <p>The nodes took what the clip needs. Nothing to do.</p>
+<h3 id="reading-layer--of-the-trunk-from--failed-the-file-may-be-incomplete-or-the-ssd-has-a-problem">Reading layer … of the trunk from … failed. The file may be incomplete, or the SSD has a problem.<a class="anchor" href="#reading-layer--of-the-trunk-from--failed-the-file-may-be-incomplete-or-the-ssd-has-a-problem" aria-label="Link to this section">#</a></h3>
+<p>Compare the size of the file with the table in the <a href="index.html#your-first-clip">README</a>. If it is smaller, download it again.</p>
+<h3 id="in-the-first-step-the-ssd-gave-about--gbs-not-the--gbs-measured-on-">In the first step the SSD gave about … GB/s, not the … GB/s measured on ….<a class="anchor" href="#in-the-first-step-the-ssd-gave-about--gbs-not-the--gbs-measured-on-" aria-label="Link to this section">#</a></h3>
+<p>Nothing to do. The next clip measures the speed again.</p>
 <h3 id="this-is-alissons--file-with--bits-for-every-expert-quality-bits-and-min_bits-change-nothing">This is Alisson's … file, with … bits for every expert: quality, bits and min_bits change nothing.<a class="anchor" href="#this-is-alissons--file-with--bits-for-every-expert-quality-bits-and-min_bits-change-nothing" aria-label="Link to this section">#</a></h3>
 <p>Nothing to do. The line appears with <a href="weights.html">Alissonerdx's weights</a>.</p>
 <h2 id="size-and-length">Size and length<a class="anchor" href="#size-and-length" aria-label="Link to this section">#</a></h2>
 <h3 id="width-and-height-must-be-multiples-of-16-not--x-">Width and height must be multiples of 16, not … x ….<a class="anchor" href="#width-and-height-must-be-multiples-of-16-not--x-" aria-label="Link to this section">#</a></h3>
 <p>Use for example 896×512, 640×368 or 1280×720.</p>
-<h3 id="a-picture-in-first_frame-needs-a-vae-connect-load-vae-with-wan22_vaesafetensors">A picture in first_frame needs a VAE: connect 'Load VAE' with wan2.2_vae.safetensors.<a class="anchor" href="#a-picture-in-first_frame-needs-a-vae-connect-load-vae-with-wan22_vaesafetensors" aria-label="Link to this section">#</a></h3>
+<h3 id="a-picture-in-first_frame-or-last_frame-needs-a-vae-connect-load-vae-with-wan22_vaesafetensors">A picture in first_frame or last_frame needs a VAE: connect 'Load VAE' with wan2.2_vae.safetensors.<a class="anchor" href="#a-picture-in-first_frame-or-last_frame-needs-a-vae-connect-load-vae-with-wan22_vaesafetensors" aria-label="Link to this section">#</a></h3>
 <p>Connect <em>Load VAE</em> to <code>vae</code> of <em>Empty Latent</em>.</p>
 <h3 id="-is--x--but-the-clip-is--x--both-must-have-the-same-size">… is … x …, but the clip is … x …. Both must have the same size.<a class="anchor" href="#-is--x--but-the-clip-is--x--both-must-have-the-same-size" aria-label="Link to this section">#</a></h3>
 <p>A picture that another pack encoded has another size than the clip. Encode it at the size of the clip.</p>
+<h3 id="the-clip-is-too-short-for-a-first-and-a-last-frame-make-it-longer">The clip is too short for a first and a last frame. Make it longer.<a class="anchor" href="#the-clip-is-too-short-for-a-first-and-a-last-frame-make-it-longer" aria-label="Link to this section">#</a></h3>
+<p>Raise <code>seconds</code> in <em>Empty Latent</em>.</p>
+<h2 id="decoding">Decoding<a class="anchor" href="#decoding" aria-label="Link to this section">#</a></h2>
+<h3 id="decoding-failed--the-clip-is-not-lost-it-was-saved-as-">Decoding failed: … The clip is not lost. It was saved as ….<a class="anchor" href="#decoding-failed--the-clip-is-not-lost-it-was-saved-as-" aria-label="Link to this section">#</a></h3>
+<p>Do what the first part of the message says. Then connect <em>MAGI-2 Home Load Latent</em> to <em>MAGI-2 Home Decode</em>, choose the file and press Run.</p>
+<h3 id="the-card-is-too-full-for-this-decoding-again-in--pieces">The card is too full for this decoding: again in … pieces<a class="anchor" href="#the-card-is-too-full-for-this-decoding-again-in--pieces" aria-label="Link to this section">#</a></h3>
+<p>Nothing to do. The pieces overlap; the picture differs a little from one decoded whole.</p>
+<h3 id="the-card-has-too-little-free-memory-even-for-decoding-in-the-smallest-pieces">The card has too little free memory even for decoding in the smallest pieces.<a class="anchor" href="#the-card-has-too-little-free-memory-even-for-decoding-in-the-smallest-pieces" aria-label="Link to this section">#</a></h3>
+<p>Close other programs that use the card and press Run again. Only the decoding is repeated.</p>
+<h2 id="cheaper-attention">Cheaper attention<a class="anchor" href="#cheaper-attention" aria-label="Link to this section">#</a></h2>
+<h3 id="in-pieces-a-clip-gets-full-attention-so-magi-2-home-attention-changes-nothing-in-this-one">In pieces a clip gets full attention, so 'MAGI-2 Home Attention' changes nothing in this one.<a class="anchor" href="#in-pieces-a-clip-gets-full-attention-so-magi-2-home-attention-changes-nothing-in-this-one" aria-label="Link to this section">#</a></h3>
+<p>The clip does not fit on the card at once. A smaller or shorter one may.</p>
+<h3 id="this-version-of-comfy_kitchen-has-no-sol-attn-and-spark-attn-for-this-card-update-comfyui">This version of comfy_kitchen has no Sol-Attn and Spark-Attn for this card. Update ComfyUI.<a class="anchor" href="#this-version-of-comfy_kitchen-has-no-sol-attn-and-spark-attn-for-this-card-update-comfyui" aria-label="Link to this section">#</a></h3>
+<p>If the message stays after the update, set <code>method</code> in <em>Attention</em> to <code>full</code>.</p>
+<h3 id="the-attention--does-not-work-here-no-step-was-made-set-magi-2-home-attention-to-full-or-bypass-it-reason-">The attention '…' does not work here. No step was made. Set 'MAGI-2 Home Attention' to full, or bypass it. Reason: …<a class="anchor" href="#the-attention--does-not-work-here-no-step-was-made-set-magi-2-home-attention-to-full-or-bypass-it-reason-" aria-label="Link to this section">#</a></h3>
+<p>Then please <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">open an issue</a> with the reason.</p>
 <h2 id="prompts-and-samplers">Prompts and samplers<a class="anchor" href="#prompts-and-samplers" aria-label="Link to this section">#</a></h2>
 <h3 id="there-are--prompts-but-batch_size-is-">There are … prompts, but batch_size is ….<a class="anchor" href="#there-are--prompts-but-batch_size-is-" aria-label="Link to this section">#</a></h3>
 <p>Connect <code>batch_size</code> of the text node to <em>MAGI-2 Home Empty Latent</em>.</p>
@@ -241,6 +272,8 @@
 <li class="l2"><a href="#the-card">The card</a></li>
 <li class="l2"><a href="#ram-and-ssd">RAM and SSD</a></li>
 <li class="l2"><a href="#size-and-length">Size and length</a></li>
+<li class="l2"><a href="#decoding">Decoding</a></li>
+<li class="l2"><a href="#cheaper-attention">Cheaper attention</a></li>
 <li class="l2"><a href="#prompts-and-samplers">Prompts and samplers</a></li>
 <li class="l2"><a href="#references">References</a></li>
 <li class="l2"><a href="#lora">LoRA</a></li>

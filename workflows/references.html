@@ -12,14 +12,14 @@
 <meta property="og:title" content="Follow a person, object, place or voice">
 <meta property="og:description" content="A picture shows who or what appears in the clip. A video shows a movement. A sound gives a voice to imitate. Experimental.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?23763d3c">
-<script src="../site.js?23763d3c" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?4b56ba8b">
+<script src="../site.js?4b56ba8b" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.1.2</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.2.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -47,12 +47,13 @@
    <ul>
     <li><a href="text-to-video.html">Text to video</a></li>
     <li><a href="720p.html">1280×720</a></li>
-    <li><a href="first-picture.html">Start with your picture</a></li>
+    <li><a href="first-picture.html">Start or end with your picture</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="references.html" aria-current="page">Follow a person, object, place or voice</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
     <li><a href="lora-6-steps.html">6 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="attention.html">Cheaper attention</a></li>
     <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
@@ -87,6 +88,7 @@
 <h1 id="follow-a-person-object-place-or-voice">Follow a person, object, place or voice</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#several-pictures-several-prompts-6-steps">Several pictures, several prompts, 6 steps</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#what-we-saw">What we saw</a></li>
@@ -95,7 +97,7 @@
 </details><div class="text">
 
 <p>A picture shows who or what appears in the clip. A video shows a movement. A sound gives a voice to imitate. Experimental.</p>
-<div class="get"><a class="button" href="magi2_home_references.json" download aria-label="Download workflow magi2_home_references.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_references.json</code> </span></div><a class="shot" href="../pictures/magi2_home_references-large.webp"><img src="../pictures/magi2_home_references.webp" width="3100" height="1032" alt="magi2_home_references.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<div class="get"><a class="button" href="magi2_home_references.json" download aria-label="Download workflow magi2_home_references.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_references.json</code> </span></div><a class="shot" href="../pictures/magi2_home_references-large.webp"><img src="../pictures/magi2_home_references.webp" width="3000" height="1000" alt="magi2_home_references.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <p>The workflow is set up for a video. The two purple nodes, for a picture, are switched off.</p>
 <p><strong>A video</strong></p>
@@ -118,6 +120,19 @@
 <p><strong>More than one:</strong> put one <em>MAGI-2 Home Reference</em> behind the other. They become <code>ref_1</code>, <code>ref_2</code> and so on. Connect the last one to both <em>Text Encode</em> and <em>Encode References</em>. <code>@Image1</code>, <code>@Video1</code> and <code>@Audio1</code> work as names too.</p>
 <p><strong>A sound:</strong> connect <em>Load Audio</em> to <code>audio</code> of a <em>Reference</em>. Not judged yet.</p>
 <p><strong>How long and how many:</strong> MAGI-2 was made for videos and sounds of 2 to 30 seconds, 60 seconds of each in all, and for up to 50 pictures, 10 videos and 10 sounds. More starts too, with a notice.</p>
+<h2 id="several-pictures-several-prompts-6-steps">Several pictures, several prompts, 6 steps<a class="anchor" href="#several-pictures-several-prompts-6-steps" aria-label="Link to this section">#</a></h2>
+<p>Up to 8 reference pictures for several clips in one run, with <a href="lora-6-steps.html">Alissonerdx's LoRA</a>. Experimental: a clip can have a hard cut. Two clips with 8 pictures took 4 min 18 s together, on <a href="#time">this PC</a>.</p>
+<div class="get"><a class="button" href="magi2_home_references_lora_prompts.json" download aria-label="Download workflow magi2_home_references_lora_prompts.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_references_lora_prompts.json</code> </span></div><a class="shot" href="../pictures/magi2_home_references_lora_prompts-large.webp"><img src="../pictures/magi2_home_references_lora_prompts.webp" width="3000" height="983" alt="magi2_home_references_lora_prompts.json as it looks in ComfyUI"><span>Open large picture</span></a><p class="hint">The time in this picture is an estimate, not a measurement.</p>
+<ol>
+<li>Put the LoRA into <code>models/loras</code>: <a href="lora-6-steps.html#steps">step 1 of its page</a>.</li>
+<li>Choose your pictures in <em>Picture 1</em> and <em>Picture 2</em>.</li>
+<li>In every prompt, write one line per picture: what it shows, what to keep, what to leave out. Then use its name in the scene. The workflow holds two examples.</li>
+<li>Press Run. Every prompt becomes its own video.</li>
+</ol>
+<p><strong>More pictures:</strong> select <em>Picture 3</em> and <em>ref_3</em>, press Ctrl+B to switch them on, and add <code>ref_3</code> to the prompts. Switch on 4 to 8 the same way, in order.</p>
+<p><strong>More prompts:</strong> set their number in <code>prompts</code>.</p>
+<p><code>image_scale</code> is already at 0.5 in this workflow.</p>
+<p><em>Time Estimate</em> is connected and shows the time before you start.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Node, What to do"><table role="table">
 <thead>
@@ -136,7 +151,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>image_scale</code></td>
 <td role="cell" data-column="Node"><em>Encode References</em></td>
-<td role="cell" data-column="What to do">The same for pictures. 1 is the default</td>
+<td role="cell" data-column="What to do">The same for pictures. 1 is the default. With several pictures, set 0.5: see <a href="#time">Time</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>video_sound</code></td>
@@ -147,6 +162,7 @@
 </table></div>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
 <p>Every reference makes each step longer. For a 5-second clip at 896×512, a picture at full size adds a seventh to the tokens that the card computes. A 5-second video adds a quarter at half size and doubles them at full size. The node shows the exact number.</p>
+<p><strong>With several reference pictures, set <code>image_scale</code> to 0.5:</strong> two clips with 8 pictures took 4 min 18 s instead of 7 min 34 s, and faces, clothes and writing stayed the same. Both runs: 896×512, 5 seconds, 6 steps with <a href="lora-6-steps.html">Alissonerdx's LoRA</a>, an RTX 5090 with 24 GB in use, 32 GB of RAM.</p>
 <h2 id="what-we-saw">What we saw<a class="anchor" href="#what-we-saw" aria-label="Link to this section">#</a></h2>
 <p>With a picture, face, hair and jacket were right in all five clips, but four had a hard cut. With a reference video, in two of three clips a robot follows the dancer's turns for 3.4 seconds. None follows her sudden change of direction. <a href="../results.html#what-was-judged">Results</a></p>
 <h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>
@@ -163,6 +179,7 @@
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#several-pictures-several-prompts-6-steps">Several pictures, several prompts, 6 steps</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#what-we-saw">What we saw</a></li>

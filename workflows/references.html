@@ -12,8 +12,8 @@
 <meta property="og:title" content="Follow a person, object, place or voice">
 <meta property="og:description" content="A picture shows who or what appears in the clip. A video shows a movement. A sound gives a voice to imitate. Experimental.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?f1ee5380">
-<script src="../site.js?f1ee5380" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?bfb3f014">
+<script src="../site.js?bfb3f014" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -115,7 +115,8 @@
 <li>Write a new prompt, such as &quot;The person from ref_1, with the same face, hair and clothes, sits at a table.&quot; Press Run.</li>
 </ol>
 <p><strong>More than one:</strong> put one <em>MAGI-2 Home Reference</em> behind the other. They become <code>ref_1</code>, <code>ref_2</code> and so on. Connect the last one to both <em>Text Encode</em> and <em>Encode References</em>. <code>@Image1</code>, <code>@Video1</code> and <code>@Audio1</code> work as names too.</p>
-<p><strong>A sound:</strong> connect <em>Load Audio</em> to <code>audio</code> of a <em>Reference</em>. MAGI-2 was made for videos and sounds of 2 to 30 seconds, 60 seconds of each in all, and for up to 50 pictures, 10 videos and 10 sounds. More starts too, with a notice.</p>
+<p><strong>A sound:</strong> connect <em>Load Audio</em> to <code>audio</code> of a <em>Reference</em>. Not judged yet.</p>
+<p><strong>How long and how many:</strong> MAGI-2 was made for videos and sounds of 2 to 30 seconds, 60 seconds of each in all, and for up to 50 pictures, 10 videos and 10 sounds. More starts too, with a notice.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Node, What to do"><table role="table">
 <thead>
@@ -146,10 +147,10 @@
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
 <p>Every reference makes each step longer. For a 5-second clip at 896×512, a picture at full size adds a seventh to the tokens that the card computes. A 5-second video adds a quarter at half size and doubles them at full size. The node shows the exact number.</p>
 <h2 id="what-we-saw">What we saw<a class="anchor" href="#what-we-saw" aria-label="Link to this section">#</a></h2>
-<p>The one good clip with a picture follows face, hair and jacket well. With a reference video, one of two clips followed it well. <a href="../results.html#what-was-judged">Results</a></p>
+<p>With a picture, face, hair and jacket were right in all five clips, but four had a hard cut. With a reference video, one of two clips followed it well. <a href="../results.html#what-was-judged">Results</a></p>
 <h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><strong>The clip begins with your picture, then cuts.</strong> One of our five clips with a reference picture came out without a hard cut. The others show the picture first and then cut to the scene. Try another seed.</li>
+<li><strong>The clip begins with your picture, then cuts.</strong> One of our five clips with a reference picture came out without a hard cut. Two others begin with the picture, two cut in the middle. Try another seed.</li>
 <li><strong>The movement of a reference video gets lost</strong> after a sudden change of direction, in one clip for about ten frames.</li>
 <li><strong>&quot;The text was encoded with references, but this sampler gets none.&quot;</strong> The clip ignores them. Connect <em>Encode References</em> to <code>ref_latents</code> of the sampler.</li>
 </ul>

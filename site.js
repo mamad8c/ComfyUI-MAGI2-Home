@@ -129,7 +129,7 @@ function finder() {
     box.innerHTML = `<h3>${esc(want.title)}</h3><div class="in">
       <div class="row"><a class="button" href="${esc(want.download)}" download>Download workflow</a><a href="${esc(want.url)}">How to use it</a></div>
       <p class="small"><code>${esc(want.file)}</code></p>
-      ${weights.model ? `<div><h4>Your weights</h4><p class="small">Choose <code>${esc(weights.model)}</code> as <code>model</code> in <em>Load Model</em>. <a href="${esc(weights.url)}">Which weights?</a></p></div>`
+      ${weights.model ? `<div><h4>Your weights</h4><p class="small">Choose <code>${esc(weights.model)}</code> as <code>model</code> in <em>Load Model</em>.${want.only_ours && weights.run ? " Not tested yet with this workflow." : ""} <a href="${esc(weights.url)}">Which weights?</a></p></div>`
         : form.weights.value === "0" ? `<div><h4>Weights</h4><p class="small"><a href="#your-first-clip">Download them</a> before the first clip.</p></div>` : ""}
       ${want.settings.length ? `<div><h4>Settings that matter</h4><dl>${want.settings.map(([k, v]) => `<dt><code>${esc(k)}</code></dt><dd>${esc(v)}</dd>`).join("")}</dl></div>` : ""}
       ${time}</div>`;

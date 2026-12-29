@@ -12,8 +12,8 @@
 <meta property="og:title" content="Every setting">
 <meta property="og:description" content="The defaults work as they are. ComfyUI shows the same texts beside each node: select it and press i. Times are for 5 seconds at 896×512, unless noted. ᴬ...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?f1ee5380">
-<script src="../site.js?f1ee5380" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?bfb3f014">
+<script src="../site.js?bfb3f014" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -424,7 +424,7 @@
 <h2 id="magi-2-home-reference">MAGI-2 Home Reference<a class="anchor" href="#magi-2-home-reference" aria-label="Link to this section">#</a></h2>
 <p>A person, an object, a place, a style, a movement or a voice for the clip to follow. Experimental.</p>
 <ul>
-<li>Picture: the clip takes over face, hair and clothes. Only one of our five test clips had no hard cut; some begin with the picture itself.</li>
+<li>Picture: the clip takes over face, hair and clothes. Four of our five test clips had a hard cut; two of them begin with the picture itself.</li>
 <li>Video: the clip can follow the movements. One of our two test videos was followed well (<code>video_scale</code> 0.5).</li>
 </ul>
 <p>One node behind the other gives <code>ref_1</code>, <code>ref_2</code> and so on. Connect the last one to <em>Text Encode</em> and to <em>Encode References</em>, and use the names in the prompt.</p>
@@ -592,7 +592,7 @@
 <td role="cell" data-column="Setting"><code>guide_audio</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
-<td role="cell" data-column="What it does">This is the clip's sound, and the picture follows it. If it is shorter than the clip, the model goes on from there. For a voice to imitate, use <em>Reference</em></td>
+<td role="cell" data-column="What it does">This is the clip's sound, and the model makes a video for it. If it is shorter than the clip, the model goes on from there. For a voice to imitate, use <em>Reference</em></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>vae</code></td>

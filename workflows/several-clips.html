@@ -12,8 +12,8 @@
 <meta property="og:title" content="Several clips in one run">
 <meta property="og:description" content="Clips from several prompts or several seeds. The files are loaded once, and clips that fit on the card together share the reading from the SSD.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?8294cb24">
-<script src="../site.js?8294cb24" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?f1ee5380">
+<script src="../site.js?f1ee5380" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -169,7 +169,7 @@
 </table></div>
 <p>The slower the SSD, the more you save. <a href="time-estimate.html">Time estimate</a> shows the best number for your PC.</p>
 <h2 id="the-same-clip-as-alone">The same clip as alone?<a class="anchor" href="#the-same-clip-as-alone" aria-label="Link to this section">#</a></h2>
-<p>Clips that are computed together also share the choice of the experts that get more bits. They come out as good as alone, but not identical. Where the clips are computed one after the other, as on the A40, each is the clip that it would be alone. The <a href="../reference/report.html">report</a> shows which happened.</p>
+<p>Clips that are computed together also share the choice of the experts that get more bits. They come out as good as alone, but differ a little. For the same clip as alone, use <a href="different-clips.html"><em>Generation</em> and <em>Run Together</em></a>. Where the clips are computed one after the other, as on the A40, each is the clip that it would be alone. The <a href="../reference/report.html">report</a> shows which happened.</p>
 <h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>&quot;There are … prompts, but batch_size is …&quot;</strong> Connect <code>batch_size</code> of the text node to <em>Empty Latent</em>.</li>

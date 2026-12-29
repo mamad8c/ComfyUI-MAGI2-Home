@@ -77,8 +77,8 @@ function contents() {
 
 function hero() {
   const video = $(".hero video"), button = $(".sound");
-  if (!video) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) $$("video[autoplay]").forEach(v => { v.autoplay = false; v.pause(); });
+  if (!video) return;
   const toggle = () => {
     const on = button.getAttribute("aria-pressed") !== "true";
     if (on) { video.currentTime = 0; video.muted = false; video.play(); } else video.muted = true;

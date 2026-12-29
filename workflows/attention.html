@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.3.0</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.3.1</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -87,6 +87,7 @@
 <p class="where workflows">Workflows</p>
 <h1 id="cheaper-attention">Cheaper attention</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#which-method">Which method?</a></li>
 <li class="l2"><a href="#does-it-help-on-my-pc">Does it help on my PC?</a></li>
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#mamad-attn">Mamad-Attn</a></li>
@@ -98,6 +99,12 @@
 
 <p>Full attention compares every token of the clip with every other. Mamad-Attn, Spark and Sol leave most of these pairs out. <strong>Experimental, off by default:</strong> they change the picture a little and can change what happens.</p>
 <div class="get"><a class="button" href="magi2_home_attention.json" download aria-label="Download workflow magi2_home_attention.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_attention.json</code> </span></div><a class="shot" href="../pictures/magi2_home_attention-large.webp"><img src="../pictures/magi2_home_attention.webp" width="3000" height="974" alt="magi2_home_attention.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<h2 id="which-method">Which method?<a class="anchor" href="#which-method" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>spark</code> to be safe: we have judged it in more scenes.</li>
+<li><code>mamad</code> to try our own.</li>
+</ul>
+<p>For 5 seconds at 1280×720, both save about the same time.</p>
 <h2 id="does-it-help-on-my-pc">Does it help on my PC?<a class="anchor" href="#does-it-help-on-my-pc" aria-label="Link to this section">#</a></h2>
 <p>Only when the card, not the SSD, sets the pace. Look at the <a href="../reference/report.html">report</a>: if <code>card waited for the SSD</code> is near 0, it can help.</p>
 <p>Calculated for an RTX 5090 with 24 GB in use, 32 GB of RAM and Spark at 30% from step 7, from Run to the finished MP4:</p>
@@ -149,11 +156,12 @@
 <h2 id="mamad-attn">Mamad-Attn<a class="anchor" href="#mamad-attn" aria-label="Link to this section">#</a></h2>
 <p>Our own method, <code>mamad</code>: tokens are grouped, and each group picks the single tokens that matter most to it and compares them exactly, about 1 in 5 pairs. The rest counts through averages; sound and text always see everything.</p><figure class="one"><img src="../pictures/node_attention_mamad.webp" width="468" height="360" loading="lazy" alt="The Attention node with method mamad"></figure>
 <p><strong>Experimental.</strong> Tuned on two scenes. Other scenes may come out worse.</p>
-<p>We have judged one clip so far, 5 seconds at 640×368 in 6 steps on an RTX 5090: it looked like the one with full attention, except for a faint spot in the first two frames.</p>
+<p>We have judged two scenes, 5 seconds each. A knight at 1280×720, with Alissonerdx's LoRA, looked as good as with full attention, but it is one of the scenes we tuned on. A moose at 640×368, a new scene, passed too: with 16 steps without spots, with the LoRA in some clips with a faint pale spot in the first two frames.</p>
 <ul>
-<li><strong>Size:</strong> at 640×368, it is slower than full attention. Use it from 1280×720 on, or for long clips.</li>
-<li><strong>RTX 50:</strong> with our own kernels.</li>
-<li><strong>RTX 30 and 40:</strong> no gain yet. <code>mamad</code> runs in plain PyTorch there, much slower than full attention. We measured this on an RTX 5090 without our kernels, not yet on these cards. Faster kernels for them come next. Until then you can try <code>spark</code>, which we have not tested on these cards either.</li>
+<li><strong>Size:</strong> on an RTX 5090 that does not wait for the SSD, it is faster than full attention from 1056×608 at 5 seconds, or 896×512 at 10 seconds. 5 seconds at 1280×720 in 8 steps took 146 instead of 165 s: 14.7 instead of 17.2 s per step.</li>
+<li><strong>For experts:</strong> its time grows about as fast as the number of tokens, that of full attention much faster. On the same card, a layer takes 52 against 21 ms with full attention for 5 seconds at 640×368, and 163 against 244 ms at 1280×720. They are equal at about 35,000 tokens, with the kernels for RTX 30 at about 42,000.</li>
+<li><strong>RTX 30, 40 and 50:</strong> with our own kernels. We tested all three sets on an RTX 5090. We have no times from cards such as an RTX 3090 or RTX 4090 yet: please send us yours.</li>
+<li><strong>Older cards:</strong> in plain PyTorch, much slower than full attention.</li>
 <li>Clips with references, clips computed in pieces, several clips at once and <code>cfg</code> above 1 get full attention. The report says so.</li>
 </ul>
 <p><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">Send us your clips and times</a>, good or bad, above all if you see spots.</p>
@@ -261,6 +269,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/attention.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#which-method">Which method?</a></li>
 <li class="l2"><a href="#does-it-help-on-my-pc">Does it help on my PC?</a></li>
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#mamad-attn">Mamad-Attn</a></li>

@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.3.0</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.3.1</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -953,7 +953,7 @@
 <h2 id="magi-2-home-attention">MAGI-2 Home Attention<a class="anchor" href="#magi-2-home-attention" aria-label="Link to this section">#</a></h2>
 <p>Cheaper attention, between <em>Load Model</em> or <em>Load LoRA</em> and the sampler. Experimental. It changes the picture a little, and can change what happens. Without this node, and with <code>method</code> on full, every token meets every other token.</p>
 <p>It is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. <em>Time Estimate</em> counts sol and spark, not mamad yet. Tested on an RTX 5090 only. Sound and text always use full attention.</p>
-<p><strong>mamad</strong> is Mamad-Attn, our own: it compares about 1 in 5 pairs exactly, chosen token by token; the rest counts through averages. Tested on one clip only: if you see specks or dark spots, use full. Use it for 1280×720 and larger, or long clips; at 640×368 it is slower than full attention. It runs on every card these nodes support: RTX 50 with our own kernels, others with plain PyTorch, for now much slower than full attention. We measured that on an RTX 5090 without our kernels, not yet on other cards. Clips with references, several clips at once and <code>cfg</code> above 1 get full attention.</p>
+<p><strong>mamad</strong> is Mamad-Attn, our own: it compares about 1 in 5 pairs exactly, chosen token by token; the rest counts through averages. Judged in two scenes so far, one of them a scene it was tuned on: if you see specks or dark spots, use full. On an RTX 5090, it is faster than full attention from 1056×608 at 5 seconds, or 896×512 at 10 seconds, if the card does not wait for the SSD. RTX 30, 40 and 50 use our own kernels. We tested all three sets on an RTX 5090, and have no times from an RTX 30 or 40 yet. Older cards use plain PyTorch, much slower than full attention. Clips with references, several clips at once and <code>cfg</code> above 1 get full attention.</p>
 <p><strong>sol</strong> and <strong>spark</strong> need a current ComfyUI. With them, a clip doesn't change to pieces when the card gets full: after the <code>retries</code> of <em>Load Model</em>, it stops with an error.</p>
 <p>A clip that is computed in pieces always gets full attention.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">

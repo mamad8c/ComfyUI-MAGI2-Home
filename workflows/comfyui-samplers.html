@@ -12,8 +12,8 @@
 <meta property="og:title" content="ComfyUI&#39;s own samplers">
 <meta property="og:description" content="For workflows built on KSampler, SamplerCustomAdvanced or other sampler nodes. If you have no such workflow, use Text to video.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?5bfa5b8b">
-<script src="../site.js?5bfa5b8b" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?8294cb24">
+<script src="../site.js?8294cb24" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -89,13 +89,12 @@
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#our-node-with-the-same-settings">Our node with the same settings</a></li>
 <li class="l2"><a href="#time">Time</a></li>
-<li class="l2"><a href="#example">Example</a></li>
 <li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
 </ul>
 </details><div class="text">
 
 <p>For workflows built on <em>KSampler</em>, <em>SamplerCustomAdvanced</em> or other sampler nodes. If you have no such workflow, use <a href="text-to-video.html">Text to video</a>.</p>
-<div class="get"><a class="button" href="magi2_home_ksampler.json" download aria-label="Download workflow magi2_home_ksampler.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_ksampler.json</code> with <em>KSampler</em></span></div><a class="shot" href="../pictures/magi2_home_ksampler-large.webp"><img src="../pictures/magi2_home_ksampler.webp" width="3084" height="885" alt="magi2_home_ksampler.json as it looks in ComfyUI"><span>Open large picture</span></a><div class="get"><a class="button" href="magi2_home_custom_sampler.json" download aria-label="Download workflow magi2_home_custom_sampler.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_custom_sampler.json</code> with <em>SamplerCustomAdvanced</em></span></div><a class="shot" href="../pictures/magi2_home_custom_sampler-large.webp"><img src="../pictures/magi2_home_custom_sampler.webp" width="3244" height="784" alt="magi2_home_custom_sampler.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<div class="get"><a class="button" href="magi2_home_ksampler.json" download aria-label="Download workflow magi2_home_ksampler.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_ksampler.json</code> with <em>KSampler</em></span></div><a class="shot" href="../pictures/magi2_home_ksampler-large.webp"><img src="../pictures/magi2_home_ksampler.webp" width="3084" height="741" alt="magi2_home_ksampler.json as it looks in ComfyUI"><span>Open large picture</span></a><div class="get"><a class="button" href="magi2_home_custom_sampler.json" download aria-label="Download workflow magi2_home_custom_sampler.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_custom_sampler.json</code> with <em>SamplerCustomAdvanced</em></span></div><a class="shot" href="../pictures/magi2_home_custom_sampler-large.webp"><img src="../pictures/magi2_home_custom_sampler.webp" width="3244" height="824" alt="magi2_home_custom_sampler.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <p>Both workflows are ready to run. In your own workflow:</p>
 <ol>
@@ -135,9 +134,7 @@
 <h2 id="our-node-with-the-same-settings">Our node with the same settings<a class="anchor" href="#our-node-with-the-same-settings" aria-label="Link to this section">#</a></h2>
 <p><em>MAGI-2 Home Sampler (Advanced)</em> has the inputs of <em>KSampler (Advanced)</em>: start and end step, leftover noise, <code>cfg</code>. It also takes your own <code>noise</code>, <code>sampler</code> and <code>sigmas</code>, and gives a <a href="../reference/report.html">report</a>.</p>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
-<p><em>KSampler</em> took 2 min 44 s on an RTX 5090 with 80 GB of RAM. <a href="../results.html#clips">Conditions</a></p>
-<h2 id="example">Example<a class="anchor" href="#example" aria-label="Link to this section">#</a></h2>
-<p>No sample. Our one test clip, the station with <em>KSampler</em>, passed. <a href="../results.html#what-was-judged">Results</a></p>
+<p>With <em>euler</em>, as in <a href="text-to-video.html#time">text to video</a>: the steps are the same.</p>
 <h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>The seed gives another clip than <em>MAGI-2 Home Sampler</em>.</strong> ComfyUI makes the noise in another way. Both are right.</li>
@@ -155,7 +152,6 @@
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#our-node-with-the-same-settings">Our node with the same settings</a></li>
 <li class="l2"><a href="#time">Time</a></li>
-<li class="l2"><a href="#example">Example</a></li>
 <li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
 </ul>
 </aside> </main>

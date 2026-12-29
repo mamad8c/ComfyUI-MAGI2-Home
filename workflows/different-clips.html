@@ -12,8 +12,8 @@
 <meta property="og:title" content="Clips with different settings in one run">
 <meta property="og:description" content="Every clip has its own prompt, size, length, steps, seed and sampler. The clips share the reading from the SSD. If only prompts or seeds differ, Several...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?5bfa5b8b">
-<script src="../site.js?5bfa5b8b" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?8294cb24">
+<script src="../site.js?8294cb24" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -89,13 +89,12 @@
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#the-same-clip-as-alone">The same clip as alone?</a></li>
 <li class="l2"><a href="#time">Time</a></li>
-<li class="l2"><a href="#example">Example</a></li>
 <li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
 </ul>
 </details><div class="text">
 
 <p>Every clip has its own prompt, size, length, steps, seed and sampler. The clips share the reading from the SSD. If only prompts or seeds differ, <a href="several-clips.html">Several clips in one run</a> is simpler.</p>
-<div class="get"><a class="button" href="magi2_home_generations.json" download aria-label="Download workflow magi2_home_generations.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_generations.json</code> </span></div><p>With two clips: 5 seconds at 896×512 and 8 seconds at 640×368.</p>
+<div class="get"><a class="button" href="magi2_home_generations.json" download aria-label="Download workflow magi2_home_generations.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_generations.json</code> </span></div><a class="shot" href="../pictures/magi2_home_generations-large.webp"><img src="../pictures/magi2_home_generations.webp" width="3196" height="1400" alt="magi2_home_generations.json as it looks in ComfyUI"><span>Open large picture</span></a><p>With two clips: 5 seconds at 896×512 and 8 seconds at 640×368.</p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <p>Open the workflow, change what you like and press Run. To add a clip, copy a <em>Generation</em> with its prompt and latent, paste with Ctrl+Shift+V, which keeps the wires, and connect it to <em>Run Together</em>.</p>
 <p>To build your own:</p>
@@ -147,11 +146,14 @@
 </tbody>
 </table></div>
 <h2 id="the-same-clip-as-alone">The same clip as alone?<a class="anchor" href="#the-same-clip-as-alone" aria-label="Link to this section">#</a></h2>
-<p>Yes, with one exception: with many different clips at once, some experts may get 2 bits instead of 1. A clip can then differ a little from the one made alone, and the report says so.</p>
+<p>Yes, with three exceptions, where a clip can differ a little:</p>
+<ul>
+<li>What all clips need does not fit in memory. The report says so.</li>
+<li>The sampler is <em>dpm_adaptive</em>.</li>
+<li><code>bits</code> is <code>rise</code>.</li>
+</ul>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
 <p>Two clips, 5 seconds at 896×512 and 3 seconds at 640×368, read 28% less from the SSD together than one after the other. The slower your SSD, the more time this saves. Both were identical to the same clips made alone.</p>
-<h2 id="example">Example<a class="anchor" href="#example" aria-label="Link to this section">#</a></h2>
-<p>No sample: the clips are the ones that you would get alone.</p>
 <h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>&quot;Generation …: It holds … clips.&quot;</strong> Set <code>batch_size</code> to 1 and connect one <em>Generation</em> per clip.</li>
@@ -169,7 +171,6 @@
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#the-same-clip-as-alone">The same clip as alone?</a></li>
 <li class="l2"><a href="#time">Time</a></li>
-<li class="l2"><a href="#example">Example</a></li>
 <li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
 </ul>
 </aside> </main>

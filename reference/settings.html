@@ -12,8 +12,8 @@
 <meta property="og:title" content="Every setting">
 <meta property="og:description" content="The defaults work as they are. ComfyUI shows the same texts beside each node: select it and press i. Times are for 5 seconds at 896×512, unless noted. ᴬ...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?5bfa5b8b">
-<script src="../site.js?5bfa5b8b" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?8294cb24">
+<script src="../site.js?8294cb24" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -166,7 +166,7 @@
 <td role="cell" data-column="Setting"><code>model</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">installed files</td>
-<td role="cell" data-column="What it does">The weights: our file, or from Alissonerdx <code>magi2_qtip_2bit.safetensors</code> or <code>magi2_w4a8_int.safetensors</code> (4 bits, not yet tested by us). With theirs, leave <code>trunk</code> on auto; <code>quality</code>, <code>bits</code> and <code>min_bits</code> change nothing, because every expert has the same bits</td>
+<td role="cell" data-column="What it does">The weights: our file, or from Alissonerdx <code>magi2_qtip_2bit.safetensors</code> or <code>magi2_w4a8_int.safetensors</code> (4 bits). With theirs, leave <code>trunk</code> on auto; <code>quality</code>, <code>bits</code> and <code>min_bits</code> change nothing, because every expert has the same bits. The 4-bit file reads three times as much per step as ours: use it with a fast SSD</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>ram_gb</code></td>
@@ -242,11 +242,10 @@
 </tr>
 </tbody>
 </table></div>
-<p>Only <em>MAGI-2 Home</em> samplers and <em>for KSampler</em> accept this <code>model</code>. The nodes of MAGI-2-ComfyUI cannot read our file.</p>
+<p>Only <em>MAGI-2 Home</em> samplers and <em>for KSampler</em> accept this <code>model</code>. The nodes of MAGI-2-ComfyUI cannot read our file. More: <a href="../weights.html">Which weights?</a></p>
 <h2 id="magi-2-home-load-lora">MAGI-2 Home Load LoRA<a class="anchor" href="#magi-2-home-load-lora" aria-label="Link to this section">#</a></h2>
 <p>Between <em>Load Model</em> and the sampler. Several in a row are combined. The LoRA works beside the weights; nothing is converted.</p>
 <p>For 6 steps instead of 16, see <a href="../workflows/lora-6-steps.html">6 steps with a LoRA</a>.</p>
-<p>It is a fast preview, below the quality of 16 steps. In two of three clips of a crowded station the actions were right, with darker shadows. A fast dance failed, and so did 4 steps in a crowd.</p>
 <p>Below 10 steps, every expert gets at least 2 bits (<code>min_bits</code> in <em>Load Model</em>), because experts at 1 bit left coloured streaks.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
@@ -285,7 +284,7 @@
 </tbody>
 </table></div>
 <h2 id="magi-2-home-load-lora-ksampler">MAGI-2 Home Load LoRA (KSampler)<a class="anchor" href="#magi-2-home-load-lora-ksampler" aria-label="Link to this section">#</a></h2>
-<p>The same as <em>MAGI-2 Home Load LoRA</em>, whose page explains <code>skip_layers</code> and names settings for the 6-step LoRA. This node is for the <code>MODEL</code> of <em>MAGI-2 Home for KSampler</em>.</p>
+<p>The same as <a href="#magi-2-home-load-lora">MAGI-2 Home Load LoRA</a>. This node is for the <code>MODEL</code> of <em>MAGI-2 Home for KSampler</em>.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">
@@ -307,6 +306,12 @@
 <td role="cell" data-column="Default">1</td>
 <td role="cell" data-column="Range">-100 to 100</td>
 <td role="cell" data-column="What it does">How strongly it works. 0 switches it off</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>skip_layers</code></td>
+<td role="cell" data-column="Default">empty</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">Layers of the model, 0 to 39, that this LoRA leaves unchanged</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>
@@ -596,7 +601,7 @@
 <p>To change an earlier clip, connect its latent to the sampler and lower <code>denoise</code>.</p>
 <h2 id="magi-2-home-time-estimate">MAGI-2 Home Time Estimate<a class="anchor" href="#magi-2-home-time-estimate" aria-label="Link to this section">#</a></h2>
 <p>Shows how long a clip will take on your PC, before you press Run.</p>
-<p>Press <em>Measure this PC</em> once: it takes about 10 s, the first time longer. After that, seven test clips on six cards took within 10% of the estimate; before, it is a rough guess.</p>
+<p>Press <em>Measure this PC</em> once: it takes about 10 s, the first time longer. After that, seven test clips on six cards took within 10% of the estimate; before, it is a rough guess. It knows our file and Alissonerdx's QTIP file, not their 4-bit file.</p>
 <p>Put the node in front of the sampler: model, prompt and latent go through it unchanged. Without wires, it finds the sampler in the workflow by itself.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>

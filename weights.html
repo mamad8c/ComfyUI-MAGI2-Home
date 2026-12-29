@@ -12,8 +12,8 @@
 <meta property="og:title" content="Which weights?">
 <meta property="og:description" content="If you already have a weight file by Alissonerdx, start with it: you save the download of 318 GB.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?5bfa5b8b">
-<script src="./site.js?5bfa5b8b" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?8294cb24">
+<script src="./site.js?8294cb24" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -111,6 +111,11 @@
 <td role="cell" data-column="Choose as model in Load Model"><code>magi2_qtip_2bit.safetensors</code></td>
 <td role="cell" data-column="Size">137 GB</td>
 </tr>
+<tr role="row">
+<td role="cell" data-column="I have">Alissonerdx's 4-bit file</td>
+<td role="cell" data-column="Choose as model in Load Model"><code>magi2_w4a8_int.safetensors</code></td>
+<td role="cell" data-column="Size">275 GB</td>
+</tr>
 </tbody>
 </table></div>
 <p>The QTIP file is smaller, so you start with less download. Ours reads less per step and is closer to the original model, above all in sound.</p>
@@ -121,12 +126,13 @@
 <li>Press Run.</li>
 </ol>
 <h2 id="what-is-different">What is different<a class="anchor" href="#what-is-different" aria-label="Link to this section">#</a></h2>
-<div class="table list" tabindex="0" role="region" aria-label="Table: , Our file, QTIP file"><table role="table">
+<div class="table list" tabindex="0" role="region" aria-label="Table: , Our file, QTIP file, 4-bit file"><table role="table">
 <thead>
 <tr role="row">
 <th role="columnheader"></th>
 <th role="columnheader">Our file</th>
 <th role="columnheader">QTIP file</th>
+<th role="columnheader">4-bit file</th>
 </tr>
 </thead>
 <tbody>
@@ -134,26 +140,26 @@
 <td role="cell" data-column="">Bits per expert weight</td>
 <td role="cell" data-column="Our file">1.58 on average, chosen for every expert and step</td>
 <td role="cell" data-column="QTIP file">2 for all</td>
+<td role="cell" data-column="4-bit file">4 for all</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column=""><code>quality</code>, <code>bits</code>, <code>min_bits</code></td>
 <td role="cell" data-column="Our file">work</td>
 <td role="cell" data-column="QTIP file">change nothing</td>
+<td role="cell" data-column="4-bit file">change nothing</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="">Read per step, with 32 GB of RAM</td>
 <td role="cell" data-column="Our file">about 80 to 90 GB</td>
 <td role="cell" data-column="QTIP file">about 114 GB</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="">Clip</td>
-<td role="cell" data-column="Our file"><a href="results.html#what-was-judged">judged</a></td>
-<td role="cell" data-column="QTIP file">picture passes at 896×512; at 640×368 a face was malformed</td>
+<td role="cell" data-column="4-bit file">about 250 GB</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Time of the QTIP file:</strong> 3 min 30 s for 5 seconds at 896×512, and 3 min 23 s at 640×368, with 24 GB of card memory, 32 GB of RAM and an SSD at 8.9 GB/s. The card was an RTX PRO 6000, so a 24 GB card may be slower. With an SSD at 3.5 GB/s, we calculate 9 to 10 minutes.</p>
-<p><strong>Not tested with it:</strong> LoRA, several clips, 1280×720, RTX 30 and 40, the same file in parts.</p>
+<p><strong>The QTIP file</strong> took 4 min 32 s for 5 seconds at 896×512 on an RTX 4090 with 61 GB of RAM and an SSD at 7.3 GB/s; our file took 3 min 45 s. With an SSD at 3.5 GB/s, we calculate 9 to 10 minutes. LoRAs and several prompts in one run work with it, too.</p>
+<p><strong>Alissonerdx's 4-bit file runs too:</strong> 5 seconds at 640×368 in 6 min 16 s on an RTX PRO 4500 with 24 GB in use, 30 GB of RAM and an SSD at 11.4 GB/s. It reads three times as much per step as our file, so it needs a fast SSD.</p>
+<p>Use 896×512 or larger with these files: at 640×368, small faces broke in a few frames.</p>
+<p>Something else with these files, such as 1280×720? Try it, and <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">tell us what happens</a>.</p>
 <h2 id="change-to-our-file-later">Change to our file later<a class="anchor" href="#change-to-our-file-later" aria-label="Link to this section">#</a></h2>
 <p>Download <code>magi2_1-2-4bit.safetensors</code> with the command in the <a href="index.html#your-first-clip">README</a> and choose it as <code>model</code>. The same seed then gives another clip.</p>
 

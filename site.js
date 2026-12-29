@@ -90,38 +90,41 @@ function hero() {
   addEventListener("play", e => e.target.muted || $$("video").forEach(v => { if (v !== e.target && !v.muted) v === video ? toggle() : v.pause(); }), true);
 }
 
-/* The finder: the workflow for the wish, and the closest PC that was really measured. Nothing is calculated, and the time of a clip that failed is not shown. */
+/* The finder: the workflow for the wish, and the closest PC that was really measured. Nothing is calculated. */
 function finder() {
   const form = $(".ask");
   if (!form) return;
   const { finder: data, results } = JSON.parse($("#finder-data").textContent), box = $(".answer");
   // Runs of "Text to video" with another weight file are written "Text to video: 4-bit file".
   const plain = "Text to video";
-  const runs = (want, weights) => results.filter(r => r.seconds && !r.result.startsWith("fail") && r.size === want.size && want.match.some(m =>
+  const runs = (want, weights, size) => results.filter(r => r.seconds && r.size === size && want.match.some(m =>
     weights.run ? m === plain && r.workflow === `${plain}: ${weights.run}` : r.workflow === m || (m !== plain && r.workflow.startsWith(m + ":"))));
   const same = (card, r) => (card.same || [card.label.replace(/ Blackwell$/, "").split(",")[0]]).includes(r.card);
   const generation = r => data.cards.find(c => same(c, r))?.kind ?? 50;
   const distance = (card, ram, r) => {
     return (same(card, r) ? 0 : 1000) + Math.abs(generation(r) - card.kind) * 20 + Math.abs(card.gb - r.card_memory_n) * 4 + Math.abs(ram.gb - r.ram_n) * 2;
   };
-  const flawed = r => /^doubtful/.test(r.result) ? 1 : 0;
   const run = (r, card, ram) => {
     const other = [same(card, r) ? "" : "card", Math.abs(ram.gb - r.ram_n) > 8 && !(ram.gb === 96 && r.ram_n > 72) ? "RAM" : ""].filter(Boolean);
     const detail = r.workflow.includes(": ") ? r.workflow.split(": ")[1].replace(/^\d+$/, "$& clips") + "; " : "";
-    return `<p class="time">${esc(r.time)}</p><p class="small">${esc(r.card)}, ${esc(r.memory)}, ${esc(r.ram)} of RAM, SSD ${esc(r.ssd)}; ${esc(detail)}${esc(r.length)} at ${esc(r.size)}, ${esc(r.steps)} steps.${other.length ? ` <b>Other ${other.join(" and ")} than yours.</b>` : ""}${r.earlier ? " Measured with an earlier version." : ""}${generation(r) > card.kind ? " Your card is older and takes longer." : ""}</p>`;
+    return `<p class="time">${esc(r.time)}</p><p class="small">${esc(r.card)}, ${esc(r.memory)}, ${esc(r.ram)} of RAM, SSD ${esc(r.ssd)}; ${esc(detail)}${esc(r.length)} at ${esc(r.size)}, ${esc(r.steps)} steps.${other.length ? ` <b>Other ${other.join(" and ")} than yours.</b>` : ""}${generation(r) > card.kind && (card.kind < 40 || r.card === "RTX 5090") ? " Your card is older and takes longer." : ""}</p>`;
   };
   const show = () => {
     const want = data.wants[form.want.value], card = data.cards[form.card.value], ram = data.rams[form.ram.value], weights = data.weights[form.weights.value];
     let time;
     if (card.stop) time = `<p>${esc(card.stop)}</p>`;
     else {
-      const all = runs(want, weights).map(r => [distance(card, ram, r), r]).sort((a, b) => a[0] - b[0] || flawed(a[1]) - flawed(b[1]));
+      const same_size = runs(want, weights, want.size);
+      const all = (same_size.length || !weights.run || want.size !== "896×512" ? same_size : runs(want, weights, "640×368")).map(r => [distance(card, ram, r), r]).sort((a, b) => a[0] - b[0]);
       // The same PC with a fast and a slow SSD: both are shown.
       const near = all.filter(([d, r]) => d === all[0][0] && r.card === all[0][1].card).map(a => a[1]).filter((r, i, l) => l.findIndex(o => o.ssd === r.ssd) === i).slice(0, 2);
       time = near.length ? `<div><h4>Measured on the closest PC</h4>${near.map(r => run(r, card, ram)).join("")}</div>`
         : `<div><h4>Time</h4><p class="small">Not measured ${weights.run ? "with this weight file" : "for this workflow"}. ${want.time && !weights.run ? `<a href="${esc(want.url)}#time">What we know</a>` : ""}</p></div>`;
       const note = data.notes.find(({ when: w }) => card.gb >= (w.card_min ?? 0) && card.gb <= (w.card_max ?? 999) && ram.gb >= (w.ram_min ?? 0) && ram.gb <= (w.ram_max ?? 999));
-      if (note) time = `<div><h4>Your PC</h4><p class="small">${esc(note.text)} <a href="${esc(note.url)}">${esc(note.link)}</a></p></div>` + time;
+      const tell = `<a href="${esc(data.issues)}">Tell us</a>`;
+      time = `<div><h4>Your PC</h4><p class="small">${card.note || ram.note ? `${esc([card.note, ram.note].filter(Boolean).join(" "))} Try it, and ${tell.replace("Tell", "tell")} what happens and how long it takes.`
+        : `${esc(note.text)} <a href="${esc(note.url)}">${esc(note.link)}</a>`}</p></div>`
+        + (card.note || ram.note ? "" : time + `<p class="small">Another time on your PC? ${tell}.</p>`);
     }
     box.innerHTML = `<h3>${esc(want.title)}</h3><div class="in">
       <div class="row"><a class="button" href="${esc(want.download)}" download>Download workflow</a><a href="${esc(want.url)}">How to use it</a></div>

@@ -47,7 +47,7 @@
    ],
    "size": [
     400,
-    360
+    480
    ],
    "flags": {},
    "order": 1,
@@ -151,7 +151,7 @@
    "type": "Reroute",
    "pos": [
     850,
-    1150
+    1270
    ],
    "size": [
     75,
@@ -327,7 +327,7 @@
    "type": "MAGI2W4A8EncodeReferences",
    "pos": [
     1400,
-    1150
+    1270
    ],
    "size": [
     460,

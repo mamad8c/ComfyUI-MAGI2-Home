@@ -12,8 +12,8 @@
 <meta property="og:title" content="Your PC">
 <meta property="og:description" content="Find your PC here. The nodes adapt to card, RAM and SSD by themselves; this page says when you should help. All times are in Results.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?bfb3f014">
-<script src="./site.js?bfb3f014" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?d66da493">
+<script src="./site.js?d66da493" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -39,6 +39,7 @@
     <li><a href="index.html#finder">Find your workflow</a></li>
     <li><a href="weights.html">Which weights?</a></li>
     <li><a href="clips.html">Clips</a></li>
+    <li><a href="faq.html">FAQ</a></li>
    </ul>
   </section>
   <section class="workflows">
@@ -124,12 +125,12 @@
 <p>Every step reads experts from the SSD: about 80 to 90 GB with 32 GB of RAM. On a fast card, the SSD therefore sets the pace. The same RTX 5090 with 24 GB of card memory and 32 GB of RAM took</p>
 <ul>
 <li>2 min 11 s with 11.4 GB/s</li>
-<li>6 min 35 s with 3.5 GB/s</li>
+<li>6 min 56 s with 3.5 GB/s</li>
 </ul>
 <p>What helps, best first:</p>
 <ol>
 <li>Move <code>magi2_1-2-4bit.safetensors</code> to your fastest SSD and leave a link in <code>models/diffusion_models</code>.</li>
-<li>Make <a href="workflows/several-clips.html">several clips in one run</a>. They share the reading: four on this PC took 2 min 5 s per clip.</li>
+<li>Make <a href="workflows/several-clips.html">several clips in one run</a>. They share the reading: four on this PC took 2 min 11 s per clip.</li>
 <li>Use more RAM. It holds experts, so fewer are read.</li>
 </ol>
 <p>A smaller picture hardly helps, because the same experts are read. <a href="workflows/time-estimate.html">Time estimate</a> shows what each change saves on your PC. With a hard disk or a network drive, try it and <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">tell us what happens</a>.</p>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>6 steps with a LoRA · MAGI-2 Home</title>
+<meta name="description" content="Alissonerdx&#39;s LoRA (work in progress) lets MAGI-2 finish in 6 steps instead of 16. It is a fast preview, not equal to 16 steps: dark parts get darker, and...">
+<link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/lora-6-steps.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="6 steps with a LoRA">
+<meta property="og:description" content="Alissonerdx&#39;s LoRA (work in progress) lets MAGI-2 finish in 6 steps instead of 16. It is a fast preview, not equal to 16 steps: dark parts get darker, and...">
+<meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?e89b5402">
+<script src="../site.js?e89b5402" data-root="../"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+ <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.1.0</small></a>
+ <button class="find" type="button" data-search aria-label="Search">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+  <span>Search, or paste an error</span><kbd>/</kbd>
+ </button>
+ <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ <button class="icon theme" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="half" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg>
+ </button>
+</header>
+<div class="frame">
+ <nav id="nav" aria-label="Pages">
+  <section class="start">
+   <h2>Start</h2>
+   <ul>
+    <li><a href="../index.html">Overview</a></li>
+    <li><a href="../index.html#your-first-clip">Your first clip</a></li>
+    <li><a href="../index.html#finder">Find your workflow</a></li>
+    <li><a href="../weights.html">Which weights?</a></li>
+    <li><a href="../clips.html">Clips</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>Workflows</h2>
+   <ul>
+    <li><a href="text-to-video.html">Text to video</a></li>
+    <li><a href="720p.html">1280×720</a></li>
+    <li><a href="first-picture.html">Start with your picture</a></li>
+    <li><a href="your-sound.html">A video for your sound</a></li>
+    <li><a href="references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="several-clips.html">Several clips in one run</a></li>
+    <li><a href="different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="lora-6-steps.html" aria-current="page">6 steps with a LoRA</a></li>
+    <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="pc">
+   <h2><a href="../your-pc.html">Your PC</a></h2>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="../results.html">Results</a></li>
+    <li><a href="../reference/settings.html">Every setting</a></li>
+    <li><a href="../reference/report.html">The report</a></li>
+    <li><a href="../reference/how-it-works.html">How it works</a></li>
+    <li><a href="../reference/development.html">Development</a></li>
+   </ul>
+  </section>
+  <section class="help">
+   <h2>Help</h2>
+   <ul>
+    <li><a href="../troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="../changelog.html">Changelog</a></li>
+    <li><a href="../roadmap.html">Roadmap</a></li>
+   </ul>
+  </section>
+  <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ </nav>
+ <main id="content" tabindex="-1">
+<article>
+<p class="where workflows">Workflows</p>
+<h1 id="6-steps-with-a-lora">6 steps with a LoRA</h1>
+<details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#time">Time</a></li>
+<li class="l2"><a href="#example">Example</a></li>
+<li class="l2"><a href="#other-loras">Other LoRAs</a></li>
+<li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
+</ul>
+</details><div class="text">
+
+<p>Alissonerdx's LoRA (work in progress) lets MAGI-2 finish in 6 steps instead of 16. It is a fast preview, not equal to 16 steps: dark parts get darker, and some clips fail.</p>
+<div class="get"><a class="button" href="magi2_home_lora_6_steps.json" download aria-label="Download workflow magi2_home_lora_6_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_lora_6_steps.json</code> </span></div>
+<h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Download <code>magi2_dmd2_v3_4-6step_WIP_g0042.safetensors</code> from <a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main/loras">Alissonerdx's page</a> into <code>models/loras</code>.</li>
+<li>Open the workflow and press Run.</li>
+</ol>
+<h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Node, What to do"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Node</th>
+<th role="columnheader">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>strength_model</code></td>
+<td role="cell" data-column="Node"><em>Load LoRA</em></td>
+<td role="cell" data-column="What to do">0.6. At 0.8 and 1, contrast was too hard and people in the background changed</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>steps</code></td>
+<td role="cell" data-column="Node"><em>Sampler</em></td>
+<td role="cell" data-column="What to do">6, with <em>euler</em></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>min_bits</code></td>
+<td role="cell" data-column="Node"><em>Load Model</em>, advanced</td>
+<td role="cell" data-column="What to do">Leave it at <code>auto</code>: every expert then gets at least 2 bits. With 1 bit, coloured streaks lay over the people. If you type <code>bits</code> yourself, set it to 2: <code>auto</code> does not change your bits</td>
+</tr>
+</tbody>
+</table></div>
+<p>Do not go down to 4 steps at 1280×720: every try failed, with a double picture or rainbow edges.</p>
+<h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
+<p>Not measured in ComfyUI yet. The LoRA adds 1.0 s to each step on an RTX 5090, and 2 bits read more than 1.58. <a href="time-estimate.html">Time estimate</a> counts both.</p>
+<h2 id="example">Example<a class="anchor" href="#example" aria-label="Link to this section">#</a></h2>
+<p>No sample. The calm moose scene passed at 896×512 and 1280×720. The crowded station passed with one seed of three; with the others, a man appears twice. <a href="../results.html#what-was-judged">Results</a></p>
+<h2 id="other-loras">Other LoRAs<a class="anchor" href="#other-loras" aria-label="Link to this section">#</a></h2>
+<p><em>MAGI-2 Home Load LoRA</em> takes LoRAs made for MAGI-2. Put several in a row to combine them. The weights file is not changed. For ComfyUI's <em>KSampler</em>, use <em>MAGI-2 Home Load LoRA (KSampler)</em>.</p>
+<h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Too much black, or people change.</strong> Lower <code>strength_model</code>.</li>
+<li><strong>A person appears twice in a crowd.</strong> Try another seed, or 16 steps without the LoRA.</li>
+<li><strong>&quot;… is not a LoRA for MAGI-2&quot;</strong> The file was made for another model.</li>
+</ul>
+
+</div>
+<nav class="turn" aria-label="Previous and next page">
+<a rel="prev" href="different-clips.html"><small>Previous</small>Clips with different settings in one run</a><a rel="next" href="comfyui-samplers.html"><small>Next</small>ComfyUI&#39;s own samplers</a></nav>
+<p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/lora-6-steps.md">This page on GitHub</a></p>
+</article>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#time">Time</a></li>
+<li class="l2"><a href="#example">Example</a></li>
+<li class="l2"><a href="#other-loras">Other LoRAs</a></li>
+<li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
+</ul>
+</aside> </main>
+</div>
+<dialog class="search" aria-label="Search">
+ <form method="dialog">
+  <input type="search" placeholder="Search, or paste an error message" aria-label="Search all pages" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits">
+  <button class="quiet">Close</button>
+ </form>
+ <p class="state" role="status"></p>
+ <ul id="hits" role="listbox" aria-label="Results"></ul>
+</dialog>
+</body>
+</html>

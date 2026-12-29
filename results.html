@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Results · MAGI-2 Home</title>
+<meta name="description" content="Measured times and verdicts, with the failures. 29 December 2026.">
+<link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/results.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Results">
+<meta property="og:description" content="Measured times and verdicts, with the failures. 29 December 2026.">
+<meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./site.css?e89b5402">
+<script src="./site.js?e89b5402" data-root="./"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+ <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.1.0</small></a>
+ <button class="find" type="button" data-search aria-label="Search">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+  <span>Search, or paste an error</span><kbd>/</kbd>
+ </button>
+ <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ <button class="icon theme" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="half" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg>
+ </button>
+</header>
+<div class="frame broad">
+ <nav id="nav" aria-label="Pages">
+  <section class="start">
+   <h2>Start</h2>
+   <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="index.html#your-first-clip">Your first clip</a></li>
+    <li><a href="index.html#finder">Find your workflow</a></li>
+    <li><a href="weights.html">Which weights?</a></li>
+    <li><a href="clips.html">Clips</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>Workflows</h2>
+   <ul>
+    <li><a href="workflows/text-to-video.html">Text to video</a></li>
+    <li><a href="workflows/720p.html">1280×720</a></li>
+    <li><a href="workflows/first-picture.html">Start with your picture</a></li>
+    <li><a href="workflows/your-sound.html">A video for your sound</a></li>
+    <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
+    <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="workflows/lora-6-steps.html">6 steps with a LoRA</a></li>
+    <li><a href="workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="pc">
+   <h2><a href="your-pc.html">Your PC</a></h2>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="results.html" aria-current="page">Results</a></li>
+    <li><a href="reference/settings.html">Every setting</a></li>
+    <li><a href="reference/report.html">The report</a></li>
+    <li><a href="reference/how-it-works.html">How it works</a></li>
+    <li><a href="reference/development.html">Development</a></li>
+   </ul>
+  </section>
+  <section class="help">
+   <h2>Help</h2>
+   <ul>
+    <li><a href="troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="changelog.html">Changelog</a></li>
+    <li><a href="roadmap.html">Roadmap</a></li>
+   </ul>
+  </section>
+  <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ </nav>
+ <main id="content" tabindex="-1">
+<article>
+<p class="where reference">Reference</p>
+<h1 id="results">Results</h1>
+<details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#clips">Clips</a></li>
+<li class="l2"><a href="#time-per-step-by-size">Time per step by size</a></li>
+<li class="l2"><a href="#time-per-step-by-bits">Time per step by bits</a></li>
+<li class="l2"><a href="#what-was-judged">What was judged</a></li>
+<li class="l2"><a href="#everything-else">Everything else</a></li>
+</ul>
+</details><div class="text">
+
+<p>Measured times and verdicts, with the failures. 29 December 2026.</p>
+<h2 id="clips">Clips<a class="anchor" href="#clips" aria-label="Link to this section">#</a></h2>
+<p>5 seconds at 12.5 frames per second, with sound, seed 42, 1.58 bits per expert weight, the full Wan 2.2 decoder. The time runs from Run to the finished MP4, for the first clip after a start of ComfyUI.</p>
+<div class="table many" tabindex="0" role="region" aria-label="Table: Card, Card memory, RAM, SSD, Size, Length, Steps, Workflow, Time, Per step, Result"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Card</th>
+<th role="columnheader">Card memory</th>
+<th role="columnheader">RAM</th>
+<th role="columnheader">SSD</th>
+<th role="columnheader">Size</th>
+<th role="columnheader">Length</th>
+<th role="columnheader">Steps</th>
+<th role="columnheader">Workflow</th>
+<th role="columnheader">Time</th>
+<th role="columnheader">Per step</th>
+<th role="columnheader">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">32 GB</td>
+<td role="cell" data-column="RAM">60 GB</td>
+<td role="cell" data-column="SSD">11.4 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">2 min 17 s</td>
+<td role="cell" data-column="Per step">7.1 s</td>
+<td role="cell" data-column="Result">not judged</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">32 GB</td>
+<td role="cell" data-column="RAM">80 GB</td>
+<td role="cell" data-column="SSD">3.5 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">3 min 4 s</td>
+<td role="cell" data-column="Per step">8.2 s</td>
+<td role="cell" data-column="Result">pass (station)</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 4090</td>
+<td role="cell" data-column="Card memory">24 GB</td>
+<td role="cell" data-column="RAM">61 GB</td>
+<td role="cell" data-column="SSD">7.3 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">4 min 13 s</td>
+<td role="cell" data-column="Per step">12.3 s</td>
+<td role="cell" data-column="Result">doubtful (dancer): her back stands still for three frames</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 4090</td>
+<td role="cell" data-column="Card memory">24 GB</td>
+<td role="cell" data-column="RAM">61 GB</td>
+<td role="cell" data-column="SSD">7.3 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">4 min 17 s</td>
+<td role="cell" data-column="Per step">12.7 s</td>
+<td role="cell" data-column="Result">pass (station)</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX PRO 4500</td>
+<td role="cell" data-column="Card memory">24 GB ¹</td>
+<td role="cell" data-column="RAM">30 GB</td>
+<td role="cell" data-column="SSD">11.5 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">4 min 25 s</td>
+<td role="cell" data-column="Per step">14.9 s</td>
+<td role="cell" data-column="Result">picture passes (station), words not checked</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX PRO 4000</td>
+<td role="cell" data-column="Card memory">24 GB</td>
+<td role="cell" data-column="RAM">24 GB</td>
+<td role="cell" data-column="SSD">7.4 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">6 min 21 s</td>
+<td role="cell" data-column="Per step">21.6 s</td>
+<td role="cell" data-column="Result">picture passes (station), words not checked</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">24 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">3.3 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">6 min 53 s</td>
+<td role="cell" data-column="Per step">23.3 s</td>
+<td role="cell" data-column="Result">pass (station)</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">A40</td>
+<td role="cell" data-column="Card memory">48 GB</td>
+<td role="cell" data-column="RAM">50 GB</td>
+<td role="cell" data-column="SSD">13.3 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">8 min 10 s</td>
+<td role="cell" data-column="Per step">25.0 s</td>
+<td role="cell" data-column="Result">picture passes (station), words not checked</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 4000 Ada</td>
+<td role="cell" data-column="Card memory">20 GB</td>
+<td role="cell" data-column="RAM">71 GB</td>
+<td role="cell" data-column="SSD">6.4 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">10 min 8 s</td>
+<td role="cell" data-column="Per step">32.6 s</td>
+<td role="cell" data-column="Result">picture passes (station), words not checked</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX PRO 6000, a 24 GB slice</td>
+<td role="cell" data-column="Card memory">24 GB</td>
+<td role="cell" data-column="RAM">31 GB</td>
+<td role="cell" data-column="SSD">9.0 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">8 min 11 s</td>
+<td role="cell" data-column="Per step">26.9 s</td>
+<td role="cell" data-column="Result">picture passes (station), words not checked. Container with 6.8 processors</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX PRO 6000, a 24 GB slice</td>
+<td role="cell" data-column="Card memory">24 GB</td>
+<td role="cell" data-column="RAM">31 GB</td>
+<td role="cell" data-column="SSD">9.0 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">14 min 26 s</td>
+<td role="cell" data-column="Per step">38.8 s</td>
+<td role="cell" data-column="Result">the same, but using all 46 processors that it saw: see below</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">24 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">11.4 GB/s</td>
+<td role="cell" data-column="Size">1280×720</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">5 min 15 s</td>
+<td role="cell" data-column="Per step">—</td>
+<td role="cell" data-column="Result">picture passes (moose)</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 4090</td>
+<td role="cell" data-column="Card memory">24 GB</td>
+<td role="cell" data-column="RAM">61 GB</td>
+<td role="cell" data-column="SSD">7.3 GB/s</td>
+<td role="cell" data-column="Size">1280×720</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">7 min 43 s</td>
+<td role="cell" data-column="Per step">25.6 s</td>
+<td role="cell" data-column="Result">picture passes (moose), words not checked</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX PRO 4500</td>
+<td role="cell" data-column="Card memory">24 GB ¹</td>
+<td role="cell" data-column="RAM">30 GB</td>
+<td role="cell" data-column="SSD">11.3 GB/s</td>
+<td role="cell" data-column="Size">1280×720</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">11 min 14 s</td>
+<td role="cell" data-column="Per step">38.8 s</td>
+<td role="cell" data-column="Result">fail (station): she never waves, her face breaks in two frames</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX PRO 4000</td>
+<td role="cell" data-column="Card memory">24 GB</td>
+<td role="cell" data-column="RAM">24 GB</td>
+<td role="cell" data-column="SSD">7.4 GB/s</td>
+<td role="cell" data-column="Size">1280×720</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">16 min 6 s</td>
+<td role="cell" data-column="Per step">56.3 s</td>
+<td role="cell" data-column="Result">picture passes (moose), words not checked</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">24 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">3.0 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Several clips: 4 prompts</td>
+<td role="cell" data-column="Time">9 min 7 s</td>
+<td role="cell" data-column="Per step">—</td>
+<td role="cell" data-column="Result">as good as alone. 2 min 17 s per clip</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX PRO 4000</td>
+<td role="cell" data-column="Card memory">24 GB</td>
+<td role="cell" data-column="RAM">24 GB</td>
+<td role="cell" data-column="SSD">7.4 GB/s</td>
+<td role="cell" data-column="Size">640×368</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Several clips: 4 prompts</td>
+<td role="cell" data-column="Time">10 min 48 s</td>
+<td role="cell" data-column="Per step">36.9 s</td>
+<td role="cell" data-column="Result">picture passes, all four. 2 min 42 s per clip</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">A40</td>
+<td role="cell" data-column="Card memory">48 GB</td>
+<td role="cell" data-column="RAM">50 GB</td>
+<td role="cell" data-column="SSD">13.1 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Several clips: 2 clips</td>
+<td role="cell" data-column="Time">14 min 16 s</td>
+<td role="cell" data-column="Per step">24.7 s</td>
+<td role="cell" data-column="Result">clip 1 is identical to the clip made alone. 7 min 8 s per clip</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">32 GB</td>
+<td role="cell" data-column="RAM">80 GB</td>
+<td role="cell" data-column="SSD">3.6 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">ComfyUI's samplers: <em>KSampler</em></td>
+<td role="cell" data-column="Time">2 min 44 s</td>
+<td role="cell" data-column="Per step">8.3 s</td>
+<td role="cell" data-column="Result">version 1. pass (station)</td>
+</tr>
+</tbody>
+</table></div>
+<p>¹ The card has 32 GB; another program held the rest.</p>
+<p>RAM is what the PC or container allowed. In the two rows with 80 GB, it is the RAM given to the experts. Unless a row says version 1, the runs come from test versions of 2.1.0.</p>
+<p>The 24 GB slice was a container that saw 46 processors and could use 6.8. PyTorch started a thread for each and took 14 min 26 s. With <code>OMP_NUM_THREADS=6</code> it took 8 min 11 s. The nodes now set this limit themselves.</p>
+<h2 id="time-per-step-by-size">Time per step by size<a class="anchor" href="#time-per-step-by-size" aria-label="Link to this section">#</a></h2>
+<p>Version 1, RTX 5090, 24 GB used, 32 GB of RAM, SSD 11.4 GB/s:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Size, Per step"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Size</th>
+<th role="columnheader">Per step</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Size">640×368</td>
+<td role="cell" data-column="Per step">7.1 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Per step">7.4 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Size">1280×720</td>
+<td role="cell" data-column="Per step">17.2 s</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="time-per-step-by-bits">Time per step by bits<a class="anchor" href="#time-per-step-by-bits" aria-label="Link to this section">#</a></h2>
+<p>Version 1, RTX 5090 with 32 GB, 60 GB of RAM, SSD 11.4 GB/s, 896×512:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Bits, Per step"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Bits</th>
+<th role="columnheader">Per step</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Bits">1.58 (<code>balanced</code>)</td>
+<td role="cell" data-column="Per step">7.1 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Bits">2.25 (<code>best</code>)</td>
+<td role="cell" data-column="Per step">8.5 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Bits">4</td>
+<td role="cell" data-column="Per step">16.6 s</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-was-judged">What was judged<a class="anchor" href="#what-was-judged" aria-label="Link to this section">#</a></h2>
+<p>We looked at still frames and used automatic word recognition. First: does every action have a cause and happen once, does everybody stay the same person, is every line said once? Then stains, sharpness and sound. Many verdicts rest on one scene and one seed. That can reject an idea, not prove one.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: What, Clip, Verdict"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">What</th>
+<th role="columnheader">Clip</th>
+<th role="columnheader">Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="What"><strong>Text to video, 896×512</strong></td>
+<td role="cell" data-column="Clip"></td>
+<td role="cell" data-column="Verdict"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Moose, whisper</td>
+<td role="cell" data-column="Clip"><a href="samples/moose.mp4">moose</a></td>
+<td role="cell" data-column="Verdict">pass. 6 of 6 words</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Station, hug, speech</td>
+<td role="cell" data-column="Clip"><a href="samples/station.mp4">station</a></td>
+<td role="cell" data-column="Verdict">pass. 3 of 3 words</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Fox</td>
+<td role="cell" data-column="Clip"><a href="samples/fox.mp4">fox</a></td>
+<td role="cell" data-column="Verdict">pass</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Chess, two men talk</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict"><strong>breaks the prompt:</strong> a hand lies on a piece, although nobody should touch them. 11 of 11 words</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Dancer, fast turns</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">doubtful: head and body agree in every frame, but her back stands still for three</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What"><strong>1280×720</strong></td>
+<td role="cell" data-column="Clip"></td>
+<td role="cell" data-column="Verdict"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Moose</td>
+<td role="cell" data-column="Clip"><a href="samples/moose_720p.mp4">moose_720p</a></td>
+<td role="cell" data-column="Verdict">picture: pass</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Station, seed 42, on two cards</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict"><strong>fail:</strong> she never waves, and her face breaks for two or three frames after somebody walks past</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Station, seed 43</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict"><strong>fail:</strong> her face breaks in frames 27 to 31, after somebody walks past</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What"><strong>Several clips in one run</strong></td>
+<td role="cell" data-column="Clip"></td>
+<td role="cell" data-column="Verdict"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Four prompts, 640×368, computed together on an RTX PRO 4000 with 24 GB of RAM</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">picture: pass, all four</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Moose, station, chess and fox, computed together</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">as good as alone, but not the same clips: the station has other passers-by</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Two clips, one after the other, A40</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">clip 1 is identical to the clip made alone</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">896×512, 5 s, 16 steps and 640×368, 3 s, 12 steps, with separate settings</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">each identical to the clip made alone</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What"><strong>Samplers</strong></td>
+<td role="cell" data-column="Clip"></td>
+<td role="cell" data-column="Verdict"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">ComfyUI's <em>KSampler</em>, station</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">pass. The last two frames stand still</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What"><em>euler</em> and DPM++ in our sampler, station</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">picture: pass</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What"><strong>First picture</strong></td>
+<td role="cell" data-column="Clip"></td>
+<td role="cell" data-column="Verdict"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Station, version 1</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict"><strong>fail:</strong> ragged patches on the floor from frame 38</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Dancer, 640×368</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict"><strong>fail:</strong> her turn swings back; it does so without the picture too. No patches</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Station, 640×368</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict"><strong>fail:</strong> a second man in the same suit appears and gets the hug</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">In ComfyUI, with the final version</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">pass</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">A hazy scene, 896×512</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">harder contrast than from text alone. More bits do not change it</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What"><strong>Given sound</strong></td>
+<td role="cell" data-column="Clip"></td>
+<td role="cell" data-column="Verdict"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Basketball dunk, 640×368</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">the sound is kept, and the ball falls through the net with its loud hit. The letters on the shirt are garbled</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">In ComfyUI, with the final version</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">pass</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What"><strong>References</strong></td>
+<td role="cell" data-column="Clip"></td>
+<td role="cell" data-column="Verdict"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Five clips with a picture</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict"><strong>one passes:</strong> a snowball scene, which follows face, hair and jacket well. The other four show the picture and then cut to the scene</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Three clips with a video</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict"><strong>one passes</strong></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Picture of a woman who pours tea, 640×368</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">face, hair and jacket are taken over. <strong>Fail:</strong> the clip jumps between frames 20 and 21; without the picture it does not</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">The same, with a sound to imitate</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict"><strong>fail:</strong> the same jump</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">A robot follows a dancer's video at half size, 640×368</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">it follows the movements, but loses them for about ten frames after a sudden change of direction</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Another clip with a video at half size</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">follows the movements only partly</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What"><strong>Alissonerdx's QTIP weights</strong></td>
+<td role="cell" data-column="Clip"></td>
+<td role="cell" data-column="Verdict"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">640×368</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">the right story and one hug, but her face is malformed in some frames, and the picture is dark</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What"><strong>LoRA, 6 steps, v3 g0042</strong></td>
+<td role="cell" data-column="Clip"></td>
+<td role="cell" data-column="Verdict"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Moose at strength 0.6, 896×512 and 1280×720</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">pass, both</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Station at strength 0.6, seeds 42, 44 and 45</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict"><strong>one of three passes.</strong> With 44 and 45, a man appears twice. Blacks are too strong</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Moose with 4 steps, 1280×720</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict"><strong>fail,</strong> every try: double picture or rainbow edges</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Station at strength 0.6, another run</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">picture: pass. <strong>Fail:</strong> she says her line twice</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">The same through <em>KSampler</em></td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict"><strong>fail:</strong> a hand melts into the crowd, her face smears</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What"><strong>LoRA, 6 steps, v3 g0042,</strong> before the nodes ²</td>
+<td role="cell" data-column="Clip"></td>
+<td role="cell" data-column="Verdict"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Station (seeds 42 and 43), chess, moose: strength 0.6, at least 2 bits</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">pass, all four, with all words</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Station at strength 0.8 and 1, at least 2 bits</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict"><strong>fail:</strong> people or clothes in the background change, too much black</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Station at strength 1, with experts at 1 bit</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict"><strong>fail:</strong> coloured streaks over the people</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Station without the LoRA, 6 steps</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">flat picture</td>
+</tr>
+</tbody>
+</table></div>
+<p>² Made with the program that the nodes come from, not in ComfyUI.</p>
+<p>A body that spins fast came out wrong in half of 12 further test clips, made with 4-bit weights at 1280×720.</p>
+<h2 id="everything-else">Everything else<a class="anchor" href="#everything-else" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: What, Result"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">What</th>
+<th role="columnheader">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="What">The same seed twice on the same card</td>
+<td role="cell" data-column="Result">the same clip to the last bit</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">One weights file instead of four</td>
+<td role="cell" data-column="Result">the same picture and sound, the same time</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Stop in step 5, then the same clip again</td>
+<td role="cell" data-column="Result">the same clip as before</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Another program takes 1.6 GB of the card during a clip</td>
+<td role="cell" data-column="Result">the clip is finished and the same, bit for bit</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Windows</td>
+<td role="cell" data-column="Result">not tested</td>
+</tr>
+</tbody>
+</table></div>
+<p>What we tried and did not use is in <a href="reference/how-it-works.html#tried-and-not-used">How it works</a>.</p>
+
+</div>
+<nav class="turn" aria-label="Previous and next page">
+<a rel="prev" href="your-pc.html"><small>Previous</small>Your PC</a><a rel="next" href="reference/settings.html"><small>Next</small>Every setting</a></nav>
+<p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/results.md">This page on GitHub</a></p>
+</article>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#clips">Clips</a></li>
+<li class="l2"><a href="#time-per-step-by-size">Time per step by size</a></li>
+<li class="l2"><a href="#time-per-step-by-bits">Time per step by bits</a></li>
+<li class="l2"><a href="#what-was-judged">What was judged</a></li>
+<li class="l2"><a href="#everything-else">Everything else</a></li>
+</ul>
+</aside> </main>
+</div>
+<dialog class="search" aria-label="Search">
+ <form method="dialog">
+  <input type="search" placeholder="Search, or paste an error message" aria-label="Search all pages" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits">
+  <button class="quiet">Close</button>
+ </form>
+ <p class="state" role="status"></p>
+ <ul id="hits" role="listbox" aria-label="Results"></ul>
+</dialog>
+</body>
+</html>

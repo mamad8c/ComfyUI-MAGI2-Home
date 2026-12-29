@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Clips with different settings in one run · MAGI-2 Home</title>
+<meta name="description" content="Every clip has its own prompt, size, length, steps, seed and sampler. The clips share the reading from the SSD. If only prompts or seeds differ, Several...">
+<link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/different-clips.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clips with different settings in one run">
+<meta property="og:description" content="Every clip has its own prompt, size, length, steps, seed and sampler. The clips share the reading from the SSD. If only prompts or seeds differ, Several...">
+<meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?e89b5402">
+<script src="../site.js?e89b5402" data-root="../"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+ <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.1.0</small></a>
+ <button class="find" type="button" data-search aria-label="Search">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+  <span>Search, or paste an error</span><kbd>/</kbd>
+ </button>
+ <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ <button class="icon theme" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="half" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg>
+ </button>
+</header>
+<div class="frame">
+ <nav id="nav" aria-label="Pages">
+  <section class="start">
+   <h2>Start</h2>
+   <ul>
+    <li><a href="../index.html">Overview</a></li>
+    <li><a href="../index.html#your-first-clip">Your first clip</a></li>
+    <li><a href="../index.html#finder">Find your workflow</a></li>
+    <li><a href="../weights.html">Which weights?</a></li>
+    <li><a href="../clips.html">Clips</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>Workflows</h2>
+   <ul>
+    <li><a href="text-to-video.html">Text to video</a></li>
+    <li><a href="720p.html">1280×720</a></li>
+    <li><a href="first-picture.html">Start with your picture</a></li>
+    <li><a href="your-sound.html">A video for your sound</a></li>
+    <li><a href="references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="several-clips.html">Several clips in one run</a></li>
+    <li><a href="different-clips.html" aria-current="page">Clips with different settings in one run</a></li>
+    <li><a href="lora-6-steps.html">6 steps with a LoRA</a></li>
+    <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="pc">
+   <h2><a href="../your-pc.html">Your PC</a></h2>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="../results.html">Results</a></li>
+    <li><a href="../reference/settings.html">Every setting</a></li>
+    <li><a href="../reference/report.html">The report</a></li>
+    <li><a href="../reference/how-it-works.html">How it works</a></li>
+    <li><a href="../reference/development.html">Development</a></li>
+   </ul>
+  </section>
+  <section class="help">
+   <h2>Help</h2>
+   <ul>
+    <li><a href="../troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="../changelog.html">Changelog</a></li>
+    <li><a href="../roadmap.html">Roadmap</a></li>
+   </ul>
+  </section>
+  <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ </nav>
+ <main id="content" tabindex="-1">
+<article>
+<p class="where workflows">Workflows</p>
+<h1 id="clips-with-different-settings-in-one-run">Clips with different settings in one run</h1>
+<details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#the-same-clip-as-alone">The same clip as alone?</a></li>
+<li class="l2"><a href="#time">Time</a></li>
+<li class="l2"><a href="#example">Example</a></li>
+<li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
+</ul>
+</details><div class="text">
+
+<p>Every clip has its own prompt, size, length, steps, seed and sampler. The clips share the reading from the SSD. If only prompts or seeds differ, <a href="several-clips.html">Several clips in one run</a> is simpler.</p>
+<div class="get"><a class="button" href="magi2_home_generations.json" download aria-label="Download workflow magi2_home_generations.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_generations.json</code> </span></div><p>With two clips: 5 seconds at 896×512 and 8 seconds at 640×368.</p>
+<h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
+<p>Open the workflow, change what you like and press Run. To add a clip, copy a <em>Generation</em> with its prompt and latent, paste with Ctrl+Shift+V, which keeps the wires, and connect it to <em>Run Together</em>.</p>
+<p>To build your own:</p>
+<ol>
+<li>Add one <em>MAGI-2 Home Generation</em> for each clip. It has the inputs of <em>KSampler</em> and computes nothing by itself.</li>
+<li>Give each its own <em>MAGI-2 Home Empty Latent</em> and <em>MAGI-2 Home Text Encode</em>.</li>
+<li>Connect all to <em>MAGI-2 Home Run Together</em>. A new slot appears when the last one is connected, up to 16.</li>
+<li>Connect <code>latents</code> to one <em>MAGI-2 Home Decode</em>. It decodes all clips.</li>
+<li>Press Run. If one clip fails, the others go on, and the report says why.</li>
+</ol>
+<p>All clips use the same <em>Load Model</em> and the same LoRAs. <em>Generation</em> takes no references: for them, use <a href="references.html">one clip per run</a>.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Node, Inputs like"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Node</th>
+<th role="columnheader">Inputs like</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Node"><em>Generation</em></td>
+<td role="cell" data-column="Inputs like"><em>KSampler</em></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Node"><em>Generation (Advanced)</em></td>
+<td role="cell" data-column="Inputs like"><em>KSampler (Advanced)</em>, with bits, shifts, <code>noise</code>, <code>sampler</code> and <code>sigmas</code></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Node"><em>Generation (Custom)</em></td>
+<td role="cell" data-column="Inputs like"><em>SamplerCustomAdvanced</em>, with <em>for KSampler</em></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Node, What to do"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Node</th>
+<th role="columnheader">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>precision</code></td>
+<td role="cell" data-column="Node"><em>Run Together</em>, advanced</td>
+<td role="cell" data-column="What to do"><code>as alone</code>: see below. <code>shared</code>: the clips choose together which experts get more bits. That reads less, and every clip changes a little</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>at_once</code></td>
+<td role="cell" data-column="Node"><em>Run Together</em>, advanced</td>
+<td role="cell" data-column="What to do">0: the number that is fastest and fits on the card. When one clip is finished, the next one starts</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-same-clip-as-alone">The same clip as alone?<a class="anchor" href="#the-same-clip-as-alone" aria-label="Link to this section">#</a></h2>
+<p>Yes, with <code>precision</code> at <code>as alone</code>. The exception: with many different clips at once, some experts may get 2 bits instead of 1. A clip can then differ a little from the one made alone, and the report says so.</p>
+<h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Clips, PC, Together"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Clips</th>
+<th role="columnheader">PC</th>
+<th role="columnheader">Together</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Clips">5 seconds at 896×512 with 16 steps, 3 seconds at 640×368 with 12 steps</td>
+<td role="cell" data-column="PC">RTX PRO 6000, 24 GB used, 32 GB of RAM, SSD 8.9 GB/s</td>
+<td role="cell" data-column="Together">3 min 24 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>They read 28% less from the SSD than one after the other. Both were identical to the same clips made alone.</p>
+<h2 id="example">Example<a class="anchor" href="#example" aria-label="Link to this section">#</a></h2>
+<p>No sample: the clips are the ones that you would get alone.</p>
+<h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>&quot;Generation …: It holds … clips.&quot;</strong> Set <code>batch_size</code> to 1 and connect one <em>Generation</em> per clip.</li>
+<li><strong>&quot;Generations … and … differ in …&quot;</strong> Connect the same <em>Load Model</em> and the same LoRAs to all.</li>
+<li><strong>&quot;The card ran out of memory. Set at_once to a smaller number, or choose smaller or shorter clips.&quot;</strong> Set <code>at_once</code> to 1 to compute one after the other.</li>
+</ul>
+
+</div>
+<nav class="turn" aria-label="Previous and next page">
+<a rel="prev" href="several-clips.html"><small>Previous</small>Several clips in one run</a><a rel="next" href="lora-6-steps.html"><small>Next</small>6 steps with a LoRA</a></nav>
+<p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/different-clips.md">This page on GitHub</a></p>
+</article>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#the-same-clip-as-alone">The same clip as alone?</a></li>
+<li class="l2"><a href="#time">Time</a></li>
+<li class="l2"><a href="#example">Example</a></li>
+<li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
+</ul>
+</aside> </main>
+</div>
+<dialog class="search" aria-label="Search">
+ <form method="dialog">
+  <input type="search" placeholder="Search, or paste an error message" aria-label="Search all pages" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits">
+  <button class="quiet">Close</button>
+ </form>
+ <p class="state" role="status"></p>
+ <ul id="hits" role="listbox" aria-label="Results"></ul>
+</dialog>
+</body>
+</html>

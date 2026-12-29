@@ -1,0 +1,584 @@
+{
+ "id": "7b3734e2-2658-4cd1-9817-f9929b52652a",
+ "revision": 0,
+ "last_node_id": 9,
+ "last_link_id": 10,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MAGI2HomeLoadModel",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    400,
+    350
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MAGI2HomeLoadModel"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "widgets_values": [
+    "magi2_1-2-4bit.safetensors",
+    "auto",
+    0,
+    -1,
+    -1,
+    0,
+    "auto",
+    3,
+    true,
+    true,
+    true,
+    1.0,
+    "auto"
+   ],
+   "widgets_values_named": {
+    "experts": "magi2_1-2-4bit.safetensors",
+    "trunk": "auto",
+    "ram_gb": 0,
+    "trunk_layers": -1,
+    "card_gb": -1,
+    "ssd_gb_s": 0,
+    "read_ahead": "auto",
+    "retries": 3,
+    "unload_models": true,
+    "self_test": true,
+    "keep_timings": true
+   }
+  },
+  {
+   "id": 2,
+   "type": "MAGI2HomeTextEncodeSeveral",
+   "pos": [
+    40,
+    510
+   ],
+   "size": [
+    400,
+    520
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MAGI2HomeTextEncodeSeveral"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "text",
+     "type": "CONDITIONING",
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "batch_size",
+     "type": "INT",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "widgets_values": [
+    "qwen3.5_27b_w4a8_int.safetensors",
+    "2",
+    "A continuous realistic chest-up shot in a snowy pine forest on a bright winter morning. A woman of about thirty with freckles, a green wool hat and a dark blue parka crouches in front of the camera. Right behind her a huge brown moose walks slowly from left to right between the trees, its breath steaming. She does not turn around. She looks into the lens and whispers clearly in English, “They are very hard to spot.” Her face and mouth stay fully visible. The camera stays still. Close, clear whisper, hooves crunching in the snow, one deep snort. No music, no captions.",
+    "A busy railway station hall, still camera at eye level, morning light through high windows. Travellers with suitcases walk towards the camera and away from it. A woman in a green coat waves, walks through the crowd up to a man in a grey suit, and they hug while the others keep walking around them. She says: \"You made it!\" Realistic. Audio: her voice, rolling suitcases, footsteps, an echoing announcement."
+   ],
+   "widgets_values_named": {
+    "text_encoder": "qwen3.5_27b_w4a8_int.safetensors",
+    "prompts": "2",
+    "prompts.prompt_1": "A continuous realistic chest-up shot in a snowy pine forest on a bright winter morning. A woman of about thirty with freckles, a green wool hat and a dark blue parka crouches in front of the camera. Right behind her a huge brown moose walks slowly from left to right between the trees, its breath steaming. She does not turn around. She looks into the lens and whispers clearly in English, “They are very hard to spot.” Her face and mouth stay fully visible. The camera stays still. Close, clear whisper, hooves crunching in the snow, one deep snort. No music, no captions.",
+    "prompts.prompt_2": "A busy railway station hall, still camera at eye level, morning light through high windows. Travellers with suitcases walk towards the camera and away from it. A woman in a green coat waves, walks through the crowd up to a man in a grey suit, and they hug while the others keep walking around them. She says: \"You made it!\" Realistic. Audio: her voice, rolling suitcases, footsteps, an echoing announcement."
+   }
+  },
+  {
+   "id": 3,
+   "type": "MAGI2HomeEmptyLatent",
+   "pos": [
+    520,
+    560
+   ],
+   "size": [
+    360,
+    230
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MAGI2HomeEmptyLatent"
+   },
+   "inputs": [
+    {
+     "name": "first_frame",
+     "shape": 7,
+     "type": "IMAGE,MAGI2_FRAME,MAGI2_FIRST_FRAME",
+     "link": null
+    },
+    {
+     "name": "guide_audio",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": null
+    },
+    {
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": null
+    },
+    {
+     "name": "batch_size",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "batch_size"
+     },
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "widgets_values": [
+    896,
+    512,
+    5,
+    12.5,
+    "crop",
+    1
+   ],
+   "widgets_values_named": {
+    "width": 896,
+    "height": 512,
+    "seconds": 5,
+    "fps": 12.5,
+    "batch_size": 1
+   }
+  },
+  {
+   "id": 4,
+   "type": "MAGI2HomeKSampler",
+   "pos": [
+    960,
+    100
+   ],
+   "size": [
+    360,
+    290
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MAGI2HomeKSampler"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "link": 1
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING,MAGI2_TEXT,MAGI2_COND",
+     "link": 2
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      5
+     ]
+    },
+    {
+     "name": "samples",
+     "shape": 6,
+     "type": "MAGI2_SAMPLES",
+     "links": null
+    },
+    {
+     "name": "report",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    42,
+    "fixed",
+    16,
+    "euler",
+    "simple",
+    1,
+    "balanced"
+   ],
+   "widgets_values_named": {
+    "seed": 42,
+    "control_after_generate": "fixed",
+    "steps": 16,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "denoise": 1,
+    "quality": "balanced"
+   }
+  },
+  {
+   "id": 5,
+   "type": "VAELoader",
+   "pos": [
+    960,
+    560
+   ],
+   "size": [
+    360,
+    60
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "wan2.2_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "widgets_values": [
+    "wan2.2_vae.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "wan2.2_vae.safetensors"
+   }
+  },
+  {
+   "id": 6,
+   "type": "MAGI2HomeDecode",
+   "pos": [
+    1400,
+    100
+   ],
+   "size": [
+    260,
+    122
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MAGI2HomeDecode"
+   },
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "MAGI2_SAMPLES,LATENT",
+     "link": 5
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "shape": 6,
+     "type": "IMAGE",
+     "links": [
+      7
+     ]
+    },
+    {
+     "name": "audio",
+     "shape": 6,
+     "type": "AUDIO",
+     "links": [
+      8
+     ]
+    },
+    {
+     "name": "fps",
+     "shape": 6,
+     "type": "FLOAT",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "widgets_values": [
+    "all",
+    true
+   ],
+   "widgets_values_named": {
+    "drop_last_frames": true,
+    "video": "all"
+   }
+  },
+  {
+   "id": 7,
+   "type": "CreateVideo",
+   "pos": [
+    1740,
+    100
+   ],
+   "size": [
+    260,
+    174
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "CreateVideo"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 7
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "widget": {
+      "name": "fps"
+     },
+     "link": 9
+    },
+    {
+     "name": "audio",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "widgets_values": [
+    30,
+    "auto",
+    "sRGB",
+    "auto",
+    "none"
+   ],
+   "widgets_values_named": {
+    "fps": 30,
+    "bit_depth": "auto",
+    "color_space": "sRGB",
+    "chroma_subsampling": "auto",
+    "codec": "none"
+   }
+  },
+  {
+   "id": 8,
+   "type": "SaveVideo",
+   "pos": [
+    2080,
+    100
+   ],
+   "size": [
+    480,
+    600
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "properties": {},
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "video/MAGI-2",
+    "mp4",
+    "auto",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "video/MAGI-2",
+    "format": "mp4",
+    "format.codec": "auto",
+    "codec": "auto"
+   }
+  },
+  {
+   "id": 9,
+   "type": "MarkdownNote",
+   "pos": [
+    -320,
+    100
+   ],
+   "size": [
+    320,
+    260
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "properties": {},
+   "inputs": [],
+   "outputs": [],
+   "widgets_values": [
+    "Two prompts, two videos, computed together.\n\n**More prompts:** choose the number in `prompts`. A box appears for each. `batch_size` follows by itself.\n\n**One prompt, several seeds:** use *MAGI-2 Home Text Encode* and set `batch_size` in *MAGI-2 Home Empty Latent*. The clips take seed, seed + 1 and so on."
+   ],
+   "widgets_values_named": {
+    "text": "Two prompts, two videos, computed together.\n\n**More prompts:** choose the number in `prompts`. A box appears for each. `batch_size` follows by itself.\n\n**One prompt, several seeds:** use *MAGI-2 Home Text Encode* and set `batch_size` in *MAGI-2 Home Empty Latent*. The clips take seed, seed + 1 and so on."
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   4,
+   0,
+   "MAGI2_HOME_MODEL"
+  ],
+  [
+   2,
+   2,
+   0,
+   4,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   3,
+   3,
+   0,
+   4,
+   2,
+   "LATENT"
+  ],
+  [
+   4,
+   2,
+   1,
+   3,
+   3,
+   "INT"
+  ],
+  [
+   5,
+   4,
+   0,
+   6,
+   0,
+   "LATENT"
+  ],
+  [
+   6,
+   5,
+   0,
+   6,
+   1,
+   "VAE"
+  ],
+  [
+   7,
+   6,
+   0,
+   7,
+   0,
+   "IMAGE"
+  ],
+  [
+   8,
+   6,
+   1,
+   7,
+   2,
+   "AUDIO"
+  ],
+  [
+   9,
+   6,
+   2,
+   7,
+   1,
+   "FLOAT"
+  ],
+  [
+   10,
+   7,
+   0,
+   8,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 1,
+   "offset": [
+    360,
+    0
+   ]
+  }
+ },
+ "version": 0.4
+}

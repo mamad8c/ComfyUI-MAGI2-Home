@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Your PC · MAGI-2 Home</title>
+<meta name="description" content="Find your PC here. The nodes adapt to card, RAM and SSD by themselves; this page says when you should help. All times are in Results.">
+<link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/your-pc.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your PC">
+<meta property="og:description" content="Find your PC here. The nodes adapt to card, RAM and SSD by themselves; this page says when you should help. All times are in Results.">
+<meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./site.css?e89b5402">
+<script src="./site.js?e89b5402" data-root="./"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+ <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.1.0</small></a>
+ <button class="find" type="button" data-search aria-label="Search">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+  <span>Search, or paste an error</span><kbd>/</kbd>
+ </button>
+ <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ <button class="icon theme" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="half" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg>
+ </button>
+</header>
+<div class="frame">
+ <nav id="nav" aria-label="Pages">
+  <section class="start">
+   <h2>Start</h2>
+   <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="index.html#your-first-clip">Your first clip</a></li>
+    <li><a href="index.html#finder">Find your workflow</a></li>
+    <li><a href="weights.html">Which weights?</a></li>
+    <li><a href="clips.html">Clips</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>Workflows</h2>
+   <ul>
+    <li><a href="workflows/text-to-video.html">Text to video</a></li>
+    <li><a href="workflows/720p.html">1280×720</a></li>
+    <li><a href="workflows/first-picture.html">Start with your picture</a></li>
+    <li><a href="workflows/your-sound.html">A video for your sound</a></li>
+    <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
+    <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="workflows/lora-6-steps.html">6 steps with a LoRA</a></li>
+    <li><a href="workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="pc">
+   <h2><a href="your-pc.html" aria-current="page">Your PC</a></h2>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="results.html">Results</a></li>
+    <li><a href="reference/settings.html">Every setting</a></li>
+    <li><a href="reference/report.html">The report</a></li>
+    <li><a href="reference/how-it-works.html">How it works</a></li>
+    <li><a href="reference/development.html">Development</a></li>
+   </ul>
+  </section>
+  <section class="help">
+   <h2>Help</h2>
+   <ul>
+    <li><a href="troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="changelog.html">Changelog</a></li>
+    <li><a href="roadmap.html">Roadmap</a></li>
+   </ul>
+  </section>
+  <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ </nav>
+ <main id="content" tabindex="-1">
+<article>
+<p class="where pc">Your PC</p>
+<h1 id="your-pc">Your PC</h1>
+<details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#a-24-gb-card-and-32-gb-of-ram">A 24 GB card and 32 GB of RAM</a></li>
+<li class="l2"><a href="#24-gb-of-ram">24 GB of RAM</a></li>
+<li class="l2"><a href="#a-card-with-20-gb">A card with 20 GB</a></li>
+<li class="l2"><a href="#a-card-with-48-to-96-gb">A card with 48 to 96 GB</a></li>
+<li class="l2"><a href="#a-slow-ssd">A slow SSD</a></li>
+<li class="l2"><a href="#without-a-c-compiler">Without a C compiler</a></li>
+<li class="l2"><a href="#a-rented-machine-or-a-container">A rented machine or a container</a></li>
+<li class="l2"><a href="#windows">Windows</a></li>
+</ul>
+</details><div class="text">
+
+<p>Find your PC here. The nodes adapt to card, RAM and SSD by themselves; this page says when you should help. All times are in <a href="results.html#clips">Results</a>.</p>
+<h2 id="a-24-gb-card-and-32-gb-of-ram">A 24 GB card and 32 GB of RAM<a class="anchor" href="#a-24-gb-card-and-32-gb-of-ram" aria-label="Link to this section">#</a></h2>
+<p>Change nothing: the defaults are made for this PC. Close other programs that use the card.</p>
+<h2 id="24-gb-of-ram">24 GB of RAM<a class="anchor" href="#24-gb-of-ram" aria-label="Link to this section">#</a></h2>
+<p>It works, also at 1280×720. An RTX PRO 4000 took 6 min 21 s at 896×512.</p>
+<ul>
+<li>Close large programs on this PC, such as the browser. ComfyUI's page can also be opened from another device.</li>
+<li>If the message &quot;Not enough free RAM&quot; names a number, enter it as <code>ram_gb</code> in <em>MAGI-2 Home Load Model</em>.</li>
+</ul>
+<h2 id="a-card-with-20-gb">A card with 20 GB<a class="anchor" href="#a-card-with-20-gb" aria-label="Link to this section">#</a></h2>
+<p>896×512 works: an RTX 4000 Ada took 10 min 8 s. 1280×720 is not measured.</p>
+<ul>
+<li>Keep <code>trunk_layers</code> in <em>Load Model</em> at -1. The layers that do not fit on the card then wait in RAM: 28 of 40, or 10.6 GB, in our test.</li>
+<li>If the <a href="reference/report.html">report</a> shows no waiting for the SSD, a smaller <code>ram_gb</code> starts faster: with 45, our clip took 9 min 32 s instead of 10 min 8 s.</li>
+</ul>
+<p>If a clip does not fit, the message says how many seconds do. Cards with less than 20 GB are not tested.</p>
+<h2 id="a-card-with-48-to-96-gb">A card with 48 to 96 GB<a class="anchor" href="#a-card-with-48-to-96-gb" aria-label="Link to this section">#</a></h2>
+<p>Change nothing. All layers outside the experts stay on the card, and experts fill the rest. An A40 with 48 GB took 8 min 10 s.</p>
+<p><code>unload_models</code> in <em>Load Model</em> moves ComfyUI's other models off the card before each clip. Switch it off if they fit beside MAGI-2 and you want to skip loading them again.</p>
+<h2 id="a-slow-ssd">A slow SSD<a class="anchor" href="#a-slow-ssd" aria-label="Link to this section">#</a></h2>
+<p>Every step reads experts from the SSD: about 84 GB with 32 GB of RAM. On a fast card, the SSD therefore sets the pace. The same RTX 5090 with 24 GB of card memory and 32 GB of RAM took</p>
+<ul>
+<li>6 min 53 s with 3.3 GB/s</li>
+</ul>
+<p>What helps, best first:</p>
+<ol>
+<li>Move <code>magi2_1-2-4bit.safetensors</code> to your fastest SSD and leave a link in <code>models/diffusion_models</code>.</li>
+<li>Use more RAM. It holds experts, so fewer are read. With 80 GB for them and an SSD at 3.5 GB/s, the RTX 5090 took 3 min 4 s.</li>
+<li>Make <a href="workflows/several-clips.html">several clips in one run</a>. They share the reading.</li>
+</ol>
+<p>A smaller picture hardly helps, because the same experts are read. <a href="workflows/time-estimate.html">Time estimate</a> shows what each change saves on your PC. Hard disks and network drives are not tested.</p>
+<h2 id="without-a-c-compiler">Without a C compiler<a class="anchor" href="#without-a-c-compiler" aria-label="Link to this section">#</a></h2>
+<p>Nothing to do. The programs for the card come ready-made for all supported cards.</p>
+<h2 id="a-rented-machine-or-a-container">A rented machine or a container<a class="anchor" href="#a-rented-machine-or-a-container" aria-label="Link to this section">#</a></h2>
+<p>Check these before you download 318 GB:</p>
+<ul>
+<li><strong>SSD:</strong> ask for a local NVMe SSD. The nodes measure its speed before the first clip and show it.</li>
+<li><strong>RAM:</strong> the limit of the container counts, not the RAM of the machine. The nodes read this limit and stay below it.</li>
+<li><strong>Driver:</strong> 580 or newer. You cannot change it from inside a container.</li>
+<li><strong>Processors:</strong> the nodes also stay below the container's limit. Without it, one clip took 14 min 26 s instead of 8 min 11 s.</li>
+</ul>
+<p>The first clip can take much longer than later ones, because everything is loaded from the SSD.</p>
+<p>To test card, driver and PyTorch without the model files, run this in the ComfyUI folder. It takes about two minutes:</p>
+<pre class="shell"><code><span><i>python</i> <i>custom_nodes/ComfyUI-MAGI2-Mamad/tests/card_check.py</i>
+</span></code></pre>
+<h2 id="windows">Windows<a class="anchor" href="#windows" aria-label="Link to this section">#</a></h2>
+<p>Not tested. A check shows whether your PC can run the nodes. It takes about 10 minutes and needs no model files. In PowerShell, in the folder that holds <code>python_embeded</code> and <code>ComfyUI</code>:</p>
+<pre class="shell"><code><span><i>.\python_embeded\python.exe</i> <i>-s</i> <i>.\ComfyUI\custom_nodes\ComfyUI-MAGI2-Mamad\tests\windows_check.py</i>
+</span></code></pre>
+<p>It writes <code>magi2_windows_check.txt</code>. Please add that file when you <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">report a problem</a>.</p>
+
+</div>
+<nav class="turn" aria-label="Previous and next page">
+<a rel="prev" href="workflows/time-estimate.html"><small>Previous</small>Know the time before you start</a><a rel="next" href="results.html"><small>Next</small>Results</a></nav>
+<p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/your-pc.md">This page on GitHub</a></p>
+</article>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#a-24-gb-card-and-32-gb-of-ram">A 24 GB card and 32 GB of RAM</a></li>
+<li class="l2"><a href="#24-gb-of-ram">24 GB of RAM</a></li>
+<li class="l2"><a href="#a-card-with-20-gb">A card with 20 GB</a></li>
+<li class="l2"><a href="#a-card-with-48-to-96-gb">A card with 48 to 96 GB</a></li>
+<li class="l2"><a href="#a-slow-ssd">A slow SSD</a></li>
+<li class="l2"><a href="#without-a-c-compiler">Without a C compiler</a></li>
+<li class="l2"><a href="#a-rented-machine-or-a-container">A rented machine or a container</a></li>
+<li class="l2"><a href="#windows">Windows</a></li>
+</ul>
+</aside> </main>
+</div>
+<dialog class="search" aria-label="Search">
+ <form method="dialog">
+  <input type="search" placeholder="Search, or paste an error message" aria-label="Search all pages" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits">
+  <button class="quiet">Close</button>
+ </form>
+ <p class="state" role="status"></p>
+ <ul id="hits" role="listbox" aria-label="Results"></ul>
+</dialog>
+</body>
+</html>

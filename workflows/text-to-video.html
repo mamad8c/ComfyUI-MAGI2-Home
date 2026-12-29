@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Text to video · MAGI-2 Home</title>
+<meta name="description" content="Start here. A prompt becomes a clip with sound.">
+<link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/text-to-video.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Text to video">
+<meta property="og:description" content="Start here. A prompt becomes a clip with sound.">
+<meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?e89b5402">
+<script src="../site.js?e89b5402" data-root="../"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+ <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.1.0</small></a>
+ <button class="find" type="button" data-search aria-label="Search">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+  <span>Search, or paste an error</span><kbd>/</kbd>
+ </button>
+ <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ <button class="icon theme" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="half" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg>
+ </button>
+</header>
+<div class="frame">
+ <nav id="nav" aria-label="Pages">
+  <section class="start">
+   <h2>Start</h2>
+   <ul>
+    <li><a href="../index.html">Overview</a></li>
+    <li><a href="../index.html#your-first-clip">Your first clip</a></li>
+    <li><a href="../index.html#finder">Find your workflow</a></li>
+    <li><a href="../weights.html">Which weights?</a></li>
+    <li><a href="../clips.html">Clips</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>Workflows</h2>
+   <ul>
+    <li><a href="text-to-video.html" aria-current="page">Text to video</a></li>
+    <li><a href="720p.html">1280×720</a></li>
+    <li><a href="first-picture.html">Start with your picture</a></li>
+    <li><a href="your-sound.html">A video for your sound</a></li>
+    <li><a href="references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="several-clips.html">Several clips in one run</a></li>
+    <li><a href="different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="lora-6-steps.html">6 steps with a LoRA</a></li>
+    <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="pc">
+   <h2><a href="../your-pc.html">Your PC</a></h2>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="../results.html">Results</a></li>
+    <li><a href="../reference/settings.html">Every setting</a></li>
+    <li><a href="../reference/report.html">The report</a></li>
+    <li><a href="../reference/how-it-works.html">How it works</a></li>
+    <li><a href="../reference/development.html">Development</a></li>
+   </ul>
+  </section>
+  <section class="help">
+   <h2>Help</h2>
+   <ul>
+    <li><a href="../troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="../changelog.html">Changelog</a></li>
+    <li><a href="../roadmap.html">Roadmap</a></li>
+   </ul>
+  </section>
+  <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ </nav>
+ <main id="content" tabindex="-1">
+<article>
+<p class="where workflows">Workflows</p>
+<h1 id="text-to-video">Text to video</h1>
+<details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#the-prompt">The prompt</a></li>
+<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#time">Time</a></li>
+<li class="l2"><a href="#example">Example</a></li>
+<li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
+</ul>
+</details><div class="text">
+
+<p>Start here. A prompt becomes a clip with sound.</p>
+<div class="get"><a class="button" href="magi2_home_t2v.json" download aria-label="Download workflow magi2_home_t2v.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_t2v.json</code> </span></div>
+<h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Under <em>Templates</em>, choose <em>ComfyUI-MAGI2-Mamad</em> and <code>magi2_home_t2v</code>.</li>
+<li>Write the prompt in <em>MAGI-2 Home Text Encode</em>.</li>
+<li>Press Run.</li>
+</ol>
+<h2 id="the-prompt">The prompt<a class="anchor" href="#the-prompt" aria-label="Link to this section">#</a></h2>
+<p>Write what happens, one thing after the other. Then write what the camera does and what one hears. Put speech in quotation marks. This prompt made the <a href="../clips.html#fox-in-the-snow">fox</a>:</p>
+<blockquote>
+<p>A red fox crosses fresh snow in morning light. The camera tracks its paws. Snow crunches with each step.</p>
+</blockquote>
+<p><code>{day|night}</code> picks one of the words at random.</p>
+<h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Node, What to do"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Node</th>
+<th role="columnheader">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>seconds</code></td>
+<td role="cell" data-column="Node"><em>Empty Latent</em></td>
+<td role="cell" data-column="What to do">Start with 5. Up to 30 can be set, but only 5 is tested in this version</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>width</code>, <code>height</code></td>
+<td role="cell" data-column="Node"><em>Empty Latent</em></td>
+<td role="cell" data-column="What to do">896 and 512 are tested most. For an upright clip, swap them. For more detail, see <a href="720p.html">1280×720</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>seed</code></td>
+<td role="cell" data-column="Node"><em>Sampler</em></td>
+<td role="cell" data-column="What to do">Another number gives another clip. Try a few before you change the prompt</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep 16 steps: the model is made for them. <a href="../reference/settings.html">All settings</a></p>
+<h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
+<p><a href="../results.html#clips">All times</a></p>
+<h2 id="example">Example<a class="anchor" href="#example" aria-label="Link to this section">#</a></h2>
+<div class="clips n2"><figure><video controls loop playsinline preload="none" width="896" height="512" poster="../samples/station-still.webp" aria-label="Station" src="../samples/station.mp4"></video><figcaption><b>Station</b> <a href="../clips.html#station">Prompt</a></figcaption></figure><figure><video controls loop playsinline preload="none" width="896" height="512" poster="../samples/fox-still.webp" aria-label="Fox in the snow" src="../samples/fox.mp4"></video><figcaption><b>Fox</b> <a href="../clips.html#fox-in-the-snow">Prompt</a></figcaption></figure><figure><video controls loop playsinline preload="none" width="896" height="512" poster="../samples/moose-still.webp" aria-label="The same at 896×512" src="../samples/moose.mp4"></video><figcaption><b>Moose</b> <a href="../clips.html#the-same-at-896512">Prompt</a></figcaption></figure></div>
+<h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>A fast turn breaks.</strong> Try another seed, or describe a slower movement.</li>
+<li><strong>Writing is misspelled.</strong> Leave signs and labels out of the prompt.</li>
+<li><strong>Something happens although the prompt forbids it.</strong> In our chess scene, a man touched the pieces. Try another seed.</li>
+</ul>
+
+</div>
+<nav class="turn" aria-label="Previous and next page">
+<a rel="prev" href="../clips.html"><small>Previous</small>Clips</a><a rel="next" href="720p.html"><small>Next</small>1280×720</a></nav>
+<p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/text-to-video.md">This page on GitHub</a></p>
+</article>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#the-prompt">The prompt</a></li>
+<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#time">Time</a></li>
+<li class="l2"><a href="#example">Example</a></li>
+<li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
+</ul>
+</aside> </main>
+</div>
+<dialog class="search" aria-label="Search">
+ <form method="dialog">
+  <input type="search" placeholder="Search, or paste an error message" aria-label="Search all pages" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits">
+  <button class="quiet">Close</button>
+ </form>
+ <p class="state" role="status"></p>
+ <ul id="hits" role="listbox" aria-label="Results"></ul>
+</dialog>
+</body>
+</html>

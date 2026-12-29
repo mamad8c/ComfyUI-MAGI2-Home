@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Development · MAGI-2 Home</title>
+<meta name="description" content="Run them in the folder of the pack, with ComfyUI&#39;s Python. None needs the model files.">
+<link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/reference/development.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Development">
+<meta property="og:description" content="Run them in the folder of the pack, with ComfyUI&#39;s Python. None needs the model files.">
+<meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?e89b5402">
+<script src="../site.js?e89b5402" data-root="../"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+ <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.1.0</small></a>
+ <button class="find" type="button" data-search aria-label="Search">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+  <span>Search, or paste an error</span><kbd>/</kbd>
+ </button>
+ <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ <button class="icon theme" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="half" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg>
+ </button>
+</header>
+<div class="frame">
+ <nav id="nav" aria-label="Pages">
+  <section class="start">
+   <h2>Start</h2>
+   <ul>
+    <li><a href="../index.html">Overview</a></li>
+    <li><a href="../index.html#your-first-clip">Your first clip</a></li>
+    <li><a href="../index.html#finder">Find your workflow</a></li>
+    <li><a href="../weights.html">Which weights?</a></li>
+    <li><a href="../clips.html">Clips</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>Workflows</h2>
+   <ul>
+    <li><a href="../workflows/text-to-video.html">Text to video</a></li>
+    <li><a href="../workflows/720p.html">1280×720</a></li>
+    <li><a href="../workflows/first-picture.html">Start with your picture</a></li>
+    <li><a href="../workflows/your-sound.html">A video for your sound</a></li>
+    <li><a href="../workflows/references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="../workflows/several-clips.html">Several clips in one run</a></li>
+    <li><a href="../workflows/different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="../workflows/lora-6-steps.html">6 steps with a LoRA</a></li>
+    <li><a href="../workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="../workflows/other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="../workflows/time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="pc">
+   <h2><a href="../your-pc.html">Your PC</a></h2>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="../results.html">Results</a></li>
+    <li><a href="settings.html">Every setting</a></li>
+    <li><a href="report.html">The report</a></li>
+    <li><a href="how-it-works.html">How it works</a></li>
+    <li><a href="development.html" aria-current="page">Development</a></li>
+   </ul>
+  </section>
+  <section class="help">
+   <h2>Help</h2>
+   <ul>
+    <li><a href="../troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="../changelog.html">Changelog</a></li>
+    <li><a href="../roadmap.html">Roadmap</a></li>
+   </ul>
+  </section>
+  <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ </nav>
+ <main id="content" tabindex="-1">
+<article>
+<p class="where reference">Reference</p>
+<h1 id="development">Development</h1>
+<details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#files">Files</a></li>
+<li class="l2"><a href="#tests">Tests</a></li>
+<li class="l2"><a href="#building-the-kernels">Building the kernels</a></li>
+<li class="l2"><a href="#repeating-our-times">Repeating our times</a></li>
+</ul>
+</details><div class="text">
+
+<h2 id="files">Files<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: Place, Content"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Place</th>
+<th role="columnheader">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Place"><code>nodes.py</code></td>
+<td role="cell" data-column="Content"><em>Load Model</em>, <em>Load LoRA</em>, <em>Text Encode</em>, <em>Decode</em>, the sampler of version 1</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>nodes_estimate.py</code>, <code>web/estimate.js</code>, <code>web/panel.js</code></td>
+<td role="cell" data-column="Content"><em>Time Estimate</em></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>engine/official.py</code></td>
+<td role="cell" data-column="Content">the samplers, <em>for KSampler</em>, <em>Empty Latent</em></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>engine/texts.py</code></td>
+<td role="cell" data-column="Content">several prompts</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>engine/inputs.py</code>, <code>engine/references.py</code></td>
+<td role="cell" data-column="Content">first picture, own sound, references</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>engine/session.py</code></td>
+<td role="cell" data-column="Content">one run: checks, planning, new tries, what stays in RAM</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>engine/settings.py</code></td>
+<td role="cell" data-column="Content">what fits the PC, bits per step</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>engine/loader.py</code>, <code>engine/pieces.py</code></td>
+<td role="cell" data-column="Content">choosing and reading the experts</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>engine/model.py</code>, <code>engine/trunk.py</code>, <code>engine/lora.py</code></td>
+<td role="cell" data-column="Content">the layers, those that wait in RAM, LoRAs</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>engine/kernels.py</code>, <code>engine/experts.py</code>, <code>kernels/</code></td>
+<td role="cell" data-column="Content">the card's programs and their sources</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>engine/estimate.py</code>, <code>engine/measure.py</code></td>
+<td role="cell" data-column="Content">the formula of the time estimate, <em>Measure this PC</em></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>engine/alisson.py</code></td>
+<td role="cell" data-column="Content">wires to the two other MAGI-2 packs</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>engine/one_size.py</code>, <code>engine/qtip.py</code></td>
+<td role="cell" data-column="Content">reading Alissonerdx's weights</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>engine/generations.py</code>, <code>engine/together.py</code></td>
+<td role="cell" data-column="Content">clips with different settings in one run</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>engine/selftest.py</code>, <code>engine/report.py</code>, <code>engine/system.py</code></td>
+<td role="cell" data-column="Content">self-test, report, differences between Linux and Windows</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>web/docs/</code></td>
+<td role="cell" data-column="Content">the help pages of the nodes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tests">Tests<a class="anchor" href="#tests" aria-label="Link to this section">#</a></h2>
+<p>Run them in the folder of the pack, with ComfyUI's Python. None needs the model files.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Test, Needs"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Test</th>
+<th role="columnheader">Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_alisson.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_clips.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_estimate.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_estimate_node.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_lora.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_files.py FOLDER</code></td>
+<td role="cell" data-column="Needs">an empty folder</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_trunk.py FOLDER</code></td>
+<td role="cell" data-column="Needs">an empty folder</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_loader.py FOLDER</code></td>
+<td role="cell" data-column="Needs">an empty folder, for a made-up weights file</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_session.py FOLDER</code></td>
+<td role="cell" data-column="Needs">the folder that <code>test_loader.py</code> filled</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_race.py FOLDER</code></td>
+<td role="cell" data-column="Needs">the same folder, and 2 GB of the card</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/card_check.py</code></td>
+<td role="cell" data-column="Needs">the card, for about two minutes</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/windows_check.py</code></td>
+<td role="cell" data-column="Needs">the card. Also runs on Linux</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="building-the-kernels">Building the kernels<a class="anchor" href="#building-the-kernels" aria-label="Link to this section">#</a></h2>
+<p>Only after a change in <code>kernels/</code>. It needs Linux, gcc, mingw-w64, PyTorch with Triton and the CUDA toolkit 12.8 or newer:</p>
+<pre class="shell"><code><span><i>sh</i> <i>kernels/build.sh</i> <i>/path/to/nvcc</i>
+</span></code></pre>
+<h2 id="repeating-our-times">Repeating our times<a class="anchor" href="#repeating-our-times" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Restart ComfyUI.</li>
+<li>Open <code>magi2_home_t2v</code> and enter the prompt of a <a href="../clips.html">sample</a>. Leave every other setting as it is: seed 42, 16 steps, 896×512, 5 seconds, <code>quality</code> at <code>balanced</code>.</li>
+<li>Press Run. Our times run from this moment to the finished MP4.</li>
+<li>Compare the step times and the SSD speed in the <a href="report.html">report</a> with <a href="../results.html#clips">Results</a>.</li>
+</ol>
+<p>For &quot;24 GB&quot; on a card with 32 GB, another program held the rest. A container limited the RAM.</p>
+
+</div>
+<nav class="turn" aria-label="Previous and next page">
+<a rel="prev" href="how-it-works.html"><small>Previous</small>How it works</a><a rel="next" href="../troubleshooting.html"><small>Next</small>Troubleshooting</a></nav>
+<p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/reference/development.md">This page on GitHub</a></p>
+</article>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#files">Files</a></li>
+<li class="l2"><a href="#tests">Tests</a></li>
+<li class="l2"><a href="#building-the-kernels">Building the kernels</a></li>
+<li class="l2"><a href="#repeating-our-times">Repeating our times</a></li>
+</ul>
+</aside> </main>
+</div>
+<dialog class="search" aria-label="Search">
+ <form method="dialog">
+  <input type="search" placeholder="Search, or paste an error message" aria-label="Search all pages" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits">
+  <button class="quiet">Close</button>
+ </form>
+ <p class="state" role="status"></p>
+ <ul id="hits" role="listbox" aria-label="Results"></ul>
+</dialog>
+</body>
+</html>

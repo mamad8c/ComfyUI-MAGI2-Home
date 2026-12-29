@@ -116,8 +116,8 @@ function finder() {
     else {
       const same_size = runs(want, weights, want.size);
       const all = (same_size.length || !weights.run || want.size !== "896×512" ? same_size : runs(want, weights, "640×368")).map(r => [distance(card, ram, r), r]).sort((a, b) => a[0] - b[0]);
-      // The same PC with a fast and a slow SSD: both are shown.
-      const near = all.filter(([d, r]) => d === all[0][0] && r.card === all[0][1].card).map(a => a[1]).filter((r, i, l) => l.findIndex(o => o.ssd === r.ssd) === i).slice(0, 2);
+      // The same PC with a fast and a slow SSD, or with one and several clips: both are shown.
+      const near = all.filter(([d, r]) => d === all[0][0] && r.card === all[0][1].card).map(a => a[1]).filter((r, i, l) => l.findIndex(o => o.ssd === r.ssd && o.workflow === r.workflow) === i).slice(0, 2);
       time = near.length ? `<div><h4>Measured on the closest PC</h4>${near.map(r => run(r, card, ram)).join("")}</div>`
         : `<div><h4>Time</h4><p class="small">Not measured ${weights.run ? "with this weight file" : "for this workflow"}. ${want.time && !weights.run ? `<a href="${esc(want.url)}#time">What we know</a>` : ""}</p></div>`;
       const note = data.notes.find(({ when: w }) => card.gb >= (w.card_min ?? 0) && card.gb <= (w.card_max ?? 999) && ram.gb >= (w.ram_min ?? 0) && ram.gb <= (w.ram_max ?? 999));

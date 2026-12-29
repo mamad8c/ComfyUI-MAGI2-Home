@@ -12,8 +12,8 @@
 <meta property="og:title" content="FAQ">
 <meta property="og:description" content="5 seconds at 896×512 took 2 min 11 s on an RTX 5090 with 24 GB in use, 3 min 45 s on an RTX 4090 and 9 min 26 s on an RTX 4000 Ada, each with a fast SSD....">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?7f396f2f">
-<script src="./site.js?7f396f2f" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?a7e89446">
+<script src="./site.js?a7e89446" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -126,7 +126,7 @@
 <h3 id="how-long-does-a-clip-take-on-my-card">How long does a clip take on my card?<a class="anchor" href="#how-long-does-a-clip-take-on-my-card" aria-label="Link to this section">#</a></h3>
 <p>5 seconds at 896×512 took 2 min 11 s on an RTX 5090 with 24 GB in use, 3 min 45 s on an RTX 4090 and 9 min 26 s on an RTX 4000 Ada, each with a fast SSD. The <em>Time Estimate</em> node calculates the time for your PC. <a href="results.html#clips">All times</a>, <a href="workflows/time-estimate.html">Time estimate</a></p>
 <h3 id="can-i-use-4-or-6-steps">Can I use 4 or 6 steps?<a class="anchor" href="#can-i-use-4-or-6-steps" aria-label="Link to this section">#</a></h3>
-<p>6 steps, yes, with Alissonerdx's LoRA, as a fast preview: some clips fail. An RTX 5090 with an SSD at 3.5 GB/s took 3 min 45 s instead of 6 min 56 s. Do not use 4 steps: they failed in our tests. <a href="workflows/lora-6-steps.html">6 steps with Alissonerdx's LoRA</a></p>
+<p>6 steps, yes, with Alissonerdx's LoRA, as a fast preview: of four clips made in one run, three came out right, and the crowded station failed. An RTX 5090 with an SSD at 3.5 GB/s took 3 min 45 s instead of 6 min 56 s, and 1 min 10 s per clip with four prompts in one run. 4 steps failed in our tests. <a href="workflows/lora-6-steps.html">6 steps with Alissonerdx's LoRA</a></p>
 <h3 id="why-do-people-appear-twice-or-look-wrong-with-alissonerdxs-lora">Why do people appear twice or look wrong with Alissonerdx's LoRA?<a class="anchor" href="#why-do-people-appear-twice-or-look-wrong-with-alissonerdxs-lora" aria-label="Link to this section">#</a></h3>
 <p>Often because of 4 steps, or because the whole LoRA is used: take 6 steps and set <code>skip_layers</code> to <code>0,1,38,39</code>. In our test scene at 1280×720, both clips with 4 steps failed, and with the whole LoRA a man's head disappeared for more than a second. If a clip still fails, try another seed, or 16 steps without the LoRA. <a href="workflows/lora-6-steps.html">6 steps with Alissonerdx's LoRA</a></p>
 <h3 id="can-i-make-several-clips-at-once">Can I make several clips at once?<a class="anchor" href="#can-i-make-several-clips-at-once" aria-label="Link to this section">#</a></h3>

@@ -12,8 +12,8 @@
 <meta property="og:title" content="6 steps with Alissonerdx&#39;s LoRA">
 <meta property="og:description" content="This LoRA by Alissonerdx (work in progress) lets MAGI-2 finish in 6 steps instead of 16. It is a fast preview, not equal to 16 steps: shadows get darker,...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?7f396f2f">
-<script src="../site.js?7f396f2f" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?a7e89446">
+<script src="../site.js?a7e89446" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -136,10 +136,11 @@
 </tbody>
 </table></div>
 <p>At 1280×720 use 6 steps, too, and leave out layers 0, 1, 38 and 39. In our test scene, both clips with 4 steps failed: a person appeared twice, a cake smeared. With the whole LoRA, a man's head disappeared for more than a second. 4 steps also failed in a crowd at 896×512.</p>
+<p>In this scene, a street market, all four 6-step clips with the LoRA's layers 0 and 1 failed, and all three without them were good. It is one scene, not a general rule.</p>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
-<p>An RTX 5090 with 24 GB in use, 32 GB of RAM and an SSD at 3.5 GB/s took 3 min 45 s for 5 seconds at 896×512; 16 steps took 6 min 56 s. <a href="time-estimate.html">Time estimate</a> calculates it for your PC.</p>
+<p>An RTX 5090 with 24 GB in use, 32 GB of RAM and an SSD at 3.5 GB/s took 3 min 45 s for 5 seconds at 896×512; 16 steps took 6 min 56 s. <a href="several-clips.html">Four prompts in one run</a> took 1 min 10 s per clip. <a href="time-estimate.html">Time estimate</a> calculates it for your PC.</p>
 <h2 id="what-we-saw">What we saw<a class="anchor" href="#what-we-saw" aria-label="Link to this section">#</a></h2>
-<p>A calm chess scene came out right. Of three clips of a crowded station, one came out right, one was too dark, and in one the woman never waved. A fast dance failed. <a href="../results.html#what-was-judged">Results</a></p>
+<p>Crowds are the weak spot. Three of four clips made in one run came out right: a moose, a chess game and a fox. In the fourth, a crowded station, a second man wore the same suit. We judged the picture of these four, not the sound. Of three other clips of the station, one came out right, one was too dark, and in one the woman never waved. A fast dance failed. <a href="../results.html#what-was-judged">Results</a></p>
 <h2 id="other-loras">Other LoRAs<a class="anchor" href="#other-loras" aria-label="Link to this section">#</a></h2>
 <p><em>MAGI-2 Home Load LoRA</em> takes LoRAs made for MAGI-2. Put several in a row to combine them. The weights file is not changed. For ComfyUI's <em>KSampler</em>, use <em>MAGI-2 Home Load LoRA (KSampler)</em>.</p>
 <h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>

@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.3.2</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.3.3</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -87,6 +87,7 @@
 <p class="where help">Help</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#233">2.3.3</a></li>
 <li class="l2"><a href="#232">2.3.2</a></li>
 <li class="l2"><a href="#231">2.3.1</a></li>
 <li class="l2"><a href="#230">2.3.0</a></li>
@@ -98,6 +99,29 @@
 </ul>
 </details><div class="text">
 
+<h2 id="233">2.3.3<a class="anchor" href="#233" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li>Every prompt gets its clip, whatever <code>batch_size</code> says. With another sampler than <em>euler</em>, or <code>cfg</code> above 1, several clips now run too, one after the other</li>
+<li><em>Run Together</em>: every clip can have its own LoRAs. A <em>Generation</em> with several prompts, or a <code>batch_size</code> above 1, counts as several. Clips with another model file run after the others</li>
+</ul>
+<p><strong>Changed</strong></p>
+<ul>
+<li>With a LoRA, the same seed no longer gives exactly the same clip as in 2.3.2</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>Faster steps with a LoRA: it adds about a third of the time that it did, 0.37 instead of 1.10 s per step for 5 seconds at 1280×720 on an RTX 5090</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>Several clips with different memory settings now run, with the settings of the first</li>
+<li>A sound latent that is longer or shorter than the video now works</li>
+<li>Prompts encoded by other nodes now work if their size fits</li>
+<li><code>bits</code> with one entry per step now works with samplers that run the model several times per step</li>
+<li><code>tau_noise</code> was wrong if <code>video_shift</code> was not 7</li>
+<li>If <code>card_gb</code> makes several clips run one after the other, the report says so</li>
+</ul>
 <h2 id="232">2.3.2<a class="anchor" href="#232" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
@@ -232,6 +256,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#233">2.3.3</a></li>
 <li class="l2"><a href="#232">2.3.2</a></li>
 <li class="l2"><a href="#231">2.3.1</a></li>
 <li class="l2"><a href="#230">2.3.0</a></li>

@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.3.2</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.3.3</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -108,7 +108,7 @@
 <li>Open <a href="text-to-video.html">Text to video</a>.</li>
 <li>In <em>MAGI-2 Home Empty Latent</em>, set <code>batch_size</code> to the number of clips. They get <code>seed</code>, <code>seed</code> + 1 and so on.</li>
 </ol>
-<p><strong>Prompts from other nodes:</strong> connect one <em>Text Encode</em> per prompt to <em>MAGI-2 Home Join Texts</em>, and its <code>batch_size</code> to <em>Empty Latent</em>.</p>
+<p><strong>Prompts from other nodes:</strong> connect one <em>Text Encode</em> per prompt to <em>MAGI-2 Home Join Texts</em>.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Node, What to do"><table role="table">
 <thead>
@@ -127,7 +127,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>batch_size</code></td>
 <td role="cell" data-column="Node"><em>Empty Latent</em></td>
-<td role="cell" data-column="What to do">Must equal the number of prompts. In the workflow a wire does it</td>
+<td role="cell" data-column="What to do">The number of clips from one prompt. With several prompts, leave it: every prompt gets its clip</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>seed</code></td>
@@ -136,7 +136,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>All clips have the same size, length, steps, first picture, sound and references. If these must differ, use <a href="different-clips.html">Clips with different settings</a>. They need the sampler <em>euler</em> and <code>cfg</code> 1. Each further clip at 896×512 needs 2.84 GB of card memory; what does not fit runs in the next round.</p>
+<p>All clips have the same size, length, steps, first picture, sound and references. If these must differ, use <a href="different-clips.html">Clips with different settings</a>. With another sampler than <em>euler</em>, or <code>cfg</code> above 1, they are computed one after the other. Each further clip at 896×512 needs 2.84 GB of card memory; what does not fit runs in the next round.</p>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
 <p>5 seconds, at 896×512 unless noted:</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: PC, Clips, One alone, In one run, per clip"><table role="table">
@@ -187,7 +187,7 @@
 <p>Clips that are computed together also share the choice of the experts that get more bits. They come out as good as alone, but not as the same clip: details and movements can differ. For the same clip as alone, use <a href="different-clips.html"><em>Generation</em> and <em>Run Together</em></a>. Where the clips are computed one after the other, as on the A40, each is the clip that it would be alone. The <a href="../reference/report.html">report</a> shows which happened.</p>
 <h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><strong>&quot;There are … prompts, but batch_size is …&quot;</strong> Connect <code>batch_size</code> of the text node to <em>Empty Latent</em>.</li>
+<li><strong>The clips are computed one after the other.</strong> Use <em>euler</em> and <code>cfg</code> 1 with all steps, or <a href="different-clips.html"><em>Run Together</em></a>, which shares the reading with any settings.</li>
 </ul>
 
 </div>

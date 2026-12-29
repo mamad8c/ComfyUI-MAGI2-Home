@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.3.2</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.3.3</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -298,7 +298,7 @@
 <td role="cell" data-column="Setting"><code>lora_name</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">installed files</td>
-<td role="cell" data-column="What it does">A file from <code>models/loras</code> or <code>models/magi2/loras</code>. It costs 1.0 s per step (rank 32, 160 matrices, 5 s at 896×512, RTX 5090)</td>
+<td role="cell" data-column="What it does">A file from <code>models/loras</code> or <code>models/magi2/loras</code>. It costs 0.2 s per step at 896×512 and 0.4 s at 1280×720 (rank 32, 5 s, RTX 5090)</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>strength_model</code></td>
@@ -394,7 +394,7 @@
 <p>The prompt is placed inside the fixed Chinese text of Sand.ai's code. <code>text</code> also fits ComfyUI's own samplers. The encoded text of <a href="https://github.com/alisson-anjos/MAGI-2-ComfyUI">MAGI-2-ComfyUI</a> and <a href="https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper">ComfyUI-MAGI2Wrapper</a> fits our samplers.</p>
 <h2 id="magi-2-home-text-encode-several-prompts">MAGI-2 Home Text Encode (Several Prompts)<a class="anchor" href="#magi-2-home-text-encode-several-prompts" aria-label="Link to this section">#</a></h2>
 <p>One box per clip. The clips are computed together and share the reading from the SSD.</p>
-<p>Connect <code>batch_size</code> to <em>Empty Latent</em>, so that every prompt gets its clip.</p>
+<p>Every prompt gets its clip, also if <code>batch_size</code> in <em>Empty Latent</em> is 1.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">
@@ -434,7 +434,7 @@
 <p>For one prompt with several seeds, use <em>Text Encode</em> and set <code>batch_size</code> in <em>Empty Latent</em>.</p>
 <h2 id="magi-2-home-join-texts">MAGI-2 Home Join Texts<a class="anchor" href="#magi-2-home-join-texts" aria-label="Link to this section">#</a></h2>
 <p>Joins the prompts of several <em>Text Encode</em> nodes, so that one sampler computes their clips together.</p>
-<p>Connect <code>batch_size</code> to <em>Empty Latent</em>, so that every prompt gets its clip.</p>
+<p>Every prompt gets its clip, also if <code>batch_size</code> in <em>Empty Latent</em> is 1.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">
@@ -606,7 +606,7 @@
 <td role="cell" data-column="Setting"><code>batch_size</code></td>
 <td role="cell" data-column="Default">1</td>
 <td role="cell" data-column="Range">1 to 4096</td>
-<td role="cell" data-column="What it does">Several clips: one prompt with <code>seed</code>, <code>seed</code> + 1 and so on, or one prompt per clip. Only with euler and cfg 1. Each further clip takes 2.84 GB of card memory. What doesn't fit runs in the next round. All clips get the same picture and sound</td>
+<td role="cell" data-column="What it does">Several clips: one prompt with <code>seed</code>, <code>seed</code> + 1 and so on, or one prompt per clip. With euler and cfg 1 they share the reading from the SSD; with other samplers or cfg above 1 they are computed one after the other. Each further clip takes 2.84 GB of card memory. What doesn't fit runs in the next round. All clips get the same picture and sound</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>first_frame</code></td>
@@ -832,10 +832,10 @@
 <p>The sound has its own noise level and is as far as the picture in every step.</p>
 <h2 id="magi-2-home-generation">MAGI-2 Home Generation<a class="anchor" href="#magi-2-home-generation" aria-label="Link to this section">#</a></h2>
 <p>One clip for <em>MAGI-2 Home Run Together</em>. It has the inputs of <a href="#magi-2-home-sampler">MAGI-2 Home Sampler</a> and computes nothing by itself.</p>
-<p>Give every generation its own <em>Text Encode</em> and <em>Empty Latent</em>. <code>batch_size</code> must be 1.</p>
+<p>Give every generation its own <em>Text Encode</em> and <em>Empty Latent</em>. With several prompts or a <code>batch_size</code> above 1, it counts as several generations.</p>
 <h2 id="magi-2-home-generation-advanced">MAGI-2 Home Generation (Advanced)<a class="anchor" href="#magi-2-home-generation-advanced" aria-label="Link to this section">#</a></h2>
 <p>One clip for <em>MAGI-2 Home Run Together</em>. It has the inputs of <a href="#magi-2-home-sampler-advanced">MAGI-2 Home Sampler (Advanced)</a> and computes nothing by itself.</p>
-<p>Give every generation its own <em>Text Encode</em> and <em>Empty Latent</em>. <code>batch_size</code> must be 1.</p>
+<p>Give every generation its own <em>Text Encode</em> and <em>Empty Latent</em>. With several prompts or a <code>batch_size</code> above 1, it counts as several generations.</p>
 <h2 id="magi-2-home-generation-custom">MAGI-2 Home Generation (Custom)<a class="anchor" href="#magi-2-home-generation-custom" aria-label="Link to this section">#</a></h2>
 <p>One clip for <em>MAGI-2 Home Run Together</em>, with the inputs of ComfyUI's <em>SamplerCustomAdvanced</em>. It computes nothing by itself.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
@@ -864,7 +864,7 @@
 <td role="cell" data-column="Setting"><code>latent_image</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
-<td role="cell" data-column="What it does">From <em>Empty Latent</em>, with <code>batch_size</code> 1</td>
+<td role="cell" data-column="What it does">From <em>Empty Latent</em>. With a <code>batch_size</code> above 1, it counts as several generations</td>
 </tr>
 </tbody>
 </table></div>
@@ -885,7 +885,7 @@
 <td role="cell" data-column="Setting"><code>generation_1</code>, <code>generation_2</code> …</td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
-<td role="cell" data-column="What it does">Up to 100, from the <em>Generation</em> nodes, all with the same model and LoRAs. A new slot appears when the last one is connected</td>
+<td role="cell" data-column="What it does">Up to 100, from the <em>Generation</em> nodes. Each clip can have its own LoRAs. The memory settings of the first one's <em>Load Model</em> count for all. Clips with another model file run after the others. A new slot appears when the last one is connected</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>at_once</code> ᴬ</td>

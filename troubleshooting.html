@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.3.2</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.3.3</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -241,14 +241,14 @@
 <h3 id="the-attention--does-not-work-here-no-step-was-made-set-magi-2-home-attention-to-full-or-bypass-it-reason-">The attention '…' does not work here. No step was made. Set 'MAGI-2 Home Attention' to full, or bypass it. Reason: …<a class="anchor" href="#the-attention--does-not-work-here-no-step-was-made-set-magi-2-home-attention-to-full-or-bypass-it-reason-" aria-label="Link to this section">#</a></h3>
 <p>Then please <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">open an issue</a> with the reason.</p>
 <h2 id="prompts-and-samplers">Prompts and samplers<a class="anchor" href="#prompts-and-samplers" aria-label="Link to this section">#</a></h2>
-<h3 id="there-are--prompts-but-batch_size-is-">There are … prompts, but batch_size is ….<a class="anchor" href="#there-are--prompts-but-batch_size-is-" aria-label="Link to this section">#</a></h3>
-<p>Connect <code>batch_size</code> of the text node to <em>MAGI-2 Home Empty Latent</em>.</p>
-<h3 id="several-prompts-at-once-need-the-sampler-euler-cfg-1-all-steps-and-the-same-given-pictures-and-sound-change-that-or-connect-one-prompt">Several prompts at once need the sampler euler, cfg 1, all steps and the same given pictures and sound. Change that, or connect one prompt.<a class="anchor" href="#several-prompts-at-once-need-the-sampler-euler-cfg-1-all-steps-and-the-same-given-pictures-and-sound-change-that-or-connect-one-prompt" aria-label="Link to this section">#</a></h3>
-<p>For other samplers, use <a href="workflows/different-clips.html">Clips with different settings</a>.</p>
-<h3 id="generation--it-holds--clips-here-every-generation-makes-one-set-batch_size-to-1-and-connect-one-generation-per-clip">Generation …: It holds … clips. Here every generation makes one: set batch_size to 1, and connect one generation per clip.<a class="anchor" href="#generation--it-holds--clips-here-every-generation-makes-one-set-batch_size-to-1-and-connect-one-generation-per-clip" aria-label="Link to this section">#</a></h3>
-<p>Set <code>batch_size</code> in its <em>Empty Latent</em> to 1.</p>
-<h3 id="generations--and--differ-in--all-must-use-the-same-model-magi-2-home-load-model-with-the-same-loras">Generations … and … differ in …. All must use the same model: 'MAGI-2 Home Load Model' with the same LoRAs.<a class="anchor" href="#generations--and--differ-in--all-must-use-the-same-model-magi-2-home-load-model-with-the-same-loras" aria-label="Link to this section">#</a></h3>
-<p>Connect one <em>Load Model</em> to all of them.</p>
+<h3 id="changed-batch_size--clips-instead-of--one-per-prompt">CHANGED: batch_size: … clips instead of …, one per prompt.<a class="anchor" href="#changed-batch_size--clips-instead-of--one-per-prompt" aria-label="Link to this section">#</a></h3>
+<p>Nothing to do. Every prompt gets its clip.</p>
+<h3 id="the--clips-are-computed-one-after-the-other-side-by-side-needs-euler-cfg-1-all-steps-and-the-same-given-pictures-and-sound-magi-2-home-run-together-does-it-with-any-settings">The … clips are computed one after the other. Side by side needs euler, cfg 1, all steps, and the same given pictures and sound; 'MAGI-2 Home Run Together' does it with any settings.<a class="anchor" href="#the--clips-are-computed-one-after-the-other-side-by-side-needs-euler-cfg-1-all-steps-and-the-same-given-pictures-and-sound-magi-2-home-run-together-does-it-with-any-settings" aria-label="Link to this section">#</a></h3>
+<p>The clips come out as they would alone, but take longer. To share the reading from the SSD, use <a href="workflows/different-clips.html">Clips with different settings</a>.</p>
+<h3 id="changed---for-all-as-in-generation--because-the-generations-share-the-memory">CHANGED: …: … for all, as in generation …, because the generations share the memory.<a class="anchor" href="#changed---for-all-as-in-generation--because-the-generations-share-the-memory" aria-label="Link to this section">#</a></h3>
+<p>To choose the memory settings yourself, set them in the <em>Load Model</em> of the first <em>Generation</em>.</p>
+<h3 id="the-generations-use--different-model-files-those-with-the-same-file-run-together-one-group-after-the-other-this-is-not-tested-yet">The generations use … different model files. Those with the same file run together, one group after the other. This is not tested yet.<a class="anchor" href="#the-generations-use--different-model-files-those-with-the-same-file-run-together-one-group-after-the-other-this-is-not-tested-yet" aria-label="Link to this section">#</a></h3>
+<p>Nothing to do. If something goes wrong, please <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">open an issue</a>.</p>
 <h3 id="generation--does-not-fit-on-the-card-by-our-calculation-not-even-alone">Generation … does not fit on the card by our calculation, not even alone.<a class="anchor" href="#generation--does-not-fit-on-the-card-by-our-calculation-not-even-alone" aria-label="Link to this section">#</a></h3>
 <p>If it stops, lower its <code>seconds</code>, <code>width</code> or <code>height</code>.</p>
 <h3 id="nothing-is-written-in-prompt--it-gets-a-clip-all-the-same">Nothing is written in prompt …. It gets a clip all the same.<a class="anchor" href="#nothing-is-written-in-prompt--it-gets-a-clip-all-the-same" aria-label="Link to this section">#</a></h3>
@@ -257,6 +257,10 @@
 <p>The prompt went through the text encoder of another model.</p>
 <h3 id="bits-write-auto-rise-a-number-from-1-to-4-or-a-plan-for-the--steps-like--not-">bits: write auto, rise, a number from 1 to 4, or a plan for the … steps like …, not '…'.<a class="anchor" href="#bits-write-auto-rise-a-number-from-1-to-4-or-a-plan-for-the--steps-like--not-" aria-label="Link to this section">#</a></h3>
 <p>A plan needs one entry for every step: <code>1*1+2.25*15</code> has 16.</p>
+<h3 id="this-text-was-not-encoded-by-our-nodes-its-size-fits-so-the-clip-is-made-but-it-may-not-follow-the-prompt">This text was not encoded by our nodes. Its size fits, so the clip is made, but it may not follow the prompt.<a class="anchor" href="#this-text-was-not-encoded-by-our-nodes-its-size-fits-so-the-clip-is-made-but-it-may-not-follow-the-prompt" aria-label="Link to this section">#</a></h3>
+<p>Connect CLIP of <em>MAGI-2 Home for KSampler</em> to <em>CLIP Text Encode</em>.</p>
+<h3 id="changed-the-sound-latent-has--steps-but--belong-to-this-video-the-clip-is-made-with-">CHANGED: The sound latent has … steps, but … belong to this video. The clip is made with ….<a class="anchor" href="#changed-the-sound-latent-has--steps-but--belong-to-this-video-the-clip-is-made-with-" aria-label="Link to this section">#</a></h3>
+<p>To keep the whole sound, make the sound latent as long as the video.</p>
 <h3 id="this-latent-does-not-fit-magi-2-use-magi-2-home-empty-latent-or-a-video-latent-for-wan-22-with-48-channels">This latent does not fit MAGI-2. Use 'MAGI-2 Home Empty Latent', or a video latent for Wan 2.2 with 48 channels.<a class="anchor" href="#this-latent-does-not-fit-magi-2-use-magi-2-home-empty-latent-or-a-video-latent-for-wan-22-with-48-channels" aria-label="Link to this section">#</a></h3>
 <p>The empty latent of another model is connected.</p>
 <h3 id="this-latent-has-no-sound-use-vae-decode-or-connect-the-latent-of-a-magi-2-sampler">This latent has no sound. Use 'VAE Decode', or connect the latent of a MAGI-2 sampler.<a class="anchor" href="#this-latent-has-no-sound-use-vae-decode-or-connect-the-latent-of-a-magi-2-sampler" aria-label="Link to this section">#</a></h3>

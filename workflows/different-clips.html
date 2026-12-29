@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.3.2</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.3.3</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -107,7 +107,7 @@
 <li>Connect <code>latents</code> to one <em>MAGI-2 Home Decode</em>. It decodes all clips.</li>
 <li>Press Run. If one clip fails, the others go on, and the report says why.</li>
 </ol>
-<p>All clips use the same <em>Load Model</em> and the same LoRAs. <em>Generation</em> takes no references: for them, use <a href="references.html">one clip per run</a>.</p>
+<p>Every clip can have its own LoRAs. The memory settings of the first clip's <em>Load Model</em> count for all. Clips with another model file run after the others; we have not tested that yet. <em>Generation</em> takes no references: for them, use <a href="references.html">one clip per run</a>.</p>
 <div class="table" tabindex="0" role="region" aria-label="Table: Node, Inputs like"><table role="table">
 <thead>
 <tr role="row">
@@ -158,8 +158,6 @@
 <p>Two clips, 5 seconds at 896×512 and 3 seconds at 640×368, read 28% less from the SSD together than one after the other. The slower your SSD, the more time this saves. Both were identical to the same clips made alone.</p>
 <h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><strong>&quot;Generation …: It holds … clips.&quot;</strong> Set <code>batch_size</code> to 1 and connect one <em>Generation</em> per clip.</li>
-<li><strong>&quot;Generations … and … differ in …&quot;</strong> Connect the same <em>Load Model</em> and the same LoRAs to all.</li>
 <li><strong>&quot;The card ran out of memory. Set at_once to a smaller number, or choose smaller or shorter clips.&quot;</strong> Set <code>at_once</code> to 1 to compute one after the other.</li>
 </ul>
 

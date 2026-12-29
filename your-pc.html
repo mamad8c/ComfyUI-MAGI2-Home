@@ -12,8 +12,8 @@
 <meta property="og:title" content="Your PC">
 <meta property="og:description" content="Find your PC here. The nodes adapt to card, RAM and SSD by themselves; this page says when you should help. All times are in Results.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?e89b5402">
-<script src="./site.js?e89b5402" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?1a7d7396">
+<script src="./site.js?1a7d7396" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -99,16 +99,17 @@
 <p>Find your PC here. The nodes adapt to card, RAM and SSD by themselves; this page says when you should help. All times are in <a href="results.html#clips">Results</a>.</p>
 <h2 id="a-24-gb-card-and-32-gb-of-ram">A 24 GB card and 32 GB of RAM<a class="anchor" href="#a-24-gb-card-and-32-gb-of-ram" aria-label="Link to this section">#</a></h2>
 <p>Change nothing: the defaults are made for this PC. Close other programs that use the card.</p>
+<p>An RTX 5090 limited to this memory took 2 min 11 s for 5 seconds at 896×512, and 5 min 15 s at 1280×720.</p>
 <h2 id="24-gb-of-ram">24 GB of RAM<a class="anchor" href="#24-gb-of-ram" aria-label="Link to this section">#</a></h2>
-<p>It works, also at 1280×720. An RTX PRO 4000 took 6 min 21 s at 896×512.</p>
+<p>It works, also at 1280×720. An RTX PRO 4000 took 5 min 55 s at 896×512.</p>
 <ul>
 <li>Close large programs on this PC, such as the browser. ComfyUI's page can also be opened from another device.</li>
 <li>If the message &quot;Not enough free RAM&quot; names a number, enter it as <code>ram_gb</code> in <em>MAGI-2 Home Load Model</em>.</li>
 </ul>
 <h2 id="a-card-with-20-gb">A card with 20 GB<a class="anchor" href="#a-card-with-20-gb" aria-label="Link to this section">#</a></h2>
-<p>896×512 works: an RTX 4000 Ada took 10 min 8 s. 1280×720 is not measured.</p>
+<p>An RTX 4000 Ada took 10 min 8 s at 896×512 and 23 min 3 s at 1280×720.</p>
 <ul>
-<li>Keep <code>trunk_layers</code> in <em>Load Model</em> at -1. The layers that do not fit on the card then wait in RAM: 28 of 40, or 10.6 GB, in our test.</li>
+<li>Keep <code>trunk_layers</code> in <em>Load Model</em> at -1. The layers that do not fit on the card then wait in RAM: 28 of 40, or 10.6 GB, at 896×512.</li>
 <li>If the <a href="reference/report.html">report</a> shows no waiting for the SSD, a smaller <code>ram_gb</code> starts faster: with 45, our clip took 9 min 32 s instead of 10 min 8 s.</li>
 </ul>
 <p>If a clip does not fit, the message says how many seconds do. Cards with less than 20 GB are not tested.</p>
@@ -116,8 +117,9 @@
 <p>Change nothing. All layers outside the experts stay on the card, and experts fill the rest. An A40 with 48 GB took 8 min 10 s.</p>
 <p><code>unload_models</code> in <em>Load Model</em> moves ComfyUI's other models off the card before each clip. Switch it off if they fit beside MAGI-2 and you want to skip loading them again.</p>
 <h2 id="a-slow-ssd">A slow SSD<a class="anchor" href="#a-slow-ssd" aria-label="Link to this section">#</a></h2>
-<p>Every step reads experts from the SSD: about 84 GB with 32 GB of RAM. On a fast card, the SSD therefore sets the pace. The same RTX 5090 with 24 GB of card memory and 32 GB of RAM took</p>
+<p>Every step reads experts from the SSD: about 81 GB with 32 GB of RAM. On a fast card, the SSD therefore sets the pace. The same RTX 5090 with 24 GB of card memory and 32 GB of RAM took</p>
 <ul>
+<li>2 min 11 s with 11.4 GB/s</li>
 <li>6 min 53 s with 3.3 GB/s</li>
 </ul>
 <p>What helps, best first:</p>

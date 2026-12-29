@@ -12,8 +12,8 @@
 <meta property="og:title" content="Results">
 <meta property="og:description" content="Measured times and verdicts, with the failures. 29 December 2026.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?e89b5402">
-<script src="./site.js?e89b5402" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?1a7d7396">
+<script src="./site.js?1a7d7396" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -115,6 +115,19 @@
 <tbody>
 <tr role="row">
 <td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">24 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">11.4 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">2 min 11 s</td>
+<td role="cell" data-column="Per step">7.0 s</td>
+<td role="cell" data-column="Result">2.0.0. pass (station)</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
 <td role="cell" data-column="Card memory">32 GB</td>
 <td role="cell" data-column="RAM">60 GB</td>
 <td role="cell" data-column="SSD">11.4 GB/s</td>
@@ -187,9 +200,9 @@
 <td role="cell" data-column="Length">5 s</td>
 <td role="cell" data-column="Steps">16</td>
 <td role="cell" data-column="Workflow">Text to video</td>
-<td role="cell" data-column="Time">6 min 21 s</td>
-<td role="cell" data-column="Per step">21.6 s</td>
-<td role="cell" data-column="Result">picture passes (station), words not checked</td>
+<td role="cell" data-column="Time">5 min 55 s</td>
+<td role="cell" data-column="Per step">20.2 s</td>
+<td role="cell" data-column="Result">2.0.0. Picture passes (station), words not checked</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">RTX 5090</td>
@@ -309,6 +322,19 @@
 <td role="cell" data-column="Result">picture passes (moose), words not checked</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Card">RTX 4000 Ada</td>
+<td role="cell" data-column="Card memory">20 GB</td>
+<td role="cell" data-column="RAM">71 GB</td>
+<td role="cell" data-column="SSD">6.5 GB/s</td>
+<td role="cell" data-column="Size">1280×720</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">23 min 3 s</td>
+<td role="cell" data-column="Per step">81.4 s</td>
+<td role="cell" data-column="Result">looks right in 16 still frames (moose)</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Card">RTX 5090</td>
 <td role="cell" data-column="Card memory">24 GB ¹</td>
 <td role="cell" data-column="RAM">32 GB</td>
@@ -360,10 +386,36 @@
 <td role="cell" data-column="Per step">8.3 s</td>
 <td role="cell" data-column="Result">version 1. pass (station)</td>
 </tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX PRO 6000</td>
+<td role="cell" data-column="Card memory">24 GB ²</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">8.9 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video: QTIP file</td>
+<td role="cell" data-column="Time">3 min 30 s</td>
+<td role="cell" data-column="Per step">11.6 s</td>
+<td role="cell" data-column="Result">picture passes (station), words not checked</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX PRO 6000</td>
+<td role="cell" data-column="Card memory">24 GB ²</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">8.9 GB/s</td>
+<td role="cell" data-column="Size">640×368</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video: QTIP file</td>
+<td role="cell" data-column="Time">3 min 23 s</td>
+<td role="cell" data-column="Per step">11.2 s</td>
+<td role="cell" data-column="Result">the right story, but her face is malformed in some frames, and the picture is dark</td>
+</tr>
 </tbody>
 </table></div>
-<p>¹ The card has 32 GB; another program held the rest.</p>
-<p>RAM is what the PC or container allowed. In the two rows with 80 GB, it is the RAM given to the experts. Unless a row says version 1, the runs come from test versions of 2.1.0.</p>
+<p>¹ The card has 32 GB; another program held the rest. ² Of 96 GB.</p>
+<p>RAM is what the PC or container allowed. In the two rows with 80 GB, it is the RAM given to the experts. Version 2.1.0 is 2.0.0 with separate settings per clip and Alissonerdx's QTIP weights. Rows without a version come from earlier test versions.</p>
 <p>The 24 GB slice was a container that saw 46 processors and could use 6.8. PyTorch started a thread for each and took 14 min 26 s. With <code>OMP_NUM_THREADS=6</code> it took 8 min 11 s. The nodes now set this limit themselves.</p>
 <h2 id="time-per-step-by-size">Time per step by size<a class="anchor" href="#time-per-step-by-size" aria-label="Link to this section">#</a></h2>
 <p>Version 1, RTX 5090, 24 GB used, 32 GB of RAM, SSD 11.4 GB/s:</p>
@@ -535,7 +587,7 @@
 <td role="cell" data-column="Verdict"><strong>fail:</strong> a second man in the same suit appears and gets the hug</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="What">In ComfyUI, with the final version</td>
+<td role="cell" data-column="What">In ComfyUI, with 2.0.0</td>
 <td role="cell" data-column="Clip">not shown</td>
 <td role="cell" data-column="Verdict">pass</td>
 </tr>
@@ -555,7 +607,7 @@
 <td role="cell" data-column="Verdict">the sound is kept, and the ball falls through the net with its loud hit. The letters on the shirt are garbled</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="What">In ComfyUI, with the final version</td>
+<td role="cell" data-column="What">In ComfyUI, with 2.0.0</td>
 <td role="cell" data-column="Clip">not shown</td>
 <td role="cell" data-column="Verdict">pass</td>
 </tr>
@@ -600,7 +652,12 @@
 <td role="cell" data-column="Verdict"></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="What">640×368</td>
+<td role="cell" data-column="What">Station, 896×512</td>
+<td role="cell" data-column="Clip">not shown</td>
+<td role="cell" data-column="Verdict">picture: pass. Words not checked</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What">Station, 640×368</td>
 <td role="cell" data-column="Clip">not shown</td>
 <td role="cell" data-column="Verdict">the right story and one hug, but her face is malformed in some frames, and the picture is dark</td>
 </tr>
@@ -635,7 +692,7 @@
 <td role="cell" data-column="Verdict"><strong>fail:</strong> a hand melts into the crowd, her face smears</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="What"><strong>LoRA, 6 steps, v3 g0042,</strong> before the nodes ²</td>
+<td role="cell" data-column="What"><strong>LoRA, 6 steps, v3 g0042,</strong> before the nodes ³</td>
 <td role="cell" data-column="Clip"></td>
 <td role="cell" data-column="Verdict"></td>
 </tr>
@@ -661,7 +718,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>² Made with the program that the nodes come from, not in ComfyUI.</p>
+<p>³ Made with the program that the nodes come from, not in ComfyUI.</p>
 <p>A body that spins fast came out wrong in half of 12 further test clips, made with 4-bit weights at 1280×720.</p>
 <h2 id="everything-else">Everything else<a class="anchor" href="#everything-else" aria-label="Link to this section">#</a></h2>
 <div class="table" tabindex="0" role="region" aria-label="Table: What, Result"><table role="table">

@@ -78,7 +78,7 @@ function contents() {
 function hero() {
   const video = $(".hero video"), button = $(".sound");
   if (!video) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { video.autoplay = false; video.pause(); }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) $$("video[autoplay]").forEach(v => { v.autoplay = false; v.pause(); });
   const toggle = () => {
     const on = button.getAttribute("aria-pressed") !== "true";
     if (on) { video.currentTime = 0; video.muted = false; video.play(); } else video.muted = true;
@@ -87,7 +87,7 @@ function hero() {
   };
   button.onclick = video.onclick = toggle;
   // One sound at a time.
-  addEventListener("play", e => $$("video").forEach(v => { if (v !== e.target && !v.muted) v === video ? toggle() : v.pause(); }), true);
+  addEventListener("play", e => e.target.muted || $$("video").forEach(v => { if (v !== e.target && !v.muted) v === video ? toggle() : v.pause(); }), true);
 }
 
 /* The finder: the workflow for the wish, and the closest PC that was really measured. Nothing is calculated. */
@@ -100,15 +100,15 @@ function finder() {
   const runs = (want, weights) => results.filter(r => r.seconds && r.size === want.size && want.match.some(m =>
     weights.run ? m === plain && r.workflow === `${plain}: ${weights.run}` : r.workflow === m || (m !== plain && r.workflow.startsWith(m + ":"))));
   const same = (card, r) => (card.same || [card.label.replace(/ Blackwell$/, "").split(",")[0]]).includes(r.card);
+  const generation = r => data.cards.find(c => same(c, r))?.kind ?? 50;
   const distance = (card, ram, r) => {
-    const kind = data.cards.find(c => same(c, r))?.kind;
-    return (same(card, r) ? 0 : 1000) + (kind === card.kind ? 0 : 200) + Math.abs(card.gb - r.card_memory_n) * 4 + Math.abs(ram.gb - r.ram_n) * 2;
+    return (same(card, r) ? 0 : 1000) + Math.abs(generation(r) - card.kind) * 20 + Math.abs(card.gb - r.card_memory_n) * 4 + Math.abs(ram.gb - r.ram_n) * 2;
   };
   const flawed = r => /^(doubtful|fail)/.test(r.result) ? 1 : 0;
   const run = (r, card, ram) => {
     const other = [same(card, r) ? "" : "card", Math.abs(ram.gb - r.ram_n) > 8 && !(ram.gb === 96 && r.ram_n > 72) ? "RAM" : ""].filter(Boolean);
     const detail = r.workflow.includes(": ") ? r.workflow.split(": ")[1].replace(/^\d+$/, "$& clips") + "; " : "";
-    return `<p class="time">${esc(r.time)}</p><p class="small">${esc(r.card)}, ${esc(r.memory)}, ${esc(r.ram)} of RAM, SSD ${esc(r.ssd)}; ${esc(detail)}${esc(r.length)} at ${esc(r.size)}, ${esc(r.steps)} steps.${other.length ? ` <b>Other ${other.join(" and ")} than yours.</b>` : ""}</p>`;
+    return `<p class="time">${esc(r.time)}</p><p class="small">${esc(r.card)}, ${esc(r.memory)}, ${esc(r.ram)} of RAM, SSD ${esc(r.ssd)}; ${esc(detail)}${esc(r.length)} at ${esc(r.size)}, ${esc(r.steps)} steps.${other.length ? ` <b>Other ${other.join(" and ")} than yours.</b>` : ""}${r.earlier ? " Measured with an earlier version." : ""}${generation(r) > card.kind ? " Your card is older and takes longer." : ""}</p>`;
   };
   const show = () => {
     const want = data.wants[form.want.value], card = data.cards[form.card.value], ram = data.rams[form.ram.value], weights = data.weights[form.weights.value];
@@ -174,6 +174,8 @@ function search() {
       const v = d.h.includes(w) ? 12 : d.t.includes(w) ? 6 : d.x.includes(w) ? 3 : 0;
       if (v) { hit++; s += v * w.rare; }
     }
+    if (d.t === q && !d.h) s += 400;  // the page about it comes before places that mention it
+    if (d.url.startsWith("clips.html") && !d.t.includes(q)) s /= 3;
     const enough = words.length <= 4 ? words.length : Math.ceil(words.length * .6);
     return s >= 100 || hit >= enough ? s : 0;
   };

@@ -152,9 +152,10 @@ summary { cursor: pointer; font-weight: 600; }
 .clips.n2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .clips figcaption { margin-top: 8px; font-size: 14px; line-height: 20px; }
 .get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.shot { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.shot img { width: 100%; border-radius: 0; }
-.shot:hover { border-color: var(--edge); }
+.shot { display: block; }
+.shot span { font-size: 14px; line-height: 20px; }
+.shot img { width: 100%; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 4px; }
+.shot:hover img { border-color: var(--edge); }
 
 /* On this page */
 .toc { position: sticky; top: 112px; align-self: start; max-height: calc(100vh - 144px); overflow-y: auto; font-size: 14px; line-height: 20px; }
@@ -180,6 +181,7 @@ summary { cursor: pointer; font-weight: 600; }
 .first h1 { font-size: 36px; }
 .say > * + * { margin-top: 16px; }
 .say .go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.recording { width: 100%; height: auto; margin-top: 16px; border: 1px solid var(--line); border-radius: 8px; background: #000; }
 .hero { position: relative; }
 .hero video { width: 100%; border-radius: 8px; background: #000; cursor: pointer; }
 .sound { position: absolute; right: 12px; top: 12px; padding: 8px 12px; border: 0; border-radius: 6px; background: rgb(0 0 0 / .72); color: #fff; font-size: 14px; line-height: 20px; font-weight: 600; }

@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.2.0</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.3.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -216,6 +216,12 @@
 <h2 id="cheaper-attention">Cheaper attention<a class="anchor" href="#cheaper-attention" aria-label="Link to this section">#</a></h2>
 <h3 id="in-pieces-a-clip-gets-full-attention-so-magi-2-home-attention-changes-nothing-in-this-one">In pieces a clip gets full attention, so 'MAGI-2 Home Attention' changes nothing in this one.<a class="anchor" href="#in-pieces-a-clip-gets-full-attention-so-magi-2-home-attention-changes-nothing-in-this-one" aria-label="Link to this section">#</a></h3>
 <p>The clip does not fit on the card at once. A smaller or shorter one may.</p>
+<h3 id="attention-full-mamad-attn-does-not-work-yet-with-">Attention: full. Mamad-Attn does not work yet with ….<a class="anchor" href="#attention-full-mamad-attn-does-not-work-yet-with-" aria-label="Link to this section">#</a></h3>
+<p>Nothing to do. Mamad-Attn works with one clip at a time, without references and with <code>cfg</code> 1.</p>
+<h3 id="attention-full-in-the-whole-clip--was-to-start-in-step--and-the-clip-has--lower-first_step">Attention: full in the whole clip. … was to start in step …, and the clip has …. Lower first_step.<a class="anchor" href="#attention-full-in-the-whole-clip--was-to-start-in-step--and-the-clip-has--lower-first_step" aria-label="Link to this section">#</a></h3>
+<p>Set <code>first_step</code> in <em>Attention</em> to 0: the node then chooses the step.</p>
+<h3 id="mamad-attn-failed-in-step--layer---please-report-this-">Mamad-Attn failed in step …, layer …. … Please report this: …<a class="anchor" href="#mamad-attn-failed-in-step--layer---please-report-this-" aria-label="Link to this section">#</a></h3>
+<p>The clip goes on with full attention. Please <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">open an issue</a> with this line.</p>
 <h3 id="this-version-of-comfy_kitchen-has-no-sol-attn-and-spark-attn-for-this-card-update-comfyui">This version of comfy_kitchen has no Sol-Attn and Spark-Attn for this card. Update ComfyUI.<a class="anchor" href="#this-version-of-comfy_kitchen-has-no-sol-attn-and-spark-attn-for-this-card-update-comfyui" aria-label="Link to this section">#</a></h3>
 <p>If the message stays after the update, set <code>method</code> in <em>Attention</em> to <code>full</code>.</p>
 <h3 id="the-attention--does-not-work-here-no-step-was-made-set-magi-2-home-attention-to-full-or-bypass-it-reason-">The attention '…' does not work here. No step was made. Set 'MAGI-2 Home Attention' to full, or bypass it. Reason: …<a class="anchor" href="#the-attention--does-not-work-here-no-step-was-made-set-magi-2-home-attention-to-full-or-bypass-it-reason-" aria-label="Link to this section">#</a></h3>

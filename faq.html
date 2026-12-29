@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.2.0</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.3.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -133,7 +133,7 @@
 <h3 id="can-i-make-several-clips-at-once">Can I make several clips at once?<a class="anchor" href="#can-i-make-several-clips-at-once" aria-label="Link to this section">#</a></h3>
 <p>Yes, from several prompts or seeds, or with a different size and length for each. They share the reading from the SSD: on an RTX 5090 with an SSD at 3.5 GB/s, four together took 2 min 11 s each, one alone 6 min 56 s. Each further clip at 896×512 needs 2.84 GB of card memory; what does not fit runs in the next round. <a href="workflows/several-clips.html">Several clips</a></p>
 <h3 id="can-i-use-sol-spark-or-sage-attention-to-make-it-faster">Can I use Sol, Spark or Sage attention to make it faster?<a class="anchor" href="#can-i-use-sol-spark-or-sage-attention-to-make-it-faster" aria-label="Link to this section">#</a></h3>
-<p>Spark and Sol, yes, as an experiment: the <em>Attention</em> node. It saves time only when the card, not the SSD, sets the pace, for example with a long or large clip and a fast SSD. Sage is not built in. <a href="workflows/attention.html">Cheaper attention</a></p>
+<p>Spark, Sol and our own Mamad-Attn, yes, as an experiment: the <em>Attention</em> node. It saves time only when the card, not the SSD, sets the pace, for example with a long or large clip and a fast SSD. Sage is not built in. <a href="workflows/attention.html">Cheaper attention</a></p>
 <h2 id="quality">Quality<a class="anchor" href="#quality" aria-label="Link to this section">#</a></h2>
 <h3 id="is-it-better-than-other-video-models">Is it better than other video models?<a class="anchor" href="#is-it-better-than-other-video-models" aria-label="Link to this section">#</a></h3>
 <p>We have not compared it with any. Look at <a href="clips.html">our clips</a>, and at <a href="results.html#what-was-judged">what failed</a>.</p>

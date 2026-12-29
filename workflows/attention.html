@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Cheaper attention · MAGI-2 Home</title>
-<meta name="description" content="Full attention compares every token of the clip with every other. Spark and Sol leave most of these pairs out. Experimental, off by default: they change the...">
+<meta name="description" content="Full attention compares every token of the clip with every other. Mamad-Attn, Spark and Sol leave most of these pairs out. Experimental, off by default:...">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/attention.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cheaper attention">
-<meta property="og:description" content="Full attention compares every token of the clip with every other. Spark and Sol leave most of these pairs out. Experimental, off by default: they change the...">
+<meta property="og:description" content="Full attention compares every token of the clip with every other. Mamad-Attn, Spark and Sol leave most of these pairs out. Experimental, off by default:...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css?4b56ba8b">
 <script src="../site.js?4b56ba8b" data-root="../"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.2.0</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.3.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -89,13 +89,14 @@
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#does-it-help-on-my-pc">Does it help on my PC?</a></li>
 <li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#mamad-attn">Mamad-Attn</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#what-we-saw">What we saw</a></li>
 <li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
 </ul>
 </details><div class="text">
 
-<p>Full attention compares every token of the clip with every other. Spark and Sol leave most of these pairs out. <strong>Experimental, off by default:</strong> they change the picture a little and can change what happens.</p>
+<p>Full attention compares every token of the clip with every other. Mamad-Attn, Spark and Sol leave most of these pairs out. <strong>Experimental, off by default:</strong> they change the picture a little and can change what happens.</p>
 <div class="get"><a class="button" href="magi2_home_attention.json" download aria-label="Download workflow magi2_home_attention.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_attention.json</code> </span></div><a class="shot" href="../pictures/magi2_home_attention-large.webp"><img src="../pictures/magi2_home_attention.webp" width="3000" height="974" alt="magi2_home_attention.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <h2 id="does-it-help-on-my-pc">Does it help on my PC?<a class="anchor" href="#does-it-help-on-my-pc" aria-label="Link to this section">#</a></h2>
 <p>Only when the card, not the SSD, sets the pace. Look at the <a href="../reference/report.html">report</a>: if <code>card waited for the SSD</code> is near 0, it can help.</p>
@@ -136,14 +137,26 @@
 </tr>
 </tbody>
 </table></div>
-<p><a href="time-estimate.html">Time estimate</a> calculates it for your PC. A clip that is computed <a href="../your-pc.html#how-the-nodes-use-your-memory">in pieces</a> always gets full attention.</p>
+<p><a href="time-estimate.html">Time estimate</a> calculates it for your PC, but counts Mamad-Attn as full attention. A clip that is computed <a href="../your-pc.html#how-the-nodes-use-your-memory">in pieces</a> always gets full attention.</p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>Open the workflow and press Run. <code>method</code> in <em>MAGI-2 Home Attention</em> is <code>full</code>, so this clip has full attention.</li>
-<li>Set <code>method</code> to <code>spark</code>. Leave the rest as it is.</li>
+<li>Open the workflow. To try Mamad-Attn, set the size in <em>Empty Latent</em> to 1280×720.</li>
+<li>Press Run. <code>method</code> in <em>MAGI-2 Home Attention</em> is <code>full</code>, so this clip has full attention.</li>
+<li>Set <code>method</code> to <code>mamad</code> or <code>spark</code>. Leave the rest as it is.</li>
 <li>Press Run again and compare the two clips.</li>
 </ol><figure class="one"><img src="../pictures/node_attention.webp" width="468" height="360" loading="lazy" alt="The Attention node"></figure>
 <p>In a workflow of your own, the node goes between <em>Load Model</em>, or <em>Load LoRA</em>, and the sampler.</p>
+<h2 id="mamad-attn">Mamad-Attn<a class="anchor" href="#mamad-attn" aria-label="Link to this section">#</a></h2>
+<p>Our own method, <code>mamad</code>: tokens are grouped, and each group picks the single tokens that matter most to it and compares them exactly, about 1 in 5 pairs. The rest counts through averages; sound and text always see everything.</p><figure class="one"><img src="../pictures/node_attention_mamad.webp" width="468" height="360" loading="lazy" alt="The Attention node with method mamad"></figure>
+<p><strong>Experimental.</strong> Tuned on two scenes. Other scenes may come out worse.</p>
+<p>We have judged one clip so far, 5 seconds at 640×368 in 6 steps on an RTX 5090: it looked like the one with full attention, except for a faint spot in the first two frames.</p>
+<ul>
+<li><strong>Size:</strong> at 640×368, it is slower than full attention. Use it from 1280×720 on, or for long clips.</li>
+<li><strong>RTX 50:</strong> with our own kernels.</li>
+<li><strong>RTX 30 and 40:</strong> no gain yet. <code>mamad</code> runs in plain PyTorch there, much slower than full attention. We measured this on an RTX 5090 without our kernels, not yet on these cards. Faster kernels for them come next. Until then you can try <code>spark</code>, which we have not tested on these cards either.</li>
+<li>Clips with references, clips computed in pieces, several clips at once and <code>cfg</code> above 1 get full attention. The report says so.</li>
+</ul>
+<p><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">Send us your clips and times</a>, good or bad, above all if you see spots.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
 <div class="table" tabindex="0" role="region" aria-label="Table: Setting, What to do"><table role="table">
 <thead>
@@ -167,7 +180,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>first_step</code></td>
-<td role="cell" data-column="What to do">Keep 7. The first steps decide what happens in the clip: in our tests with cheaper attention there, an action happened twice. With 6 steps, set it to 2 or 3, or the node does nothing; we have not judged such clips</td>
+<td role="cell" data-column="What to do">Keep 0, automatic: <code>mamad</code> starts at step 1, the others at step 7 of 16, 4 of 8 or 3 of 6. The first steps decide what happens in the clip: with <code>spark</code> and <code>sol</code> there, an action happened twice. We have judged these two only with 16 steps</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>full_layers</code></td>
@@ -235,6 +248,7 @@
 <p>¹ Only the steps, without loading and decoding, in a test program outside ComfyUI. For the dancer, 92 GB of experts or more were in RAM.</p>
 <h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>
 <ul>
+<li><strong>Specks or spots with <code>mamad</code>.</strong> Set <code>method</code> to <code>full</code>.</li>
 <li><strong>No time is saved.</strong> The SSD sets the pace, or the clip is computed in pieces.</li>
 <li><strong>The clip stops because the card is full.</strong> With Spark or Sol, a clip that has begun cannot go on in pieces. Set <code>method</code> to <code>full</code>, or make the clip smaller or shorter.</li>
 <li><strong>Something small is missing or different.</strong> Raise <code>keep</code>, or go back to <code>full</code>.</li>
@@ -249,6 +263,7 @@
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#does-it-help-on-my-pc">Does it help on my PC?</a></li>
 <li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#mamad-attn">Mamad-Attn</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#what-we-saw">What we saw</a></li>
 <li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>

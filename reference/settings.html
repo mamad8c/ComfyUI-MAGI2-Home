@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.2.0</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.3.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -618,7 +618,7 @@
 <td role="cell" data-column="Setting"><code>last_frame</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
-<td role="cell" data-column="What it does">The clip ends on this picture. Experimental: the model was not made for it. It works better together with <code>first_frame</code></td>
+<td role="cell" data-column="What it does">The clip ends just before this picture, so another clip can start from it. Experimental: the model was not made for it. It works better together with <code>first_frame</code></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>frame_fit</code></td>
@@ -952,8 +952,10 @@
 <p><code>audio_vae</code> decodes the sound with ComfyUI's own nodes.</p>
 <h2 id="magi-2-home-attention">MAGI-2 Home Attention<a class="anchor" href="#magi-2-home-attention" aria-label="Link to this section">#</a></h2>
 <p>Cheaper attention, between <em>Load Model</em> or <em>Load LoRA</em> and the sampler. Experimental. It changes the picture a little, and can change what happens. Without this node, and with <code>method</code> on full, every token meets every other token.</p>
-<p>It is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. <em>Time Estimate</em> counts it. Tested on an RTX 5090 only. It needs a current ComfyUI. Sound and text always use full attention.</p>
-<p>A clip that is computed in pieces gets full attention. With this node on, a clip doesn't change to pieces when the card gets full: after the <code>retries</code> of <em>Load Model</em>, it stops with an error.</p>
+<p>It is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. <em>Time Estimate</em> counts sol and spark, not mamad yet. Tested on an RTX 5090 only. Sound and text always use full attention.</p>
+<p><strong>mamad</strong> is Mamad-Attn, our own: it compares about 1 in 5 pairs exactly, chosen token by token; the rest counts through averages. Tested on one clip only: if you see specks or dark spots, use full. Use it for 1280×720 and larger, or long clips; at 640×368 it is slower than full attention. It runs on every card these nodes support: RTX 50 with our own kernels, others with plain PyTorch, for now much slower than full attention. We measured that on an RTX 5090 without our kernels, not yet on other cards. Clips with references, several clips at once and <code>cfg</code> above 1 get full attention.</p>
+<p><strong>sol</strong> and <strong>spark</strong> need a current ComfyUI. With them, a clip doesn't change to pieces when the card gets full: after the <code>retries</code> of <em>Load Model</em>, it stops with an error.</p>
+<p>A clip that is computed in pieces always gets full attention.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">
@@ -967,8 +969,8 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>method</code></td>
 <td role="cell" data-column="Default">full</td>
-<td role="cell" data-column="Range">full, sol, spark, spark adaptive</td>
-<td role="cell" data-column="What it does">sol compares the blocks of 64 tokens that score high one by one, and the others by their mean. spark groups similar tokens first. spark adaptive groups them and chooses by <code>tau</code></td>
+<td role="cell" data-column="Range">full, mamad, sol, spark, spark adaptive</td>
+<td role="cell" data-column="What it does">mamad chooses single tokens to compare exactly. sol does so with the blocks of 64 tokens that score high. spark groups similar tokens first. spark adaptive groups them and chooses by <code>tau</code></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>tau</code></td>
@@ -980,7 +982,7 @@
 <td role="cell" data-column="Setting"><code>tau_noise</code></td>
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 10, steps of 0.05</td>
-<td role="cell" data-column="What it does"><code>tau</code> at pure noise; it rises to <code>tau</code> as the noise falls. 0: <code>tau</code> in all steps</td>
+<td role="cell" data-column="What it does">For sol and spark adaptive, <code>tau</code> at pure noise; it rises to <code>tau</code> as the noise falls. 0: <code>tau</code> in all steps</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>keep</code></td>
@@ -996,9 +998,9 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>first_step</code></td>
-<td role="cell" data-column="Default">7</td>
-<td role="cell" data-column="Range">1 to 10000</td>
-<td role="cell" data-column="What it does">The steps before it use full attention. They decide what happens in the clip: our cheaper attention changed actions there. With 6 steps, set it to 2 or 3, or this node does nothing; we have not judged such clips</td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 10000</td>
+<td role="cell" data-column="What it does">The steps before it use full attention. 0: auto. mamad then starts in step 1; sol and spark in step 7 of 16, 4 of 8 or 3 of 6. The first steps decide what happens in the clip, and sol and spark changed actions there. We have not judged them with 6 steps. Workflows saved before 2.3.0 keep their 7: set it to 0 for mamad</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>last_step</code></td>
@@ -1054,7 +1056,7 @@
 <td role="cell" data-column="Setting"><code>drop_last_frames</code> ᴬ</td>
 <td role="cell" data-column="Default">on</td>
 <td role="cell" data-column="Range">on, off</td>
-<td role="cell" data-column="What it does">Every clip gets two more frames, which nearly stand still; they are removed here with their sound. With <code>last_frame</code> it is three, and without a <code>first_frame</code> also the beginning that it needs. <em>VAE Decode</em> keeps them</td>
+<td role="cell" data-column="What it does">Every clip gets two more frames, which nearly stand still; they are removed here with their sound. With <code>last_frame</code> it is four, and without a <code>first_frame</code> also the beginning that it needs. <em>VAE Decode</em> keeps them</td>
 </tr>
 </tbody>
 </table></div>

@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.2.0</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.3.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -161,7 +161,7 @@
 <li>Trunk layers that do not fit on the card wait in RAM. Those that do not fit there either are read from the SSD in every step.</li>
 </ul>
 <p>Saving memory takes time, but the steps give the same result, bit for bit. Only the decoding can differ: on a small or full card, <em>Decode</em> makes the pictures in overlapping parts, which changes them a little.</p>
-<p>If the card still fills up, the finished steps are kept and the current one is repeated with less on the card. This can take more RAM than you set in <code>ram_gb</code>.</p>
+<p>If the card still fills up, the finished steps are kept and the current one is repeated with less on the card.</p>
 <p>The <a href="reference/report.html">report</a> says what was chosen. To decide yourself, use <code>piece_tokens</code>, <code>waiting_tokens</code> and <code>trunk_from_ssd</code> in <a href="reference/settings.html#magi-2-home-load-model">Load Model</a>.</p>
 <h2 id="the-longest-clip">The longest clip<a class="anchor" href="#the-longest-clip" aria-label="Link to this section">#</a></h2>
 <p>Calculated, not tested: seconds that fit at 12.5 frames per second, if nothing else uses much of the card or the RAM. At 25 frames per second, expect about half.</p>

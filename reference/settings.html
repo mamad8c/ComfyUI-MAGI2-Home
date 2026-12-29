@@ -144,7 +144,7 @@
 <td role="cell" data-column="Price">quality: see <a href="../workflows/lora-6-steps.html">the page</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="I want">a sharp preview, or none</td>
+<td role="cell" data-column="I want">a sharper preview, or none</td>
 <td role="cell" data-column="Setting"><a href="../workflows/text-to-video.html#the-preview">see here</a></td>
 <td role="cell" data-column="Price">—</td>
 </tr>
@@ -171,7 +171,7 @@
 <td role="cell" data-column="Setting"><code>model</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">installed files</td>
-<td role="cell" data-column="What it does">The weights: our file, or from Alissonerdx <code>magi2_qtip_2bit.safetensors</code> or <code>magi2_w4a8_int.safetensors</code> (4 bits). With theirs, leave <code>trunk</code> on auto; <code>quality</code>, <code>bits</code> and <code>min_bits</code> change nothing, because every expert has the same bits. The 4-bit file reads three times as much per step as ours: use it with a fast SSD</td>
+<td role="cell" data-column="What it does">The weights: our file, or from Alissonerdx <code>magi2_qtip_2bit.safetensors</code> or <code>magi2_w4a8_int.safetensors</code> (4 bits). With theirs, leave <code>trunk</code> on auto; <code>quality</code>, <code>bits</code> and <code>min_bits</code> change nothing, because every expert has the same bits. The 4-bit file reads three times as much per step as ours: use it with a fast SSD. Use both at 896×512 or larger: at 640×368, small faces broke in a few frames</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>ram_gb</code></td>
@@ -708,7 +708,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>After every step, the node plays the clip as a small, rough preview. It is sharper with <a href="../workflows/text-to-video.html#the-preview">lighttaew2_2.safetensors</a> by lightx2v in <code>models/vae_approx</code>. ComfyUI's setting <em>Live preview method</em> switches it off.</p>
+<p>After every step, the node plays the clip as a small, soft picture. It is sharper with <a href="../workflows/text-to-video.html#the-preview">lighttaew2_2.safetensors</a> by lightx2v in <code>models/vae_approx</code>. ComfyUI's setting <em>Live preview method</em> switches it off.</p>
 <p>Each expert gets 1, 2 or 4 bits, by what it added to the clip one step earlier. Up to 64 reads run at once.</p>
 <p><code>latent</code> goes to <em>Decode</em> and to ComfyUI's nodes, <code>samples</code> to the decoders of MAGI-2-ComfyUI and ComfyUI-MAGI2Wrapper.</p>
 <h2 id="magi-2-home-sampler-advanced">MAGI-2 Home Sampler (Advanced)<a class="anchor" href="#magi-2-home-sampler-advanced" aria-label="Link to this section">#</a></h2>

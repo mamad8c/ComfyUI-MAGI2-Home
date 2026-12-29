@@ -97,6 +97,7 @@
 
 <p>Search this page for the message on your screen. &quot;…&quot; stands for the part that changes. The message itself often says what to do; here is the rest.</p>
 <p>A message with <strong>&quot;Trying anyway&quot;</strong> stops nothing. It says what we did not test or what our calculation doubts. The clip is made if your PC can make it.</p>
+<p>These stop a clip before it starts: no NVIDIA card; a missing, damaged or wrong file; a size that is not a multiple of 16; inputs that do not belong together; <code>bits</code> outside 1 to 4.</p>
 <p><strong>No message, but something is wrong?</strong></p>
 <div class="table" tabindex="0" role="region" aria-label="Table: What you see, What to do"><table role="table">
 <thead>
@@ -154,7 +155,7 @@
 <h3 id="this-sampler-needs-an-nvidia-card-comfyui-is-running-without-one">This sampler needs an NVIDIA card. ComfyUI is running without one.<a class="anchor" href="#this-sampler-needs-an-nvidia-card-comfyui-is-running-without-one" aria-label="Link to this section">#</a></h3>
 <p>ComfyUI was started with <code>--cpu</code>, or PyTorch does not see the card. <code>nvidia-smi</code> in a terminal shows whether the driver does.</p>
 <h3 id="the-kernels-are-made-for-rtx-30-40-and-50-cards-and--is-not-one-trying-anyway">The kernels are made for RTX 30, 40 and 50 cards, and … is not one. Trying anyway.<a class="anchor" href="#the-kernels-are-made-for-rtx-30-40-and-50-cards-and--is-not-one-trying-anyway" aria-label="Link to this section">#</a></h3>
-<p>The kernels are compiled for these three generations. If they do not load on your card, the next message follows.</p>
+<p>The kernels are compiled for these three generations. On another card they most likely do not load, and the next message follows.</p>
 <h3 id="the-kernels-of-this-version-did-not-load-on--they-are-made-for-rtx-30-40-and-50-cards">The kernels of this version did not load on …. They are made for RTX 30, 40 and 50 cards.<a class="anchor" href="#the-kernels-of-this-version-did-not-load-on--they-are-made-for-rtx-30-40-and-50-cards" aria-label="Link to this section">#</a></h3>
 <p>This version does not run on your card. <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">Tell us which card you have</a>.</p>
 <h3 id="this-pytorch-does-not-know-rtx-50-cards-trying-anyway-if-it-fails-install-pytorch-for-cuda-128-or-newer-in-comfyuis-python">This PyTorch does not know RTX 50 cards. Trying anyway. If it fails, install PyTorch for CUDA 12.8 or newer in ComfyUI's Python.<a class="anchor" href="#this-pytorch-does-not-know-rtx-50-cards-trying-anyway-if-it-fails-install-pytorch-for-cuda-128-or-newer-in-comfyuis-python" aria-label="Link to this section">#</a></h3>

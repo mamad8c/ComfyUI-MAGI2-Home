@@ -668,7 +668,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "**ref_1**: a video, 2 to 30 s, of someone who moves. The prompt says what follows it. The clip takes over the movements, but can lose them after a sudden change of direction.\n\nThese settings, 640×368 and *video_scale* 0.5, are the tested ones.\n\n**ref_2**: a picture of a person, an object, a place or a style. Off: select both purple nodes and press Ctrl+B. Experimental: four of our five test clips had a hard cut.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+    "First choose your video in *Load Video*.\n\n**ref_1**: a video, 2 to 30 s, of someone who moves. The prompt says what follows it. The clip takes over the movements, but can lose them after a sudden change of direction.\n\nThese settings, 640×368 and *video_scale* 0.5, are the tested ones.\n\n**ref_2**: a picture of a person, an object, a place or a style. Off: select both purple nodes and press Ctrl+B. Experimental: four of our five test clips had a hard cut.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
    ]
   }
  ],

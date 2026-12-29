@@ -127,7 +127,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>width</code>, <code>height</code></td>
 <td role="cell" data-column="Node"><em>Empty Latent</em></td>
-<td role="cell" data-column="What to do">896 and 512 are tested most. For an upright clip, swap them. For more detail, see <a href="720p.html">1280×720</a></td>
+<td role="cell" data-column="What to do">896 and 512 are tested most. 640 and 368 are faster, but small faces break. For people far from the camera, use 896×512. For an upright clip, swap them. For more detail, see <a href="720p.html">1280×720</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>seed</code></td>
@@ -140,8 +140,8 @@
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
 <p>5 seconds at 896×512 took 3 min 45 s on an RTX 4090. An RTX 5090 with 32 GB of RAM took 2 min 11 s. <a href="../results.html#clips">All times</a></p>
 <h2 id="the-preview">The preview<a class="anchor" href="#the-preview" aria-label="Link to this section">#</a></h2>
-<p>After every step, the sampler plays the clip as it is so far, several clips side by side. This works without any extra file, but the picture is blurred.</p>
-<p>For a sharp picture, put <a href="https://huggingface.co/lightx2v/Autoencoders/blob/main/lighttaew2_2.safetensors">lighttaew2_2.safetensors</a> (46 MB) in <code>models/vae_approx</code> and restart ComfyUI.</p>
+<p>After every step, the sampler plays the clip as it is so far, several clips side by side. This works without any extra file, with a small, soft picture.</p>
+<p>For a sharper one, put <a href="https://huggingface.co/lightx2v/Autoencoders/blob/main/lighttaew2_2.safetensors">lighttaew2_2.safetensors</a> (46 MB) in <code>models/vae_approx</code> and restart ComfyUI.</p>
 <p>To switch it off, set <em>Live preview method</em> in ComfyUI's settings to <code>none</code>.</p>
 <h2 id="example">Example<a class="anchor" href="#example" aria-label="Link to this section">#</a></h2>
 <div class="clips n2"><figure><video controls loop playsinline preload="none" width="896" height="512" poster="../samples/station-still.webp" aria-label="Station" src="../samples/station.mp4"></video><figcaption><b>Station</b> <a href="../clips.html#station">Prompt</a></figcaption></figure><figure><video controls loop playsinline preload="none" width="896" height="512" poster="../samples/fox-still.webp" aria-label="Fox in the snow" src="../samples/fox.mp4"></video><figcaption><b>Fox</b> <a href="../clips.html#fox-in-the-snow">Prompt</a></figcaption></figure><figure><video controls loop playsinline preload="none" width="896" height="512" poster="../samples/moose-still.webp" aria-label="The same at 896×512" src="../samples/moose.mp4"></video><figcaption><b>Moose</b> <a href="../clips.html#the-same-at-896512">Prompt</a></figcaption></figure></div>

@@ -713,7 +713,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Two clips in one run, each with its own prompt, size, length, seed and steps. They share the reading from the SSD.\n\nMore clips: copy a prompt, an *Empty Latent* and a *Generation*, and connect them to the next free slot. Up to 16.\n\nThe box *Preview as Text* shows afterwards what the run took.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+    "Two clips in one run, each with its own prompt, size, length, seed and steps. They share the reading from the SSD.\n\nMore clips: copy a prompt, an *Empty Latent* and a *Generation*, and connect them to the next free slot.\n\nThe box *Preview as Text* shows afterwards what the run took.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
    ]
   }
  ],

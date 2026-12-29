@@ -116,7 +116,7 @@
 </ul>
 <p>If a clip may not fit, the message says how many seconds should.</p>
 <h2 id="a-card-with-less-than-20-gb">A card with less than 20 GB<a class="anchor" href="#a-card-with-less-than-20-gb" aria-label="Link to this section">#</a></h2>
-<p>We tested none. Try it with a small, short clip, such as 3 seconds at 640×368, and <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">tell us what happens</a>.</p>
+<p>We tested none. Try it with a small, short clip, such as 3 seconds at 640×368, and <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">tell us what happens</a>. For people far from the camera, use 896×512.</p>
 <h2 id="a-card-with-48-to-96-gb">A card with 48 to 96 GB<a class="anchor" href="#a-card-with-48-to-96-gb" aria-label="Link to this section">#</a></h2>
 <p>Change nothing. All layers outside the experts stay on the card, and experts fill the rest. An A40 with 48 GB took 8 min 11 s.</p>
 <p><code>unload_models</code> in <em>Load Model</em> moves ComfyUI's other models off the card before each clip. Switch it off if they fit beside MAGI-2 and you want to skip loading them again.</p>
@@ -129,12 +129,12 @@
 <p>What helps, best first:</p>
 <ol>
 <li>Move <code>magi2_1-2-4bit.safetensors</code> to your fastest SSD and leave a link in <code>models/diffusion_models</code>.</li>
-<li>Make <a href="workflows/several-clips.html">several clips in one run</a>. They share the reading: four on this PC took 2 min 17 s per clip.</li>
+<li>Make <a href="workflows/several-clips.html">several clips in one run</a>. They share the reading: four on this PC took 2 min 5 s per clip.</li>
 <li>Use more RAM. It holds experts, so fewer are read.</li>
 </ol>
 <p>A smaller picture hardly helps, because the same experts are read. <a href="workflows/time-estimate.html">Time estimate</a> shows what each change saves on your PC. With a hard disk or a network drive, try it and <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">tell us what happens</a>.</p>
 <h2 id="without-a-c-compiler">Without a C compiler<a class="anchor" href="#without-a-c-compiler" aria-label="Link to this section">#</a></h2>
-<p>Nothing to do. The programs for the card come ready-made for all supported cards.</p>
+<p>Nothing to do. The programs for the card come ready-made for RTX 30, 40 and 50.</p>
 <h2 id="a-rented-machine-or-a-container">A rented machine or a container<a class="anchor" href="#a-rented-machine-or-a-container" aria-label="Link to this section">#</a></h2>
 <p>Check these before you download 318 GB:</p>
 <ul>

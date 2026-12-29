@@ -11,7 +11,7 @@
    ],
    "size": [
     460,
-    350
+    114
    ],
    "flags": {},
    "order": 0,
@@ -50,7 +50,7 @@
    "type": "MAGI2HomeTextEncode",
    "pos": [
     40,
-    510
+    574
    ],
    "size": [
     460,
@@ -88,7 +88,7 @@
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
     40,
-    840
+    904
    ],
    "size": [
     460,
@@ -182,7 +182,7 @@
    ],
    "size": [
     360,
-    340
+    264
    ],
    "flags": {},
    "order": 4,
@@ -213,14 +213,14 @@
     {
      "name": "latent",
      "type": "LATENT",
-     "links": []
+     "links": [
+      5
+     ]
     },
     {
      "name": "samples",
      "type": "MAGI2_SAMPLES",
-     "links": [
-      5
-     ]
+     "links": []
     },
     {
      "name": "report",
@@ -252,7 +252,7 @@
    ],
    "size": [
     300,
-    260
+    160
    ],
    "flags": {},
    "order": 5,
@@ -285,7 +285,7 @@
    ],
    "size": [
     260,
-    130
+    100
    ],
    "flags": {},
    "order": 6,
@@ -484,10 +484,10 @@
   [
    5,
    5,
-   1,
+   0,
    7,
    0,
-   "MAGI2_SAMPLES"
+   "LATENT"
   ],
   [
    6,

@@ -12,8 +12,8 @@
 <meta property="og:title" content="Several clips in one run">
 <meta property="og:description" content="Up to 16 clips, from several prompts or several seeds. The files are loaded once, and clips that fit on the card together share the reading from the SSD.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?1a7d7396">
-<script src="../site.js?1a7d7396" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?5bfa5b8b">
+<script src="../site.js?5bfa5b8b" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -148,9 +148,9 @@
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column="PC">RTX 5090, 24 GB used, 32 GB of RAM, SSD about 3 GB/s</td>
+<td role="cell" data-column="PC">RTX 5090, 24 GB used, 32 GB of RAM, SSD 3.0 GB/s (alone: 3.5)</td>
 <td role="cell" data-column="Clips">4</td>
-<td role="cell" data-column="One alone">6 min 53 s</td>
+<td role="cell" data-column="One alone">6 min 35 s</td>
 <td role="cell" data-column="In one run, per clip">2 min 17 s</td>
 </tr>
 <tr role="row">
@@ -162,12 +162,12 @@
 <tr role="row">
 <td role="cell" data-column="PC">A40, 50 GB of RAM, SSD 13 GB/s</td>
 <td role="cell" data-column="Clips">2</td>
-<td role="cell" data-column="One alone">8 min 10 s</td>
+<td role="cell" data-column="One alone">8 min 11 s</td>
 <td role="cell" data-column="In one run, per clip">7 min 8 s</td>
 </tr>
 </tbody>
 </table></div>
-<p>The slower the SSD, the more you save. <a href="time-estimate.html">Time estimate</a> shows the best number for your PC.</p>
+<p>Measured with earlier versions, except the RTX 5090 alone. The slower the SSD, the more you save. <a href="time-estimate.html">Time estimate</a> shows the best number for your PC.</p>
 <h2 id="the-same-clip-as-alone">The same clip as alone?<a class="anchor" href="#the-same-clip-as-alone" aria-label="Link to this section">#</a></h2>
 <p>Clips that are computed together also share the choice of the experts that get more bits. They come out as good as alone, but not identical. Where the clips are computed one after the other, as on the A40, each is the clip that it would be alone. The <a href="../reference/report.html">report</a> shows which happened.</p>
 <h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>

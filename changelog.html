@@ -12,8 +12,8 @@
 <meta property="og:title" content="Changelog">
 <meta property="og:description" content="New">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?1a7d7396">
-<script src="./site.js?1a7d7396" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?5bfa5b8b">
+<script src="./site.js?5bfa5b8b" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -96,9 +96,11 @@
 <li>Alissonerdx's QTIP weights</li>
 <li>Reference pictures, videos and sounds</li>
 <li>A video for your own sound</li>
-<li>LoRA, without converting the weights</li>
+<li>LoRA, without converting the weights. <code>skip_layers</code> leaves chosen layers unchanged</li>
 <li><em>Time Estimate</em></li>
+<li>A preview of the clip while it is made</li>
 <li>A report of everything that is chosen automatically</li>
+<li>Messages appear on the page, with what to do</li>
 <li>One weights file instead of four</li>
 <li>Nodes of MAGI-2-ComfyUI and ComfyUI-MAGI2Wrapper fit</li>
 </ul>
@@ -115,7 +117,7 @@
 <li><code>bits</code> at <code>auto</code> no longer depends on the PC, so a seed repeats its clip on the same kind of card. For the old behaviour, enter <code>rise</code></li>
 </ul>
 <p><strong>Coming from version 1</strong></p>
-<p>The pack has a new name: it was ComfyUI-MAGI2-Home. Delete its old folder in <code>custom_nodes</code>, install the pack as in the <a href="index.html#your-first-clip">README</a> and restart ComfyUI. The weight files stay where they are. Saved workflows keep working; their sampler is now called <em>MAGI-2 Home Sampler (old)</em>. The four older weight files work too: choose the 1-bit file as <code>model</code>. With <em>Sampler (old)</em>, a clip from text alone stays the same for the same seed, settings and kind of card.</p>
+<p>The pack has a new name: it was ComfyUI-MAGI2-Home. Delete its old folder in <code>custom_nodes</code>, install the pack as in the <a href="index.html#your-first-clip">README</a> and restart ComfyUI. The weight files stay where they are. Saved workflows keep working; their sampler is now called <em>MAGI-2 Home Sampler (old)</em>. The four older weight files work too: choose the 1-bit file as <code>model</code>.</p>
 <h2 id="1">1<a class="anchor" href="#1" aria-label="Link to this section">#</a></h2>
 <p>Text to video and a first picture, on RTX 50 cards.</p>
 

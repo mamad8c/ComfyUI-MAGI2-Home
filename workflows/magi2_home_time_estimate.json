@@ -11,7 +11,7 @@
    ],
    "size": [
     460,
-    350
+    114
    ],
    "flags": {},
    "order": 0,
@@ -50,7 +50,7 @@
    "type": "MAGI2HomeTextEncode",
    "pos": [
     40,
-    510
+    590
    ],
    "size": [
     460,
@@ -88,7 +88,7 @@
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
     40,
-    860
+    960
    ],
    "size": [
     460,
@@ -140,7 +140,7 @@
    "type": "MAGI2HomeTimeEstimate",
    "pos": [
     620,
-    350
+    520
    ],
    "size": [
     400,
@@ -209,11 +209,11 @@
    "type": "MAGI2HomeKSampler",
    "pos": [
     1140,
-    350
+    520
    ],
    "size": [
     360,
-    340
+    264
    ],
    "flags": {},
    "order": 4,
@@ -244,14 +244,14 @@
     {
      "name": "latent",
      "type": "LATENT",
-     "links": []
+     "links": [
+      8
+     ]
     },
     {
      "name": "samples",
      "type": "MAGI2_SAMPLES",
-     "links": [
-      8
-     ]
+     "links": []
     },
     {
      "name": "report",
@@ -279,7 +279,7 @@
    "type": "VAELoader",
    "pos": [
     1620,
-    420
+    590
    ],
    "size": [
     300,
@@ -317,11 +317,11 @@
    "type": "PreviewAny",
    "pos": [
     1620,
-    570
+    710
    ],
    "size": [
     300,
-    260
+    160
    ],
    "flags": {},
    "order": 6,
@@ -350,11 +350,11 @@
    "type": "MAGI2HomeDecode",
    "pos": [
     2020,
-    350
+    530
    ],
    "size": [
     260,
-    130
+    100
    ],
    "flags": {},
    "order": 7,
@@ -407,7 +407,7 @@
    "type": "CreateVideo",
    "pos": [
     2360,
-    330
+    490
    ],
    "size": [
     260,
@@ -461,7 +461,7 @@
    "type": "SaveVideo",
    "pos": [
     2700,
-    330
+    500
    ],
    "size": [
     520,
@@ -577,10 +577,10 @@
   [
    8,
    5,
-   1,
+   0,
    8,
    0,
-   "MAGI2_SAMPLES"
+   "LATENT"
   ],
   [
    9,

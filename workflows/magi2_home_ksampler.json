@@ -7,11 +7,11 @@
    "type": "MAGI2HomeLoadModel",
    "pos": [
     40,
-    100
+    160
    ],
    "size": [
     460,
-    350
+    114
    ],
    "flags": {},
    "order": 0,
@@ -50,11 +50,11 @@
    "type": "MAGI2HomeForKSampler",
    "pos": [
     640,
-    310
+    160
    ],
    "size": [
     360,
-    170
+    156
    ],
    "flags": {},
    "order": 1,
@@ -109,7 +109,7 @@
    "type": "CLIPTextEncode",
    "pos": [
     1080,
-    380
+    220
    ],
    "size": [
     360,
@@ -147,7 +147,7 @@
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
     1080,
-    750
+    540
    ],
    "size": [
     360,
@@ -199,11 +199,11 @@
    "type": "KSampler",
    "pos": [
     1520,
-    310
+    160
    ],
    "size": [
     320,
-    280
+    264
    ],
    "flags": {},
    "order": 4,
@@ -257,7 +257,7 @@
    "type": "LTXVSeparateAVLatent",
    "pos": [
     1940,
-    120
+    110
    ],
    "size": [
     260,
@@ -299,7 +299,7 @@
    "type": "VAELoader",
    "pos": [
     1940,
-    310
+    300
    ],
    "size": [
     260,
@@ -337,7 +337,7 @@
    "type": "Reroute",
    "pos": [
     1010,
-    1050
+    870
    ],
    "size": [
     75,
@@ -372,7 +372,7 @@
    "type": "Reroute",
    "pos": [
     1960,
-    870
+    800
    ],
    "size": [
     75,
@@ -407,7 +407,7 @@
    "type": "VAEDecode",
    "pos": [
     2280,
-    110
+    100
    ],
    "size": [
     240,
@@ -447,7 +447,7 @@
    "type": "VAEDecodeAudio",
    "pos": [
     2280,
-    300
+    290
    ],
    "size": [
     240,
@@ -487,7 +487,7 @@
    "type": "CreateVideo",
    "pos": [
     2600,
-    120
+    220
    ],
    "size": [
     260,
@@ -533,7 +533,7 @@
    "type": "SaveVideo",
    "pos": [
     2940,
-    180
+    220
    ],
    "size": [
     520,

@@ -12,8 +12,8 @@
 <meta property="og:title" content="Which weights?">
 <meta property="og:description" content="If you already have a weight file by Alissonerdx, start with it: you save the download of 318 GB.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?1a7d7396">
-<script src="./site.js?1a7d7396" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?5bfa5b8b">
+<script src="./site.js?5bfa5b8b" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -113,7 +113,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Theirs are smaller. Ours reads less per step and is closer to the original model, above all in sound.</p>
+<p>The QTIP file is smaller, so you start with less download. Ours reads less per step and is closer to the original model, above all in sound.</p>
 <h2 id="use-alissonerdxs-file">Use Alissonerdx's file<a class="anchor" href="#use-alissonerdxs-file" aria-label="Link to this section">#</a></h2>
 <ol>
 <li>Put it, or a link to it, in <code>models/diffusion_models</code>. Everything outside the experts is inside, too. The text encoder and the two decoders stay the same.</li>
@@ -141,9 +141,9 @@
 <td role="cell" data-column="QTIP file">change nothing</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="">Read per step, minus what RAM and card hold</td>
-<td role="cell" data-column="Our file">92 GB</td>
-<td role="cell" data-column="QTIP file">126 GB</td>
+<td role="cell" data-column="">Read per step, with 32 GB of RAM</td>
+<td role="cell" data-column="Our file">about 80 to 90 GB</td>
+<td role="cell" data-column="QTIP file">about 114 GB</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="">Clip</td>
@@ -152,8 +152,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>The GB per step are calculated.</p>
-<p><strong>Time of the QTIP file:</strong> 3 min 30 s for 5 seconds at 896×512, and 3 min 23 s at 640×368, on an RTX PRO 6000 limited to 24 GB, with 32 GB of RAM and an SSD at 8.9 GB/s. The SSD sets the pace: at 3.5 GB/s, we calculate 9 to 10 minutes for either size.</p>
+<p><strong>Time of the QTIP file:</strong> 3 min 30 s for 5 seconds at 896×512, and 3 min 23 s at 640×368, with 24 GB of card memory, 32 GB of RAM and an SSD at 8.9 GB/s. The card was an RTX PRO 6000, so a 24 GB card may be slower. With an SSD at 3.5 GB/s, we calculate 9 to 10 minutes.</p>
+<p><strong>Not tested with it:</strong> LoRA, several clips, 1280×720, RTX 30 and 40, the same file in parts.</p>
 <h2 id="change-to-our-file-later">Change to our file later<a class="anchor" href="#change-to-our-file-later" aria-label="Link to this section">#</a></h2>
 <p>Download <code>magi2_1-2-4bit.safetensors</code> with the command in the <a href="index.html#your-first-clip">README</a> and choose it as <code>model</code>. The same seed then gives another clip.</p>
 

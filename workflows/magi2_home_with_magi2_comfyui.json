@@ -7,7 +7,7 @@
    "type": "LoadImage",
    "pos": [
     40,
-    580
+    630
    ],
    "size": [
     300,
@@ -43,7 +43,7 @@
    "type": "MAGI2W4A8PromptFormat",
    "pos": [
     960,
-    590
+    670
    ],
    "size": [
     400,
@@ -80,7 +80,7 @@
    "type": "MAGI2W4A8ReferenceMedia",
    "pos": [
     420,
-    530
+    600
    ],
    "size": [
     400,
@@ -151,7 +151,7 @@
    "type": "Reroute",
    "pos": [
     850,
-    950
+    1150
    ],
    "size": [
     75,
@@ -190,7 +190,7 @@
    ],
    "size": [
     460,
-    350
+    114
    ],
    "flags": {},
    "order": 4,
@@ -229,7 +229,7 @@
    "type": "MAGI2HomeTextEncode",
    "pos": [
     1400,
-    510
+    590
    ],
    "size": [
     460,
@@ -275,7 +275,7 @@
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
     1400,
-    740
+    820
    ],
    "size": [
     460,
@@ -327,7 +327,7 @@
    "type": "MAGI2W4A8EncodeReferences",
    "pos": [
     1400,
-    1040
+    1150
    ],
    "size": [
     460,
@@ -404,11 +404,11 @@
    "type": "MAGI2HomeKSampler",
    "pos": [
     1980,
-    570
+    630
    ],
    "size": [
     360,
-    340
+    264
    ],
    "flags": {},
    "order": 9,
@@ -439,14 +439,14 @@
     {
      "name": "latent",
      "type": "LATENT",
-     "links": []
+     "links": [
+      11
+     ]
     },
     {
      "name": "samples",
      "type": "MAGI2_SAMPLES",
-     "links": [
-      11
-     ]
+     "links": []
     },
     {
      "name": "report",
@@ -474,11 +474,11 @@
    "type": "PreviewAny",
    "pos": [
     2460,
-    800
+    820
    ],
    "size": [
     300,
-    260
+    160
    ],
    "flags": {},
    "order": 10,
@@ -507,11 +507,11 @@
    "type": "MAGI2HomeDecode",
    "pos": [
     2860,
-    590
+    600
    ],
    "size": [
     260,
-    130
+    100
    ],
    "flags": {},
    "order": 11,
@@ -564,7 +564,7 @@
    "type": "CreateVideo",
    "pos": [
     3200,
-    570
+    590
    ],
    "size": [
     260,
@@ -618,7 +618,7 @@
    "type": "SaveVideo",
    "pos": [
     3540,
-    570
+    580
    ],
    "size": [
     520,
@@ -670,7 +670,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Needs [MAGI-2-ComfyUI](https://github.com/alisson-anjos/MAGI-2-ComfyUI) by Alissonerdx, with its Wan2.2_VAE.pth.\n\nIts nodes, on the left, prepare prompt and references. Ours sample and decode. Its text encoder, first frame and *Decode* fit here too. Models and samplers don't: the weights have another format.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+    "Needs [MAGI-2-ComfyUI](https://github.com/alisson-anjos/MAGI-2-ComfyUI) by Alissonerdx, with its Wan2.2_VAE.pth.\n\nIts nodes, on the left, prepare prompt and references. Ours sample and decode. Its text encoder, first frame and *Decode* fit here too. Its 2-bit QTIP model file works in our *Load Model*. Its sampler can't use our model.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
    ]
   }
  ],
@@ -758,10 +758,10 @@
   [
    11,
    10,
-   1,
+   0,
    12,
    0,
-   "MAGI2_SAMPLES"
+   "LATENT"
   ],
   [
    12,

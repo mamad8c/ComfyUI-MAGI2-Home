@@ -7,11 +7,11 @@
    "type": "MAGI2HomeLoadModel",
    "pos": [
     40,
-    230
+    250
    ],
    "size": [
     460,
-    350
+    114
    ],
    "flags": {},
    "order": 0,
@@ -50,11 +50,11 @@
    "type": "MAGI2HomeForKSampler",
    "pos": [
     580,
-    230
+    250
    ],
    "size": [
     360,
-    170
+    156
    ],
    "flags": {},
    "order": 1,
@@ -173,7 +173,7 @@
    "type": "MAGI2HomeTextEncode",
    "pos": [
     1040,
-    300
+    310
    ],
    "size": [
     360,
@@ -251,7 +251,7 @@
    "type": "KSamplerSelect",
    "pos": [
     1500,
-    370
+    420
    ],
    "size": [
     360,
@@ -282,7 +282,7 @@
    "type": "BasicScheduler",
    "pos": [
     1500,
-    540
+    550
    ],
    "size": [
     360,
@@ -321,7 +321,7 @@
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
     1500,
-    710
+    760
    ],
    "size": [
     360,
@@ -373,7 +373,7 @@
    "type": "VAELoader",
    "pos": [
     2060,
-    510
+    650
    ],
    "size": [
     280,
@@ -411,7 +411,7 @@
    "type": "SamplerCustomAdvanced",
    "pos": [
     2060,
-    330
+    440
    ],
    "size": [
     280,
@@ -471,11 +471,11 @@
    "type": "MAGI2HomeDecode",
    "pos": [
     2460,
-    480
+    570
    ],
    "size": [
     260,
-    130
+    100
    ],
    "flags": {},
    "order": 11,
@@ -528,7 +528,7 @@
    "type": "CreateVideo",
    "pos": [
     2800,
-    470
+    550
    ],
    "size": [
     260,
@@ -582,7 +582,7 @@
    "type": "SaveVideo",
    "pos": [
     3140,
-    470
+    520
    ],
    "size": [
     520,

@@ -7,7 +7,7 @@
    "type": "LoadImage",
    "pos": [
     40,
-    850
+    750
    ],
    "size": [
     300,
@@ -43,7 +43,7 @@
    "type": "LoadVideo",
    "pos": [
     40,
-    450
+    370
    ],
    "size": [
     300,
@@ -74,11 +74,11 @@
    "type": "MAGI2HomeReference",
    "pos": [
     400,
-    450
+    360
    ],
    "size": [
     280,
-    190
+    180
    ],
    "flags": {},
    "order": 2,
@@ -128,11 +128,11 @@
    "type": "MAGI2HomeReference",
    "pos": [
     400,
-    770
+    650
    ],
    "size": [
     280,
-    190
+    180
    ],
    "flags": {},
    "order": 3,
@@ -187,7 +187,7 @@
    ],
    "size": [
     460,
-    350
+    114
    ],
    "flags": {},
    "order": 4,
@@ -226,7 +226,7 @@
    "type": "MAGI2HomeTextEncode",
    "pos": [
     760,
-    520
+    590
    ],
    "size": [
     460,
@@ -264,7 +264,7 @@
    "type": "VAELoader",
    "pos": [
     400,
-    1110
+    1200
    ],
    "size": [
     280,
@@ -303,11 +303,11 @@
    "type": "MAGI2HomeEncodeReferences",
    "pos": [
     760,
-    840
+    920
    ],
    "size": [
     460,
-    200
+    136
    ],
    "flags": {},
    "order": 7,
@@ -350,7 +350,7 @@
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
     1300,
-    590
+    650
    ],
    "size": [
     360,
@@ -402,7 +402,7 @@
    "type": "Reroute",
    "pos": [
     1690,
-    830
+    950
    ],
    "size": [
     75,
@@ -437,11 +437,11 @@
    "type": "MAGI2HomeKSampler",
    "pos": [
     1800,
-    510
+    580
    ],
    "size": [
     360,
-    340
+    264
    ],
    "flags": {},
    "order": 10,
@@ -472,14 +472,14 @@
     {
      "name": "latent",
      "type": "LATENT",
-     "links": []
+     "links": [
+      12
+     ]
     },
     {
      "name": "samples",
      "type": "MAGI2_SAMPLES",
-     "links": [
-      12
-     ]
+     "links": []
     },
     {
      "name": "report",
@@ -505,11 +505,11 @@
    "type": "MAGI2HomeDecode",
    "pos": [
     2280,
-    840
+    1090
    ],
    "size": [
     260,
-    130
+    100
    ],
    "flags": {},
    "order": 11,
@@ -562,7 +562,7 @@
    "type": "CreateVideo",
    "pos": [
     2620,
-    810
+    1030
    ],
    "size": [
     260,
@@ -616,7 +616,7 @@
    "type": "SaveVideo",
    "pos": [
     2960,
-    770
+    800
    ],
    "size": [
     520,
@@ -668,7 +668,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "**ref_1**: a video, 2 to 30 s, of someone who moves. The prompt says what follows it. The clip takes over the movements, but can lose them after a sudden change of direction.\n\nThese settings, 640×368 and *video_scale* 0.5, are the tested ones.\n\n**ref_2**: a picture of a person, an object, a place or a style. Off: select both purple nodes and press Ctrl+B. Experimental: two of our three test clips had a hard cut.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+    "**ref_1**: a video, 2 to 30 s, of someone who moves. The prompt says what follows it. The clip takes over the movements, but can lose them after a sudden change of direction.\n\nThese settings, 640×368 and *video_scale* 0.5, are the tested ones.\n\n**ref_2**: a picture of a person, an object, a place or a style. Off: select both purple nodes and press Ctrl+B. Experimental: four of our five test clips had a hard cut.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
    ]
   }
  ],
@@ -764,10 +764,10 @@
   [
    12,
    11,
-   1,
+   0,
    12,
    0,
-   "MAGI2_SAMPLES"
+   "LATENT"
   ],
   [
    13,

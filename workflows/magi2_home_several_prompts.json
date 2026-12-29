@@ -13,7 +13,7 @@
    ],
    "size": [
     400,
-    350
+    114
    ],
    "flags": {},
    "order": 0,
@@ -65,7 +65,7 @@
    "type": "MAGI2HomeTextEncodeSeveral",
    "pos": [
     40,
-    510
+    590
    ],
    "size": [
     400,
@@ -112,7 +112,7 @@
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
     520,
-    560
+    630
    ],
    "size": [
     360,
@@ -183,11 +183,11 @@
    "type": "MAGI2HomeKSampler",
    "pos": [
     960,
-    100
+    330
    ],
    "size": [
     360,
-    290
+    264
    ],
    "flags": {},
    "order": 5,
@@ -256,7 +256,7 @@
    "type": "VAELoader",
    "pos": [
     960,
-    560
+    700
    ],
    "size": [
     360,
@@ -297,11 +297,11 @@
    "type": "MAGI2HomeDecode",
    "pos": [
     1400,
-    100
+    330
    ],
    "size": [
     260,
-    122
+    100
    ],
    "flags": {},
    "order": 6,
@@ -361,7 +361,7 @@
    "type": "CreateVideo",
    "pos": [
     1740,
-    100
+    320
    ],
    "size": [
     260,
@@ -423,7 +423,7 @@
    "type": "SaveVideo",
    "pos": [
     2080,
-    100
+    300
    ],
    "size": [
     480,

@@ -90,21 +90,21 @@ function hero() {
   addEventListener("play", e => e.target.muted || $$("video").forEach(v => { if (v !== e.target && !v.muted) v === video ? toggle() : v.pause(); }), true);
 }
 
-/* The finder: the workflow for the wish, and the closest PC that was really measured. Nothing is calculated. */
+/* The finder: the workflow for the wish, and the closest PC that was really measured. Nothing is calculated, and the time of a clip that failed is not shown. */
 function finder() {
   const form = $(".ask");
   if (!form) return;
   const { finder: data, results } = JSON.parse($("#finder-data").textContent), box = $(".answer");
   // Runs of "Text to video" with another weight file are written "Text to video: 4-bit file".
   const plain = "Text to video";
-  const runs = (want, weights) => results.filter(r => r.seconds && r.size === want.size && want.match.some(m =>
+  const runs = (want, weights) => results.filter(r => r.seconds && !r.result.startsWith("fail") && r.size === want.size && want.match.some(m =>
     weights.run ? m === plain && r.workflow === `${plain}: ${weights.run}` : r.workflow === m || (m !== plain && r.workflow.startsWith(m + ":"))));
   const same = (card, r) => (card.same || [card.label.replace(/ Blackwell$/, "").split(",")[0]]).includes(r.card);
   const generation = r => data.cards.find(c => same(c, r))?.kind ?? 50;
   const distance = (card, ram, r) => {
     return (same(card, r) ? 0 : 1000) + Math.abs(generation(r) - card.kind) * 20 + Math.abs(card.gb - r.card_memory_n) * 4 + Math.abs(ram.gb - r.ram_n) * 2;
   };
-  const flawed = r => /^(doubtful|fail)/.test(r.result) ? 1 : 0;
+  const flawed = r => /^doubtful/.test(r.result) ? 1 : 0;
   const run = (r, card, ram) => {
     const other = [same(card, r) ? "" : "card", Math.abs(ram.gb - r.ram_n) > 8 && !(ram.gb === 96 && r.ram_n > 72) ? "RAM" : ""].filter(Boolean);
     const detail = r.workflow.includes(": ") ? r.workflow.split(": ")[1].replace(/^\d+$/, "$& clips") + "; " : "";
@@ -166,7 +166,7 @@ function search() {
       if (d.parts.every(p => (at = q.indexOf(p, at)) >= 0 && (at += p.length))) s += 1000 + d.parts.join("").length;
     }
     if (d.h === q) s += 200;
-    if (d.h.includes(q)) s += 300 - Math.min(100, d.h.length - q.length);
+    if (d.h.includes(q)) s += (q.length > 20 ? 600 : 300) - Math.min(100, d.h.length - q.length);
     if (d.t.includes(q)) s += d.h ? 60 : 250;
     if (d.x.includes(q)) s += q.length > 20 ? 400 : 100;
     let hit = 0;

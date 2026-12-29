@@ -11,7 +11,7 @@
    ],
    "size": [
     460,
-    350
+    114
    ],
    "flags": {},
    "order": 0,
@@ -50,7 +50,7 @@
    "type": "MAGI2HomeTextEncode",
    "pos": [
     40,
-    510
+    574
    ],
    "size": [
     460,
@@ -88,7 +88,7 @@
    "type": "LoadAudio",
    "pos": [
     40,
-    830
+    894
    ],
    "size": [
     460,
@@ -213,7 +213,7 @@
    ],
    "size": [
     360,
-    340
+    264
    ],
    "flags": {},
    "order": 5,
@@ -244,14 +244,14 @@
     {
      "name": "latent",
      "type": "LATENT",
-     "links": []
+     "links": [
+      6
+     ]
     },
     {
      "name": "samples",
      "type": "MAGI2_SAMPLES",
-     "links": [
-      6
-     ]
+     "links": []
     },
     {
      "name": "report",
@@ -283,7 +283,7 @@
    ],
    "size": [
     300,
-    260
+    160
    ],
    "flags": {},
    "order": 6,
@@ -316,7 +316,7 @@
    ],
    "size": [
     260,
-    130
+    100
    ],
    "flags": {},
    "order": 7,
@@ -475,7 +475,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "**Load Audio**: the clip keeps this sound, and the picture follows it. Describe the sound in the prompt too.\n\nExperimental: tried in one scene.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+    "**Load Audio**: the clip keeps this sound, and the picture follows it. Describe the sound in the prompt too.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
    ]
   }
  ],
@@ -523,10 +523,10 @@
   [
    6,
    6,
-   1,
+   0,
    8,
    0,
-   "MAGI2_SAMPLES"
+   "LATENT"
   ],
   [
    7,

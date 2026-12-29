@@ -12,8 +12,8 @@
 <meta property="og:title" content="Every setting">
 <meta property="og:description" content="The defaults work as they are. ComfyUI shows the same texts beside each node: select it and press i. Times are for 5 seconds at 896×512, unless noted. ᴬ...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?1a7d7396">
-<script src="../site.js?1a7d7396" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?5bfa5b8b">
+<script src="../site.js?5bfa5b8b" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -166,13 +166,13 @@
 <td role="cell" data-column="Setting"><code>model</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">installed files</td>
-<td role="cell" data-column="What it does">The weights</td>
+<td role="cell" data-column="What it does">The weights: our file, or from Alissonerdx <code>magi2_qtip_2bit.safetensors</code> or <code>magi2_w4a8_int.safetensors</code> (4 bits, not yet tested by us). With theirs, leave <code>trunk</code> on auto; <code>quality</code>, <code>bits</code> and <code>min_bits</code> change nothing, because every expert has the same bits</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>ram_gb</code></td>
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 1024</td>
-<td role="cell" data-column="What it does">GB of RAM for the experts, kept for the next clip. 0: all free RAM, minus 6 GB and room for the pictures, at most 140 GB. More is faster</td>
+<td role="cell" data-column="What it does">GB of RAM for the experts, kept for the next clip. 0: all free RAM, minus 6 GB and room for the pictures, at most 140 GB. More is faster. If ComfyUI closes while it loads, another program took the RAM: close it, or enter fewer GB here</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>trunk</code> ᴬ</td>
@@ -242,10 +242,11 @@
 </tr>
 </tbody>
 </table></div>
-<p>Only <em>MAGI-2 Home</em> samplers and <em>for KSampler</em> accept this <code>model</code>. Weights of other MAGI-2 packs have another format.</p>
+<p>Only <em>MAGI-2 Home</em> samplers and <em>for KSampler</em> accept this <code>model</code>. The nodes of MAGI-2-ComfyUI cannot read our file.</p>
 <h2 id="magi-2-home-load-lora">MAGI-2 Home Load LoRA<a class="anchor" href="#magi-2-home-load-lora" aria-label="Link to this section">#</a></h2>
 <p>Between <em>Load Model</em> and the sampler. Several in a row are combined. The LoRA works beside the weights; nothing is converted.</p>
-<p><strong>6 steps instead of 16:</strong> <code>magi2_dmd2_v3_4-6step_WIP_g0042.safetensors</code> by Alissonerdx, a work in progress, from <a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main/loras">their page</a>. Best setting so far: <code>strength_model</code> 0.6, <code>steps</code> 6, euler. Quality is below 16 steps: dark parts get darker, and some clips fail.</p>
+<p>For 6 steps instead of 16, see <a href="../workflows/lora-6-steps.html">6 steps with a LoRA</a>.</p>
+<p>It is a fast preview, below the quality of 16 steps. In two of three clips of a crowded station the actions were right, with darker shadows. A fast dance failed, and so did 4 steps in a crowd.</p>
 <p>Below 10 steps, every expert gets at least 2 bits (<code>min_bits</code> in <em>Load Model</em>), because experts at 1 bit left coloured streaks.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
@@ -270,6 +271,12 @@
 <td role="cell" data-column="What it does">How strongly it works. 0 switches it off</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Setting"><code>skip_layers</code></td>
+<td role="cell" data-column="Default">empty</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">Layers of the model, 0 to 39, that this LoRA leaves unchanged, such as <code>0,1,38,39</code> or <code>0-1,38-39</code></td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
@@ -278,7 +285,7 @@
 </tbody>
 </table></div>
 <h2 id="magi-2-home-load-lora-ksampler">MAGI-2 Home Load LoRA (KSampler)<a class="anchor" href="#magi-2-home-load-lora-ksampler" aria-label="Link to this section">#</a></h2>
-<p>The same as <a href="#magi-2-home-load-lora">MAGI-2 Home Load LoRA</a>. This node is for the <code>MODEL</code> of <em>MAGI-2 Home for KSampler</em>.</p>
+<p>The same as <em>MAGI-2 Home Load LoRA</em>, whose page explains <code>skip_layers</code> and names settings for the 6-step LoRA. This node is for the <code>MODEL</code> of <em>MAGI-2 Home for KSampler</em>.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">
@@ -405,7 +412,11 @@
 </tbody>
 </table></div>
 <h2 id="magi-2-home-reference">MAGI-2 Home Reference<a class="anchor" href="#magi-2-home-reference" aria-label="Link to this section">#</a></h2>
-<p>A person, an object, a place, a style, a movement or a voice for the clip to follow. Experimental: a person from a picture was taken over with face, hair and clothes, but two of our three test clips had a hard cut, and one of them began with the picture itself. It can follow the movements of a video: one test clip did, one only partly (<code>video_scale</code> 0.5).</p>
+<p>A person, an object, a place, a style, a movement or a voice for the clip to follow. Experimental.</p>
+<ul>
+<li>Picture: the clip takes over face, hair and clothes. Only one of our five test clips had no hard cut; some begin with the picture itself.</li>
+<li>Video: the clip can follow the movements. One of our two test videos was followed well (<code>video_scale</code> 0.5).</li>
+</ul>
 <p>One node behind the other gives <code>ref_1</code>, <code>ref_2</code> and so on. Connect the last one to <em>Text Encode</em> and to <em>Encode References</em>, and use the names in the prompt.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
@@ -559,7 +570,7 @@
 <td role="cell" data-column="Setting"><code>first_frame</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
-<td role="cell" data-column="What it does">Experimental: the clip starts with this picture. The contrast can come out harder than from text alone, and in a crowd, a similar person can appear twice</td>
+<td role="cell" data-column="What it does">The clip starts with this picture. The contrast can come out harder than from text alone, and in a crowd, a similar person can appear twice</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>frame_fit</code></td>
@@ -571,7 +582,7 @@
 <td role="cell" data-column="Setting"><code>guide_audio</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
-<td role="cell" data-column="What it does">Experimental: this is the clip's sound, and the picture follows it. If it is shorter than the clip, the model goes on from there. For a voice to imitate, use <em>Reference</em></td>
+<td role="cell" data-column="What it does">This is the clip's sound, and the picture follows it. If it is shorter than the clip, the model goes on from there. For a voice to imitate, use <em>Reference</em></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>vae</code></td>
@@ -688,7 +699,7 @@
 </tbody>
 </table></div>
 <p>Each expert gets 1, 2 or 4 bits, by what it added to the clip one step earlier. Up to 64 reads run at once.</p>
-<p><code>latent</code> goes to ComfyUI's nodes, <code>samples</code> to our <em>Decode</em> and to the decoders of MAGI-2-ComfyUI and ComfyUI-MAGI2Wrapper.</p>
+<p><code>latent</code> goes to <em>Decode</em> and to ComfyUI's nodes, <code>samples</code> to the decoders of MAGI-2-ComfyUI and ComfyUI-MAGI2Wrapper.</p>
 <h2 id="magi-2-home-sampler-advanced">MAGI-2 Home Sampler (Advanced)<a class="anchor" href="#magi-2-home-sampler-advanced" aria-label="Link to this section">#</a></h2>
 <p><em>MAGI-2 Home Sampler</em> with the settings of ComfyUI's <em>KSampler (Advanced)</em>, and with those of MAGI-2. The rest is explained under <a href="#magi-2-home-sampler">MAGI-2 Home Sampler</a>.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
@@ -837,7 +848,7 @@
 </table></div>
 <p><code>latents</code> goes to one <em>Decode</em> and one <em>Save Video</em> for all. <code>report</code> has a line per clip and the time of the run. If a clip fails, the others go on, and the report says why.</p>
 <p>Two clips at 1.58 bits read 28% less from the SSD than one after the other (one pair: 896×512, 5 s, and 640×368, 3 s). Both were identical to the clips made alone.</p>
-<p>With many different clips at once, some experts may get 2 bits instead of 1; a clip can then differ a little from the one made alone, and the report says so. The same can happen with <em>dpm_adaptive</em> and with <code>bits</code> at <em>rise</em>.</p>
+<p>Every clip gets the same bits as in a run of its own. It can still differ a little from the one made alone if the pieces for all clips don't fit (the report says so), with <em>dpm_adaptive</em>, and with <code>bits</code> at <em>rise</em>.</p>
 <h2 id="magi-2-home-for-ksampler">MAGI-2 Home for KSampler<a class="anchor" href="#magi-2-home-for-ksampler" aria-label="Link to this section">#</a></h2>
 <p>Turns the model into a <code>MODEL</code> for ComfyUI's <em>KSampler</em>, <em>SamplerCustomAdvanced</em> and other nodes. Use euler, simple, 16 steps, cfg 1.</p>
 <p>ComfyUI makes the noise, so a seed gives another clip than in <em>MAGI-2 Home Sampler</em>.</p>
@@ -906,7 +917,7 @@
 <td role="cell" data-column="Setting"><code>samples</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
-<td role="cell" data-column="What it does"><code>samples</code> or <code>latent</code> from any sampler, also from MAGI-2-ComfyUI</td>
+<td role="cell" data-column="What it does"><code>latent</code> from any sampler, also from MAGI-2-ComfyUI</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>vae</code></td>

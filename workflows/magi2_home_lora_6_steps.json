@@ -11,7 +11,7 @@
    ],
    "size": [
     460,
-    350
+    114
    ],
    "flags": {},
    "order": 0,
@@ -50,7 +50,7 @@
    "type": "MAGI2HomeTextEncode",
    "pos": [
     40,
-    520
+    574
    ],
    "size": [
     460,
@@ -88,7 +88,7 @@
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
     40,
-    840
+    894
    ],
    "size": [
     460,
@@ -182,7 +182,7 @@
    ],
    "size": [
     420,
-    110
+    120
    ],
    "flags": {},
    "order": 4,
@@ -208,7 +208,8 @@
    },
    "widgets_values": [
     "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
-    0.6
+    1.0,
+    "0,1,38,39"
    ]
   },
   {
@@ -220,7 +221,7 @@
    ],
    "size": [
     360,
-    340
+    264
    ],
    "flags": {},
    "order": 5,
@@ -251,14 +252,14 @@
     {
      "name": "latent",
      "type": "LATENT",
-     "links": []
+     "links": [
+      6
+     ]
     },
     {
      "name": "samples",
      "type": "MAGI2_SAMPLES",
-     "links": [
-      6
-     ]
+     "links": []
     },
     {
      "name": "report",
@@ -290,7 +291,7 @@
    ],
    "size": [
     300,
-    260
+    160
    ],
    "flags": {},
    "order": 6,
@@ -323,7 +324,7 @@
    ],
    "size": [
     260,
-    130
+    100
    ],
    "flags": {},
    "order": 7,
@@ -482,7 +483,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "6 steps instead of 16, with a LoRA by Alissonerdx, at *strength_model* 0.6. Quality is below 16 steps: dark parts get darker, and some clips fail.\n\nPut magi2_dmd2_v3_4-6step_WIP_g0042.safetensors into models/loras: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main/loras\n\nFor other LoRAs, set *steps* back to 16. Several LoRAs: one node behind the other.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+    "A fast preview: 6 steps instead of 16, with a LoRA by Alissonerdx. Dark parts get darker, and some clips fail.\n\n*skip_layers* 0,1,38,39 is for this LoRA. For others, empty it and set *steps* back to 16. Several LoRAs: one node behind the other.\n\nPut magi2_dmd2_v3_4-6step_WIP_g0042.safetensors into models/loras: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main/loras\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
    ]
   }
  ],
@@ -530,10 +531,10 @@
   [
    6,
    6,
-   1,
+   0,
    8,
    0,
-   "MAGI2_SAMPLES"
+   "LATENT"
   ],
   [
    7,

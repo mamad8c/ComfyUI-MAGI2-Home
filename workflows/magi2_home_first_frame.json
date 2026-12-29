@@ -7,7 +7,7 @@
    "type": "LoadImage",
    "pos": [
     40,
-    740
+    830
    ],
    "size": [
     320,
@@ -43,7 +43,7 @@
    "type": "VAELoader",
    "pos": [
     40,
-    1180
+    1230
    ],
    "size": [
     320,
@@ -86,7 +86,7 @@
    ],
    "size": [
     460,
-    350
+    114
    ],
    "flags": {},
    "order": 2,
@@ -125,7 +125,7 @@
    "type": "MAGI2HomeTextEncode",
    "pos": [
     440,
-    510
+    590
    ],
    "size": [
     460,
@@ -163,7 +163,7 @@
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
     440,
-    830
+    910
    ],
    "size": [
     460,
@@ -215,11 +215,11 @@
    "type": "MAGI2HomeKSampler",
    "pos": [
     1020,
-    530
+    600
    ],
    "size": [
     360,
-    340
+    264
    ],
    "flags": {},
    "order": 5,
@@ -250,14 +250,14 @@
     {
      "name": "latent",
      "type": "LATENT",
-     "links": []
+     "links": [
+      6
+     ]
     },
     {
      "name": "samples",
      "type": "MAGI2_SAMPLES",
-     "links": [
-      6
-     ]
+     "links": []
     },
     {
      "name": "report",
@@ -283,11 +283,11 @@
    "type": "MAGI2HomeDecode",
    "pos": [
     1500,
-    890
+    1100
    ],
    "size": [
     260,
-    130
+    100
    ],
    "flags": {},
    "order": 6,
@@ -340,7 +340,7 @@
    "type": "CreateVideo",
    "pos": [
     1840,
-    860
+    1070
    ],
    "size": [
     260,
@@ -394,7 +394,7 @@
    "type": "SaveVideo",
    "pos": [
     2180,
-    760
+    830
    ],
    "size": [
     520,
@@ -446,7 +446,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Choose the picture the clip starts with. Say in the prompt what happens next.\n\n*frame_fit* says what happens to a picture of another shape.\n\nExperimental: tried in a few scenes only.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+    "Choose the picture the clip starts with. Say in the prompt what happens next.\n\n*frame_fit* says what happens to a picture of another shape.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
    ]
   }
  ],
@@ -494,10 +494,10 @@
   [
    6,
    6,
-   1,
+   0,
    7,
    0,
-   "MAGI2_SAMPLES"
+   "LATENT"
   ],
   [
    7,

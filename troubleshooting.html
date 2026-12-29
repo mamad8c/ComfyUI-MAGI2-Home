@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.3.1</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.3.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -101,7 +101,7 @@
 
 <p>Search this page for the message on your screen. &quot;…&quot; stands for the part that changes. The message itself often says what to do; here is the rest.</p>
 <p>A message with <strong>&quot;Trying anyway&quot;</strong> stops nothing. It says what we did not test or what our calculation doubts. The clip is made if your PC can make it.</p>
-<p>These stop a clip before it starts: no NVIDIA card; a missing, damaged or wrong file; a size that is not a multiple of 16; inputs that do not belong together; <code>bits</code> outside 1 to 4.</p>
+<p>These stop a clip before it starts: no NVIDIA card; a missing, damaged or wrong file; a size that is not a multiple of 16, except in <em>Empty Latent</em>, which rounds it down; inputs that do not belong together; <code>bits</code> outside 1 to 4.</p>
 <p><strong>No message, but something is wrong?</strong></p>
 <div class="table" tabindex="0" role="region" aria-label="Table: What you see, What to do"><table role="table">
 <thead>
@@ -153,6 +153,8 @@
 <p>The file is damaged, or it is a web page saved under this name. Delete it and download it again.</p>
 <h3 id="choose--in--first">Choose … in '…' first.<a class="anchor" href="#choose--in--first" aria-label="Link to this section">#</a></h3>
 <p>A <em>Load Video</em>, <em>Load Image</em> or <em>Load Audio</em> node has no file. Choose yours in the node that the message names.</p>
+<h3 id="-has-empty-parts--of--samples-hold-only-zeros-the-first-at--of--gb--the-download-probably-broke-off-download-the-file-again">… has empty parts: … of … samples hold only zeros, the first at … of … GB (…). The download probably broke off. Download the file again.<a class="anchor" href="#-has-empty-parts--of--samples-hold-only-zeros-the-first-at--of--gb--the-download-probably-broke-off-download-the-file-again" aria-label="Link to this section">#</a></h3>
+<p>Delete the file, then run the same command again.</p>
 <h3 id="-was-written-again-by-another-program-its-experts-no-longer-start-at-a-multiple-of-4096-bytes-download-the-original-file">… was written again by another program: its experts no longer start at a multiple of 4096 bytes. Download the original file.<a class="anchor" href="#-was-written-again-by-another-program-its-experts-no-longer-start-at-a-multiple-of-4096-bytes-download-the-original-file" aria-label="Link to this section">#</a></h3>
 <p>A tool converted or saved the file. The nodes read experts at fixed places, so only the original works.</p>
 <h3 id="-does-not-belong-to--their-scales-differ-in-layer--download-both-from-the-same-place">… does not belong to …: their scales differ in layer …. Download both from the same place.<a class="anchor" href="#-does-not-belong-to--their-scales-differ-in-layer--download-both-from-the-same-place" aria-label="Link to this section">#</a></h3>
@@ -213,14 +215,26 @@
 <p>Nothing to do. The pieces overlap; the picture differs a little from one decoded whole.</p>
 <h3 id="the-card-has-too-little-free-memory-even-for-decoding-in-the-smallest-pieces">The card has too little free memory even for decoding in the smallest pieces.<a class="anchor" href="#the-card-has-too-little-free-memory-even-for-decoding-in-the-smallest-pieces" aria-label="Link to this section">#</a></h3>
 <p>Close other programs that use the card and press Run again. Only the decoding is repeated.</p>
+<h3 id="changed-at_once--instead-of--because-the-cards-memory-ran-out">CHANGED: at_once: … instead of …, because the card's memory ran out.<a class="anchor" href="#changed-at_once--instead-of--because-the-cards-memory-ran-out" aria-label="Link to this section">#</a></h3>
+<p>The first try cost time. Next time, set <code>at_once</code> to 0 or to a smaller number.</p>
+<h3 id="changed-the-clip-is--x--not--x--width-and-height-must-be-multiples-of-16">CHANGED: The clip is … x …, not … x …: width and height must be multiples of 16.<a class="anchor" href="#changed-the-clip-is--x--not--x--width-and-height-must-be-multiples-of-16" aria-label="Link to this section">#</a></h3>
+<p>Type multiples of 16, such as 896 and 512.</p>
 <h2 id="cheaper-attention">Cheaper attention<a class="anchor" href="#cheaper-attention" aria-label="Link to this section">#</a></h2>
-<h3 id="in-pieces-a-clip-gets-full-attention-so-magi-2-home-attention-changes-nothing-in-this-one">In pieces a clip gets full attention, so 'MAGI-2 Home Attention' changes nothing in this one.<a class="anchor" href="#in-pieces-a-clip-gets-full-attention-so-magi-2-home-attention-changes-nothing-in-this-one" aria-label="Link to this section">#</a></h3>
+<h3 id="changed-attention-full-instead-of--because-this-clip-is-computed-in-pieces-and-pieces-can-only-use-full-attention">CHANGED: Attention: full instead of …, because this clip is computed in pieces, and pieces can only use full attention.<a class="anchor" href="#changed-attention-full-instead-of--because-this-clip-is-computed-in-pieces-and-pieces-can-only-use-full-attention" aria-label="Link to this section">#</a></h3>
 <p>The clip does not fit on the card at once. A smaller or shorter one may.</p>
-<h3 id="attention-full-mamad-attn-03-does-not-work-yet-with-">Attention: full. Mamad-Attn 0.3 does not work yet with ….<a class="anchor" href="#attention-full-mamad-attn-03-does-not-work-yet-with-" aria-label="Link to this section">#</a></h3>
-<p>Nothing to do. Mamad-Attn works with one clip at a time, without references and with <code>cfg</code> 1.</p>
-<h3 id="attention-full-in-the-whole-clip--was-to-start-in-step--and-the-clip-has--lower-first_step">Attention: full in the whole clip. … was to start in step …, and the clip has …. Lower first_step.<a class="anchor" href="#attention-full-in-the-whole-clip--was-to-start-in-step--and-the-clip-has--lower-first_step" aria-label="Link to this section">#</a></h3>
+<h3 id="changed-attention-full-in-the-whole-clip--was-to-start-in-step--and-the-clip-has--lower-first_step">CHANGED: Attention: full in the whole clip. … was to start in step …, and the clip has …. Lower first_step.<a class="anchor" href="#changed-attention-full-in-the-whole-clip--was-to-start-in-step--and-the-clip-has--lower-first_step" aria-label="Link to this section">#</a></h3>
 <p>Set <code>first_step</code> in <em>Attention</em> to 0: the node then chooses the step.</p>
-<h3 id="mamad-attn-03-failed-in-step--layer--the-rest-of-the-clip-gets-full-attention-please-report-this-">Mamad-Attn 0.3 failed in step …, layer …. The rest of the clip gets full attention. Please report this: …<a class="anchor" href="#mamad-attn-03-failed-in-step--layer--the-rest-of-the-clip-gets-full-attention-please-report-this-" aria-label="Link to this section">#</a></h3>
+<h3 id="changed-attention-full-in-the-whole-clip-because-last_step--comes-before-step-">CHANGED: Attention: full in the whole clip, because last_step … comes before step ….<a class="anchor" href="#changed-attention-full-in-the-whole-clip-because-last_step--comes-before-step-" aria-label="Link to this section">#</a></h3>
+<p>Set <code>last_step</code> in <em>Attention</em> to 10000 and <code>first_step</code> to 0.</p>
+<h3 id="changed-attention-full-instead-of-mamad-attn-031-which-needs-at-least--picture-tokens-this-clip-has-">CHANGED: Attention: full instead of Mamad-Attn 0.3.1, which needs at least … picture tokens. This clip has ….<a class="anchor" href="#changed-attention-full-instead-of-mamad-attn-031-which-needs-at-least--picture-tokens-this-clip-has-" aria-label="Link to this section">#</a></h3>
+<p>The clip is too small for <code>mamad</code>. Full attention is faster at this size.</p>
+<h3 id="changed-attention--times-a-layer-got-full-attention-instead-of-mamad-attn-031-because-the-card-had-no-room-for-it-first-in-step-">CHANGED: Attention: … times a layer got full attention instead of Mamad-Attn 0.3.1, because the card had no room for it, first in step ….<a class="anchor" href="#changed-attention--times-a-layer-got-full-attention-instead-of-mamad-attn-031-because-the-card-had-no-room-for-it-first-in-step-" aria-label="Link to this section">#</a></h3>
+<p>The clip is fine, but takes longer. Close other programs that use the card, or make the clip smaller or shorter.</p>
+<h3 id="layers--keep-full-attention-mamad-attn-031-cannot-compute-them-because-they-have-separate-matrices-for-picture-sound-and-text">Layers … keep full attention: Mamad-Attn 0.3.1 cannot compute them, because they have separate matrices for picture, sound and text.<a class="anchor" href="#layers--keep-full-attention-mamad-attn-031-cannot-compute-them-because-they-have-separate-matrices-for-picture-sound-and-text" aria-label="Link to this section">#</a></h3>
+<p>Nothing to do. With <code>mamad</code>, layers 0, 1, 38 and 39 always get full attention.</p>
+<h3 id="mamad-attn-031-gave-a-wrong-result-on-this-card--so-the-clip-gets-full-attention-please-open-an-issue-on--with-this-line-">Mamad-Attn 0.3.1 gave a wrong result on this card (…), so the clip gets full attention. Please open an issue on … with this line: ….<a class="anchor" href="#mamad-attn-031-gave-a-wrong-result-on-this-card--so-the-clip-gets-full-attention-please-open-an-issue-on--with-this-line-" aria-label="Link to this section">#</a></h3>
+<p>Mamad-Attn does not work on your card yet. Please <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">open an issue</a> with this line, so that we can repair it.</p>
+<h3 id="mamad-attn-031-failed-in-step--layer--the-rest-of-the-clip-gets-full-attention-please-report-this-">Mamad-Attn 0.3.1 failed in step …, layer …. The rest of the clip gets full attention. Please report this: …<a class="anchor" href="#mamad-attn-031-failed-in-step--layer--the-rest-of-the-clip-gets-full-attention-please-report-this-" aria-label="Link to this section">#</a></h3>
 <p>Please <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">open an issue</a> with this line.</p>
 <h3 id="this-version-of-comfy_kitchen-has-no-sol-attn-and-spark-attn-for-this-card-update-comfyui">This version of comfy_kitchen has no Sol-Attn and Spark-Attn for this card. Update ComfyUI.<a class="anchor" href="#this-version-of-comfy_kitchen-has-no-sol-attn-and-spark-attn-for-this-card-update-comfyui" aria-label="Link to this section">#</a></h3>
 <p>If the message stays after the update, set <code>method</code> in <em>Attention</em> to <code>full</code>.</p>

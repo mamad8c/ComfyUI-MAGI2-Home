@@ -175,13 +175,13 @@
    },
    "widgets_values": [
     "full",
-    0.9,
     0.0,
-    0.3,
-    256,
+    -1.0,
+    0.0,
+    "auto",
     0,
     10000,
-    "0, 1, 38, 39"
+    "auto"
    ]
   },
   {
@@ -492,7 +492,7 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "*MAGI-2 Home Attention* makes attention cheaper. Here it is off: *method* is full.\n\nTo try it, set *method* to mamad, our own Mamad-Attn, or to spark or sol. Leave the rest.\n\nIt is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. On an RTX 5090, mamad is faster than full attention from 1056×608 at 5 seconds, or 896×512 at 10 seconds.\n\nExperimental: it changes the picture a little, and can change what happens. Tested on an RTX 5090 only.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit"
+    "*MAGI-2 Home Attention* makes attention cheaper. Here it is off: *method* is full.\n\nTo try it, set *method* to mamad, our own Mamad-Attn, or to spark or sol. Leave the rest.\n\nIt is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. On an RTX 5090, mamad takes as long as full attention at 896×512 and 5 seconds. Larger or longer clips are faster with it, smaller ones slower.\n\nExperimental: it changes the picture a little, and can change what happens. Tested on an RTX 5090 only.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit"
    ],
    "title": "Note"
   }

@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.3.1</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.3.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -104,7 +104,6 @@
 <li><code>spark</code> to be safe: we have judged it in more scenes.</li>
 <li><code>mamad</code> to try our own.</li>
 </ul>
-<p>For 5 seconds at 1280×720, both save about the same time.</p>
 <h2 id="does-it-help-on-my-pc">Does it help on my PC?<a class="anchor" href="#does-it-help-on-my-pc" aria-label="Link to this section">#</a></h2>
 <p>Only when the card, not the SSD, sets the pace. Look at the <a href="../reference/report.html">report</a>: if <code>card waited for the SSD</code> is near 0, it can help.</p>
 <p>Calculated for an RTX 5090 with 24 GB in use, 32 GB of RAM and Spark at 30% from step 7, from Run to the finished MP4:</p>
@@ -144,58 +143,56 @@
 </tr>
 </tbody>
 </table></div>
-<p><a href="time-estimate.html">Time estimate</a> calculates it for your PC, but counts Mamad-Attn as full attention. A clip that is computed <a href="../your-pc.html#how-the-nodes-use-your-memory">in pieces</a> always gets full attention.</p>
+<p><a href="time-estimate.html">Time estimate</a> calculates it for your PC. A clip that is computed <a href="../your-pc.html#how-the-nodes-use-your-memory">in pieces</a> always gets full attention.</p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
 <li>Open the workflow. To try Mamad-Attn, set the size in <em>Empty Latent</em> to 1280×720.</li>
 <li>Press Run. <code>method</code> in <em>MAGI-2 Home Attention</em> is <code>full</code>, so this clip has full attention.</li>
 <li>Set <code>method</code> to <code>mamad</code> or <code>spark</code>. Leave the rest as it is.</li>
 <li>Press Run again and compare the two clips.</li>
-</ol><figure class="one"><img src="../pictures/node_attention.webp" width="468" height="360" loading="lazy" alt="The Attention node"></figure>
+</ol><figure class="one"><img src="../pictures/node_attention.webp" width="468" height="320" loading="lazy" alt="The Attention node"></figure>
 <p>In a workflow of your own, the node goes between <em>Load Model</em>, or <em>Load LoRA</em>, and the sampler.</p>
 <h2 id="mamad-attn">Mamad-Attn<a class="anchor" href="#mamad-attn" aria-label="Link to this section">#</a></h2>
-<p>Our own method, <code>mamad</code>: tokens are grouped, and each group picks the single tokens that matter most to it and compares them exactly, about 1 in 5 pairs. The rest counts through averages; sound and text always see everything.</p><figure class="one"><img src="../pictures/node_attention_mamad.webp" width="468" height="360" loading="lazy" alt="The Attention node with method mamad"></figure>
+<p>Our own method, <code>mamad</code>: tokens are grouped, and each group picks the single tokens that matter most to it and compares them exactly, about 1 in 5 pairs. The rest counts through averages; sound and text always see everything.</p>
 <p><strong>Experimental.</strong> Tuned on two scenes. Other scenes may come out worse.</p>
-<p>We have judged two scenes, 5 seconds each. A knight at 1280×720, with Alissonerdx's LoRA, looked as good as with full attention, but it is one of the scenes we tuned on. A moose at 640×368, a new scene, passed too: with 16 steps without spots, with the LoRA in some clips with a faint pale spot in the first two frames.</p>
+<p>We have judged two scenes, 5 seconds each, with <code>first_step</code> 1. A knight at 1280×720, with Alissonerdx's LoRA, looked as good as with full attention, but it is one of the scenes we tuned on. A moose at 640×368, a new scene, passed too: with 16 steps without spots, with the LoRA in some clips with a faint pale spot in the first two frames.</p>
 <ul>
-<li><strong>Size:</strong> on an RTX 5090 that does not wait for the SSD, it is faster than full attention from 1056×608 at 5 seconds, or 896×512 at 10 seconds. 5 seconds at 1280×720 in 8 steps took 146 instead of 165 s: 14.7 instead of 17.2 s per step.</li>
-<li><strong>For experts:</strong> its time grows about as fast as the number of tokens, that of full attention much faster. On the same card, a layer takes 52 against 21 ms with full attention for 5 seconds at 640×368, and 163 against 244 ms at 1280×720. They are equal at about 35,000 tokens, with the kernels for RTX 30 at about 42,000.</li>
+<li><strong>Start:</strong> automatic is step 7 of 16, so the clip stays close to the one with full attention. Set <code>first_step</code> to 1 for more speed: the clip will differ. In one test clip, the picture was 6% away from full attention with a start at step 7, and 50% with step 1, where one of four people in the background was missing.</li>
+<li><strong>Size:</strong> on an RTX 5090 that does not wait for the SSD, it takes as long as full attention at 896×512 and 5 seconds. Larger or longer clips are faster with it, smaller ones slower. With <code>first_step</code> 1, 5 seconds at 1280×720 in 8 steps took 146 instead of 165 s: 14.7 instead of 17.2 s per step.</li>
+<li><strong>For experts:</strong> its time grows about as fast as the number of tokens, that of full attention much faster. On the same card, the attention of one layer, without the experts, takes 50 against 33 ms with full attention for 5 seconds at 640×368, and 146 against 246 ms at 1280×720. They are equal at about 31,000 tokens, with the kernels for RTX 30 and 40 at about 34,000.</li>
 <li><strong>RTX 30, 40 and 50:</strong> with our own kernels. We tested all three sets on an RTX 5090. We have no times from cards such as an RTX 3090 or RTX 4090 yet: please send us yours.</li>
 <li><strong>Older cards:</strong> in plain PyTorch, much slower than full attention.</li>
-<li>Clips with references, clips computed in pieces, several clips at once and <code>cfg</code> above 1 get full attention. The report says so.</li>
+<li><strong>Check:</strong> in every clip, the first result is compared with full attention for 256 tokens. The report names the error. Above 30%, the clip gets full attention.</li>
+<li><strong>References and several clips at once</strong> work: with 8 reference pictures and two prompts at 896×512, actions, faces and text were the same as with full attention. References are always computed exactly, so with many of them it saves less or nothing.</li>
+<li><strong><code>cfg</code> above 1</strong> runs, but we have not tested it.</li>
+<li><strong>Clips computed in pieces</strong> get full attention. The report says so.</li>
 </ul>
 <p><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">Send us your clips and times</a>, good or bad, above all if you see spots.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
-<div class="table" tabindex="0" role="region" aria-label="Table: Setting, What to do"><table role="table">
+<p>Pick <code>method</code>. The node sets the rest, and the report shows what it used. To set a value yourself, open the node's advanced inputs. A number you type wins:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Setting, What it does"><table role="table">
 <thead>
 <tr role="row">
 <th role="columnheader">Setting</th>
-<th role="columnheader">What to do</th>
+<th role="columnheader">What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>method</code></td>
-<td role="cell" data-column="What to do"><code>spark</code> keeps a fixed share of the pairs. <code>sol</code> and <code>spark adaptive</code> keep more or fewer, by <code>tau</code>. We have not judged a clip with <code>spark adaptive</code></td>
+<td role="cell" data-column="Setting"><code>first_step</code></td>
+<td role="cell" data-column="What it does">1: more speed, but the clip will differ from the one with full attention</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>keep</code></td>
-<td role="cell" data-column="What to do">For <code>spark</code>. Lower is faster and further from full attention. We judged 0.3, the default</td>
+<td role="cell" data-column="What it does">For <code>spark</code>, automatic 0.3. Lower: faster, further from full attention</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>tau</code></td>
-<td role="cell" data-column="What to do">For <code>sol</code> and <code>spark adaptive</code>. Higher is faster and further from full attention. We judged <code>sol</code> at 0.9, the default</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Setting"><code>first_step</code></td>
-<td role="cell" data-column="What to do">Keep 0, automatic: <code>mamad</code> starts at step 1, the others at step 7 of 16, 4 of 8 or 3 of 6. The first steps decide what happens in the clip: with <code>spark</code> and <code>sol</code> there, an action happened twice. We have judged these two only with 16 steps</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Setting"><code>full_layers</code></td>
-<td role="cell" data-column="What to do">Keep <code>0, 1, 38, 39</code></td>
+<td role="cell" data-column="What it does">For <code>sol</code> and <code>spark adaptive</code>, automatic 0.9. Higher: faster, further from full attention</td>
 </tr>
 </tbody>
 </table></div>
+<p><code>spark adaptive</code>: one clip judged, without full attention beside it.</p>
 <p><a href="../reference/settings.html#magi-2-home-attention">All settings</a></p>
 <h2 id="what-we-saw">What we saw<a class="anchor" href="#what-we-saw" aria-label="Link to this section">#</a></h2>
 <p>One seed per scene, 5 seconds, RTX 5090, 16 steps, cheaper attention from step 7.</p>

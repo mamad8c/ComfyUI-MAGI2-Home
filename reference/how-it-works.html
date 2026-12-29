@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.3.1</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.3.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -140,7 +140,7 @@
 <p>The noise falls as in Sand.ai's code: 16 steps, <em>euler</em>, shift 7 for the picture and 3 for the sound.</p>
 <p>Before the steps, Qwen3.5-27B encodes the prompt, one layer at a time, with about 1 GB of card memory. After them, the full Wan 2.2 decoder makes the pictures and EAR_VAE the sound.</p>
 <h2 id="the-kernels">The kernels<a class="anchor" href="#the-kernels" aria-label="Link to this section">#</a></h2>
-<p>The programs for the card are written in CUDA and Triton and compiled in advance for RTX 30, 40 and 50. Nothing is compiled on your PC. The self-test compares each with the same formula in plain PyTorch, except those of Mamad-Attn.</p>
+<p>The programs for the card are written in CUDA and Triton and compiled in advance for RTX 30, 40 and 50. Nothing is compiled on your PC. The self-test compares each with the same formula in plain PyTorch. Those of Mamad-Attn are <a href="../workflows/attention.html#mamad-attn">checked in every clip</a>.</p>
 <h2 id="why-the-same-seed-can-give-another-clip">Why the same seed can give another clip<a class="anchor" href="#why-the-same-seed-can-give-another-clip" aria-label="Link to this section">#</a></h2>
 <p>On one kind of card, the same version repeats a clip to the last bit. Other cards round the matrix products of the text encoder differently: the scene stays, but details such as the passers-by change. So does <code>bits</code> at <code>rise</code>, which depends on the SSD.</p>
 <h2 id="why-it-is-built-this-way">Why it is built this way<a class="anchor" href="#why-it-is-built-this-way" aria-label="Link to this section">#</a></h2>

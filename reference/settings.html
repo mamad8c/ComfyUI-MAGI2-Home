@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.3.1</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.3.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -532,13 +532,13 @@
 <td role="cell" data-column="Setting"><code>video_scale</code></td>
 <td role="cell" data-column="Default">1</td>
 <td role="cell" data-column="Range">0.05 to 4, steps of 0.05</td>
-<td role="cell" data-column="What it does">The size of reference videos. 1: at most 896×512 pixels in area. 0.5: a quarter of the tokens, less detail</td>
+<td role="cell" data-column="What it does">The size of reference videos. 1: at most 896×512 pixels in area. 0.5: a quarter of the tokens, less detail. Above 1: larger, not tested yet</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>image_scale</code></td>
 <td role="cell" data-column="Default">1</td>
 <td role="cell" data-column="Range">0.05 to 4, steps of 0.05</td>
-<td role="cell" data-column="What it does">The size of reference pictures. 1: about 1 megapixel. 0.5: a quarter of the tokens, less detail</td>
+<td role="cell" data-column="What it does">The size of reference pictures. 1: about 1 megapixel. 0.5: a quarter of the tokens, less detail. Above 1: larger, not tested yet</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>longest_side</code> ᴬ</td>
@@ -891,7 +891,7 @@
 <td role="cell" data-column="Setting"><code>at_once</code> ᴬ</td>
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 100</td>
-<td role="cell" data-column="What it does">How many are computed at the same time; when one is finished, the next one starts. 0: as many as are fastest and fit on the card</td>
+<td role="cell" data-column="What it does">How many are computed at the same time; when one is finished, the next one starts. 0: as many as are fastest and fit on the card. Your own number is always tried first; if the card gets full, fewer are computed at once</td>
 </tr>
 </tbody>
 </table></div>
@@ -951,11 +951,13 @@
 </table></div>
 <p><code>audio_vae</code> decodes the sound with ComfyUI's own nodes.</p>
 <h2 id="magi-2-home-attention">MAGI-2 Home Attention<a class="anchor" href="#magi-2-home-attention" aria-label="Link to this section">#</a></h2>
-<p>Cheaper attention, between <em>Load Model</em> or <em>Load LoRA</em> and the sampler. Experimental. It changes the picture a little, and can change what happens. Without this node, and with <code>method</code> on full, every token meets every other token.</p>
-<p>It is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. <em>Time Estimate</em> counts sol and spark, not mamad yet. Tested on an RTX 5090 only. Sound and text always use full attention.</p>
-<p><strong>mamad</strong> is Mamad-Attn, our own: it compares about 1 in 5 pairs exactly, chosen token by token; the rest counts through averages. Judged in two scenes so far, one of them a scene it was tuned on: if you see specks or dark spots, use full. On an RTX 5090, it is faster than full attention from 1056×608 at 5 seconds, or 896×512 at 10 seconds, if the card does not wait for the SSD. RTX 30, 40 and 50 use our own kernels. We tested all three sets on an RTX 5090, and have no times from an RTX 30 or 40 yet. Older cards use plain PyTorch, much slower than full attention. Clips with references, several clips at once and <code>cfg</code> above 1 get full attention.</p>
+<p>Cheaper attention, between <em>Load Model</em> or <em>Load LoRA</em> and the sampler. Experimental. It changes the picture a little, and can change what happens. Without this node, and with <code>method</code> on full, every token meets every other token.</p><figure class="one"><img src="../pictures/node_attention_advanced.webp" width="468" height="384" loading="lazy" alt="Attention with its advanced inputs, all automatic"></figure>
+<p>Choose <code>method</code>; the node sets the rest, and the report shows what it used. Values that you set stay, also those in saved workflows. If something runs differently from what you chose, the first lines of the report say CHANGED and why.</p>
+<p>It is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. <em>Time Estimate</em> counts it. Tested on an RTX 5090 only. Sound and text always use full attention; with mamad, references too. With sol and spark, parts of references can be left out, which we have not tested. A clip that is computed in pieces gets full attention.</p>
+<p><strong>mamad</strong> is Mamad-Attn, our own: it compares about 1 in 5 pairs exactly, chosen token by token; the rest counts through averages. Judged in two scenes so far, both with <code>first_step</code> 1, one of them a scene it was tuned on: if you see specks or dark spots, use full.</p>
+<p>On an RTX 5090, mamad takes as long as full attention at 896×512 and 5 seconds. Larger or longer clips are faster with it, if the card does not wait for the SSD; smaller ones are slower, and very small ones, below 2,048 picture tokens, get full attention. With many references it saves less or nothing. Not tested with <code>cfg</code> above 1.</p>
+<p>RTX 30, 40 and 50 use our own kernels for mamad. We tested all three sets on an RTX 5090, and have no times from an RTX 30 or 40 yet. In every clip, their first result on your card is compared with full attention for 256 tokens; if the error is above 30%, the clip gets full attention. Older cards use plain PyTorch, much slower than full attention.</p>
 <p><strong>sol</strong> and <strong>spark</strong> need a current ComfyUI. With them, a clip doesn't change to pieces when the card gets full: after the <code>retries</code> of <em>Load Model</em>, it stops with an error.</p>
-<p>A clip that is computed in pieces always gets full attention.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">
@@ -970,49 +972,49 @@
 <td role="cell" data-column="Setting"><code>method</code></td>
 <td role="cell" data-column="Default">full</td>
 <td role="cell" data-column="Range">full, mamad, sol, spark, spark adaptive</td>
-<td role="cell" data-column="What it does">mamad chooses single tokens to compare exactly. sol does so with the blocks of 64 tokens that score high. spark groups similar tokens first. spark adaptive groups them and chooses by <code>tau</code></td>
+<td role="cell" data-column="What it does">mamad chooses single tokens to compare exactly. sol does so with the blocks of 64 tokens that score high. spark groups similar tokens first and keeps a fixed share of the blocks. spark adaptive groups them and chooses by <code>tau</code>. We judged one clip with spark adaptive, without full attention beside it</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>tau</code></td>
-<td role="cell" data-column="Default">0.9</td>
-<td role="cell" data-column="Range">-10 to 10, steps of 0.05</td>
-<td role="cell" data-column="What it does">For sol and spark adaptive. Higher: fewer exact pairs, so faster and further from full attention. We judged sol at 0.9, and no clip with spark adaptive</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Setting"><code>tau_noise</code></td>
+<td role="cell" data-column="Setting"><code>tau</code> ᴬ</td>
 <td role="cell" data-column="Default">0</td>
-<td role="cell" data-column="Range">0 to 10, steps of 0.05</td>
-<td role="cell" data-column="What it does">For sol and spark adaptive, <code>tau</code> at pure noise; it rises to <code>tau</code> as the noise falls. 0: <code>tau</code> in all steps</td>
+<td role="cell" data-column="Range">-10 to 10, steps of 0.05</td>
+<td role="cell" data-column="What it does">For sol and spark adaptive. Higher: fewer exact pairs, so faster and further from full attention. 0: automatic, 0.9. For a real 0, type 0.01</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>keep</code></td>
-<td role="cell" data-column="Default">0.3</td>
-<td role="cell" data-column="Range">0.01 to 1</td>
-<td role="cell" data-column="What it does">For spark, the share of the blocks that stay exact. We judged 0.3</td>
+<td role="cell" data-column="Setting"><code>tau_noise</code> ᴬ</td>
+<td role="cell" data-column="Default">-1</td>
+<td role="cell" data-column="Range">-1 to 10, steps of 0.05</td>
+<td role="cell" data-column="What it does">For sol and spark adaptive, <code>tau</code> at pure noise; it rises to <code>tau</code> as the noise falls. 0: <code>tau</code> in all steps. -1: automatic, 0</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>extra_tokens</code></td>
-<td role="cell" data-column="Default">256</td>
-<td role="cell" data-column="Range">256, 192, 128, 64, 0</td>
-<td role="cell" data-column="What it does">For sol, single tokens that stay exact beside the blocks</td>
+<td role="cell" data-column="Setting"><code>keep</code> ᴬ</td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 1</td>
+<td role="cell" data-column="What it does">For spark, the share of the blocks that stay exact. Lower: faster and further from full attention. 0: automatic, 0.3</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>first_step</code></td>
+<td role="cell" data-column="Setting"><code>extra_tokens</code> ᴬ</td>
+<td role="cell" data-column="Default">auto</td>
+<td role="cell" data-column="Range">auto, 256, 192, 128, 64, 0</td>
+<td role="cell" data-column="What it does">For sol, single tokens that stay exact beside the blocks. auto: 256</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>first_step</code> ᴬ</td>
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 10000</td>
-<td role="cell" data-column="What it does">The steps before it use full attention. 0: auto. mamad then starts in step 1; sol and spark in step 7 of 16, 4 of 8 or 3 of 6. The first steps decide what happens in the clip, and sol and spark changed actions there. We have not judged them with 6 steps. Workflows saved before 2.3.0 keep their 7: set it to 0 for mamad</td>
+<td role="cell" data-column="What it does">The steps before it use full attention. 0: automatic, step 7 of 16, 4 of 8 or 3 of 6. The first steps decide what happens in the clip. 1: more speed, but the clip will differ from the one with full attention. In our one test, mamad then made another clip, with one of four people in the background missing; sol and spark changed actions</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>last_step</code></td>
+<td role="cell" data-column="Setting"><code>last_step</code> ᴬ</td>
 <td role="cell" data-column="Default">10000</td>
 <td role="cell" data-column="Range">1 to 10000</td>
-<td role="cell" data-column="What it does">The steps after it use full attention</td>
+<td role="cell" data-column="What it does">The steps after it use full attention. 10000: none</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>full_layers</code></td>
-<td role="cell" data-column="Default">0, 1, 38, 39</td>
+<td role="cell" data-column="Setting"><code>full_layers</code> ᴬ</td>
+<td role="cell" data-column="Default">auto</td>
 <td role="cell" data-column="Range">text</td>
-<td role="cell" data-column="What it does">Layers from 0 to 39 that always use full attention. Ranges work: <code>0-3, 36-39</code></td>
+<td role="cell" data-column="What it does">Layers from 0 to 39 that always use full attention. Ranges work: <code>0-3, 36-39</code>. Empty: none, except with mamad, where 0, 1, 38 and 39 always do. auto: 0, 1, 38, 39</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>

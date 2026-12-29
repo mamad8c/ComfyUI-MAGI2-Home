@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Changelog · MAGI-2 Home</title>
-<meta name="description" content="Better">
+<meta name="description" content="New">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/changelog.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Changelog">
-<meta property="og:description" content="Better">
+<meta property="og:description" content="New">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./site.css?4b56ba8b">
 <script src="./site.js?4b56ba8b" data-root="./"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.3.1</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.3.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -87,6 +87,7 @@
 <p class="where help">Help</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#232">2.3.2</a></li>
 <li class="l2"><a href="#231">2.3.1</a></li>
 <li class="l2"><a href="#230">2.3.0</a></li>
 <li class="l2"><a href="#220">2.2.0</a></li>
@@ -97,6 +98,34 @@
 </ul>
 </details><div class="text">
 
+<h2 id="232">2.3.2<a class="anchor" href="#232" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li>Mamad-Attn works with references and several clips at once. With <code>cfg</code> above 1, it runs, but we have not tested it</li>
+<li><em>Attention</em> sets itself: pick <code>method</code>, and the rest is automatic. Numbers you type win, and the report shows what was used</li>
+<li>The nodes run what you choose. If something runs differently, a line with CHANGED at the top of the report says what and why</li>
+</ul>
+<p><strong>Changed</strong></p>
+<ul>
+<li><code>first_step</code> 0 starts Mamad-Attn at step 7 of 16, no longer at step 1, so the clip stays close to the one with full attention. Clips come out differently than in 2.3.1; set <code>first_step</code> to 1 for the old start</li>
+<li><code>tau</code> 0 in <em>Attention</em> now means automatic. Workflows saved with 0: 0.01 gives nearly the same. All other saved numbers stay</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>Every clip with Mamad-Attn checks the first result on your card against full attention. If it is wrong, the clip gets full attention. The report says so</li>
+<li>A weights file with empty parts, left by a download that broke off, is found before step 1</li>
+<li>Mamad-Attn 0.3.1: faster, same clips with the same <code>first_step</code></li>
+<li><em>Time Estimate</em> counts Mamad-Attn</li>
+<li><code>at_once</code> in <em>Run Together</em>: the number you type is tried, even if our calculation finds no room for it. If the card's memory runs out, fewer clips are computed at once</li>
+<li><code>image_scale</code> and <code>video_scale</code> above 1 now enlarge references. We have not tested this yet</li>
+<li>Sounds with more than two channels are mixed down to stereo, no longer refused</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>Clips with cheaper attention no longer change the card speed that <em>Time Estimate</em> learns</li>
+<li><code>first_step</code> and <code>last_step</code> count steps, also with <code>cfg</code> above 1 and with samplers that run the model several times per step</li>
+<li>Mamad-Attn computed layers 0, 1, 38 and 39 wrongly if you took them out of <code>full_layers</code>. They always keep full attention now</li>
+</ul>
 <h2 id="231">2.3.1<a class="anchor" href="#231" aria-label="Link to this section">#</a></h2>
 <p><strong>Better</strong></p>
 <ul>
@@ -203,6 +232,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#232">2.3.2</a></li>
 <li class="l2"><a href="#231">2.3.1</a></li>
 <li class="l2"><a href="#230">2.3.0</a></li>
 <li class="l2"><a href="#220">2.2.0</a></li>

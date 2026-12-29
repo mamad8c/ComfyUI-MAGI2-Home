@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>The report · MAGI-2 Home</title>
-<meta name="description" content="The samplers have an output report. It says what every step did, what was chosen for you, and which setting changes it. In most of our workflows it is...">
+<meta name="description" content="The samplers have an output report. It says what every step did, what was chosen for you, and which setting changes it. If something runs differently from...">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/reference/report.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The report">
-<meta property="og:description" content="The samplers have an output report. It says what every step did, what was chosen for you, and which setting changes it. In most of our workflows it is...">
+<meta property="og:description" content="The samplers have an output report. It says what every step did, what was chosen for you, and which setting changes it. If something runs differently from...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css?4b56ba8b">
 <script src="../site.js?4b56ba8b" data-root="../"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.3.1</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.3.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -93,7 +93,7 @@
 </ul>
 </details><div class="text">
 
-<p>The samplers have an output <code>report</code>. It says what every step did, what was chosen for you, and which setting changes it. In most of our workflows it is connected to <em>Preview as Text</em>.</p>
+<p>The samplers have an output <code>report</code>. It says what every step did, what was chosen for you, and which setting changes it. If something runs differently from what you chose, a line with CHANGED at the top says what and why. In most of our workflows it is connected to <em>Preview as Text</em>.</p>
 <h2 id="an-example">An example<a class="anchor" href="#an-example" aria-label="Link to this section">#</a></h2>
 <p>The <a href="../clips.html#station">station</a>, 5 seconds at 896×512, on an RTX 5090 limited to 24 GB, with 32 GB of RAM:</p>
 <pre><code class="language-text">896 x 512, 65 frames computed, at 12.5 per second, 30814 tokens, seed 42
@@ -151,7 +151,7 @@ Loading: 5.6 s. Steps: 113.1 s.
 </tr>
 <tr role="row">
 <td role="cell" data-column="Line">Attention</td>
-<td role="cell" data-column="What is chosen">only with the <em>Attention</em> node: the method and its steps, why the clip gets full attention, or that full attention is faster at this size</td>
+<td role="cell" data-column="What is chosen">only with the <em>Attention</em> node: the method, its steps and values, which of them you set, and whether full attention is faster at this size</td>
 <td role="cell" data-column="Overrule it with"><code>method</code>, <code>first_step</code>, <code>last_step</code></td>
 </tr>
 <tr role="row">

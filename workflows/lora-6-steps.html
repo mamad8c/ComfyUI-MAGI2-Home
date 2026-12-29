@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>6 steps with a LoRA · MAGI-2 Home</title>
-<meta name="description" content="Alissonerdx&#39;s LoRA (work in progress) lets MAGI-2 finish in 6 steps instead of 16. It is a fast preview, not equal to 16 steps: shadows get darker, and some...">
+<title>6 steps with Alissonerdx&#39;s LoRA · MAGI-2 Home</title>
+<meta name="description" content="This LoRA by Alissonerdx (work in progress) lets MAGI-2 finish in 6 steps instead of 16. It is a fast preview, not equal to 16 steps: shadows get darker,...">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/lora-6-steps.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="6 steps with a LoRA">
-<meta property="og:description" content="Alissonerdx&#39;s LoRA (work in progress) lets MAGI-2 finish in 6 steps instead of 16. It is a fast preview, not equal to 16 steps: shadows get darker, and some...">
+<meta property="og:title" content="6 steps with Alissonerdx&#39;s LoRA">
+<meta property="og:description" content="This LoRA by Alissonerdx (work in progress) lets MAGI-2 finish in 6 steps instead of 16. It is a fast preview, not equal to 16 steps: shadows get darker,...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?d66da493">
-<script src="../site.js?d66da493" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?7f396f2f">
+<script src="../site.js?7f396f2f" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.1.0</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.1.1</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -52,7 +52,7 @@
     <li><a href="references.html">Follow a person, object, place or voice</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
-    <li><a href="lora-6-steps.html" aria-current="page">6 steps with a LoRA</a></li>
+    <li><a href="lora-6-steps.html" aria-current="page">6 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
@@ -84,7 +84,7 @@
  <main id="content" tabindex="-1">
 <article>
 <p class="where workflows">Workflows</p>
-<h1 id="6-steps-with-a-lora">6 steps with a LoRA</h1>
+<h1 id="6-steps-with-alissonerdxs-lora">6 steps with Alissonerdx&#39;s LoRA</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
@@ -95,7 +95,7 @@
 </ul>
 </details><div class="text">
 
-<p>Alissonerdx's LoRA (work in progress) lets MAGI-2 finish in 6 steps instead of 16. It is a fast preview, not equal to 16 steps: shadows get darker, and some clips fail.</p>
+<p>This LoRA by Alissonerdx (work in progress) lets MAGI-2 finish in 6 steps instead of 16. It is a fast preview, not equal to 16 steps: shadows get darker, and some clips fail.</p>
 <div class="get"><a class="button" href="magi2_home_lora_6_steps.json" download aria-label="Download workflow magi2_home_lora_6_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_lora_6_steps.json</code> </span></div><a class="shot" href="../pictures/magi2_home_lora_6_steps-large.webp"><img src="../pictures/magi2_home_lora_6_steps.webp" width="3000" height="966" alt="magi2_home_lora_6_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
@@ -135,9 +135,9 @@
 </tr>
 </tbody>
 </table></div>
-<p>Do not go down to 4 steps: they fail in a crowd.</p>
+<p>At 1280×720 use 6 steps, too, and leave out layers 0, 1, 38 and 39. In our test scene, both clips with 4 steps failed: a person appeared twice, a cake smeared. With the whole LoRA, a man's head disappeared for more than a second. 4 steps also failed in a crowd at 896×512.</p>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
-<p><a href="time-estimate.html">Time estimate</a> calculates it for your PC.</p>
+<p>An RTX 5090 with 24 GB in use, 32 GB of RAM and an SSD at 3.5 GB/s took 3 min 45 s for 5 seconds at 896×512; 16 steps took 6 min 56 s. <a href="time-estimate.html">Time estimate</a> calculates it for your PC.</p>
 <h2 id="what-we-saw">What we saw<a class="anchor" href="#what-we-saw" aria-label="Link to this section">#</a></h2>
 <p>A calm chess scene came out right. Of three clips of a crowded station, one came out right, one was too dark, and in one the woman never waved. A fast dance failed. <a href="../results.html#what-was-judged">Results</a></p>
 <h2 id="other-loras">Other LoRAs<a class="anchor" href="#other-loras" aria-label="Link to this section">#</a></h2>
@@ -146,6 +146,7 @@
 <ul>
 <li><strong>Too much black, or people change.</strong> Lower <code>strength_model</code>.</li>
 <li><strong>A person appears twice in a crowd.</strong> Try another seed, or 16 steps without the LoRA.</li>
+<li><strong>Several clips in one run stop before the first step,</strong> for example with &quot;not enough values to unpack&quot;. This is a fault in version 2.1.0. Update to 2.1.1: run <code>git pull</code> in <code>custom_nodes/ComfyUI-MAGI2-Mamad</code> and restart ComfyUI.</li>
 <li><strong>&quot;… is not a LoRA for MAGI-2&quot;</strong> The file was made for another model.</li>
 </ul>
 

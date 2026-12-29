@@ -181,7 +181,7 @@ summary { cursor: pointer; font-weight: 600; }
 .first h1 { font-size: 36px; }
 .say > * + * { margin-top: 16px; }
 .say .go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.recording { max-width: 512px; margin: 16px 0 0; }
+.recording { max-width: 400px; margin: 16px 0 0; }
 .recording video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #000; }
 .recording figcaption { margin-top: 8px; color: var(--soft); font-size: 14px; line-height: 20px; }
 .hero { position: relative; }

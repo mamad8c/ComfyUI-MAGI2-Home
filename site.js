@@ -97,7 +97,7 @@ function finder() {
   const { finder: data, results } = JSON.parse($("#finder-data").textContent), box = $(".answer");
   // Runs of "Text to video" with another weight file are written "Text to video: 4-bit file".
   const plain = "Text to video";
-  const runs = (want, weights, size) => results.filter(r => r.seconds && r.size === size && want.match.some(m =>
+  const runs = (want, weights, size) => results.filter(r => r.seconds && r.size === size && r.steps === (want.steps ?? "16") && want.match.some(m =>
     weights.run ? m === plain && r.workflow === `${plain}: ${weights.run}` : r.workflow === m || (m !== plain && r.workflow.startsWith(m + ":"))));
   const same = (card, r) => (card.same || [card.label.replace(/ Blackwell$/, "").split(",")[0]]).includes(r.card);
   const generation = r => data.cards.find(c => same(c, r))?.kind ?? 50;
@@ -107,7 +107,7 @@ function finder() {
   const run = (r, card, ram) => {
     const other = [same(card, r) ? "" : "card", Math.abs(ram.gb - r.ram_n) > 8 && !(ram.gb === 96 && r.ram_n > 72) ? "RAM" : ""].filter(Boolean);
     const detail = r.workflow.includes(": ") ? r.workflow.split(": ")[1].replace(/^\d+$/, "$& clips") + "; " : "";
-    return `<p class="time">${esc(r.time)}</p><p class="small">${esc(r.card)}, ${esc(r.memory)}, ${esc(r.ram)} of RAM, SSD ${esc(r.ssd)}; ${esc(detail)}${esc(r.length)} at ${esc(r.size)}, ${esc(r.steps)} steps.${other.length ? ` <b>Other ${other.join(" and ")} than yours.</b>` : ""}${generation(r) > card.kind && (card.kind < 40 || r.card === "RTX 5090") ? " Your card is older and takes longer." : ""}</p>`;
+    return `<p class="time">${esc(r.time)}</p><p class="small">${esc(r.card)}, ${esc(r.memory)}, ${esc(r.ram)} of RAM, SSD ${esc(r.ssd)}; ${esc(detail)}${esc(r.length)} at ${esc(r.size)}, ${esc(r.steps)} steps.${other.length ? ` <b>Other ${other.join(" and ")} than yours.</b>` : ""}${generation(r) > card.kind && r.ssd_n > 5 && (card.kind < 40 || r.card === "RTX 5090") ? " Your card is older and takes longer." : ""}</p>`;
   };
   const show = () => {
     const want = data.wants[form.want.value], card = data.cards[form.card.value], ram = data.rams[form.ram.value], weights = data.weights[form.weights.value];

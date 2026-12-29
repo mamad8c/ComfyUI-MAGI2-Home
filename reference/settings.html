@@ -144,6 +144,11 @@
 <td role="cell" data-column="Price">quality: see <a href="../workflows/lora-6-steps.html">the page</a></td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="I want">a sharp preview, or none</td>
+<td role="cell" data-column="Setting"><a href="../workflows/text-to-video.html#the-preview">see here</a></td>
+<td role="cell" data-column="Price">—</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="I want">faster references</td>
 <td role="cell" data-column="Setting"><code>video_scale</code>, <code>image_scale</code> lower</td>
 <td role="cell" data-column="Price">detail</td>
@@ -171,7 +176,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>ram_gb</code></td>
 <td role="cell" data-column="Default">0</td>
-<td role="cell" data-column="Range">0 to 1024</td>
+<td role="cell" data-column="Range">0 to 10000</td>
 <td role="cell" data-column="What it does">GB of RAM for the experts, kept for the next clip. 0: all free RAM, minus 6 GB and room for the pictures, at most 140 GB. More is faster. If ComfyUI closes while it loads, another program took the RAM: close it, or enter fewer GB here</td>
 </tr>
 <tr role="row">
@@ -189,7 +194,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>card_gb</code> ᴬ</td>
 <td role="cell" data-column="Default">-1</td>
-<td role="cell" data-column="Range">-1 to 128, steps of 0.5</td>
+<td role="cell" data-column="Range">-1 to 10000, steps of 0.5</td>
 <td role="cell" data-column="What it does">GB of the card for experts. -1: what is left beside the layers and a margin. Too high: the clip stops with an error</td>
 </tr>
 <tr role="row">
@@ -207,7 +212,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>retries</code> ᴬ</td>
 <td role="cell" data-column="Default">3</td>
-<td role="cell" data-column="Range">0 to 3</td>
+<td role="cell" data-column="Range">0 to 100</td>
 <td role="cell" data-column="What it does">New tries if the card's memory runs out in the first two steps, each with 2.5 GB less for experts. None with your own <code>trunk_layers</code> or <code>card_gb</code>. The lost steps are computed again</td>
 </tr>
 <tr role="row">
@@ -231,7 +236,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>keep_free_gb</code> ᴬ</td>
 <td role="cell" data-column="Default">1</td>
-<td role="cell" data-column="Range">0 to 16, steps of 0.25</td>
+<td role="cell" data-column="Range">0 to 10000, steps of 0.25</td>
 <td role="cell" data-column="What it does">GB of the card that stay free for the screen and other programs. If they take more during a clip, raise it</td>
 </tr>
 <tr role="row">
@@ -377,7 +382,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>prompts</code></td>
 <td role="cell" data-column="Default">—</td>
-<td role="cell" data-column="Range">2 to 16</td>
+<td role="cell" data-column="Range">2 to 32</td>
 <td role="cell" data-column="What it does">How many boxes there are</td>
 </tr>
 <tr role="row">
@@ -412,7 +417,7 @@
 <td role="cell" data-column="Setting"><code>text_1</code>, <code>text_2</code> …</td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
-<td role="cell" data-column="What it does">One encoded prompt each. A new slot appears when the last one is connected, up to 16</td>
+<td role="cell" data-column="What it does">One encoded prompt each. A new slot appears when the last one is connected, up to 100</td>
 </tr>
 </tbody>
 </table></div>
@@ -437,7 +442,7 @@
 <td role="cell" data-column="Setting"><code>references</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
-<td role="cell" data-column="What it does">The references before this one. At most 50 pictures, 10 videos, 10 sounds</td>
+<td role="cell" data-column="What it does">The references before this one</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>image</code></td>
@@ -449,13 +454,13 @@
 <td role="cell" data-column="Setting"><code>video</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
-<td role="cell" data-column="What it does">A video from 2 to 30 s. 5 s at full size: as many tokens as the clip itself</td>
+<td role="cell" data-column="What it does">A video, best from 2 to 30 s long. 5 s at full size: as many tokens as the clip itself</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>audio</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
-<td role="cell" data-column="What it does">A sound from 2 to 30 s. Beside a video, it replaces the video's own</td>
+<td role="cell" data-column="What it does">A sound, best from 2 to 30 s long. Beside a video, it replaces the video's own</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>fps</code></td>
@@ -473,7 +478,7 @@
 <td role="cell" data-column="Setting"><code>too_long</code></td>
 <td role="cell" data-column="Default">stop</td>
 <td role="cell" data-column="Range">stop, cut</td>
-<td role="cell" data-column="What it does">After 30 s. stop: a message. cut: only the first 30 s are used</td>
+<td role="cell" data-column="What it does">For a video or sound of more than 30 s. stop: it is used whole, and a notice says so. cut: only its first 30 s are used</td>
 </tr>
 </tbody>
 </table></div>
@@ -494,25 +499,25 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>video_scale</code></td>
 <td role="cell" data-column="Default">1</td>
-<td role="cell" data-column="Range">0.1 to 1, steps of 0.05</td>
+<td role="cell" data-column="Range">0.05 to 4, steps of 0.05</td>
 <td role="cell" data-column="What it does">The size of reference videos. 1: at most 896×512 pixels in area. 0.5: a quarter of the tokens, less detail</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>image_scale</code></td>
 <td role="cell" data-column="Default">1</td>
-<td role="cell" data-column="Range">0.1 to 1, steps of 0.05</td>
+<td role="cell" data-column="Range">0.05 to 4, steps of 0.05</td>
 <td role="cell" data-column="What it does">The size of reference pictures. 1: about 1 megapixel. 0.5: a quarter of the tokens, less detail</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>longest_side</code> ᴬ</td>
 <td role="cell" data-column="Default">0</td>
-<td role="cell" data-column="Range">0 to 2048, steps of 16</td>
+<td role="cell" data-column="Range">0 to 16384, steps of 16</td>
 <td role="cell" data-column="What it does">The most pixels on the long side. 0: no limit</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>video_fps</code> ᴬ</td>
 <td role="cell" data-column="Default">12.5</td>
-<td role="cell" data-column="Range">1 to 25, steps of 0.5</td>
+<td role="cell" data-column="Range">1 to 120, steps of 0.5</td>
 <td role="cell" data-column="What it does">Frames taken from each second of a video. Other values only with our samplers. Fewer: faster, but quick movements get lost</td>
 </tr>
 <tr role="row">
@@ -550,13 +555,13 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>width</code>, <code>height</code></td>
 <td role="cell" data-column="Default">896, 512</td>
-<td role="cell" data-column="Range">64 to 2048, steps of 16</td>
-<td role="cell" data-column="What it does">The size. Per step, 640×368 7.1 s, 896×512 7.4 s, 1280×720 17.2 s (RTX 5090, 24 GB, 32 GB of RAM, SSD 11.4 GB/s)</td>
+<td role="cell" data-column="Range">64 to 16384, steps of 16</td>
+<td role="cell" data-column="What it does">The size. We tested 640×368, 896×512 and 1280×720. <em>Time Estimate</em> shows what a size costs</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>seconds</code></td>
 <td role="cell" data-column="Default">5</td>
-<td role="cell" data-column="Range">0.1 to 30, steps of 0.1</td>
+<td role="cell" data-column="Range">0.1 to 3600, steps of 0.1</td>
 <td role="cell" data-column="What it does">The length, rounded up to the next one possible</td>
 </tr>
 <tr role="row">
@@ -568,7 +573,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>batch_size</code></td>
 <td role="cell" data-column="Default">1</td>
-<td role="cell" data-column="Range">1 to 16</td>
+<td role="cell" data-column="Range">1 to 4096</td>
 <td role="cell" data-column="What it does">Several clips: one prompt with <code>seed</code>, <code>seed</code> + 1 and so on, or one prompt per clip. Only with euler and cfg 1. Each further clip takes 2.84 GB of card memory. What doesn't fit runs in the next round. All clips get the same picture and sound</td>
 </tr>
 <tr role="row">
@@ -601,7 +606,7 @@
 <p>To change an earlier clip, connect its latent to the sampler and lower <code>denoise</code>.</p>
 <h2 id="magi-2-home-time-estimate">MAGI-2 Home Time Estimate<a class="anchor" href="#magi-2-home-time-estimate" aria-label="Link to this section">#</a></h2>
 <p>Shows how long a clip will take on your PC, before you press Run.</p>
-<p>Press <em>Measure this PC</em> once: it takes about 10 s, the first time longer. After that, seven test clips on six cards took within 10% of the estimate; before, it is a rough guess. It knows our file and Alissonerdx's QTIP file, not their 4-bit file.</p>
+<p>Press <em>Measure this PC</em> once: it takes about 10 s, the first time longer. Before that, the estimate is a rough guess. In three test clips on two PCs that were not used to tune it, the estimate was at most 10% too short. It knows our file and Alissonerdx's QTIP file, not their 4-bit file.</p>
 <p>Put the node in front of the sampler: model, prompt and latent go through it unchanged. Without wires, it finds the sampler in the workflow by itself.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
@@ -703,6 +708,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>After every step, the node plays the clip as a small, rough preview. It is sharper with <a href="../workflows/text-to-video.html#the-preview">lighttaew2_2.safetensors</a> by lightx2v in <code>models/vae_approx</code>. ComfyUI's setting <em>Live preview method</em> switches it off.</p>
 <p>Each expert gets 1, 2 or 4 bits, by what it added to the clip one step earlier. Up to 64 reads run at once.</p>
 <p><code>latent</code> goes to <em>Decode</em> and to ComfyUI's nodes, <code>samples</code> to the decoders of MAGI-2-ComfyUI and ComfyUI-MAGI2Wrapper.</p>
 <h2 id="magi-2-home-sampler-advanced">MAGI-2 Home Sampler (Advanced)<a class="anchor" href="#magi-2-home-sampler-advanced" aria-label="Link to this section">#</a></h2>
@@ -751,12 +757,12 @@
 <td role="cell" data-column="Setting"><code>bits</code></td>
 <td role="cell" data-column="Default">auto</td>
 <td role="cell" data-column="Range">text</td>
-<td role="cell" data-column="What it does">auto: as <code>quality</code> says. A number from 1.4 to 4: all steps after the first. A plan for each step, such as <code>1*1+2.25*15</code>. <code>rise</code>: more bits where the SSD is fast enough; the same seed then gives another clip on another PC. 3.05 instead of 1.58 makes a step 8% longer (RTX PRO 4500, SSD 11.6 GB/s)</td>
+<td role="cell" data-column="What it does">auto: as <code>quality</code> says. A number from 1 to 4: all steps after the first; we tested 1.4 and more. A plan for each step, such as <code>1*1+2.25*15</code>. <code>rise</code>: more bits where the SSD is fast enough; the same seed then gives another clip on another PC. 3.05 instead of 1.58 makes a step 8% longer (RTX PRO 4500, SSD 11.6 GB/s)</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>video_shift</code>, <code>audio_shift</code></td>
 <td role="cell" data-column="Default">7, 3</td>
-<td role="cell" data-column="Range">0.1 to 100, steps of 0.1</td>
+<td role="cell" data-column="Range">0.1 to 1000, steps of 0.1</td>
 <td role="cell" data-column="What it does">higher: more steps at high noise, for picture and sound</td>
 </tr>
 <tr role="row">
@@ -825,7 +831,7 @@
 </tbody>
 </table></div>
 <h2 id="magi-2-home-run-together">MAGI-2 Home Run Together<a class="anchor" href="#magi-2-home-run-together" aria-label="Link to this section">#</a></h2>
-<p>Computes up to 16 clips in one run, each with its own prompt, size, length, frame rate, steps, seed and sampler. They share the reading from the SSD: with a slow SSD that saves time, with a very fast one little.</p>
+<p>Computes several clips in one run, each with its own prompt, size, length, frame rate, steps, seed and sampler. They share the reading from the SSD: with a slow SSD that saves time, with a very fast one little.</p>
 <p>Connect one <em>Generation</em> per clip. To add a clip, copy a <em>Generation</em> with its prompt and latent and paste with Ctrl+Shift+V, which keeps the wires.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
@@ -841,12 +847,12 @@
 <td role="cell" data-column="Setting"><code>generation_1</code>, <code>generation_2</code> …</td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
-<td role="cell" data-column="What it does">From the <em>Generation</em> nodes, all with the same model and LoRAs. A new slot appears when the last one is connected</td>
+<td role="cell" data-column="What it does">Up to 100, from the <em>Generation</em> nodes, all with the same model and LoRAs. A new slot appears when the last one is connected</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>at_once</code> ᴬ</td>
 <td role="cell" data-column="Default">0</td>
-<td role="cell" data-column="Range">0 to 16</td>
+<td role="cell" data-column="Range">0 to 100</td>
 <td role="cell" data-column="What it does">How many are computed at the same time; when one is finished, the next one starts. 0: as many as are fastest and fit on the card</td>
 </tr>
 </tbody>
@@ -894,7 +900,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>audio_shift</code> ᴬ</td>
 <td role="cell" data-column="Default">3</td>
-<td role="cell" data-column="Range">0.1 to 100, steps of 0.1</td>
+<td role="cell" data-column="Range">0.1 to 1000, steps of 0.1</td>
 <td role="cell" data-column="What it does">higher: more steps at high noise, for the sound</td>
 </tr>
 <tr role="row">

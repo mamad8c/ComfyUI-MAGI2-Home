@@ -96,6 +96,7 @@
 </details><div class="text">
 
 <p>Search this page for the message on your screen. &quot;…&quot; stands for the part that changes. The message itself often says what to do; here is the rest.</p>
+<p>A message with <strong>&quot;Trying anyway&quot;</strong> stops nothing. It says what we did not test or what our calculation doubts. The clip is made if your PC can make it.</p>
 <p><strong>No message, but something is wrong?</strong></p>
 <div class="table" tabindex="0" role="region" aria-label="Table: What you see, What to do"><table role="table">
 <thead>
@@ -135,7 +136,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Not here? <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">Open an issue</a> with the message, your card, your RAM and the report.</p>
+<p>Not here? When one of our nodes fails, ComfyUI's window shows a block that begins with &quot;MAGI-2 Home: copy from here&quot;. <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">Open an issue</a> and paste it. It holds your PC, the settings and the error, without prompts, your name or folders.</p>
 <h2 id="files">Files<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <h3 id="-was-not-found-download-it-from-">… was not found: download it from …<a class="anchor" href="#-was-not-found-download-it-from-" aria-label="Link to this section">#</a></h3>
 <p>The file is missing, or in another folder than the message names. Check the folder, then refresh the page. The commands are in the <a href="index.html#your-first-clip">README</a>.</p>
@@ -152,23 +153,25 @@
 <h2 id="the-card">The card<a class="anchor" href="#the-card" aria-label="Link to this section">#</a></h2>
 <h3 id="this-sampler-needs-an-nvidia-card-comfyui-is-running-without-one">This sampler needs an NVIDIA card. ComfyUI is running without one.<a class="anchor" href="#this-sampler-needs-an-nvidia-card-comfyui-is-running-without-one" aria-label="Link to this section">#</a></h3>
 <p>ComfyUI was started with <code>--cpu</code>, or PyTorch does not see the card. <code>nvidia-smi</code> in a terminal shows whether the driver does.</p>
-<h3 id="this-sampler-runs-on-rtx-30-40-and-50-cards-and--is-not-one-use-a-pc-with-such-a-card-best-with-16-gb-or-more">This sampler runs on RTX 30, 40 and 50 cards, and … is not one: use a PC with such a card, best with 16 GB or more.<a class="anchor" href="#this-sampler-runs-on-rtx-30-40-and-50-cards-and--is-not-one-use-a-pc-with-such-a-card-best-with-16-gb-or-more" aria-label="Link to this section">#</a></h3>
-<p>The programs for the card are compiled for these generations only. The smallest card that we tested has 20 GB.</p>
-<h3 id="this-pytorch-does-not-know-rtx-50-cards-install-pytorch-for-cuda-128-or-newer-in-comfyuis-python">This PyTorch does not know RTX 50 cards: install PyTorch for CUDA 12.8 or newer in ComfyUI's Python.<a class="anchor" href="#this-pytorch-does-not-know-rtx-50-cards-install-pytorch-for-cuda-128-or-newer-in-comfyuis-python" aria-label="Link to this section">#</a></h3>
+<h3 id="the-kernels-are-made-for-rtx-30-40-and-50-cards-and--is-not-one-trying-anyway">The kernels are made for RTX 30, 40 and 50 cards, and … is not one. Trying anyway.<a class="anchor" href="#the-kernels-are-made-for-rtx-30-40-and-50-cards-and--is-not-one-trying-anyway" aria-label="Link to this section">#</a></h3>
+<p>The kernels are compiled for these three generations. If they do not load on your card, the next message follows.</p>
+<h3 id="the-kernels-of-this-version-did-not-load-on--they-are-made-for-rtx-30-40-and-50-cards">The kernels of this version did not load on …. They are made for RTX 30, 40 and 50 cards.<a class="anchor" href="#the-kernels-of-this-version-did-not-load-on--they-are-made-for-rtx-30-40-and-50-cards" aria-label="Link to this section">#</a></h3>
+<p>This version does not run on your card. <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">Tell us which card you have</a>.</p>
+<h3 id="this-pytorch-does-not-know-rtx-50-cards-trying-anyway-if-it-fails-install-pytorch-for-cuda-128-or-newer-in-comfyuis-python">This PyTorch does not know RTX 50 cards. Trying anyway. If it fails, install PyTorch for CUDA 12.8 or newer in ComfyUI's Python.<a class="anchor" href="#this-pytorch-does-not-know-rtx-50-cards-trying-anyway-if-it-fails-install-pytorch-for-cuda-128-or-newer-in-comfyuis-python" aria-label="Link to this section">#</a></h3>
 <p>Install it in the same Python environment that starts ComfyUI.</p>
-<h3 id="cuda-driver-error--while-loading-the-kernels-nvidia-driver-580-or-newer-is-needed">CUDA driver error … while loading the kernels. NVIDIA driver 580 or newer is needed.<a class="anchor" href="#cuda-driver-error--while-loading-the-kernels-nvidia-driver-580-or-newer-is-needed" aria-label="Link to this section">#</a></h3>
+<h3 id="cuda-driver-error--while-loading--nvidia-driver-580-or-newer-is-needed">CUDA driver error … while loading …. NVIDIA driver 580 or newer is needed.<a class="anchor" href="#cuda-driver-error--while-loading--nvidia-driver-580-or-newer-is-needed" aria-label="Link to this section">#</a></h3>
 <p>Update the driver and restart the PC.</p>
-<h3 id="the-self-test-failed-this-card-computes-wrong-results-">The self-test failed: this card computes wrong results (…).<a class="anchor" href="#the-self-test-failed-this-card-computes-wrong-results-" aria-label="Link to this section">#</a></h3>
-<p>Undo any overclocking, install the newest driver and restart ComfyUI. If it fails again, please open an issue with the message and the name of your card.</p>
-<h3 id="not-enough-free-memory-on-the-card-this-size-needs--gb-and--gb-is-free">Not enough free memory on the card: this size needs … GB and … GB is free.<a class="anchor" href="#not-enough-free-memory-on-the-card-this-size-needs--gb-and--gb-is-free" aria-label="Link to this section">#</a></h3>
-<p>Close other programs that use the card. The end of the message says how many seconds would fit at this size.</p>
+<h3 id="the-self-test-failed--computes-different-results-than-ours--the-clip-may-be-noise-trying-anyway">The self-test failed: … computes different results than ours (…). The clip may be noise. Trying anyway.<a class="anchor" href="#the-self-test-failed--computes-different-results-than-ours--the-clip-may-be-noise-trying-anyway" aria-label="Link to this section">#</a></h3>
+<p>Undo any overclocking, install the newest driver and restart ComfyUI. If it fails again, please <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">open an issue</a> with this line.</p>
+<h3 id="by-our-calculation-this-needs--gb-of-the-card-and--gb-is-free-trying-anyway">By our calculation this needs … GB of the card, and … GB is free. Trying anyway.<a class="anchor" href="#by-our-calculation-this-needs--gb-of-the-card-and--gb-is-free-trying-anyway" aria-label="Link to this section">#</a></h3>
+<p>If the clip then stops, make it smaller or shorter, or close other programs that use the card. The end of the message says how many seconds should fit at this size.</p>
 <h3 id="the-card-ran-out-of-memory-in-step-">The card ran out of memory in step ….<a class="anchor" href="#the-card-ran-out-of-memory-in-step-" aria-label="Link to this section">#</a></h3>
-<p>Another program probably took memory during the clip. Close it, or raise <code>keep_free_gb</code> in <em>Load Model</em>. If you set <code>trunk_layers</code> or <code>card_gb</code> yourself, set them back to -1.</p>
+<p>Make the clip smaller or shorter, or close other programs that use the card. If another program took memory during the clip, raise <code>keep_free_gb</code> in <em>Load Model</em>. If you set <code>trunk_layers</code> or <code>card_gb</code> yourself, set them back to -1.</p>
 <h3 id="the-card-is-fuller-than-expected-trying-again-with-a-smaller-share-for-the-experts">The card is fuller than expected: trying again with a smaller share for the experts<a class="anchor" href="#the-card-is-fuller-than-expected-trying-again-with-a-smaller-share-for-the-experts" aria-label="Link to this section">#</a></h3>
 <p>Nothing to do. The clip starts again by itself, up to three times.</p>
 <h2 id="ram-and-ssd">RAM and SSD<a class="anchor" href="#ram-and-ssd" aria-label="Link to this section">#</a></h2>
-<h3 id="not-enough-free-ram-this-needs--gb-and-leaves-4-gb-for-the-rest-but-only--gb-is-free">Not enough free RAM: this needs … GB and leaves 4 GB for the rest, but only … GB is free.<a class="anchor" href="#not-enough-free-ram-this-needs--gb-and-leaves-4-gb-for-the-rest-but-only--gb-is-free" aria-label="Link to this section">#</a></h3>
-<p>Close other programs. If the message names a number for <code>ram_gb</code>, enter it in <em>Load Model</em>.</p>
+<h3 id="by-our-calculation-there-is-not-enough-free-ram-this-needs--gb-and-leaves--gb-for-the-rest-but-only--gb-is-free-trying-anyway">By our calculation there is not enough free RAM: this needs … GB and leaves … GB for the rest, but only … GB is free. Trying anyway.<a class="anchor" href="#by-our-calculation-there-is-not-enough-free-ram-this-needs--gb-and-leaves--gb-for-the-rest-but-only--gb-is-free-trying-anyway" aria-label="Link to this section">#</a></h3>
+<p>If ComfyUI closes without a message, the RAM was full. Close other programs, or enter the number from the message as <code>ram_gb</code> in <em>Load Model</em>.</p>
 <h3 id="the-ssd-with-the-experts-reads-only--gbs-so-the--steps-take-about--instead-of-">The SSD with the experts reads only … GB/s, so the … steps take about … instead of …<a class="anchor" href="#the-ssd-with-the-experts-reads-only--gbs-so-the--steps-take-about--instead-of-" aria-label="Link to this section">#</a></h3>
 <p>The clip will be right, only slow. See <a href="your-pc.html#a-slow-ssd">A slow SSD</a>.</p>
 <h3 id="ram_gb-is--but-this-clip-needs-at-least--gb-of-ram">ram_gb is …, but this clip needs at least … GB of RAM.<a class="anchor" href="#ram_gb-is--but-this-clip-needs-at-least--gb-of-ram" aria-label="Link to this section">#</a></h3>
@@ -191,38 +194,34 @@
 <p>Set <code>batch_size</code> in its <em>Empty Latent</em> to 1.</p>
 <h3 id="generations--and--differ-in--all-must-use-the-same-model-magi-2-home-load-model-with-the-same-loras">Generations … and … differ in …. All must use the same model: 'MAGI-2 Home Load Model' with the same LoRAs.<a class="anchor" href="#generations--and--differ-in--all-must-use-the-same-model-magi-2-home-load-model-with-the-same-loras" aria-label="Link to this section">#</a></h3>
 <p>Connect one <em>Load Model</em> to all of them.</p>
-<h3 id="generation--does-not-fit-on-the-card-not-even-alone-choose-a-smaller-or-shorter-clip">Generation … does not fit on the card, not even alone. Choose a smaller or shorter clip.<a class="anchor" href="#generation--does-not-fit-on-the-card-not-even-alone-choose-a-smaller-or-shorter-clip" aria-label="Link to this section">#</a></h3>
-<p>Lower its <code>seconds</code>, <code>width</code> or <code>height</code>.</p>
-<h3 id="nothing-is-written-in-prompt--fill-every-box-or-lower-the-number-of-prompts">Nothing is written in prompt …. Fill every box, or lower the number of prompts.<a class="anchor" href="#nothing-is-written-in-prompt--fill-every-box-or-lower-the-number-of-prompts" aria-label="Link to this section">#</a></h3>
-<p>Every box needs a prompt, or a wire to it.</p>
+<h3 id="generation--does-not-fit-on-the-card-by-our-calculation-not-even-alone">Generation … does not fit on the card by our calculation, not even alone.<a class="anchor" href="#generation--does-not-fit-on-the-card-by-our-calculation-not-even-alone" aria-label="Link to this section">#</a></h3>
+<p>If it stops, lower its <code>seconds</code>, <code>width</code> or <code>height</code>.</p>
+<h3 id="nothing-is-written-in-prompt--it-gets-a-clip-all-the-same">Nothing is written in prompt …. It gets a clip all the same.<a class="anchor" href="#nothing-is-written-in-prompt--it-gets-a-clip-all-the-same" aria-label="Link to this section">#</a></h3>
+<p>Fill the box, or choose fewer <code>prompts</code>.</p>
 <h3 id="this-text-was-not-encoded-for-magi-2-connect-clip-of-magi-2-home-for-ksampler-to-clip-text-encode">This text was not encoded for MAGI-2. Connect CLIP of 'MAGI-2 Home for KSampler' to 'CLIP Text Encode'.<a class="anchor" href="#this-text-was-not-encoded-for-magi-2-connect-clip-of-magi-2-home-for-ksampler-to-clip-text-encode" aria-label="Link to this section">#</a></h3>
 <p>The prompt went through the text encoder of another model.</p>
-<h3 id="bits-write-auto-rise-a-number-from-14-to-4-or-a-plan-for-the--steps-like--not-">bits: write auto, rise, a number from 1.4 to 4, or a plan for the … steps like …, not '…'.<a class="anchor" href="#bits-write-auto-rise-a-number-from-14-to-4-or-a-plan-for-the--steps-like--not-" aria-label="Link to this section">#</a></h3>
+<h3 id="bits-write-auto-rise-a-number-from-1-to-4-or-a-plan-for-the--steps-like--not-">bits: write auto, rise, a number from 1 to 4, or a plan for the … steps like …, not '…'.<a class="anchor" href="#bits-write-auto-rise-a-number-from-1-to-4-or-a-plan-for-the--steps-like--not-" aria-label="Link to this section">#</a></h3>
 <p>A plan needs one entry for every step: <code>1*1+2.25*15</code> has 16.</p>
 <h3 id="this-latent-does-not-fit-magi-2-use-magi-2-home-empty-latent-or-a-video-latent-for-wan-22-with-48-channels">This latent does not fit MAGI-2. Use 'MAGI-2 Home Empty Latent', or a video latent for Wan 2.2 with 48 channels.<a class="anchor" href="#this-latent-does-not-fit-magi-2-use-magi-2-home-empty-latent-or-a-video-latent-for-wan-22-with-48-channels" aria-label="Link to this section">#</a></h3>
 <p>The empty latent of another model is connected.</p>
 <h3 id="this-latent-has-no-sound-use-vae-decode-or-connect-the-latent-of-a-magi-2-sampler">This latent has no sound. Use 'VAE Decode', or connect the latent of a MAGI-2 sampler.<a class="anchor" href="#this-latent-has-no-sound-use-vae-decode-or-connect-the-latent-of-a-magi-2-sampler" aria-label="Link to this section">#</a></h3>
 <p><em>MAGI-2 Home Decode</em> needs video and sound together.</p>
-<h3 id="magi-2-reads-layer--3-of-its-text-encoder-not--remove-clip-set-last-layer">MAGI-2 reads layer -3 of its text encoder, not …. Remove 'CLIP Set Last Layer'.<a class="anchor" href="#magi-2-reads-layer--3-of-its-text-encoder-not--remove-clip-set-last-layer" aria-label="Link to this section">#</a></h3>
-<p>The node comes from a workflow for another model.</p>
-<h3 id="cfg-other-than-1-needs-a-negative-prompt-connect-one-or-set-cfg-to-1">cfg other than 1 needs a negative prompt. Connect one, or set cfg to 1.<a class="anchor" href="#cfg-other-than-1-needs-a-negative-prompt-connect-one-or-set-cfg-to-1" aria-label="Link to this section">#</a></h3>
-<p>Use <code>cfg</code> 1: MAGI-2 was made for it.</p>
-<h3 id="the-sampler-asks-for-the-noise-level--but-magi-2-knows-none-above-1-choose-another-sampler-or-set-s_churn-to-0">The sampler asks for the noise level …, but MAGI-2 knows none above 1. Choose another sampler, or set s_churn to 0.<a class="anchor" href="#the-sampler-asks-for-the-noise-level--but-magi-2-knows-none-above-1-choose-another-sampler-or-set-s_churn-to-0" aria-label="Link to this section">#</a></h3>
-<p><em>euler</em> is the model's own sampler.</p>
+<h3 id="cfg--has-no-effect-without-a-negative-prompt-going-on-with-cfg-1">cfg … has no effect without a negative prompt. Going on with cfg 1.<a class="anchor" href="#cfg--has-no-effect-without-a-negative-prompt-going-on-with-cfg-1" aria-label="Link to this section">#</a></h3>
+<p>MAGI-2 was made for <code>cfg</code> 1. For another value, connect a negative prompt.</p>
 <h2 id="references">References<a class="anchor" href="#references" aria-label="Link to this section">#</a></h2>
-<h3 id="the-text-was-encoded-with-references-but-this-sampler-gets-none-connect-them-to-ref_latents-through-an-encode-references-node-or-disconnect-them-from-the-text-node">The text was encoded with references, but this sampler gets none. Connect them to ref_latents through an 'Encode References' node, or disconnect them from the text node.<a class="anchor" href="#the-text-was-encoded-with-references-but-this-sampler-gets-none-connect-them-to-ref_latents-through-an-encode-references-node-or-disconnect-them-from-the-text-node" aria-label="Link to this section">#</a></h3>
-<p>The last <em>Reference</em> node needs two wires: to <em>Text Encode</em> and to <em>Encode References</em>.</p>
-<h3 id="a-reference--must-run-2-to-30-s-and-this-one-runs--s">A reference … must run 2 to 30 s, and this one runs … s.<a class="anchor" href="#a-reference--must-run-2-to-30-s-and-this-one-runs--s" aria-label="Link to this section">#</a></h3>
-<p>Cut it, or set <code>too_long</code> in <em>Reference</em> to <code>cut</code>: then only the first 30 seconds are used.</p>
-<h3 id="all-reference-s-together-may-run-60-s-not--s">All reference …s together may run 60 s, not … s.<a class="anchor" href="#all-reference-s-together-may-run-60-s-not--s" aria-label="Link to this section">#</a></h3>
-<p>Use fewer or shorter ones.</p>
-<h3 id="magi-2-takes-at-most--references-of-the-kind--not-">MAGI-2 takes at most … references of the kind …, not ….<a class="anchor" href="#magi-2-takes-at-most--references-of-the-kind--not-" aria-label="Link to this section">#</a></h3>
-<p>The limits are 50 pictures, 10 videos and 10 sounds.</p>
+<h3 id="the-text-was-encoded-with-references-but-this-sampler-gets-none-trying-anyway">The text was encoded with references, but this sampler gets none. Trying anyway.<a class="anchor" href="#the-text-was-encoded-with-references-but-this-sampler-gets-none-trying-anyway" aria-label="Link to this section">#</a></h3>
+<p>The clip will not follow the references. The last <em>Reference</em> node needs two wires: to <em>Text Encode</em> and to <em>Encode References</em>, which goes to <code>ref_latents</code>.</p>
+<h3 id="magi-2-was-made-for-a-reference--of--to--s-and-this-one-runs--s-trying-anyway">MAGI-2 was made for a reference … of … to … s, and this one runs … s. Trying anyway.<a class="anchor" href="#magi-2-was-made-for-a-reference--of--to--s-and-this-one-runs--s-trying-anyway" aria-label="Link to this section">#</a></h3>
+<p>To stay within that length, cut a long one, or set <code>too_long</code> in <em>Reference</em> to <code>cut</code>: then only the first 30 seconds are used.</p>
+<h3 id="magi-2-was-made-for--s-of-reference--in-all-and-these-are--s-trying-anyway">MAGI-2 was made for … s of reference … in all, and these are … s. Trying anyway.<a class="anchor" href="#magi-2-was-made-for--s-of-reference--in-all-and-these-are--s-trying-anyway" aria-label="Link to this section">#</a></h3>
+<p>Use fewer or shorter ones if the clip comes out wrong.</p>
+<h3 id="magi-2-was-made-for-at-most--references-of-the-kind--and-these-are--trying-anyway">MAGI-2 was made for at most … references of the kind …, and these are …. Trying anyway.<a class="anchor" href="#magi-2-was-made-for-at-most--references-of-the-kind--and-these-are--trying-anyway" aria-label="Link to this section">#</a></h3>
+<p>It was made for 50 pictures, 10 videos and 10 sounds.</p>
 <h2 id="lora">LoRA<a class="anchor" href="#lora" aria-label="Link to this section">#</a></h2>
 <h3 id="-is-not-a-lora-for-magi-2-its-layers-have-names-like-">… is not a LoRA for MAGI-2: its layers have names like ….<a class="anchor" href="#-is-not-a-lora-for-magi-2-its-layers-have-names-like-" aria-label="Link to this section">#</a></h3>
 <p>The file was made for another model.</p>
-<h3 id="-was-not-made-for-magi-2-in--its-matrices-are--and--but-the-layer-takes--numbers-and-gives-">… was not made for MAGI-2: in … its matrices are … and …, but the layer takes … numbers and gives ….<a class="anchor" href="#-was-not-made-for-magi-2-in--its-matrices-are--and--but-the-layer-takes--numbers-and-gives-" aria-label="Link to this section">#</a></h3>
-<p>The file was made for another version of the model.</p>
+<h3 id="-matrices-of--have-another-shape-than-magi-2s-layers-and-are-left-out">… matrices of … have another shape than MAGI-2's layers and are left out<a class="anchor" href="#-matrices-of--have-another-shape-than-magi-2s-layers-and-are-left-out" aria-label="Link to this section">#</a></h3>
+<p>The LoRA was made for another version of the model. The rest of it is used.</p>
 <h3 id="this-model-is-not-magi-2-home-connect-magi-2-home-for-ksampler-for-other-models-use-comfyuis-own-load-lora">This MODEL is not MAGI-2 Home: connect 'MAGI-2 Home for KSampler'. For other models, use ComfyUI's own 'Load LoRA'.<a class="anchor" href="#this-model-is-not-magi-2-home-connect-magi-2-home-for-ksampler-for-other-models-use-comfyuis-own-load-lora" aria-label="Link to this section">#</a></h3>
 <p><em>Load LoRA (KSampler)</em> works only behind <em>for KSampler</em>.</p>
 

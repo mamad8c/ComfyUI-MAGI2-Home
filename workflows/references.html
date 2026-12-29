@@ -115,7 +115,7 @@
 <li>Write a new prompt, such as &quot;The person from ref_1, with the same face, hair and clothes, sits at a table.&quot; Press Run.</li>
 </ol>
 <p><strong>More than one:</strong> put one <em>MAGI-2 Home Reference</em> behind the other. They become <code>ref_1</code>, <code>ref_2</code> and so on. Connect the last one to both <em>Text Encode</em> and <em>Encode References</em>. <code>@Image1</code>, <code>@Video1</code> and <code>@Audio1</code> work as names too.</p>
-<p><strong>A sound:</strong> connect <em>Load Audio</em> to <code>audio</code> of a <em>Reference</em>. Each video or sound must run 2 to 30 seconds, and all videos or all sounds together at most 60. The most are 50 pictures, 10 videos and 10 sounds.</p>
+<p><strong>A sound:</strong> connect <em>Load Audio</em> to <code>audio</code> of a <em>Reference</em>. MAGI-2 was made for videos and sounds of 2 to 30 seconds, 60 seconds of each in all, and for up to 50 pictures, 10 videos and 10 sounds. More starts too, with a notice.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Node, What to do"><table role="table">
 <thead>
@@ -151,7 +151,7 @@
 <ul>
 <li><strong>The clip begins with your picture, then cuts.</strong> One of our five clips with a reference picture came out without a hard cut. The others show the picture first and then cut to the scene. Try another seed.</li>
 <li><strong>The movement of a reference video gets lost</strong> after a sudden change of direction, in one clip for about ten frames.</li>
-<li><strong>&quot;The text was encoded with references, but this sampler gets none.&quot;</strong> Connect <em>Encode References</em> to <code>ref_latents</code> of the sampler.</li>
+<li><strong>&quot;The text was encoded with references, but this sampler gets none.&quot;</strong> The clip ignores them. Connect <em>Encode References</em> to <code>ref_latents</code> of the sampler.</li>
 </ul>
 
 </div>

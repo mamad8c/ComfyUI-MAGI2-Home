@@ -121,7 +121,7 @@
 <p>The QTIP file is smaller, so you start with less download. Ours reads less per step and is closer to the original model, above all in sound.</p>
 <h2 id="use-alissonerdxs-file">Use Alissonerdx's file<a class="anchor" href="#use-alissonerdxs-file" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>Put it, or a link to it, in <code>models/diffusion_models</code>. Everything outside the experts is inside, too. The text encoder and the two decoders stay the same.</li>
+<li>Put it, or a link to it, in <code>models/diffusion_models</code>. The folder with the same file in parts works too. You also need the other three files of the <a href="index.html#your-first-clip">README</a>: text encoder, <code>wan2.2_vae</code> and <code>ear_vae.pyt</code>.</li>
 <li>Open <code>magi2_home_t2v</code> and choose the file as <code>model</code> in <em>MAGI-2 Home Load Model</em>. Leave <code>trunk</code> at <code>auto</code>.</li>
 <li>Press Run.</li>
 </ol>
@@ -157,7 +157,7 @@
 </tbody>
 </table></div>
 <p><strong>The QTIP file</strong> took 4 min 32 s for 5 seconds at 896×512 on an RTX 4090 with 61 GB of RAM and an SSD at 7.3 GB/s; our file took 3 min 45 s. With an SSD at 3.5 GB/s, we calculate 9 to 10 minutes. Several prompts in one run and LoRAs run with it, too. Our clip with the 6-step LoRA at 640×368 failed: a man appeared out of nowhere, and a face broke.</p>
-<p><strong>Alissonerdx's 4-bit file runs too:</strong> 5 seconds at 640×368 in 6 min 16 s on an RTX PRO 4500 with 24 GB in use, 30 GB of RAM and an SSD at 11.4 GB/s. It reads three times as much per step as our file, so it needs a fast SSD.</p>
+<p><strong>Alissonerdx's 4-bit file runs too:</strong> 5 seconds at 896×512 in 5 min 31 s on an RTX 5090 with 24 GB in use, 32 GB of RAM and an SSD at 11.5 GB/s; our file took 2 min 11 s. It reads three times as much per step as our file, so it needs a fast SSD: with 3.5 GB/s, we calculate about 20 minutes.</p>
 <p>Use 896×512 or larger with these files: at 640×368, small faces broke in a few frames.</p>
 <p>Something else with these files, such as 1280×720? Try it, and <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">tell us what happens</a>.</p>
 <h2 id="change-to-our-file-later">Change to our file later<a class="anchor" href="#change-to-our-file-later" aria-label="Link to this section">#</a></h2>

@@ -124,7 +124,8 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeEmptyLatent"
+    "Node name for S&R": "MAGI2HomeEmptyLatent",
+    "magi2_shape": "picture"
    },
    "widgets_values": [
     1280,
@@ -506,7 +507,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "The clip starts with your picture, 5 seconds at 1280×720 in 8 steps. Say in the prompt what happens next.\n\nAn upright picture: set *width* to 720 and *height* to 1280.\n\nStep 1 is made at half the size, steps 2 to 6 at three quarters, the last two at full size. For the finest detail, bypass both *Small Steps*.\n\nThe LoRA by Alissonerdx goes into models/loras. Our clips were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.6 of these nodes or newer."
+    "The clip starts with your picture, 5 seconds at 1280×720 in 8 steps. Say in the prompt what happens next.\n\nThe clip takes the shape of your picture. For another one, change *shape*.\n\nStep 1 is made at half the size, steps 2 to 6 at three quarters, the last two at full size. For the finest detail, bypass both *Small Steps*.\n\nThe LoRA by Alissonerdx goes into models/loras. Our clips were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.6 of these nodes or newer."
    ]
   },
   {

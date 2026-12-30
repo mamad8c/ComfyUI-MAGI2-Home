@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.6</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.7</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -131,7 +131,7 @@
 </details><div class="text">
 
 <p>The first frame of the clip is your picture; the model makes the rest.</p>
-<div class="get"><a class="button" href="magi2_home_first_frame.json" download aria-label="Download workflow magi2_home_first_frame.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_first_frame.json</code> In <em>Templates</em>: <em>MAGI-2 Start with your picture</em></span></div><a class="shot" href="../pictures/magi2_home_first_frame-large.webp"><img src="../pictures/magi2_home_first_frame.webp" width="3000" height="1050" alt="magi2_home_first_frame.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<div class="get"><a class="button" href="magi2_home_first_frame.json" download aria-label="Download workflow magi2_home_first_frame.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_first_frame.json</code> In <em>Templates</em>: <em>MAGI-2 Image to video, from your photo</em></span></div><a class="shot" href="../pictures/magi2_home_first_frame-large.webp"><img src="../pictures/magi2_home_first_frame.webp" width="3000" height="1050" alt="magi2_home_first_frame.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
 <li>Choose the picture in <em>Load Image</em>.</li>
@@ -150,9 +150,14 @@
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>width</code>, <code>height</code></td>
+<td role="cell" data-column="Setting"><code>shape</code></td>
 <td role="cell" data-column="Node"><em>Empty Latent</em></td>
-<td role="cell" data-column="What to do">Take the shape of your picture. For an upright one: 512 and 896</td>
+<td role="cell" data-column="What to do"><em>as first_frame</em>: the clip takes the shape of your picture. Choose another one, and <code>frame_fit</code> says what happens to the picture</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>size</code></td>
+<td role="cell" data-column="Node"><em>Empty Latent</em></td>
+<td role="cell" data-column="What to do">Larger shows more detail and takes longer</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>frame_fit</code></td>
@@ -169,8 +174,8 @@
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
 <p>As for <a href="text-to-video.html#time">text to video</a>.</p>
 <h2 id="faster-at-1280720">Faster, at 1280×720<a class="anchor" href="#faster-at-1280720" aria-label="Link to this section">#</a></h2>
-<div class="get"><a class="button" href="magi2_home_first_frame_small_steps.json" download aria-label="Download workflow magi2_home_first_frame_small_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_first_frame_small_steps.json</code> In <em>Templates</em>: <em>MAGI-2 1280x720, start with your picture</em></span></div><a class="shot" href="../pictures/magi2_home_first_frame_small_steps-large.webp"><img src="../pictures/magi2_home_first_frame_small_steps.webp" width="3000" height="854" alt="magi2_home_first_frame_small_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>
-<p>8 steps with <a href="lora-8-steps.html">Alissonerdx's LoRA</a>, the first six at a smaller size. For an upright picture, set 720 and 1280.</p>
+<div class="get"><a class="button" href="magi2_home_first_frame_small_steps.json" download aria-label="Download workflow magi2_home_first_frame_small_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_first_frame_small_steps.json</code> In <em>Templates</em>: <em>MAGI-2 1280x720, image to video from your photo</em></span></div><a class="shot" href="../pictures/magi2_home_first_frame_small_steps-large.webp"><img src="../pictures/magi2_home_first_frame_small_steps.webp" width="3000" height="854" alt="magi2_home_first_frame_small_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<p>8 steps with <a href="lora-8-steps.html">Alissonerdx's LoRA</a>, the first six at a smaller size.</p>
 <h2 id="the-last-picture">The last picture<a class="anchor" href="#the-last-picture" aria-label="Link to this section">#</a></h2>
 <p><strong>Experimental:</strong> the model was not made for it. 2 of our 5 test clips came out right, so make several seeds, for example with <code>batch_size</code>, and keep the best.</p><figure class="one"><img src="../pictures/node_empty_latent.webp" width="768" height="796" loading="lazy" alt="Empty Latent with a picture on first_frame and one on last_frame"></figure>
 <div class="get"><a class="button" href="magi2_home_first_last_frame_lora_8_steps.json" download aria-label="Download workflow magi2_home_first_last_frame_lora_8_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_first_last_frame_lora_8_steps.json</code> In <em>Templates</em>: <em>MAGI-2 Start and end with your pictures</em></span></div><a class="shot" href="../pictures/magi2_home_first_last_frame_lora_8_steps-large.webp"><img src="../pictures/magi2_home_first_last_frame_lora_8_steps.webp" width="3000" height="932" alt="magi2_home_first_last_frame_lora_8_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>

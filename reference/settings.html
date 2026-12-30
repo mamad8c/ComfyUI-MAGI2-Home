@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.6</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.7</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -1650,7 +1650,7 @@
 <td role="cell" data-column="Setting"><code>scenes</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">text</td>
-<td role="cell" data-column="What it does">A line <code>---</code> begins the next scene. <a href="../workflows/scenes.html#for-one-scene">Settings for one scene</a></td>
+<td role="cell" data-column="What it does">One box for each scene. <em>As one text</em>: all in one box, with a line <code>---</code> between two. <a href="../workflows/scenes.html#for-one-scene">Settings for one scene</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>name</code></td>
@@ -1662,7 +1662,7 @@
 <td role="cell" data-column="Setting"><code>run</code></td>
 <td role="cell" data-column="Default">next scene</td>
 <td role="cell" data-column="Range">next scene, scene again, all scenes</td>
-<td role="cell" data-column="What it does">The first one that is missing or outdated; another take with another seed; all that are missing, without stopping</td>
+<td role="cell" data-column="What it does">The first one that is missing or outdated; another take with another seed, then <em>next scene</em> again; all that are missing, without stopping</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>scene</code></td>
@@ -2078,7 +2078,8 @@
 <p>Choose <code>method</code>; the node sets the rest, and the report shows what it used. The node shows only the inputs that the method uses. Values that you set stay, also hidden ones and those in saved workflows. If something runs differently from what you chose, the first lines of the report say CHANGED and why.</p>
 <p>It is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. <em>Time Estimate</em> counts it. Sound and text always use full attention.</p>
 <ul>
-<li><strong>mamad</strong>, our own: compares about 1 in 5 pairs exactly, chosen token by token; the rest counts through averages. References are always exact. From 190,000 picture tokens on, such as 30 s at 960×544, it compares fewer pairs. Clips below 2,048 picture tokens get full attention. Made for RTX 30, 40 and 50; on older cards it is much slower than full attention. If you see specks or dark spots, use full. <a href="../workflows/attention.html#mamad-attn">Mamad-Attn</a></li>
+<li><strong>mamad 0.7</strong>, our own, for RTX 50: compares about 1 in 5 pairs exactly, chosen token by token in every step; the rest counts through averages. Sound, text and references are always exact, and the first frame gets more pairs than the rest. Version 0.6 runs instead on RTX 30 and 40, in very long, very small and piecewise computed clips, and when the card has no room for 0.7. The report says so. On older cards it is much slower than full attention. If you see specks or dark spots, use full. <a href="../workflows/attention.html#mamad-attn">Mamad-Attn</a></li>
+<li><strong>mamad</strong>: version 0.5, for RTX 30, 40 and 50. Saved workflows keep it and give the same clip.</li>
 <li><strong>sol</strong>, <strong>spark</strong> and <strong>spark adaptive</strong> need a current ComfyUI. Parts of references can be left out. A clip that is computed in pieces gets full attention, and a clip that has begun cannot change to pieces when the card gets full: after the <code>retries</code> of <em>Load Model</em>, it stops with an error.</li>
 </ul>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
@@ -2094,8 +2095,8 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>method</code></td>
 <td role="cell" data-column="Default">full</td>
-<td role="cell" data-column="Range">full, mamad, sol, spark, spark adaptive</td>
-<td role="cell" data-column="What it does">mamad chooses single tokens to compare exactly. sol does so with the blocks of 64 tokens that score high. spark groups similar tokens first and keeps a fixed share of the blocks. spark adaptive groups them and chooses by <code>tau</code>.</td>
+<td role="cell" data-column="Range">full, mamad 0.7, mamad, sol, spark, spark adaptive</td>
+<td role="cell" data-column="What it does">mamad 0.7 chooses single tokens to compare exactly. sol does so with the blocks of 64 tokens that score high. spark groups similar tokens first and keeps a fixed share of the blocks. spark adaptive groups them and chooses by <code>tau</code>.</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>tau</code> ᴬ</td>
@@ -2137,7 +2138,7 @@
 <td role="cell" data-column="Setting"><code>full_layers</code> ᴬ</td>
 <td role="cell" data-column="Default">auto</td>
 <td role="cell" data-column="Range">text</td>
-<td role="cell" data-column="What it does">Layers from 0 to 39 that always use full attention. Ranges work: <code>0-3, 36-39</code>. Empty: none, except with mamad, where 0, 1, 38 and 39 always do. auto: 0, 1, 38, 39</td>
+<td role="cell" data-column="What it does">Layers from 0 to 39 that always use full attention. Ranges work: <code>0-3, 36-39</code>. Empty: none, except with mamad, where 0, 1, 38 and 39 always do. auto: the method chooses, and the report shows which</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>

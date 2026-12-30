@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.6</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.7</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -269,6 +269,7 @@
 <p>Every step reads 80 to 90 GB of experts with 32 GB of RAM, so on a fast card the SSD sets the pace. The same RTX 5090, limited to 24 GB, took 2 min 11 s with an SSD at 11.4 GB/s and 6 min 56 s at 3.5 GB/s.</p>
 <p>What helps, best first:</p>
 <ol>
+<li>Look in the BIOS whether the slot of your NVMe SSD runs at x4. It costs nothing, and raised 1.7 GB/s to 3.3 on one PC with an RTX 5090.</li>
 <li>Move <code>magi2_1-2-4bit.safetensors</code> to your fastest SSD and leave a link in <code>models/diffusion_models</code>.</li>
 <li>Make <a href="workflows/several-clips.html">several clips in one run</a>. They share the reading: four took 2 min 11 s each at 3.5 GB/s.</li>
 <li>Add RAM. It holds experts, so fewer are read.</li>

@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.6</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.7</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -137,12 +137,13 @@
 <div class="get"><a class="button" href="magi2_home_scenes.json" download aria-label="Download workflow magi2_home_scenes.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_scenes.json</code> In <em>Templates</em>: <em>MAGI-2 Several scenes in a row</em></span></div><a class="shot" href="../pictures/magi2_home_scenes-large.webp"><img src="../pictures/magi2_home_scenes.webp" width="3000" height="1086" alt="magi2_home_scenes.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>In <em>Scenes</em>, write what happens. A line <code>---</code> begins the next scene. Name the people as they look, in every scene. Or let <em>Idea</em> write <a href="idea.html#a-film-from-one-sentence">all scenes from one sentence</a>.</li>
+<li>In <em>Scenes</em>, write what happens, one box for each scene. Name the people as they look, in every scene. Or let <em>Idea</em> write <a href="idea.html#a-film-from-one-sentence">all scenes from one sentence</a>.</li>
 <li>Give the clip a <code>name</code>.</li>
 <li>Press Run. <em>Save Scene</em> shows the clip so far.</li>
-<li>Good: press Run for the next scene. Bad: set <code>run</code> to <em>scene again</em> and press Run. It gets another seed. Scenes made in one Run are made again together.</li>
-<li>Go on with <em>next scene</em>, or let <em>all scenes</em> make the rest without stopping.</li>
+<li>Good: press Run for the next scene. Bad: set <code>run</code> to <em>scene again</em> and press Run. It gets another seed, and <code>run</code> goes back to <em>next scene</em>. Scenes made in one Run are made again together.</li>
+<li>To make the rest without stopping, set <code>run</code> to <em>all scenes</em>.</li>
 </ol>
+<p>Beside each scene stands how far it is: finished, running, next, or will be made again.</p>
 <p>After a restart it goes on where it was. If you change the text of a scene, that scene, those made in one Run with it and the ones after it are made again.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
 <p>All in <em>Scenes</em>.</p>
@@ -181,7 +182,7 @@
 </tbody>
 </table></div>
 <h2 id="for-one-scene">For one scene<a class="anchor" href="#for-one-scene" aria-label="Link to this section">#</a></h2>
-<p>Write these above its text, each on its own line:</p>
+<p>Set its seconds above its box. The other settings go into the box, above the text, each on its own line. <em>As one text</em> shows all scenes in one box, with a line <code>---</code> between two, for example to paste them.</p>
 <div class="table" tabindex="0" role="region" aria-label="Table: Line, What it does"><table role="table">
 <thead>
 <tr role="row">

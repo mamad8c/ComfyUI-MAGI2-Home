@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.6</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.7</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -121,6 +121,7 @@
 <p class="where reference">Reference</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#287">2.8.7</a></li>
 <li class="l2"><a href="#286">2.8.6</a></li>
 <li class="l2"><a href="#285">2.8.5</a></li>
 <li class="l2"><a href="#284">2.8.4</a></li>
@@ -145,6 +146,23 @@
 </ul>
 </details><div class="text">
 
+<h2 id="287">2.8.7<a class="anchor" href="#287" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li>Buttons and messages on the page in Chinese, Japanese, Korean, French, Spanish, Portuguese, Russian, Italian and Turkish. They follow the language chosen in ComfyUI; reload the page after changing it</li>
+<li><a href="workflows/attention.html#mamad-attn">Mamad-Attn 0.7</a>, experimental, for RTX 50: choose <code>mamad 0.7</code> in <em>Attention</em>. On an RTX 5090, for 5 seconds at 1280×720, attention takes less than half as long as full attention. Your saved workflows with <code>mamad</code> keep version 0.5 and give the same clip</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li><a href="workflows/scenes.html"><em>Scenes</em></a> and <em>Idea</em>: every scene has its own box with its own seconds. <em>Scenes</em> also shows how far each one is: finished, running, next, or will be made again</li>
+<li><em>Image to video, from your photo</em>: the clip takes the shape of your picture, so an upright photo is no longer cut</li>
+<li><em>Continue Clip</em> and <em>Scenes</em> in a workflow older than 2.8.3: one press, and the change from one clip to the next is much harder to see</li>
+<li>After an update and the restart, a page that is still open says that it has to be reloaded</li>
+<li><em>Scenes</em>: after <em>scene again</em>, <code>run</code> goes back to <em>next scene</em> by itself</li>
+<li><em>Choose Quality</em> on <em>Fast</em> gives a crisper picture, as in our examples. The same seed gives a slightly different clip. If <em>Download</em> appears, press it once (60 MB)</li>
+<li>The warning about a slow SSD also names a common cause: an NVMe slot that runs at half speed</li>
+</ul>
+<p>A clip with <code>mamad</code>, <code>sol</code> or <code>spark</code> that was stopped before the update starts from the beginning.</p>
 <h2 id="286">2.8.6<a class="anchor" href="#286" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
@@ -548,6 +566,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#287">2.8.7</a></li>
 <li class="l2"><a href="#286">2.8.6</a></li>
 <li class="l2"><a href="#285">2.8.5</a></li>
 <li class="l2"><a href="#284">2.8.4</a></li>

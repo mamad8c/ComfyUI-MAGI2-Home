@@ -192,7 +192,8 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeEmptyLatent"
+    "Node name for S&R": "MAGI2HomeEmptyLatent",
+    "magi2_shape": "picture"
    },
    "widgets_values": [
     896,
@@ -441,7 +442,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Choose the picture the clip starts with. Say in the prompt what happens next.\n\n*frame_fit* says what happens to a picture of another shape.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
+    "Choose the picture the clip starts with. Say in the prompt what happens next.\n\nThe clip takes the shape of your picture. For another one, change *shape*.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.4 of these nodes or newer."
    ]
   },
   {

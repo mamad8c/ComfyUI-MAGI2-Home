@@ -235,7 +235,8 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeEmptyLatent"
+    "Node name for S&R": "MAGI2HomeEmptyLatent",
+    "magi2_shape": "picture"
    },
    "widgets_values": [
     640,

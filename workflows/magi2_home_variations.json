@@ -390,7 +390,10 @@
    },
    "widgets_values": [
     "all",
-    true
+    true,
+    0,
+    false,
+    "auto"
    ]
   },
   {
@@ -504,7 +507,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Four variations of a clip you like: the same scene, other details.\n\n1. Take over the prompt, size, seconds, steps and LoRA of your clip.\n2. Write its seed into *clip_seed* of *Variation*.\n3. Press Run.\n\n**Closer to your clip:** lower *variation*. **Further away:** raise it.\n\n**One of the four again:** its *variation_seed* stands in the report. Set *batch_size* to 1.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.6 of these nodes or newer. New in it: *Variation*."
+    "Four variations of a clip you like: the same scene, other details.\n\n1. Take over the prompt, size, seconds, steps and LoRA of your clip.\n2. Write its seed into *clip_seed* of *Variation*.\n3. Press *Run*.\n\n**Closer to your clip:** lower *variation*. **Further away:** raise it.\n\n**One of the four again:** its *variation_seed* stands in the report. Set *batch_size* to 1.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
    ]
   },
   {

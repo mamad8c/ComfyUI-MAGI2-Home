@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Skin and detail from MiniMax H3 · MAGI-2 Home</title>
-<meta name="description" content="Experimental: we haven&#39;t made a real clip with it yet. Your finished MAGI-2 clip goes through another video model once more, with little noise, meant for...">
+<meta name="description" content="Experimental. Your finished MAGI-2 clip goes through another video model once more, with little noise, meant for finer skin, hair and cloth. It comes out at...">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/last-pass.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Skin and detail from MiniMax H3">
-<meta property="og:description" content="Experimental: we haven&#39;t made a real clip with it yet. Your finished MAGI-2 clip goes through another video model once more, with little noise, meant for...">
+<meta property="og:description" content="Experimental. Your finished MAGI-2 clip goes through another video model once more, with little noise, meant for finer skin, hair and cloth. It comes out at...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css?5a28fb83">
 <script src="../site.js?5a28fb83" data-root="../"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.8</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.9</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -130,7 +130,8 @@
 </ul>
 </details><div class="text">
 
-<p>Experimental: we haven't made a real clip with it yet. Your finished MAGI-2 clip goes through another video model once more, with little noise, meant for finer skin, hair and cloth. It comes out at 1344×768 and 25 fps, with the sound of your clip. Needs 42 GB of further files.</p>
+<p>Experimental. Your finished MAGI-2 clip goes through another video model once more, with little noise, meant for finer skin, hair and cloth. It comes out at 1344×768 and 25 fps, with the sound of your clip. Needs 42 GB of further files.</p>
+<p>On an RTX 4090, 5 seconds took 2 min 7 s from Run to the finished MP4, and used nearly all of its 24 GB and about 34 GB of RAM.</p>
 <div class="get"><a class="button" href="magi2_home_last_pass_h3.json" download aria-label="Download workflow magi2_home_last_pass_h3.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_last_pass_h3.json</code> In <em>Templates</em>: <em>MAGI-2 Skin and detail from MiniMax H3</em></span></div><a class="shot" href="../pictures/magi2_home_last_pass_h3-large.webp"><img src="../pictures/magi2_home_last_pass_h3.webp" width="3000" height="942" alt="magi2_home_last_pass_h3.json as it looks in ComfyUI"><span>Open large picture</span></a><p>All nodes but <em>Compare Clips</em> are ComfyUI's own.</p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
@@ -160,7 +161,7 @@
 <tbody>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>denoise</code></td>
-<td role="cell" data-column="What to do">0.3 in the example. Lower changes less of your clip, higher more</td>
+<td role="cell" data-column="What to do">0.2 in the example. 0.3 brings more detail, but it can change expressions: eyes close, a mouth looks different</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>steps</code></td>

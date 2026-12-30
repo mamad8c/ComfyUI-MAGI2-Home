@@ -462,7 +462,10 @@
       },
       "widgets_values": [
         "all",
-        true
+        true,
+        0,
+        false,
+        "auto"
       ]
     },
     {
@@ -532,7 +535,7 @@
       "title": "Note",
       "properties": {},
       "widgets_values": [
-        "1. Write your story into *Idea*, one sentence is enough. `scenes`: how many, `seconds`: how long each one is.\n2. Press *Write the prompt*. Every scene appears in its own box. Change what you like: your text stays when you change a setting. A new idea or the button writes a new one.\n3. Press *Run*: *Save Scene* shows the first scene. Press *Run* again for the next one.\n\n**All at once?** `run` in *Scenes*: *all scenes*.\n\n**Bad scene?** `run`: *scene again*.\n\n**Another story?** Give it another `name` in *Scenes*.\n\nFiles are missing? Press *Download* in *Load Model*. On a card with less than 24 GB also in *Idea*: a smaller writer, 7.3 GB.\n\nNeeds version 2.8.6 of these nodes or newer. *Idea* and *Scenes* are still experimental."
+        "1. Write your story into *Idea*, one sentence is enough. `scenes`: how many, `seconds`: how long each one is.\n2. Press *Write the prompt*. Every scene appears in its own box. Change what you like: your text stays when you change a setting. A new idea or the button writes a new one.\n3. Press *Run*: *Save Scene* shows the first scene. Press *Run* again for the next one.\n\n**All at once?** `run` in *Scenes*: *all scenes*.\n\n**Bad scene?** `run`: *scene again*.\n\n**Another story?** Give it another `name` in *Scenes*.\n\nFiles are missing? Press *Download* in *Load Model*. On a card with less than 24 GB also in *Idea*: a smaller writer, 7.3 GB.\n\nNeeds version 2.8.9 of these nodes or newer. *Idea* and *Scenes* are still experimental."
       ]
     }
   ],

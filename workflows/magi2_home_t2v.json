@@ -323,7 +323,10 @@
    },
    "widgets_values": [
     "all",
-    true
+    true,
+    0,
+    false,
+    "auto"
    ]
   },
   {
@@ -437,7 +440,7 @@
    "title": "Your first clip",
    "properties": {},
    "widgets_values": [
-    "**Press *Run*.** A prompt is already there.\n\n**Then try:**\n- your own prompt: what happens, what the camera does, what one hears\n- another `seed` in *Sampler*: the same prompt gives another clip\n- `seconds`, `width` and `height` in *Empty Latent*\n\n**For experts:** *More settings* on a node (in Nodes 2.0: *Show advanced inputs*) shows all the others. One that you changed stays visible.\n\n**As a simple form:** at the top left, change from *Graph* to *App*.\n\n*Preview as Text* shows afterwards what every step took and which setting changes it.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
+    "**Press *Run*.** A prompt is already there.\n\n**Then try:**\n- your own prompt: what happens, what the camera does, what one hears\n- another `seed` in *Sampler*: the same prompt gives another clip\n- `seconds`, `width` and `height` in *Empty Latent*\n\n**For experts:** *More settings* on a node (in Nodes 2.0: *Show advanced inputs*) shows all the others. One that you changed stays visible.\n\n**As a simple form:** at the top left, change from *Graph* to *App*.\n\n*Preview as Text* shows afterwards what every step took and which setting changes it.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
    ]
   }
  ],

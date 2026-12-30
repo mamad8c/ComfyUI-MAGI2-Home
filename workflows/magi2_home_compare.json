@@ -474,7 +474,10 @@
    },
    "widgets_values": [
     "all",
-    true
+    true,
+    0,
+    false,
+    "auto"
    ]
   },
   {
@@ -604,7 +607,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "One prompt and one seed, once with the LoRA in 8 steps and once without it in 16. Both clips come as one video, with their names.\n\nChange the settings of the two *Generation* nodes and the names in *Compare Clips*, one per line.\n\nMore clips: copy a *Generation* and connect it to the next free slot.\n\nFinished clips: connect one *Load Video* per clip to *Compare Clips*. That needs no card.\n\nPut the LoRA into models/loras: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.3 of these nodes or newer. New in it: *Compare Clips*."
+    "One prompt and one seed, once with the LoRA in 8 steps and once without it in 16. Both clips come as one video, with their names.\n\nChange the settings of the two *Generation* nodes and the names in *Compare Clips*, one per line.\n\nMore clips: copy a *Generation* and connect it to the next free slot.\n\nFinished clips: connect one *Load Video* per clip to *Compare Clips*. That needs no card.\n\nFiles are missing? Press *Download* in *Load Model*, also for the LoRA by Alissonerdx.\n\nNeeds version 2.8.9 of these nodes or newer."
    ]
   }
  ],

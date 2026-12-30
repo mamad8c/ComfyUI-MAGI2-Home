@@ -412,7 +412,10 @@
    },
    "widgets_values": [
     "all",
-    true
+    true,
+    0,
+    false,
+    "auto"
    ]
   },
   {
@@ -526,7 +529,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "896 x 512 at 12.5 fps becomes 1920 x 1088 at 25 fps, in one more step. The sound stays.\n\n**First time:** press *Download* in *Refiner* (8.2 GB), then Run.\n\nOther files are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.0 of these nodes or newer. New in it: *Refiner*. *Download* in it needs 2.8.2."
+    "896 x 512 at 12.5 fps becomes 1920 x 1088 at 25 fps, in one more step. The sound stays.\n\n**First time:** press *Download* in *Refiner* (8.2 GB), then *Run*.\n\nOther files are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
    ]
   }
  ],

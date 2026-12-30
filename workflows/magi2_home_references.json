@@ -465,7 +465,10 @@
    },
    "widgets_values": [
     "all",
-    true
+    true,
+    0,
+    false,
+    "auto"
    ]
   },
   {
@@ -579,7 +582,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "First choose your video in *Load Video*.\n\n**ref_1**: a video, 2 to 30 s, of someone who moves. The prompt says what follows it. The clip takes over the movements, but can lose them after a sudden change of direction.\n\nThese settings, 640×368 and *video_scale* 0.5, are the tested ones.\n\n**ref_2**: a picture of a person, an object, a place or a style. Off: select *Load Image*, purple, and press Ctrl+B. Experimental: four of our five test clips had a hard cut.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.0 of these nodes or newer. New in it: *References* takes all pictures, videos and sounds."
+    "First choose your video in *Load Video*.\n\n**ref_1**: a video, 2 to 30 s, of someone who moves. The prompt says what follows it. The clip takes over the movements, but can lose them after a sudden change of direction.\n\n**ref_2**: a picture of a person, an object, a place or a style. Off: select *Load Image*, purple, and press Ctrl+B. Experimental: the clip can have a hard cut.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
    ]
   },
   {

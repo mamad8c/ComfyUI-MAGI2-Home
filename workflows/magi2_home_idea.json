@@ -371,7 +371,10 @@
    },
    "widgets_values": [
     "all",
-    true
+    true,
+    0,
+    false,
+    "auto"
    ]
   },
   {
@@ -485,7 +488,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Write your idea in one sentence, in any language, and press Run: *Idea* writes the prompt on your PC, then the clip is made. *Write the prompt* does the first part alone.\n\nYou can change the written prompt in the node. *seed* there: another number gives another prompt.\n\n*seconds* in *Idea* and in *Empty Latent* should be the same.\n\n8 steps with a LoRA by Alissonerdx. Files are missing? Press *Download* in *Load Model*. On a card with less than 24 GB also in *Idea*: a smaller writer, 7.3 GB.\n\nNeeds version 2.8.3 of these nodes or newer. New in it: *Idea*."
+    "Write your idea in one sentence, in any language, and press *Run*: *Idea* writes the prompt on your PC, then the clip is made. *Write the prompt* does the first part alone.\n\nYou can change the written prompt in the node. *seed* there: another number gives another prompt.\n\n*seconds* in *Idea* and in *Empty Latent* should be the same.\n\n8 steps with a LoRA by Alissonerdx. Files are missing? Press *Download* in *Load Model*. On a card with less than 24 GB also in *Idea*: a smaller writer, 7.3 GB.\n\nNeeds version 2.8.9 of these nodes or newer."
    ]
   },
   {

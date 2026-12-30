@@ -478,7 +478,10 @@
    },
    "widgets_values": [
     "all",
-    true
+    true,
+    0,
+    false,
+    "auto"
    ]
   },
   {
@@ -592,7 +595,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "*MAGI-2 Home for KSampler* turns the model into a normal MODEL. Noise, sampler and noise levels are ComfyUI's own nodes: replace any of them.\n\nThe same seed gives another clip than in *MAGI-2 Home Sampler*, because ComfyUI makes the noise.\n\neuler, simple, 16 steps are what MAGI-2 was made for.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
+    "*MAGI-2 Home for KSampler* turns the model into a normal MODEL. Noise, sampler and noise levels are ComfyUI's own nodes: replace any of them.\n\nThe same seed gives another clip than in *MAGI-2 Home Sampler*, because ComfyUI makes the noise.\n\neuler, simple, 16 steps are what MAGI-2 was made for.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
    ]
   }
  ],

@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Changelog · MAGI-2 Home</title>
-<meta name="description" content="Fixed">
+<meta name="description" content="Better">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/changelog.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Changelog">
-<meta property="og:description" content="Fixed">
+<meta property="og:description" content="Better">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./site.css?5a28fb83">
 <script src="./site.js?5a28fb83" data-root="./"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.8</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.9</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -121,6 +121,7 @@
 <p class="where reference">Reference</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#289">2.8.9</a></li>
 <li class="l2"><a href="#288">2.8.8</a></li>
 <li class="l2"><a href="#287">2.8.7</a></li>
 <li class="l2"><a href="#286">2.8.6</a></li>
@@ -147,6 +148,17 @@
 </ul>
 </details><div class="text">
 
+<h2 id="289">2.8.9<a class="anchor" href="#289" aria-label="Link to this section">#</a></h2>
+<p><strong>Better</strong></p>
+<ul>
+<li>RTX 50: the last step, turning the finished clip into pictures, takes 3 s instead of 7 s from the second clip on (<em>Decode</em>, 5 seconds at 1280×720, RTX 5090). The picture is nearly the same. All examples use it; your saved workflows keep the old way until you press <em>Make it faster</em> in <em>Decode</em></li>
+<li>The notes and titles of the examples, the time line and the hints in empty boxes appear in your language</li>
+<li>Shorter notes in the examples</li>
+<li><em>Several Prompts</em>: the example's note showed an outdated text</li>
+<li><em>Idea</em>: the scenes of a film no longer begin with a label such as &quot;Shot 1&quot;, which MAGI-2 could take for part of the scene</li>
+<li><em>Idea</em>: small language models no longer leave numbers and headings such as &quot;1. Style:&quot; in the prompt</li>
+<li><em>Skin and detail from MiniMax H3</em>: faces change less, because the example now has <code>denoise</code> 0.2 instead of 0.3. 5 seconds take <a href="workflows/last-pass.html">2 min 7 s on an RTX 4090</a></li>
+</ul>
 <h2 id="288">2.8.8<a class="anchor" href="#288" aria-label="Link to this section">#</a></h2>
 <p><strong>Fixed</strong></p>
 <ul>
@@ -572,6 +584,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#289">2.8.9</a></li>
 <li class="l2"><a href="#288">2.8.8</a></li>
 <li class="l2"><a href="#287">2.8.7</a></li>
 <li class="l2"><a href="#286">2.8.6</a></li>

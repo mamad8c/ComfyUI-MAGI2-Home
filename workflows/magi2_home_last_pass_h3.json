@@ -696,7 +696,7 @@
     1.0,
     "res_multistep",
     "simple",
-    0.3
+    0.2
    ]
   },
   {
@@ -944,7 +944,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Experimental: not tried with a real clip yet. Your finished MAGI-2 clip goes through MiniMax H3 once more, for finer skin and detail, at 1344×768. The sound stays your clip's.\n\n1. Choose the clip in *Your clip*.\n2. In the prompt, describe the clip as it should be.\n3. Press *Run*. Below the new clip, you see old and new side by side.\n\n**To keep a person's face:** choose the picture from your MAGI-2 workflow in *Same person*, select that node, press Ctrl+B, and write <Picture 1> in the prompt where the person appears.\n\nNeeds ComfyUI 0.50 or newer. All other nodes are ComfyUI's own. It offers the missing files when you open this workflow: 42 GB.\n\nNeeds version 2.8.3 of these nodes or newer."
+    "Experimental. Your finished MAGI-2 clip goes through MiniMax H3 once more, for finer skin and detail, at 1344×768. The sound stays your clip's.\n\n1. Choose the clip in *Your clip*.\n2. In the prompt, describe the clip as it should be.\n3. Press *Run*. Below the new clip, you see old and new side by side.\n\n**To keep a person's face:** choose the picture from your MAGI-2 workflow in *Same person*, select that node, press Ctrl+B, and write <Picture 1> in the prompt where the person appears.\n\nNeeds ComfyUI 0.50 or newer. All other nodes are ComfyUI's own. It offers the missing files when you open this workflow: 42 GB.\n\nNeeds version 2.8.3 of these nodes or newer."
    ]
   },
   {

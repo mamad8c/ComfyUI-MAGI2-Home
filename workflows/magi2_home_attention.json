@@ -372,7 +372,10 @@
    },
    "widgets_values": [
     "all",
-    true
+    true,
+    0,
+    false,
+    "auto"
    ]
   },
   {
@@ -485,7 +488,7 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "*MAGI-2 Home Attention* makes attention cheaper. Here it is off: *method* is full.\n\nTo try it, set *method* to mamad 0.7, our own Mamad-Attn for RTX 50, or to spark or sol. Leave the rest.\n\nIt is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM.\n\nExperimental: it changes the picture a little, and can change what happens.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.7 of these nodes or newer."
+    "*MAGI-2 Home Attention* makes attention cheaper. Here it is off: *method* is full.\n\nTo try it, set *method* to mamad 0.7, our own Mamad-Attn for RTX 50, or to spark or sol. Leave the rest.\n\nIt is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM.\n\nExperimental: it changes the picture a little, and can change what happens.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
    ],
    "title": "Note"
   }

@@ -897,7 +897,10 @@
    },
    "widgets_values": [
     "all",
-    true
+    true,
+    0,
+    false,
+    "auto"
    ]
   },
   {
@@ -1010,7 +1013,7 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "Several clips in one run, with your pictures and 8 steps.\n\n1. Choose your pictures in *Picture 1* and *Picture 2*. About 1 megapixel each is enough.\n2. Write one line per picture in every prompt: what it shows, what to keep, what to leave out. Then name it in the scene.\n3. Press Run.\n\n**Picture 3:** select it, press Ctrl+B, and add to the prompts:\n\n`ref_3: the cup. Keep its shape, its colour and its pattern. Leave out the hand and the table.`\n\nIn the scene: `She pours tea into the cup from ref_3.`\n\nSwitch on 4 to 8 in the same way.\n\n**More prompts:** press *Add prompt*, or paste a whole list. Each one becomes a video.\n\n**8 pictures:** *image_scale* 0.5 in *MAGI-2 Home Encode References* makes them four times cheaper to compute, and two prompts then fit into 24 GB at once: 258 s for two clips of 5 s at 896×512, against 454 s with 1.0. Faces, clothes and writing looked the same in our test. Measured on an RTX 5090 limited to 24 GB, 32 GB of RAM.\n\nExperimental: a clip can have a hard cut or begin with a picture itself. In one test, 2 of 3 clips had a cut.\n\n**The LoRA** by Alissonerdx goes into models/loras. Our clips with *skip_layers* 0,1 were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nWithout it: bypass *MAGI-2 Home Load LoRA* and set *steps* to 16.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.0 of these nodes or newer. New in it: *References* takes all pictures, videos and sounds."
+    "Several clips in one run, with your pictures and 8 steps.\n\n1. Choose your pictures in *Picture 1* and *Picture 2*.\n2. Write one line per picture in every prompt: what it shows, what to keep, what to leave out. Then name it in the scene.\n3. Press *Run*.\n\n**More pictures:** select *Picture 3*, press Ctrl+B, and add to the prompts: `ref_3: the cup. Keep its shape and its colour. Leave out the hand.` Then name ref_3 in the scene. 4 to 8 work the same way.\n\n**More prompts:** press *Add prompt*, or paste a whole list. Each one becomes a video.\n\n**8 pictures:** *image_scale* 0.5 in *MAGI-2 Home Encode References* makes them four times cheaper to compute.\n\nA hard cut in the clip? Try another seed.\n\n8 steps with the LoRA by Alissonerdx. For 16 steps, bypass *Load LoRA* (Ctrl+B) and set `steps` to 16.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
    ],
    "title": "Note"
   }

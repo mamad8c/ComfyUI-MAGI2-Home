@@ -45,20 +45,7 @@
     true,
     1.0,
     "auto"
-   ],
-   "widgets_values_named": {
-    "experts": "auto",
-    "trunk": "auto",
-    "ram_gb": 0,
-    "trunk_layers": -1,
-    "card_gb": -1,
-    "ssd_gb_s": 0,
-    "read_ahead": "auto",
-    "retries": 3,
-    "unload_models": true,
-    "self_test": true,
-    "keep_timings": true
-   }
+   ]
   },
   {
    "id": 2,
@@ -103,13 +90,7 @@
     "2",
     "A continuous realistic chest-up shot in a snowy pine forest on a bright winter morning. A woman of about thirty with freckles, a green wool hat and a dark blue parka crouches in front of the camera. Right behind her a huge brown moose walks slowly from left to right between the trees, its breath steaming. She does not turn around. She looks into the lens and whispers clearly in English, “They are very hard to spot.” Her face and mouth stay fully visible. The camera stays still. Close, clear whisper, hooves crunching in the snow, one deep snort. No music, no captions.",
     "A busy railway station hall, still camera at eye level, morning light through high windows. Travellers with suitcases walk towards the camera and away from it. A woman in a green coat waves, walks through the crowd up to a man in a grey suit, and they hug while the others keep walking around them. She says: \"You made it!\" Realistic. Audio: her voice, rolling suitcases, footsteps, an echoing announcement."
-   ],
-   "widgets_values_named": {
-    "text_encoder": "qwen3.5_27b_w4a8_int.safetensors",
-    "prompts": "2",
-    "prompts.prompt_1": "A continuous realistic chest-up shot in a snowy pine forest on a bright winter morning. A woman of about thirty with freckles, a green wool hat and a dark blue parka crouches in front of the camera. Right behind her a huge brown moose walks slowly from left to right between the trees, its breath steaming. She does not turn around. She looks into the lens and whispers clearly in English, “They are very hard to spot.” Her face and mouth stay fully visible. The camera stays still. Close, clear whisper, hooves crunching in the snow, one deep snort. No music, no captions.",
-    "prompts.prompt_2": "A busy railway station hall, still camera at eye level, morning light through high windows. Travellers with suitcases walk towards the camera and away from it. A woman in a green coat waves, walks through the crowd up to a man in a grey suit, and they hug while the others keep walking around them. She says: \"You made it!\" Realistic. Audio: her voice, rolling suitcases, footsteps, an echoing announcement."
-   }
+   ]
   },
   {
    "id": 3,
@@ -173,14 +154,7 @@
     12.5,
     "crop",
     1
-   ],
-   "widgets_values_named": {
-    "width": 896,
-    "height": 512,
-    "seconds": 5,
-    "fps": 12.5,
-    "batch_size": 1
-   }
+   ]
   },
   {
    "id": 4,
@@ -246,16 +220,7 @@
     "simple",
     1,
     "balanced"
-   ],
-   "widgets_values_named": {
-    "seed": 42,
-    "control_after_generate": "fixed",
-    "steps": 16,
-    "sampler_name": "euler",
-    "scheduler": "simple",
-    "denoise": 1,
-    "quality": "balanced"
-   }
+   ]
   },
   {
    "id": 5,
@@ -286,10 +251,7 @@
    ],
    "widgets_values": [
     "wan2.2_vae.safetensors"
-   ],
-   "widgets_values_named": {
-    "vae_name": "wan2.2_vae.safetensors"
-   }
+   ]
   },
   {
    "id": 6,
@@ -348,12 +310,11 @@
    ],
    "widgets_values": [
     "all",
-    true
-   ],
-   "widgets_values_named": {
-    "drop_last_frames": true,
-    "video": "all"
-   }
+    true,
+    0,
+    false,
+    "auto"
+   ]
   },
   {
    "id": 7,
@@ -408,14 +369,7 @@
     "sRGB",
     "auto",
     "none"
-   ],
-   "widgets_values_named": {
-    "fps": 30,
-    "bit_depth": "auto",
-    "color_space": "sRGB",
-    "chroma_subsampling": "auto",
-    "codec": "none"
-   }
+   ]
   },
   {
    "id": 8,
@@ -451,13 +405,7 @@
     "mp4",
     "auto",
     "auto"
-   ],
-   "widgets_values_named": {
-    "filename_prefix": "video/MAGI-2",
-    "format": "mp4",
-    "format.codec": "auto",
-    "codec": "auto"
-   }
+   ]
   },
   {
    "id": 9,
@@ -477,11 +425,8 @@
    "inputs": [],
    "outputs": [],
    "widgets_values": [
-    "Two prompts, two videos, computed together.\n\n**More prompts:** press *Add prompt*, or paste a whole list into a box: every prompt gets a box of its own. `batch_size` follows by itself.\n\n**One prompt, several seeds:** use *MAGI-2 Home Text Encode* and set `batch_size` in *MAGI-2 Home Empty Latent*. The clips take seed, seed + 1 and so on.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
+    "Two prompts, two videos, computed together.\n\n**More prompts:** press *Add prompt*, or paste a whole list into a box: every prompt gets a box of its own. `batch_size` follows by itself.\n\n**One prompt, several seeds:** use *MAGI-2 Home Text Encode* and set `batch_size` in *MAGI-2 Home Empty Latent*. The clips take seed, seed + 1 and so on.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
    ],
-   "widgets_values_named": {
-    "text": "Two prompts, two videos, computed together.\n\n**More prompts:** press *Add prompt*, or paste a whole list into a box: every prompt gets a box of its own. `batch_size` follows by itself.\n\n**One prompt, several seeds:** use *MAGI-2 Home Text Encode* and set `batch_size` in *MAGI-2 Home Empty Latent*. The clips take seed, seed + 1 and so on."
-   },
    "color": "#432",
    "bgcolor": "#653"
   },

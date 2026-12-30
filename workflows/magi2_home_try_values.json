@@ -371,7 +371,10 @@
    },
    "widgets_values": [
     "all",
-    true
+    true,
+    0,
+    false,
+    "auto"
    ]
   },
   {
@@ -502,7 +505,7 @@
    "title": "What does this setting do?",
    "properties": {},
    "widgets_values": [
-    "**Press *Run*.** It makes three clips that differ in one setting, the strength of the LoRA, and shows them side by side with their names.\n\n**Another setting:** connect *value* of *Try Values* to it and write its values: `8, 16` for *steps*, `1-4` for *seed*, `euler, lcm` for *sampler_name*. The line below shows the clips and the time.\n\n**Two settings:** add a second *Try Values*. Every combination becomes a clip, in columns and rows.\n\nEach clip lies in *output/video/Try Values* as soon as it is done.\n\nThe settings are easier to see in a larger clip: raise *width* and *height*.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.5 of these nodes or newer. New in it: *Try Values*."
+    "**Press *Run*.** It makes three clips that differ in one setting, the strength of the LoRA, and shows them side by side with their names.\n\n**Another setting:** connect *value* of *Try Values* to it and write its values: `8, 16` for *steps*, `1-4` for *seed*, `euler, lcm` for *sampler_name*. The line below shows the clips and the time.\n\n**Two settings:** add a second *Try Values*. Every combination becomes a clip, in columns and rows.\n\nEach clip lies in *output/video/Try Values* as soon as it is done.\n\nThe settings are easier to see in a larger clip: raise *width* and *height*.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
    ]
   },
   {

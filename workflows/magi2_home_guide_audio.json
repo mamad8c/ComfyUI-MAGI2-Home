@@ -354,7 +354,10 @@
    },
    "widgets_values": [
     "all",
-    true
+    true,
+    0,
+    false,
+    "auto"
    ]
   },
   {
@@ -468,7 +471,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "**Load Audio**: the clip keeps this sound, and the model makes a video with it. Describe the sound in the prompt too.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Decode* gives your sound back unchanged, and *Load Model* finds your weights by itself, ours or those by Alissonerdx."
+    "**Load Audio**: the clip keeps this sound, and the model makes a video with it. Describe the sound in the prompt too.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
    ]
   }
  ],

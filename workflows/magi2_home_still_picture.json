@@ -319,7 +319,10 @@
    },
    "widgets_values": [
     "all",
-    true
+    true,
+    0,
+    false,
+    "auto"
    ]
   },
   {
@@ -341,7 +344,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "One picture instead of a video, because *seconds* is 0.\n\n**Several to choose from:** *batch_size* in *Empty Latent*.\n\n**A clip that starts with it:** open the workflow *Image to video, from your photo* and choose the picture there.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.0 of these nodes or newer."
+    "One picture instead of a video, because *seconds* is 0.\n\n**Several to choose from:** *batch_size* in *Empty Latent*.\n\n**A clip that starts with it:** open the workflow *Image to video, from your photo* and choose the picture there.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
    ]
   },
   {

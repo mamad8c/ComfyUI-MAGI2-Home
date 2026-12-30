@@ -388,7 +388,10 @@
    },
    "widgets_values": [
     "all",
-    true
+    true,
+    0,
+    false,
+    "auto"
    ]
   },
   {
@@ -502,7 +505,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "**Press *Run*.** A prompt is already there.\n\n*Choose Quality* sets the steps and the LoRA. Its menu shows how long your clip takes on this PC:\n- **Fast**: 8 steps, the first 6 smaller. A little softer\n- **Good**: 8 steps at full size\n- **Best**: 16 steps, the most detail\n\nSize and length are in *Empty Latent*. The times follow them.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.3 of these nodes or newer."
+    "**Press *Run*.** A prompt is already there.\n\n*Choose Quality* sets the steps and the LoRA. Its menu shows how long your clip takes on this PC:\n- **Fast**: 8 steps, the first 6 smaller. A little softer\n- **Good**: 8 steps at full size\n- **Best**: 16 steps, the most detail\n\nSize and length are in *Empty Latent*. The times follow them.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
    ]
   }
  ],

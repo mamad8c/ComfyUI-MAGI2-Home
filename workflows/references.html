@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.5</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.6</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -57,6 +57,7 @@
     <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
+    <li><a href="variations.html">Variations of a clip you like</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
    </ul>
   </section>
@@ -66,6 +67,7 @@
     <li><a href="continue.html">Continue a clip</a></li>
     <li><a href="change-seconds.html">Change some seconds</a></li>
     <li><a href="improve.html">Improve a clip</a></li>
+    <li><a href="last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="join.html">Join clips into a film</a></li>
     <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="new-sound.html">New sound for a video</a></li>
@@ -131,7 +133,7 @@
 </details><div class="text">
 
 <p>A picture shows who or what appears in the clip. A video shows a movement. A sound gives a voice to imitate. <strong>Experimental:</strong> make several seeds and keep the best.</p>
-<div class="get"><a class="button" href="magi2_home_references.json" download aria-label="Download workflow magi2_home_references.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_references.json</code> </span></div><a class="shot" href="../pictures/magi2_home_references-large.webp"><img src="../pictures/magi2_home_references.webp" width="3000" height="1106" alt="magi2_home_references.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<div class="get"><a class="button" href="magi2_home_references.json" download aria-label="Download workflow magi2_home_references.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_references.json</code> In <em>Templates</em>: <em>MAGI-2 Follow the movement in a video</em></span></div><a class="shot" href="../pictures/magi2_home_references-large.webp"><img src="../pictures/magi2_home_references.webp" width="3000" height="1106" alt="magi2_home_references.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <p>Also as <a href="text-to-video.html#as-one-block">one block</a> for your own workflows: <em>MAGI-2 References</em>.</p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <p>The workflow is set up for a video.</p>
@@ -150,7 +152,7 @@
 <p><strong>More:</strong> a new input appears when the last one is connected. Its name is the one for the prompt; <code>@Image1</code>, <code>@Video1</code> and <code>@Audio1</code> work too. MAGI-2 was made for up to 50 pictures, 10 videos and 10 sounds, and for 60 seconds of videos and of sounds in all.</p>
 <h2 id="a-voice">A voice<a class="anchor" href="#a-voice" aria-label="Link to this section">#</a></h2>
 <p>A person speaks your words with the voice from your sound.</p>
-<div class="get"><a class="button" href="magi2_home_voice.json" download aria-label="Download workflow magi2_home_voice.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_voice.json</code> </span></div><a class="shot" href="../pictures/magi2_home_voice-large.webp"><img src="../pictures/magi2_home_voice.webp" width="3000" height="1064" alt="magi2_home_voice.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<div class="get"><a class="button" href="magi2_home_voice.json" download aria-label="Download workflow magi2_home_voice.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_voice.json</code> In <em>Templates</em>: <em>MAGI-2 Speak with the voice from your sound</em></span></div><a class="shot" href="../pictures/magi2_home_voice-large.webp"><img src="../pictures/magi2_home_voice.webp" width="3000" height="1064" alt="magi2_home_voice.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <ol>
 <li>In <em>The voice</em>, choose 2 to 30 seconds of one person who speaks, without music.</li>
 <li>In the prompt, write the new words in quotation marks. Press Run.</li>
@@ -159,11 +161,11 @@
 <h2 id="a-rough-3d-scene">A rough 3D scene<a class="anchor" href="#a-rough-3d-scene" aria-label="Link to this section">#</a></h2>
 <p>Your video of grey figures gives the camera, the cuts and the movements, your pictures give the people and the place: <a href="rough-scene.html">A rough 3D scene becomes a film</a>.</p>
 <h2 id="a-person-at-1280720-8-steps">A person at 1280×720, 8 steps<a class="anchor" href="#a-person-at-1280720-8-steps" aria-label="Link to this section">#</a></h2>
-<div class="get"><a class="button" href="magi2_home_references_small_steps.json" download aria-label="Download workflow magi2_home_references_small_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_references_small_steps.json</code> </span></div><a class="shot" href="../pictures/magi2_home_references_small_steps-large.webp"><img src="../pictures/magi2_home_references_small_steps.webp" width="3000" height="914" alt="magi2_home_references_small_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<div class="get"><a class="button" href="magi2_home_references_small_steps.json" download aria-label="Download workflow magi2_home_references_small_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_references_small_steps.json</code> In <em>Templates</em>: <em>MAGI-2 1280x720, person from your picture</em></span></div><a class="shot" href="../pictures/magi2_home_references_small_steps-large.webp"><img src="../pictures/magi2_home_references_small_steps.webp" width="3000" height="914" alt="magi2_home_references_small_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <p>A person or an object from your picture in a new scene, with <a href="lora-8-steps.html">Alissonerdx's LoRA</a> and the first six steps at a smaller size.</p>
 <h2 id="several-pictures-several-prompts-8-steps">Several pictures, several prompts, 8 steps<a class="anchor" href="#several-pictures-several-prompts-8-steps" aria-label="Link to this section">#</a></h2>
 <p>Up to 8 pictures for several clips in one run, with <a href="lora-8-steps.html">Alissonerdx's LoRA</a>.</p>
-<div class="get"><a class="button" href="magi2_home_references_lora_prompts.json" download aria-label="Download workflow magi2_home_references_lora_prompts.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_references_lora_prompts.json</code> </span></div><a class="shot" href="../pictures/magi2_home_references_lora_prompts-large.webp"><img src="../pictures/magi2_home_references_lora_prompts.webp" width="3000" height="983" alt="magi2_home_references_lora_prompts.json as it looks in ComfyUI"><span>Open large picture</span></a><p class="hint">The time in this picture is an estimate, not a measurement.</p>
+<div class="get"><a class="button" href="magi2_home_references_lora_prompts.json" download aria-label="Download workflow magi2_home_references_lora_prompts.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_references_lora_prompts.json</code> In <em>Templates</em>: <em>MAGI-2 Several pictures in several clips</em></span></div><a class="shot" href="../pictures/magi2_home_references_lora_prompts-large.webp"><img src="../pictures/magi2_home_references_lora_prompts.webp" width="3000" height="983" alt="magi2_home_references_lora_prompts.json as it looks in ComfyUI"><span>Open large picture</span></a><p class="hint">The time in this picture is an estimate, not a measurement.</p>
 <ol>
 <li>Press <em>Download</em> in <em>Load Model</em>, if the LoRA is missing.</li>
 <li>Choose your pictures in <em>Picture 1</em> and <em>Picture 2</em>. For more, select <em>Picture 3</em> to <em>Picture 8</em> and press Ctrl+B.</li>

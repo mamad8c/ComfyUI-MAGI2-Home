@@ -506,7 +506,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Our best workflow: 30 seconds with sound in one go, 720×512, 8 steps.\n\n**First try:** `seconds` 5, then *Only shot 1*. That makes 8 seconds.\n\n**Your own clip:** keep the form of the prompt. Say who is in it, where, what one hears, then each shot with its times.\n\n**Your own people:** choose a picture in *ref_1* below. It switches itself on. Then press *Use the picture* under the prompt. Up to four people.\n\n**Faster:** `first_step` 2 in *Attention*, or fewer seconds.\n\n**More detail:** 1280×720.\n\n**Files are missing?** Press *Download* in *Load Model*: it fetches them all.\n\nNeeds version 2.8.3 of these nodes or newer."
+    "Our best workflow: 30 seconds with sound in one go, 720×512, 8 steps.\n\n**First try:** press *Only shot 1* in *Empty Latent*. That makes 8 seconds.\n\n**Your own clip:** keep the form of the prompt. Say who is in it, where, what one hears, then each shot with its times.\n\n**Your own people:** choose a picture in *ref_1* below. It switches itself on. Then press *Use the picture* under the prompt. Up to four people.\n\n**Faster:** `first_step` 2 in *Attention*, or fewer seconds.\n\n**More detail:** 1280×720.\n\n**Files are missing?** Press *Download* in *Load Model*: it fetches them all.\n\nNeeds version 2.8.6 of these nodes or newer."
    ]
   },
   {
@@ -638,7 +638,8 @@
    "widgets_values": [
     6,
     0.75,
-    "wan2.2_latent_upscaler_v1_mamad8.safetensors"
+    "wan2.2_latent_upscaler_v2_mamad8.safetensors",
+    0.3
    ]
   },
   {

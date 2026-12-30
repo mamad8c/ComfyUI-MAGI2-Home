@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.5</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.6</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -57,6 +57,7 @@
     <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
+    <li><a href="variations.html">Variations of a clip you like</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
    </ul>
   </section>
@@ -66,6 +67,7 @@
     <li><a href="continue.html">Continue a clip</a></li>
     <li><a href="change-seconds.html">Change some seconds</a></li>
     <li><a href="improve.html">Improve a clip</a></li>
+    <li><a href="last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="join.html">Join clips into a film</a></li>
     <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="new-sound.html">New sound for a video</a></li>
@@ -130,7 +132,7 @@
 
 <p>Twice the pixels of 896×512: more detail in faces and fur, and at least twice the time per step.</p>
 <h2 id="best-quality-16-steps">Best quality: 16 steps<a class="anchor" href="#best-quality-16-steps" aria-label="Link to this section">#</a></h2>
-<div class="get"><a class="button" href="magi2_home_t2v.json" download aria-label="Download workflow magi2_home_t2v.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_t2v.json</code> </span></div><a class="shot" href="../pictures/magi2_home_t2v-large.webp"><img src="../pictures/magi2_home_t2v.webp" width="3000" height="1048" alt="magi2_home_t2v.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<div class="get"><a class="button" href="magi2_home_t2v.json" download aria-label="Download workflow magi2_home_t2v.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_t2v.json</code> In <em>Templates</em>: <em>MAGI-2 Text to video, 16 steps</em></span></div><a class="shot" href="../pictures/magi2_home_t2v-large.webp"><img src="../pictures/magi2_home_t2v.webp" width="3000" height="1048" alt="magi2_home_t2v.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <ol>
 <li>Open the workflow <a href="text-to-video.html">Text to video</a>.</li>
 <li>In <em>MAGI-2 Home Empty Latent</em>, set <code>width</code> to 1280 and <code>height</code> to 720. For an upright clip, swap them.</li>
@@ -138,7 +140,7 @@
 </ol>
 <p>The same seed gives another clip at another size.</p>
 <h2 id="faster">Faster<a class="anchor" href="#faster" aria-label="Link to this section">#</a></h2>
-<div class="get"><a class="button" href="magi2_home_small_steps.json" download aria-label="Download workflow magi2_home_small_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_small_steps.json</code> </span></div><a class="shot" href="../pictures/magi2_home_small_steps-large.webp"><img src="../pictures/magi2_home_small_steps.webp" width="3000" height="928" alt="magi2_home_small_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<div class="get"><a class="button" href="magi2_home_small_steps.json" download aria-label="Download workflow magi2_home_small_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_small_steps.json</code> In <em>Templates</em>: <em>MAGI-2 1280x720, 8 steps</em></span></div><a class="shot" href="../pictures/magi2_home_small_steps-large.webp"><img src="../pictures/magi2_home_small_steps.webp" width="3000" height="928" alt="magi2_home_small_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <p>8 steps with <a href="lora-8-steps.html">Alissonerdx's LoRA</a>, which <em>Download</em> in <em>Load Model</em> fetches. Step 1 is made at 640×368, steps 2 to 6 at 960×544, the last two at full size. A little softer than 16 steps at full size.</p>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Card, RAM, Steps, 5 seconds take"><table role="table">

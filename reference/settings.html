@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.5</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.6</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -57,6 +57,7 @@
     <li><a href="../workflows/rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="../workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="../workflows/several-clips.html">Several clips in one run</a></li>
+    <li><a href="../workflows/variations.html">Variations of a clip you like</a></li>
     <li><a href="../workflows/different-clips.html">Clips with different settings in one run</a></li>
    </ul>
   </section>
@@ -66,6 +67,7 @@
     <li><a href="../workflows/continue.html">Continue a clip</a></li>
     <li><a href="../workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="../workflows/improve.html">Improve a clip</a></li>
+    <li><a href="../workflows/last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="../workflows/join.html">Join clips into a film</a></li>
     <li><a href="../workflows/bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="../workflows/new-sound.html">New sound for a video</a></li>
@@ -142,6 +144,7 @@
 <li class="l2"><a href="#magi-2-home-time-estimate">MAGI-2 Home Time Estimate</a></li>
 <li class="l2"><a href="#magi-2-home-sampler">MAGI-2 Home Sampler</a></li>
 <li class="l2"><a href="#magi-2-home-sampler-advanced">MAGI-2 Home Sampler (Advanced)</a></li>
+<li class="l2"><a href="#magi-2-home-variation">MAGI-2 Home Variation</a></li>
 <li class="l2"><a href="#magi-2-home-generation">MAGI-2 Home Generation</a></li>
 <li class="l2"><a href="#magi-2-home-generation-advanced">MAGI-2 Home Generation (Advanced)</a></li>
 <li class="l2"><a href="#magi-2-home-generation-custom">MAGI-2 Home Generation (Custom)</a></li>
@@ -706,7 +709,7 @@
 <h2 id="magi-2-home-idea">MAGI-2 Home Idea<a class="anchor" href="#magi-2-home-idea" aria-label="Link to this section">#</a></h2>
 <p>Writes a long, exact prompt from one sentence, on your PC. Nothing has to be downloaded: Qwen3.5-27B, which reads the prompts of MAGI-2, writes it too.</p>
 <p>Connect the output to <code>prompt</code> of <em>Text Encode</em>. Press <em>Write the prompt</em>, or Run for prompt and clip together.</p>
-<p>The prompt appears in the node, and you can change it. Your version is used until you change the idea or a setting. Empty the box and run it to get the written one back.</p>
+<p>The prompt appears in the node, and you can change it. Your text stays when you change a setting. A new idea or the button writes a new one. Empty the box and run it to get the written one back.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">
@@ -727,7 +730,13 @@
 <td role="cell" data-column="Setting"><code>seconds</code></td>
 <td role="cell" data-column="Default">5</td>
 <td role="cell" data-column="Range">0.1 to 3600, steps of 0.5</td>
-<td role="cell" data-column="What it does">The length of the clip, as in <em>Empty Latent</em></td>
+<td role="cell" data-column="What it does">The length of the clip, as in <em>Empty Latent</em>. In a film, the length of each scene</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>scenes</code></td>
+<td role="cell" data-column="Default">1</td>
+<td role="cell" data-column="Range">1 to 100</td>
+<td role="cell" data-column="What it does">More than 1 writes a film of so many scenes, for <code>scenes</code> of <em>Scenes</em>. Each scene goes on where the last one ends, or begins a new shot with <code>cut: yes</code></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>seed</code></td>
@@ -739,7 +748,7 @@
 <td role="cell" data-column="Setting"><code>prompt</code></td>
 <td role="cell" data-column="Default">empty</td>
 <td role="cell" data-column="Range">text</td>
-<td role="cell" data-column="What it does">What you change here is used, until you change the idea or a setting. An empty box gets the written prompt back</td>
+<td role="cell" data-column="What it does">What you change here stays when you change a setting. A new idea or the button below writes a new one. An empty box gets the written prompt back</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>picture_is</code></td>
@@ -751,7 +760,7 @@
 <td role="cell" data-column="Setting"><code>writer</code> ᴬ</td>
 <td role="cell" data-column="Default">auto</td>
 <td role="cell" data-column="Range">auto, Ollama or LM Studio</td>
-<td role="cell" data-column="What it does">auto takes Qwen3.5-27B on a card with 24 GB or more. On a smaller card, it takes the largest Qwen3.5 or Gemma 4 in <code>models/text_encoders</code> that fits. Such files are at <a href="https://huggingface.co/Comfy-Org/Qwen3.5/tree/main/text_encoders">Comfy-Org</a></td>
+<td role="cell" data-column="What it does">auto takes Qwen3.5-27B on a card with 24 GB or more. On a smaller card, it takes the largest Qwen3.5 or Gemma 4 in <code>models/text_encoders</code> that fits. If there is none, press <em>Download</em> in the node: Qwen3.5-9B, 7.3 GB</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>temperature</code> ᴬ</td>
@@ -763,7 +772,7 @@
 <td role="cell" data-column="Setting"><code>max_tokens</code> ᴬ</td>
 <td role="cell" data-column="Default">2048</td>
 <td role="cell" data-column="Range">64 to 32,768</td>
-<td role="cell" data-column="What it does">The longest prompt that it may write</td>
+<td role="cell" data-column="What it does">The longest prompt that it may write. A film gets at least 512 for each scene</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>address</code> ᴬ</td>
@@ -1907,6 +1916,44 @@
 </tbody>
 </table></div>
 <p>The sound has its own noise level and is as far as the picture in every step.</p>
+<h2 id="magi-2-home-variation">MAGI-2 Home Variation<a class="anchor" href="#magi-2-home-variation" aria-label="Link to this section">#</a></h2>
+<p>More clips like the one you like. Connect it to <code>noise</code> of <em>Sampler (Advanced)</em> and leave prompt, size, length and steps as they were. Example: <code>magi2_home_variations.json</code>. <a href="../workflows/variations.html">How to use it</a></p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Default</th>
+<th role="columnheader">Range</th>
+<th role="columnheader">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>clip_seed</code></td>
+<td role="cell" data-column="Default">42</td>
+<td role="cell" data-column="Range">0 to 2⁶⁴ − 1</td>
+<td role="cell" data-column="What it does">The seed of the clip you like. The sampler's own seed is then not used</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>variation</code></td>
+<td role="cell" data-column="Default">0.2</td>
+<td role="cell" data-column="Range">0 to 1</td>
+<td role="cell" data-column="What it does">How different the new clip is. 0: the same clip. 1: another clip</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>variation_seed</code></td>
+<td role="cell" data-column="Default">1</td>
+<td role="cell" data-column="Range">0 to 2⁶⁴ − 1</td>
+<td role="cell" data-column="What it does">Each number gives another variation. With <code>batch_size</code> 4 in <em>Empty Latent</em>, one run makes four</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>sound_variation</code> ᴬ</td>
+<td role="cell" data-column="Default">-1</td>
+<td role="cell" data-column="Range">-1 to 1</td>
+<td role="cell" data-column="What it does">The same for the sound. -1: as <code>variation</code></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="magi-2-home-generation">MAGI-2 Home Generation<a class="anchor" href="#magi-2-home-generation" aria-label="Link to this section">#</a></h2>
 <p>One clip for <em>MAGI-2 Home Run Together</em>. It has the inputs of <a href="#magi-2-home-sampler">MAGI-2 Home Sampler</a> and computes nothing by itself.</p>
 <p>Give every generation its own <em>Text Encode</em> and <em>Empty Latent</em>. With several prompts or a <code>batch_size</code> above 1, it counts as several generations.</p>
@@ -2135,7 +2182,13 @@
 <td role="cell" data-column="Setting"><code>upscaler</code></td>
 <td role="cell" data-column="Default">wan2.2_latent_upscaler_v1_mamad8.safetensors</td>
 <td role="cell" data-column="Range">files in <code>models/latent_upscale_models</code>, picture upscaler (mamad8), pixels</td>
-<td role="cell" data-column="What it does">How the clip grows. The files stay in latent space: <a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">wan2.2_latent_upscaler_v1_mamad8.safetensors</a> (60 MB, 0.2 s) gives the crisper picture. v2 (224 MB, about 2 s) keeps straight lines straight, such as window bars, in a slightly softer picture. It is meant for the last enlargement and needs ComfyUI's own <em>Load VAE</em> with <code>wan2.2_vae.safetensors</code>. Both are ours, <a href="https://huggingface.co/LBH-123-AI/Wan-latent-Resizer">wan2.2_latent_resizer_fp16.safetensors</a> (102 MB) is LBH's. Choose one, then press <em>Download</em>. pixels and <em>picture upscaler (mamad8)</em> decode the clip, enlarge it and encode it again: about 7 s for 5 s of video at 1280×720</td>
+<td role="cell" data-column="What it does">How the clip grows. The files stay in latent space: <a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">wan2.2_latent_upscaler_v1_mamad8.safetensors</a> (60 MB, 0.2 s) gives the crisper picture. v2 (224 MB, 1.2 s) keeps straight lines straight, such as window bars, in a slightly softer picture. It is meant for the last enlargement and needs ComfyUI's own <em>Load VAE</em> with <code>wan2.2_vae.safetensors</code>. Both are ours, <a href="https://huggingface.co/LBH-123-AI/Wan-latent-Resizer">wan2.2_latent_resizer_fp16.safetensors</a> (102 MB) is LBH's. Choose one, then press <em>Download</em>. pixels and <em>picture upscaler (mamad8)</em> decode the clip, enlarge it and encode it again: 5.4 s. All times are for 5 s of video at 1280×720 on an RTX 5090</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>detail</code></td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 1, steps of 0.05</td>
+<td role="cell" data-column="What it does">How crisp the enlarged clip is, with v2. 0: as v2 makes it. 1: as crisp as v1. 0.3 looks closest to a clip made at full size. Needs the file of v1 too, 0.4 s more</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>
@@ -2692,6 +2745,7 @@
 <li class="l2"><a href="#magi-2-home-time-estimate">MAGI-2 Home Time Estimate</a></li>
 <li class="l2"><a href="#magi-2-home-sampler">MAGI-2 Home Sampler</a></li>
 <li class="l2"><a href="#magi-2-home-sampler-advanced">MAGI-2 Home Sampler (Advanced)</a></li>
+<li class="l2"><a href="#magi-2-home-variation">MAGI-2 Home Variation</a></li>
 <li class="l2"><a href="#magi-2-home-generation">MAGI-2 Home Generation</a></li>
 <li class="l2"><a href="#magi-2-home-generation-advanced">MAGI-2 Home Generation (Advanced)</a></li>
 <li class="l2"><a href="#magi-2-home-generation-custom">MAGI-2 Home Generation (Custom)</a></li>

@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.5</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.6</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -57,6 +57,7 @@
     <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="several-clips.html" aria-current="page">Several clips in one run</a></li>
+    <li><a href="variations.html">Variations of a clip you like</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
    </ul>
   </section>
@@ -66,6 +67,7 @@
     <li><a href="continue.html">Continue a clip</a></li>
     <li><a href="change-seconds.html">Change some seconds</a></li>
     <li><a href="improve.html">Improve a clip</a></li>
+    <li><a href="last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="join.html">Join clips into a film</a></li>
     <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="new-sound.html">New sound for a video</a></li>
@@ -128,7 +130,7 @@
 </details><div class="text">
 
 <p>Clips from several prompts or seeds, computed together. They share the reading from the SSD: the slower it is, the more time you save.</p>
-<div class="get"><a class="button" href="magi2_home_several_prompts.json" download aria-label="Download workflow magi2_home_several_prompts.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_several_prompts.json</code> </span></div><a class="shot" href="../pictures/magi2_home_several_prompts-large.webp"><img src="../pictures/magi2_home_several_prompts.webp" width="3000" height="1052" alt="magi2_home_several_prompts.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<div class="get"><a class="button" href="magi2_home_several_prompts.json" download aria-label="Download workflow magi2_home_several_prompts.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_several_prompts.json</code> In <em>Templates</em>: <em>MAGI-2 Several prompts in one run</em></span></div><a class="shot" href="../pictures/magi2_home_several_prompts-large.webp"><img src="../pictures/magi2_home_several_prompts.webp" width="3000" height="1052" alt="magi2_home_several_prompts.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
 <li>In <em>MAGI-2 Home Text Encode (Several Prompts)</em>, write one prompt per box. <em>Add prompt</em> makes another box, the × removes one.</li>
@@ -140,8 +142,9 @@
 <p>All clips have the same size, length, steps, first picture, sound and references. If these must differ, use <a href="different-clips.html">Clips with different settings</a>.</p>
 <h2 id="one-prompt-several-seeds">One prompt, several seeds<a class="anchor" href="#one-prompt-several-seeds" aria-label="Link to this section">#</a></h2>
 <p>Four clips to choose from, in 8 steps with <a href="lora-8-steps.html">Alissonerdx's LoRA</a>.</p>
-<div class="get"><a class="button" href="magi2_home_several_seeds.json" download aria-label="Download workflow magi2_home_several_seeds.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_several_seeds.json</code> </span></div><a class="shot" href="../pictures/magi2_home_several_seeds-large.webp"><img src="../pictures/magi2_home_several_seeds.webp" width="3000" height="922" alt="magi2_home_several_seeds.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<div class="get"><a class="button" href="magi2_home_several_seeds.json" download aria-label="Download workflow magi2_home_several_seeds.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_several_seeds.json</code> In <em>Templates</em>: <em>MAGI-2 Four clips to choose from</em></span></div><a class="shot" href="../pictures/magi2_home_several_seeds-large.webp"><img src="../pictures/magi2_home_several_seeds.webp" width="3000" height="922" alt="magi2_home_several_seeds.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <p>Set their number as <code>batch_size</code> in <em>Empty Latent</em>. They get <code>seed</code>, <code>seed</code> + 1 and so on. For a larger version of the best one, write its seed into <em>Sampler</em>, set <code>batch_size</code> to 1 and choose the size: it becomes a similar clip, not the same.</p>
+<p>To stay close to the best one, make <a href="variations.html">variations</a> of it.</p>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
 <p>5 seconds, at 896×512 unless noted:</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: PC, Clips, One alone, In one run, per clip"><table role="table">
@@ -184,7 +187,7 @@
 
 </div>
 <nav class="turn" aria-label="Previous and next page">
-<a rel="prev" href="your-sound.html"><small>Previous</small>A video for your sound</a><a rel="next" href="different-clips.html"><small>Next</small>Clips with different settings in one run</a></nav>
+<a rel="prev" href="your-sound.html"><small>Previous</small>A video for your sound</a><a rel="next" href="variations.html"><small>Next</small>Variations of a clip you like</a></nav>
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/several-clips.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>

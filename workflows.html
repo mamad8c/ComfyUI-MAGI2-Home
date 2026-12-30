@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>All workflows · MAGI-2 Home</title>
-<meta name="description" content="In ComfyUI, they are under Templates, ComfyUI-MAGI2-Mamad. Or get one here and drop the file into ComfyUI.">
+<meta name="description" content="In ComfyUI, open Templates and search for magi. Or get one here and drop the file into ComfyUI.">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="All workflows">
-<meta property="og:description" content="In ComfyUI, they are under Templates, ComfyUI-MAGI2-Mamad. Or get one here and drop the file into ComfyUI.">
+<meta property="og:description" content="In ComfyUI, open Templates and search for magi. Or get one here and drop the file into ComfyUI.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./site.css?5a28fb83">
 <script src="./site.js?5a28fb83" data-root="./"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.5</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.6</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -57,6 +57,7 @@
     <li><a href="workflows/rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
+    <li><a href="workflows/variations.html">Variations of a clip you like</a></li>
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
    </ul>
   </section>
@@ -66,6 +67,7 @@
     <li><a href="workflows/continue.html">Continue a clip</a></li>
     <li><a href="workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="workflows/improve.html">Improve a clip</a></li>
+    <li><a href="workflows/last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="workflows/join.html">Join clips into a film</a></li>
     <li><a href="workflows/bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="workflows/new-sound.html">New sound for a video</a></li>
@@ -131,7 +133,7 @@
 </ul>
 </details><div class="text">
 
-<p>In ComfyUI, they are under <em>Templates</em>, <em>ComfyUI-MAGI2-Mamad</em>. Or get one here and drop the file into ComfyUI.</p>
+<p>In ComfyUI, open <em>Templates</em> and search for <em>magi</em>. Or get one here and drop the file into ComfyUI.</p>
 <h2 id="just-tell-me-what-to-use">Just tell me what to use<a class="anchor" href="#just-tell-me-what-to-use" aria-label="Link to this section">#</a></h2>
 <div class="table list" tabindex="0" role="region" aria-label="Table: I want, Workflow, 5 seconds on an RTX 5090, On a smaller card"><table role="table">
 <thead>
@@ -263,6 +265,12 @@
 <td role="cell" data-column="File"><a href="workflows/magi2_home_scenes.json">Download</a></td>
 </tr>
 <tr role="row">
+<td role="cell" data-column=""><img src="workflows/magi2_home_film.webp" width="120" alt=""></td>
+<td role="cell" data-column="Workflow"><strong><a href="workflows/idea.html#a-film-from-one-sentence">A film from one sentence</a></strong></td>
+<td role="cell" data-column="What it makes"><em>Idea</em> writes all scenes, <em>Scenes</em> makes them. Experimental</td>
+<td role="cell" data-column="File"><a href="workflows/magi2_home_film.json">Download</a></td>
+</tr>
+<tr role="row">
 <td role="cell" data-column=""><img src="workflows/magi2_home_still_picture.webp" width="120" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/text-to-video.html">A still picture</a></strong></td>
 <td role="cell" data-column="What it makes">one picture: <code>seconds</code> at 0</td>
@@ -375,6 +383,12 @@
 <td role="cell" data-column="File"><a href="workflows/magi2_home_several_seeds.json">Download</a></td>
 </tr>
 <tr role="row">
+<td role="cell" data-column=""><img src="workflows/magi2_home_variations.webp" width="120" alt=""></td>
+<td role="cell" data-column="Workflow"><strong><a href="workflows/variations.html">Variations of a clip you like</a></strong></td>
+<td role="cell" data-column="What it makes">the same scene four times with other details, 8 steps</td>
+<td role="cell" data-column="File"><a href="workflows/magi2_home_variations.json">Download</a></td>
+</tr>
+<tr role="row">
 <td role="cell" data-column=""><img src="workflows/magi2_home_several_prompts.webp" width="120" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/several-clips.html">Several prompts</a></strong></td>
 <td role="cell" data-column="What it makes">one clip per prompt</td>
@@ -441,6 +455,12 @@
 <td role="cell" data-column="Workflow"><strong><a href="workflows/refiner.html">The refiner</a></strong></td>
 <td role="cell" data-column="What it makes">1920×1088 at 25 fps, in one more step</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_refiner.json">Download</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column=""><img src="workflows/magi2_home_last_pass_h3.webp" width="120" alt=""></td>
+<td role="cell" data-column="Workflow"><strong><a href="workflows/last-pass.html">Skin and detail from MiniMax H3</a></strong></td>
+<td role="cell" data-column="What it makes">your clip once more through another model, 42 GB of further files. Experimental</td>
+<td role="cell" data-column="File"><a href="workflows/magi2_home_last_pass_h3.json">Download</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column=""><img src="workflows/magi2_home_compare.webp" width="120" alt=""></td>

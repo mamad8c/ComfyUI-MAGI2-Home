@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.5</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.6</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -57,6 +57,7 @@
     <li><a href="workflows/rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
+    <li><a href="workflows/variations.html">Variations of a clip you like</a></li>
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
    </ul>
   </section>
@@ -66,6 +67,7 @@
     <li><a href="workflows/continue.html">Continue a clip</a></li>
     <li><a href="workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="workflows/improve.html">Improve a clip</a></li>
+    <li><a href="workflows/last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="workflows/join.html">Join clips into a film</a></li>
     <li><a href="workflows/bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="workflows/new-sound.html">New sound for a video</a></li>
@@ -128,6 +130,7 @@
 <li class="l2"><a href="#chess">Chess</a></li>
 <li class="l2"><a href="#fox-in-the-snow">Fox in the snow</a></li>
 <li class="l2"><a href="#the-same-at-896512">The same at 896×512</a></li>
+<li class="l2"><a href="#before-and-after-improve-clip">Before and after Improve Clip</a></li>
 <li class="l2"><a href="#station">Station</a></li>
 <li class="l2"><a href="#crossing-in-the-rain">Crossing in the rain</a></li>
 <li class="l2"><a href="#the-contract">The contract</a></li>
@@ -200,6 +203,11 @@ The woman stands up, and she and the dog run towards the camera, laughing and ba
 <video controls loop playsinline preload="none" width="896" height="512" poster="samples/moose-still.webp" aria-label="The moose clip at 896×512" src="samples/moose.mp4"></video>
 <p>The moose, smaller: 896×512, 5 s, 16 steps, seed 42. RTX 5090</p>
 <p><a class="button" href="samples/moose.json" download aria-label="Download workflow moose.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Workflow</a></p>
+<h2 id="before-and-after-improve-clip">Before and after Improve Clip<a class="anchor" href="#before-and-after-improve-clip" aria-label="Link to this section">#</a></h2>
+<video controls loop playsinline preload="none" width="1792" height="512" poster="samples/moose_improved-still.webp" aria-label="The face of a woman in a green wool hat, before and after: more freckles, clearer knit" src="samples/moose_improved.mp4"></video>
+<p>A small moose clip gets more detail: from 640×368 to 896×512, 5 s, with <a href="workflows/improve.html"><em>Improve Clip</em></a>, <code>strength</code> 0.35, <code>steps</code> 8, <a href="workflows/lora-8-steps.html">Alissonerdx's LoRA</a>, seed 42, the prompt of the moose. RTX 5090, 125 GB of RAM: <strong>1 min 33 s</strong></p>
+<p><a class="button" href="samples/moose_improved.json" download aria-label="Download workflow moose_improved.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Workflow</a></p>
+<p>In the workflow, choose your own clip and describe it.</p>
 <h2 id="station">Station<a class="anchor" href="#station" aria-label="Link to this section">#</a></h2>
 <video controls loop playsinline preload="none" width="896" height="512" poster="samples/station-still.webp" aria-label="The station clip at 896×512" src="samples/station.mp4"></video>
 <p>896×512, 5 s, 16 steps, seed 42. RTX 5090</p>
@@ -239,6 +247,7 @@ The woman stands up, and she and the dog run towards the camera, laughing and ba
 <li class="l2"><a href="#chess">Chess</a></li>
 <li class="l2"><a href="#fox-in-the-snow">Fox in the snow</a></li>
 <li class="l2"><a href="#the-same-at-896512">The same at 896×512</a></li>
+<li class="l2"><a href="#before-and-after-improve-clip">Before and after Improve Clip</a></li>
 <li class="l2"><a href="#station">Station</a></li>
 <li class="l2"><a href="#crossing-in-the-rain">Crossing in the rain</a></li>
 <li class="l2"><a href="#the-contract">The contract</a></li>

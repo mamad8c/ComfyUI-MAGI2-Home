@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.5</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.6</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -57,6 +57,7 @@
     <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
+    <li><a href="variations.html">Variations of a clip you like</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
    </ul>
   </section>
@@ -66,6 +67,7 @@
     <li><a href="continue.html">Continue a clip</a></li>
     <li><a href="change-seconds.html">Change some seconds</a></li>
     <li><a href="improve.html" aria-current="page">Improve a clip</a></li>
+    <li><a href="last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="join.html">Join clips into a film</a></li>
     <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="new-sound.html">New sound for a video</a></li>
@@ -127,7 +129,9 @@
 </details><div class="text">
 
 <p>A finished clip, also from another model, goes through MAGI-2's last steps once more: cleaner detail, at its own size or larger. Or paint an area, and only that is made again. Its sound can stay.</p>
-<div class="get"><a class="button" href="magi2_home_improve.json" download aria-label="Download workflow magi2_home_improve.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_improve.json</code> </span></div><a class="shot" href="../pictures/magi2_home_improve-large.webp"><img src="../pictures/magi2_home_improve.webp" width="3000" height="932" alt="magi2_home_improve.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<video controls loop playsinline preload="none" width="1792" height="512" poster="../samples/moose_improved-still.webp" aria-label="The face of a woman in a green wool hat, before and after: more freckles, clearer knit" src="../samples/moose_improved.mp4"></video>
+<p><em>From 640×368 to 896×512 with <code>strength</code> 0.35, enlarged. Click for the clip.</em> 5 seconds took 1 min 33 s on an RTX 5090.</p>
+<div class="get"><a class="button" href="magi2_home_improve.json" download aria-label="Download workflow magi2_home_improve.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_improve.json</code> In <em>Templates</em>: <em>MAGI-2 Improve a clip, or an area of it</em></span></div><a class="shot" href="../pictures/magi2_home_improve-large.webp"><img src="../pictures/magi2_home_improve.webp" width="3000" height="932" alt="magi2_home_improve.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <p>Also as <a href="text-to-video.html#as-one-block">one block</a> for your own workflows: <em>MAGI-2 Improve Clip</em>.</p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
@@ -176,12 +180,13 @@
 <h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Faces change.</strong> Lower <code>strength</code>.</li>
+<li><strong>Tiny details disappear,</strong> such as snow crystals on a hat. A lower <code>strength</code> keeps more: at 0.2 they stayed, at 0.35 they were gone.</li>
 <li><strong>Nothing changes.</strong> Raise <code>strength</code>, and name the change in the prompt.</li>
 </ul>
 
 </div>
 <nav class="turn" aria-label="Previous and next page">
-<a rel="prev" href="change-seconds.html"><small>Previous</small>Change some seconds</a><a rel="next" href="join.html"><small>Next</small>Join clips into a film</a></nav>
+<a rel="prev" href="change-seconds.html"><small>Previous</small>Change some seconds</a><a rel="next" href="last-pass.html"><small>Next</small>Skin and detail from MiniMax H3</a></nav>
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/improve.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>

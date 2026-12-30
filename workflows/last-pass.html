@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Skin and detail from MiniMax H3 · MAGI-2 Home</title>
+<meta name="description" content="Experimental: we haven&#39;t made a real clip with it yet. Your finished MAGI-2 clip goes through another video model once more, with little noise, meant for...">
+<link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/last-pass.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Skin and detail from MiniMax H3">
+<meta property="og:description" content="Experimental: we haven&#39;t made a real clip with it yet. Your finished MAGI-2 clip goes through another video model once more, with little noise, meant for...">
+<meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?5a28fb83">
+<script src="../site.js?5a28fb83" data-root="../"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+ <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.6</small></a>
+ <button class="find" type="button" data-search aria-label="Search">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+  <span>Search, or paste an error</span><kbd>/</kbd>
+ </button>
+ <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ <button class="icon theme" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="half" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg>
+ </button>
+</header>
+<div class="frame">
+ <nav id="nav" aria-label="Pages">
+  <section class="start">
+   <h2>Start</h2>
+   <ul>
+    <li><a href="../index.html">Overview</a></li>
+    <li><a href="../index.html#your-first-clip">Your first clip</a></li>
+    <li><a href="../index.html#finder">Find your workflow</a></li>
+    <li><a href="main.html">The main workflow</a></li>
+    <li><a href="../workflows.html">All workflows</a></li>
+    <li><a href="../your-pc.html">Your PC</a></li>
+    <li><a href="../without-a-card.html">Without a card of your own</a></li>
+    <li><a href="../weights.html">Which weights?</a></li>
+    <li><a href="../clips.html">Gallery</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>Make a clip</h2>
+   <ul>
+    <li><a href="text-to-video.html">Text to video</a></li>
+    <li><a href="../prompts.html">Write a prompt</a></li>
+    <li><a href="idea.html">A prompt from one sentence</a></li>
+    <li><a href="first-picture.html">Start or end with your picture</a></li>
+    <li><a href="scenes.html">Several scenes</a></li>
+    <li><a href="references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
+    <li><a href="your-sound.html">A video for your sound</a></li>
+    <li><a href="several-clips.html">Several clips in one run</a></li>
+    <li><a href="variations.html">Variations of a clip you like</a></li>
+    <li><a href="different-clips.html">Clips with different settings in one run</a></li>
+   </ul>
+  </section>
+  <section class="edit">
+   <h2>Edit and finish</h2>
+   <ul>
+    <li><a href="continue.html">Continue a clip</a></li>
+    <li><a href="change-seconds.html">Change some seconds</a></li>
+    <li><a href="improve.html">Improve a clip</a></li>
+    <li><a href="last-pass.html" aria-current="page">Skin and detail from MiniMax H3</a></li>
+    <li><a href="join.html">Join clips into a film</a></li>
+    <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
+    <li><a href="new-sound.html">New sound for a video</a></li>
+    <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="try-values.html">What does this setting do?</a></li>
+    <li><a href="compare.html">Compare clips</a></li>
+    <li><a href="save.html">Save a clip for Discord or for editing</a></li>
+   </ul>
+  </section>
+  <section class="pc">
+   <h2>Faster, larger, longer</h2>
+   <ul>
+    <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="720p.html">1280×720</a></li>
+    <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="attention.html">Cheaper attention</a></li>
+    <li><a href="time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>With other programs</h2>
+   <ul>
+    <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="make-clip.html">From the command line</a></li>
+   </ul>
+  </section>
+  <section class="help">
+   <h2>Help</h2>
+   <ul>
+    <li><a href="../troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="../faq.html">FAQ</a></li>
+   </ul>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="../reference/settings.html">Every setting</a></li>
+    <li><a href="../reference/report.html">The report</a></li>
+    <li><a href="../results.html">Results</a></li>
+    <li><a href="../reference/how-it-works.html">How it works</a></li>
+    <li><a href="../reference/development.html">Development</a></li>
+    <li><a href="../changelog.html">Changelog</a></li>
+    <li><a href="../roadmap.html">Roadmap</a></li>
+   </ul>
+  </section>
+  <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ </nav>
+ <main id="content" tabindex="-1">
+<article>
+<p class="where edit">Edit and finish</p>
+<h1 id="skin-and-detail-from-minimax-h3">Skin and detail from MiniMax H3</h1>
+<details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#keep-a-face">Keep a face</a></li>
+<li class="l2"><a href="#settings">Settings</a></li>
+<li class="l2"><a href="#problems">Problems</a></li>
+<li class="l2"><a href="#or-without-h3">Or without H3</a></li>
+<li class="l2"><a href="#files">Files</a></li>
+</ul>
+</details><div class="text">
+
+<p>Experimental: we haven't made a real clip with it yet. Your finished MAGI-2 clip goes through another video model once more, with little noise, meant for finer skin, hair and cloth. It comes out at 1344×768 and 25 fps, with the sound of your clip. Needs 42 GB of further files.</p>
+<div class="get"><a class="button" href="magi2_home_last_pass_h3.json" download aria-label="Download workflow magi2_home_last_pass_h3.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_last_pass_h3.json</code> In <em>Templates</em>: <em>MAGI-2 Skin and detail from MiniMax H3</em></span></div><p>All nodes but <em>Compare Clips</em> are ComfyUI's own.</p>
+<h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Update ComfyUI to 0.50 or newer.</li>
+<li>Open the workflow. ComfyUI offers the missing files (42 GB).</li>
+<li>Choose the clip in <em>Your clip</em>.</li>
+<li>In the prompt, describe the clip as it should be.</li>
+<li>Press Run. Below the new clip, you see old and new side by side.</li>
+</ol>
+<p>Without saving first: connect <code>images</code> and <code>audio</code> of <em>Decode</em> in place of <em>Get Video Components</em>.</p>
+<h2 id="keep-a-face">Keep a face<a class="anchor" href="#keep-a-face" aria-label="Link to this section">#</a></h2>
+<p>Low noise keeps faces similar, not the same. Give H3 the picture that you gave MAGI-2:</p>
+<ol>
+<li>Choose it in <em>Same person</em>.</li>
+<li>Select that node and press Ctrl+B.</li>
+<li>Write <code>&lt;Picture 1&gt;</code> in the prompt where the person appears: <em>The woman in &lt;Picture 1&gt; …</em></li>
+</ol>
+<p>Up to nine pictures: <code>&lt;Picture 2&gt;</code> is the next one that you connect.</p>
+<h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: Setting, What to do"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>denoise</code></td>
+<td role="cell" data-column="What to do">0.3 in the example. Lower changes less of your clip, higher more</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>steps</code></td>
+<td role="cell" data-column="What to do">4, with the LoRA. Without it (Ctrl+B): 8</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><em>Upscale Image</em> and <em>Reference to Video</em></td>
+<td role="cell" data-column="What to do">the same <code>width</code> and <code>height</code> in both, multiples of 32. Tall clips: 768×1344</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><em>Run Frame Interpolation Model</em></td>
+<td role="cell" data-column="What to do">makes 25 fps out of 12.5. For a clip that has 25, turn it off (Ctrl+B)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>The end is missing.</strong> H3 knows only certain lengths, so up to half a second can be cut. Make the clip a little longer.</li>
+<li><strong>An error about missing audio.</strong> For a silent clip, connect <em>Empty Audio</em> to <em>VAE Encode Audio</em>, and nothing to <code>audio</code> of <em>Create Video</em>.</li>
+</ul>
+<h2 id="or-without-h3">Or without H3<a class="anchor" href="#or-without-h3" aria-label="Link to this section">#</a></h2>
+<p><a href="improve.html"><em>Improve Clip</em></a> sends the clip through MAGI-2 itself once more and needs no further files. The <a href="refiner.html">refiner</a> makes the clip twice as large.</p>
+<h2 id="files">Files<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
+<p>From <a href="https://huggingface.co/Comfy-Org/MiniMax-H3">Comfy-Org/MiniMax-H3</a>. <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE">MiniMax's own licence</a> applies to its model.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: File, Folder in models, Size"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">File</th>
+<th role="columnheader">Folder in <code>models</code></th>
+<th role="columnheader">Size</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="File"><code>minimax_h3_ref2va_pruned_int8_convrot.safetensors</code></td>
+<td role="cell" data-column="Folder in models"><code>diffusion_models</code></td>
+<td role="cell" data-column="Size">21.0 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="File"><code>qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors</code></td>
+<td role="cell" data-column="Folder in models"><code>text_encoders</code></td>
+<td role="cell" data-column="Size">15.7 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="File"><code>minimax_h3_video_vae_int8_convrot.safetensors</code></td>
+<td role="cell" data-column="Folder in models"><code>vae</code></td>
+<td role="cell" data-column="Size">2.8 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="File"><code>minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors</code></td>
+<td role="cell" data-column="Folder in models"><code>loras</code></td>
+<td role="cell" data-column="Size">2.0 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="File"><code>minimax_h3_audio_vae_fp32.safetensors</code></td>
+<td role="cell" data-column="Folder in models"><code>vae</code></td>
+<td role="cell" data-column="Size">0.6 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="File"><a href="https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/film_net_fp16.safetensors"><code>film_net_fp16.safetensors</code></a></td>
+<td role="cell" data-column="Folder in models"><code>frame_interpolation</code></td>
+<td role="cell" data-column="Size">under 0.1 GB</td>
+</tr>
+</tbody>
+</table></div>
+
+</div>
+<nav class="turn" aria-label="Previous and next page">
+<a rel="prev" href="improve.html"><small>Previous</small>Improve a clip</a><a rel="next" href="join.html"><small>Next</small>Join clips into a film</a></nav>
+<p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/last-pass.md">This page on GitHub</a></p>
+</article>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#keep-a-face">Keep a face</a></li>
+<li class="l2"><a href="#settings">Settings</a></li>
+<li class="l2"><a href="#problems">Problems</a></li>
+<li class="l2"><a href="#or-without-h3">Or without H3</a></li>
+<li class="l2"><a href="#files">Files</a></li>
+</ul>
+</aside> </main>
+</div>
+<dialog class="search" aria-label="Search">
+ <form method="dialog">
+  <input type="search" placeholder="Search, or paste an error message" aria-label="Search all pages" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits">
+  <button class="quiet">Close</button>
+ </form>
+ <p class="state" role="status"></p>
+ <ul id="hits" role="listbox" aria-label="Results"></ul>
+</dialog>
+</body>
+</html>

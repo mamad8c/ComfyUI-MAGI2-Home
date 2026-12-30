@@ -1,0 +1,1232 @@
+{
+ "last_node_id": 24,
+ "last_link_id": 27,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadVideo",
+   "pos": [
+    60,
+    110
+   ],
+   "size": [
+    320,
+    410
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      5,
+      25
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadVideo"
+   },
+   "widgets_values": [
+    "clip.mp4",
+    "image"
+   ],
+   "title": "Your clip"
+  },
+  {
+   "id": 2,
+   "type": "LoadImage",
+   "pos": [
+    60,
+    590
+   ],
+   "size": [
+    320,
+    340
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 4,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      4
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "Same person (Ctrl+B turns it on)"
+  },
+  {
+   "id": 3,
+   "type": "MiniMaxH3ReferenceToVideo",
+   "pos": [
+    430,
+    110
+   ],
+   "size": [
+    460,
+    560
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 1
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 2
+    },
+    {
+     "name": "audio_vae",
+     "type": "VAE",
+     "link": 3
+    },
+    {
+     "name": "ref_images.ref_image_0",
+     "label": "ref_image_0",
+     "type": "IMAGE",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      17,
+      18
+     ]
+    },
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+   },
+   "widgets_values": [
+    "A woman in a green coat and a man in a grey suit stand in a large, busy station hall and smile at each other. Clear, natural faces with fine skin texture, sharp cloth. Travellers with suitcases walk past behind them. The camera stays still. Daylight through a glass roof. Realistic film look. Voices, footsteps, an echoing announcement.",
+    1344,
+    768,
+    124,
+    "max"
+   ],
+   "title": "Describe the clip"
+  },
+  {
+   "id": 4,
+   "type": "GetVideoComponents",
+   "pos": [
+    980,
+    110
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      7
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": [
+      12,
+      23
+     ]
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "links": []
+    },
+    {
+     "name": "bit_depth",
+     "type": "COMBO",
+     "links": []
+    },
+    {
+     "name": "color_space",
+     "type": "COMBO",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GetVideoComponents"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 5,
+   "type": "FrameInterpolationModelLoader",
+   "pos": [
+    980,
+    310
+   ],
+   "size": [
+    370,
+    80
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INTERP_MODEL",
+     "type": "INTERP_MODEL",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FrameInterpolationModelLoader",
+    "models": [
+     {
+      "name": "film_net_fp16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/film_net_fp16.safetensors",
+      "directory": "frame_interpolation"
+     }
+    ]
+   },
+   "widgets_values": [
+    "film_net_fp16.safetensors"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "FrameInterpolate",
+   "pos": [
+    980,
+    460
+   ],
+   "size": [
+    370,
+    100
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "interp_model",
+     "type": "INTERP_MODEL",
+     "link": 6
+    },
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FrameInterpolate"
+   },
+   "widgets_values": [
+    2
+   ]
+  },
+  {
+   "id": 7,
+   "type": "ImageScale",
+   "pos": [
+    980,
+    630
+   ],
+   "size": [
+    370,
+    170
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScale"
+   },
+   "widgets_values": [
+    "lanczos",
+    1344,
+    768,
+    "center"
+   ]
+  },
+  {
+   "id": 8,
+   "type": "UNETLoader",
+   "pos": [
+    1420,
+    110
+   ],
+   "size": [
+    440,
+    100
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader",
+    "models": [
+     {
+      "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/7361244d1a5a44bb6d1b3e72b9b2fe3d7bba968e/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 9,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    1420,
+    280
+   ],
+   "size": [
+    440,
+    110
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly",
+    "models": [
+     {
+      "name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/7361244d1a5a44bb6d1b3e72b9b2fe3d7bba968e/loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "directory": "loras"
+     }
+    ]
+   },
+   "widgets_values": [
+    "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+    1.0
+   ]
+  },
+  {
+   "id": 11,
+   "type": "CLIPLoader",
+   "pos": [
+    1420,
+    460
+   ],
+   "size": [
+    440,
+    130
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader",
+    "models": [
+     {
+      "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/7361244d1a5a44bb6d1b3e72b9b2fe3d7bba968e/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "widgets_values": [
+    "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "minimax",
+    "default"
+   ]
+  },
+  {
+   "id": 12,
+   "type": "VAELoader",
+   "pos": [
+    1420,
+    660
+   ],
+   "size": [
+    440,
+    80
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      2,
+      11,
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "minimax_h3_video_vae_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/7361244d1a5a44bb6d1b3e72b9b2fe3d7bba968e/vae/minimax_h3_video_vae_int8_convrot.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "widgets_values": [
+    "minimax_h3_video_vae_int8_convrot.safetensors"
+   ],
+   "title": "H3's VAE for the picture"
+  },
+  {
+   "id": 13,
+   "type": "VAELoader",
+   "pos": [
+    1420,
+    810
+   ],
+   "size": [
+    440,
+    80
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      3,
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "minimax_h3_audio_vae_fp32.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/7361244d1a5a44bb6d1b3e72b9b2fe3d7bba968e/vae/minimax_h3_audio_vae_fp32.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "widgets_values": [
+    "minimax_h3_audio_vae_fp32.safetensors"
+   ],
+   "title": "H3's VAE for the sound"
+  },
+  {
+   "id": 14,
+   "type": "VAEEncode",
+   "pos": [
+    1930,
+    110
+   ],
+   "size": [
+    240,
+    70
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 10
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 15,
+   "type": "VAEEncodeAudio",
+   "pos": [
+    1930,
+    250
+   ],
+   "size": [
+    240,
+    70
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 12
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 13
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncodeAudio"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 16,
+   "type": "LTXVConcatAVLatent",
+   "pos": [
+    1930,
+    390
+   ],
+   "size": [
+    240,
+    70
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video_latent",
+     "type": "LATENT",
+     "link": 14
+    },
+    {
+     "name": "audio_latent",
+     "type": "LATENT",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LTXVConcatAVLatent"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 17,
+   "type": "KSampler",
+   "pos": [
+    2240,
+    110
+   ],
+   "size": [
+    320,
+    330
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 16
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 17
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 18
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    42,
+    "fixed",
+    4,
+    1.0,
+    "res_multistep",
+    "simple",
+    0.3
+   ]
+  },
+  {
+   "id": 18,
+   "type": "VAEDecode",
+   "pos": [
+    2240,
+    510
+   ],
+   "size": [
+    240,
+    70
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 20
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 21
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      22
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 19,
+   "type": "CreateVideo",
+   "pos": [
+    2240,
+    650
+   ],
+   "size": [
+    320,
+    190
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 22
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 23
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      24,
+      26
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CreateVideo"
+   },
+   "widgets_values": [
+    25.0,
+    "auto",
+    "sRGB",
+    "auto",
+    "none"
+   ]
+  },
+  {
+   "id": 20,
+   "type": "SaveVideo",
+   "pos": [
+    2960,
+    110
+   ],
+   "size": [
+    520,
+    460
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 24
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "video/MAGI-2_H3",
+    "mp4",
+    "auto",
+    "auto"
+   ],
+   "title": "The new clip"
+  },
+  {
+   "id": 21,
+   "type": "MAGI2HomeCompareClips",
+   "pos": [
+    2600,
+    620
+   ],
+   "size": [
+    320,
+    470
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clips.clip_1",
+     "label": "clip_1",
+     "type": "VIDEO,IMAGE",
+     "link": 25
+    },
+    {
+     "name": "clips.clip_2",
+     "label": "clip_2",
+     "type": "VIDEO,IMAGE",
+     "link": 26
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "shape": 7,
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": [
+      27
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeCompareClips"
+   },
+   "widgets_values": [
+    "MAGI-2\nMAGI-2 and H3",
+    "auto",
+    1,
+    1.0,
+    0.5,
+    0.5,
+    "only the part",
+    4.0,
+    4.0,
+    1.0,
+    0,
+    12.5
+   ]
+  },
+  {
+   "id": 22,
+   "type": "SaveVideo",
+   "pos": [
+    2960,
+    630
+   ],
+   "size": [
+    520,
+    460
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 27
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "video/MAGI-2_H3_compared",
+    "mp4",
+    "auto",
+    "auto"
+   ],
+   "title": "Old and new"
+  },
+  {
+   "id": 23,
+   "type": "MarkdownNote",
+   "pos": [
+    -320,
+    100
+   ],
+   "size": [
+    320,
+    620
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "Experimental: not tried with a real clip yet. Your finished MAGI-2 clip goes through MiniMax H3 once more, for finer skin and detail, at 1344×768. The sound stays your clip's.\n\n1. Choose the clip in *Your clip*.\n2. In the prompt, describe the clip as it should be.\n3. Press *Run*. Below the new clip, you see old and new side by side.\n\n**To keep a person's face:** choose the picture from your MAGI-2 workflow in *Same person*, select that node, press Ctrl+B, and write <Picture 1> in the prompt where the person appears.\n\nNeeds ComfyUI 0.50 or newer. All other nodes are ComfyUI's own. It offers the missing files when you open this workflow: 42 GB.\n\nNeeds version 2.8.3 of these nodes or newer."
+   ]
+  },
+  {
+   "id": 24,
+   "type": "MarkdownNote",
+   "pos": [
+    2600,
+    110
+   ],
+   "size": [
+    280,
+    200
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "fps",
+   "properties": {},
+   "widgets_values": [
+    "The clip comes out at 25 frames per second.\n\nYour clip already has 25? Select *Run Frame Interpolation Model* and press Ctrl+B."
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   11,
+   0,
+   3,
+   0,
+   "CLIP"
+  ],
+  [
+   2,
+   12,
+   0,
+   3,
+   1,
+   "VAE"
+  ],
+  [
+   3,
+   13,
+   0,
+   3,
+   2,
+   "VAE"
+  ],
+  [
+   4,
+   2,
+   0,
+   3,
+   3,
+   "IMAGE"
+  ],
+  [
+   5,
+   1,
+   0,
+   4,
+   0,
+   "VIDEO"
+  ],
+  [
+   6,
+   5,
+   0,
+   6,
+   0,
+   "INTERP_MODEL"
+  ],
+  [
+   7,
+   4,
+   0,
+   6,
+   1,
+   "IMAGE"
+  ],
+  [
+   8,
+   6,
+   0,
+   7,
+   0,
+   "IMAGE"
+  ],
+  [
+   9,
+   8,
+   0,
+   9,
+   0,
+   "MODEL"
+  ],
+  [
+   10,
+   7,
+   0,
+   14,
+   0,
+   "IMAGE"
+  ],
+  [
+   11,
+   12,
+   0,
+   14,
+   1,
+   "VAE"
+  ],
+  [
+   12,
+   4,
+   1,
+   15,
+   0,
+   "AUDIO"
+  ],
+  [
+   13,
+   13,
+   0,
+   15,
+   1,
+   "VAE"
+  ],
+  [
+   14,
+   14,
+   0,
+   16,
+   0,
+   "LATENT"
+  ],
+  [
+   15,
+   15,
+   0,
+   16,
+   1,
+   "LATENT"
+  ],
+  [
+   16,
+   9,
+   0,
+   17,
+   0,
+   "MODEL"
+  ],
+  [
+   17,
+   3,
+   0,
+   17,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   18,
+   3,
+   0,
+   17,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   19,
+   16,
+   0,
+   17,
+   3,
+   "LATENT"
+  ],
+  [
+   20,
+   17,
+   0,
+   18,
+   0,
+   "LATENT"
+  ],
+  [
+   21,
+   12,
+   0,
+   18,
+   1,
+   "VAE"
+  ],
+  [
+   22,
+   18,
+   0,
+   19,
+   0,
+   "IMAGE"
+  ],
+  [
+   23,
+   4,
+   1,
+   19,
+   1,
+   "AUDIO"
+  ],
+  [
+   24,
+   19,
+   0,
+   20,
+   0,
+   "VIDEO"
+  ],
+  [
+   25,
+   1,
+   0,
+   21,
+   0,
+   "VIDEO"
+  ],
+  [
+   26,
+   19,
+   0,
+   21,
+   1,
+   "VIDEO"
+  ],
+  [
+   27,
+   21,
+   0,
+   22,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Choose your clip, describe it as it should be",
+   "bounding": [
+    40,
+    20,
+    870,
+    1110
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Leave these as they are for your first clip",
+   "bounding": [
+    960,
+    20,
+    1970,
+    1110
+   ],
+   "color": "#444444",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3. Press Run. The clip appears here",
+   "bounding": [
+    2945,
+    20,
+    550,
+    1110
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.5</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.6</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -57,6 +57,7 @@
     <li><a href="workflows/rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
+    <li><a href="workflows/variations.html">Variations of a clip you like</a></li>
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
    </ul>
   </section>
@@ -66,6 +67,7 @@
     <li><a href="workflows/continue.html">Continue a clip</a></li>
     <li><a href="workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="workflows/improve.html">Improve a clip</a></li>
+    <li><a href="workflows/last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="workflows/join.html">Join clips into a film</a></li>
     <li><a href="workflows/bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="workflows/new-sound.html">New sound for a video</a></li>
@@ -119,6 +121,7 @@
 <p class="where reference">Reference</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#286">2.8.6</a></li>
 <li class="l2"><a href="#285">2.8.5</a></li>
 <li class="l2"><a href="#284">2.8.4</a></li>
 <li class="l2"><a href="#283">2.8.3</a></li>
@@ -142,6 +145,29 @@
 </ul>
 </details><div class="text">
 
+<h2 id="286">2.8.6<a class="anchor" href="#286" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li>After the installation, one press opens the workflow for your first clip. Later it is in ComfyUI's menu under <em>MAGI-2</em></li>
+<li><a href="workflows/main.html#steps">A short first try</a> of a long video: <em>Only shot 1</em> makes the first 8 seconds. <em>Back to 30 s</em> brings the rest back</li>
+<li><a href="workflows/idea.html#a-film-from-one-sentence">A film from one sentence</a>: write your story in one sentence, and all scenes are written for you. Change what you like, then press Run once for each scene. Experimental</li>
+<li>When the drive with your models is full, <em>Load Model</em> offers your other drives, and one press puts the files there</li>
+<li><a href="workflows/variations.html">Make more clips like the one you like</a>: write its seed into <em>Variation</em>, and one Run makes four with the same scene and other details, in picture and sound</li>
+<li><a href="workflows/last-pass.html">A last pass through MiniMax H3</a> for skin, hair and cloth, with ComfyUI's own nodes and 42 GB of further files. Experimental, not tried with a real clip yet</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>Search for <em>magi</em> in ComfyUI's <em>Templates</em>, and all our example workflows appear</li>
+<li>The main workflow, the examples at 1280×720 and 720×1280 in 8 steps, and <em>Choose Quality</em> on <em>Fast</em> keep straight lines clean, such as window bars: our upscaler v2 makes the last enlargement. Press <em>Download</em> once (224 MB). Your saved workflows stay as they are; only <em>Fast</em> gives a slightly different clip with the same seed</li>
+<li><em>Small Steps</em> has a new setting, <code>detail</code>: more or less fine detail after the last enlargement. The examples use 0.3, which looks closest to a clip made entirely at full size</li>
+<li>When the memory is too small for a clip, two buttons set what fits: a shorter clip or a smaller picture</li>
+<li>When a clip fails, one sentence says why, and <em>Show me</em> leads to the place</li>
+<li>The time estimate is shorter when your prompt was already prepared in an earlier Run, also after a restart</li>
+<li><em>Idea</em>: a prompt that you changed stays when you change a setting. A new idea or the button writes a new one</li>
+<li>A setting made for another PC or another clip no longer stops the Run: your clip is made, and the report says what was used instead</li>
+<li><em>Small Steps</em> says when its size doesn't suit the chosen upscaler and the clip comes out less clean</li>
+<li>When an upscaler is too large for your graphics card, our small one takes over if you have it. That is faster than the way through pixels, and the clip looks a little different than before</li>
+</ul>
 <h2 id="285">2.8.5<a class="anchor" href="#285" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
@@ -522,6 +548,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#286">2.8.6</a></li>
 <li class="l2"><a href="#285">2.8.5</a></li>
 <li class="l2"><a href="#284">2.8.4</a></li>
 <li class="l2"><a href="#283">2.8.3</a></li>

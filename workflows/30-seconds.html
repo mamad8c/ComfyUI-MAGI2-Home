@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.5</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.6</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -57,6 +57,7 @@
     <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
+    <li><a href="variations.html">Variations of a clip you like</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
    </ul>
   </section>
@@ -66,6 +67,7 @@
     <li><a href="continue.html">Continue a clip</a></li>
     <li><a href="change-seconds.html">Change some seconds</a></li>
     <li><a href="improve.html">Improve a clip</a></li>
+    <li><a href="last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="join.html">Join clips into a film</a></li>
     <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="new-sound.html">New sound for a video</a></li>
@@ -129,7 +131,7 @@
 </details><div class="text">
 
 <p><a href="main.html">The main workflow</a> makes 30 seconds in one go. This one is set to 1280×720. <strong>Experimental.</strong></p>
-<div class="get"><a class="button" href="magi2_home_30_seconds.json" download aria-label="Download workflow magi2_home_30_seconds.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_30_seconds.json</code> </span></div><a class="shot" href="../pictures/magi2_home_30_seconds-large.webp"><img src="../pictures/magi2_home_30_seconds.webp" width="3000" height="932" alt="magi2_home_30_seconds.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<div class="get"><a class="button" href="magi2_home_30_seconds.json" download aria-label="Download workflow magi2_home_30_seconds.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_30_seconds.json</code> In <em>Templates</em>: <em>MAGI-2 30 seconds at 1280x720</em></span></div><a class="shot" href="../pictures/magi2_home_30_seconds-large.webp"><img src="../pictures/magi2_home_30_seconds.webp" width="3000" height="932" alt="magi2_home_30_seconds.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <div class="clips n1"><figure><video controls playsinline preload="none" width="1280" height="720" poster="../samples/30_seconds_720p-still.webp" aria-label="A hand touches a flower on the wallpaper and it becomes a butterfly; a monster made of roses and butterflies chases the camera; a woman at home stands in front of a wall full of butterflies" src="../samples/30_seconds_720p.mp4"></video><figcaption>Made with this workflow in ComfyUI: 10 min 39 s on an RTX 5090, 8 steps, seed 42. The cuts came out as short dissolves, and the monster runs with only its front paws on the wall.</figcaption></figure></div>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
 <p>10 min 39 s on an RTX 5090 with 94 GB of RAM and an SSD at 12.2 GB/s. The run used the card's whole 32 GB and up to 84 GB of RAM. <a href="time-estimate.html">Time estimate</a> calculates it for your PC.</p>
@@ -237,11 +239,12 @@
 <li><strong>More small steps:</strong> faster, and a little softer.</li>
 <li><strong><code>scale</code> 0.5:</strong> damages fine details. Use it for the first step only.</li>
 <li><strong>Two sizes:</strong> connect the node twice, as in this workflow.</li>
-<li><strong><code>upscaler</code>:</strong> the first one in the list, <a href="#the-upscaler">v1</a>.</li>
+<li><strong><code>upscaler</code>:</strong> v1 after the first step, v2 when more than half of the steps are done. <a href="#the-upscaler">Why</a></li>
 </ul>
 <p><a href="../reference/settings.html#magi-2-home-small-steps">All settings</a></p>
 <h2 id="the-upscaler">The upscaler<a class="anchor" href="#the-upscaler" aria-label="Link to this section">#</a></h2>
-<p><em>Small Steps</em> enlarges the unfinished clip, and MAGI-2 goes on from there. <a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">Our network v1</a> does it without leaving latent space: no decoding, no encoding. <em>Download</em> fetches it.</p>
+<p><em>Small Steps</em> enlarges the unfinished clip, and MAGI-2 goes on from there. <a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">Our two networks</a> do it without leaving latent space: no decoding, no encoding. <em>Download</em> fetches them.</p>
+<p>The table compares the enlarging alone.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: upscaler, In latent space, Near to the real video ¹, Time ²"><table role="table">
 <thead>
 <tr role="row">
@@ -253,7 +256,7 @@
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column="upscaler"><strong>wan2.2_latent_upscaler_v1_mamad8</strong></td>
+<td role="cell" data-column="upscaler">wan2.2_latent_upscaler_v1_mamad8</td>
 <td role="cell" data-column="In latent space">yes</td>
 <td role="cell" data-column="Near to the real video ¹">29.4 dB</td>
 <td role="cell" data-column="Time ²">0.2 s</td>
@@ -285,7 +288,12 @@
 </tbody>
 </table></div>
 <p>¹ Eight clips with fast movement, 1.33 times larger. More is better; the VAE alone reaches 36.2 dB. ² 5 seconds to 1280×720 on an RTX 5090.</p>
-<p>v1 is the default: finished clips come out crisper with it. Choose v2 for the last enlargement when straight lines matter, such as window bars: they stay straight, and the picture is a little softer. v2 needs 2.7 GB of the card, pixels 9.9 GB. v2 needs ComfyUI's own <em>Load VAE</em> with <code>wan2.2_vae.safetensors</code>; with another VAE, <em>Small Steps</em> takes pixels and says so in the report.</p>
+<ul>
+<li><strong>v1 after the first step:</strong> the picture is still a blur, and v1 keeps its contrast.</li>
+<li><strong>v2 for the last enlargement:</strong> the picture is nearly finished, and v2 keeps its lines clean.</li>
+</ul>
+<p>The examples and <em>Choose Quality</em> are set that way. <em>pixels</em> comes closest to a clip made at full size, but takes longer and needs 9.9 GB of the card, v2 2.7 GB.</p>
+<p>v2 needs ComfyUI's own <em>Load VAE</em> with <code>wan2.2_vae.safetensors</code>. With another VAE, <em>Small Steps</em> takes pixels and says so in the report.</p>
 
 </div>
 <nav class="turn" aria-label="Previous and next page">

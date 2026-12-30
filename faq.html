@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.0</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.1</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -147,7 +147,7 @@
 <h3 id="how-few-steps-can-i-use">How few steps can I use?<a class="anchor" href="#how-few-steps-can-i-use" aria-label="Link to this section">#</a></h3>
 <p>8, with <a href="workflows/lora-8-steps.html">Alissonerdx's LoRA</a>. With fewer, movement and detail suffer. Without a LoRA, keep 16.</p>
 <h3 id="why-do-people-appear-twice-or-look-wrong-with-alissonerdxs-lora">Why do people appear twice or look wrong with Alissonerdx's LoRA?<a class="anchor" href="#why-do-people-appear-twice-or-look-wrong-with-alissonerdxs-lora" aria-label="Link to this section">#</a></h3>
-<p>Set <code>steps</code> to 8, <code>strength_model</code> to 0.8 and <code>skip_layers</code> to <code>0,1</code>. If a clip still fails, try another seed, or 16 steps without the LoRA.</p>
+<p>Set <code>steps</code> to 8, <code>strength_model</code> to 0.8, <code>skip_layers</code> to <code>0,1</code> and <code>first_step</code> to 5. If a clip still fails, try another seed, or 16 steps without the LoRA.</p>
 <h3 id="why-does-a-20-second-clip-take-hardly-longer-than-a-10-second-one">Why does a 20-second clip take hardly longer than a 10-second one?<a class="anchor" href="#why-does-a-20-second-clip-take-hardly-longer-than-a-10-second-one" aria-label="Link to this section">#</a></h3>
 <p>Every step reads the experts from the SSD once, however long the clip is. A longer clip costs more only when the card becomes the slower part.</p>
 <h3 id="can-i-use-sol-spark-or-sage-attention">Can I use Sol, Spark or Sage attention?<a class="anchor" href="#can-i-use-sol-spark-or-sage-attention" aria-label="Link to this section">#</a></h3>

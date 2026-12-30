@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.0</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.1</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -146,7 +146,7 @@
 </table></div>
 <p>Start from 896×512 at 12.5 fps. A clip at 25 fps becomes 50 fps. <a href="../reference/settings.html#magi-2-home-refiner">All settings</a></p>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
-<p>5 seconds take 2 min 42 s on an RTX 5090, from Run to the finished MP4: 8 steps, the refiner (39 s) and the decoding (32 s). The refiner used 11.7 GB of the card. On a smaller card, the clip's data waits in RAM.</p>
+<p>5 seconds take 2 min 42 s on an RTX 5090, from Run to the finished MP4: 8 steps, the refiner (39 s) and the decoding (32 s). The refiner uses 10.4 GB of the card. Limited to 7.2 GB, it took 54 s: the clip's data then waits in RAM.</p>
 <h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>A face changes.</strong> The refiner redraws small and smeared faces. Lower <code>noise</code>, or start from a larger clip.</li>

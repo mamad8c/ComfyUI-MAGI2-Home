@@ -223,7 +223,8 @@
    "widgets_values": [
     "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
     0.8,
-    "0,1"
+    "0,1",
+    5
    ]
   },
   {
@@ -497,7 +498,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "8 steps instead of 16, with a LoRA by Alissonerdx. Faster, but below the quality of 16 steps.\n\n*skip_layers* 0,1 is for this LoRA. For others, empty it and set *steps* back to 16. Several LoRAs: one node behind the other.\n\nPut the LoRA into models/loras. Our clips with *skip_layers* 0,1 were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
+    "8 steps instead of 16, with a LoRA by Alissonerdx. Faster, but below the quality of 16 steps.\n\n*first_step* 5: the first four steps run without the LoRA, so the clip keeps the scene of the 16 steps.\n\n*skip_layers* 0,1 is for this LoRA. For others, empty it and set *steps* back to 16. Several LoRAs: one node behind the other.\n\nPut the LoRA into models/loras. Our clips with *skip_layers* 0,1 were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
    ]
   }
  ],

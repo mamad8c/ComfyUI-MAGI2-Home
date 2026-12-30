@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.0</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.1</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -104,7 +104,7 @@
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#time">Time</a></li>
-<li class="l2"><a href="#start-the-lora-later">Start the LoRA later</a></li>
+<li class="l2"><a href="#two-loras-in-turn">Two LoRAs in turn</a></li>
 <li class="l2"><a href="#other-loras">Other LoRAs</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
 </ul>
@@ -138,6 +138,11 @@
 <td role="cell" data-column="Setting"><code>skip_layers</code></td>
 <td role="cell" data-column="Node"><em>Load LoRA</em></td>
 <td role="cell" data-column="What to do"><code>0,1</code>: these layers of the model stay unchanged</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>first_step</code></td>
+<td role="cell" data-column="Node"><em>Load LoRA</em>, advanced</td>
+<td role="cell" data-column="What to do">5: the model makes the first four steps without the LoRA, so the clip keeps the scene of the 16 steps</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>steps</code></td>
@@ -191,8 +196,7 @@
 </table></div>
 <p><a href="time-estimate.html">Time estimate</a> calculates it for your PC.</p>
 <p><a href="several-clips.html">Several clips in one run</a> share the reading from the SSD and take less time each.</p>
-<h2 id="start-the-lora-later">Start the LoRA later<a class="anchor" href="#start-the-lora-later" aria-label="Link to this section">#</a></h2>
-<p>The first steps decide what happens in the clip. With <code>first_step</code> 4 or 5 in <em>Load LoRA</em>, the model makes them without the LoRA. In one scene of 30 seconds, this brought more detail in the same time.</p>
+<h2 id="two-loras-in-turn">Two LoRAs in turn<a class="anchor" href="#two-loras-in-turn" aria-label="Link to this section">#</a></h2>
 <p><code>last_step</code> ends a LoRA early, so two can take turns: one with strength 0.4 up to step 3, the next with 0.8 from step 4.</p>
 <h2 id="other-loras">Other LoRAs<a class="anchor" href="#other-loras" aria-label="Link to this section">#</a></h2>
 <p><em>Load LoRA</em> takes every LoRA made for MAGI-2, without converting it. Put several nodes in a row to combine them. For ComfyUI's <em>KSampler</em>, use <em>MAGI-2 Home Load LoRA (KSampler)</em>.</p>
@@ -212,7 +216,7 @@
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#time">Time</a></li>
-<li class="l2"><a href="#start-the-lora-later">Start the LoRA later</a></li>
+<li class="l2"><a href="#two-loras-in-turn">Two LoRAs in turn</a></li>
 <li class="l2"><a href="#other-loras">Other LoRAs</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
 </ul>

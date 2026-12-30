@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.0</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.1</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -948,6 +948,12 @@
 <td role="cell" data-column="Range">1 to 240</td>
 <td role="cell" data-column="What it does">Only for a clip that comes as frames</td>
 </tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>memory_noise</code> ᴬ</td>
+<td role="cell" data-column="Default">0.08</td>
+<td role="cell" data-column="Range">0 to 1, steps of 0.01</td>
+<td role="cell" data-column="What it does">A little noise on what the model sees of the old clip, so that brightness and contrast don't climb in the new part. 0: none. Needs <code>memory_seconds</code></td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="magi-2-home-scenes">MAGI-2 Home Scenes<a class="anchor" href="#magi-2-home-scenes" aria-label="Link to this section">#</a></h2>
@@ -1029,8 +1035,8 @@
 <td role="cell" data-column="What it does">Frames per second</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>memory_seconds</code>, <code>memory_scale</code>, <code>seen_seconds</code> ᴬ</td>
-<td role="cell" data-column="Default">5, 0.5, 0</td>
+<td role="cell" data-column="Setting"><code>memory_seconds</code>, <code>memory_scale</code>, <code>seen_seconds</code>, <code>memory_noise</code> ᴬ</td>
+<td role="cell" data-column="Default">5, 0.5, 0, 0.08</td>
 <td role="cell" data-column="Range"></td>
 <td role="cell" data-column="What it does">As in <a href="#magi-2-home-continue-clip"><em>Continue Clip</em></a></td>
 </tr>

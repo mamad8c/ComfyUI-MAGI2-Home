@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.7</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.8</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -200,8 +200,8 @@
 <p>Our own method, <code>mamad 0.7</code>: tokens are grouped, and in every step each group picks the single tokens that matter most to it and compares them exactly, about 1 in 5 pairs. The rest counts through averages. Sound, text and references always see everything, and the first frame gets more pairs than the rest.</p>
 <ul>
 <li><strong>Speed:</strong> on an RTX 5090, for 5 seconds of video at 1280×720, attention takes 4.5 s per step, full attention 9.3 s, and <code>mamad</code> (0.5) 5.2 s. Attention is only a part of each step, so the whole clip gains less.</li>
-<li><strong>Cards:</strong> RTX 50 for now. RTX 30 and 40 use version 0.6 by themselves, and the report says so. On older cards it is much slower than full attention.</li>
-<li><strong>Long clips:</strong> version 0.6 also takes over in very long clips and in those computed in <a href="../your-pc.html#how-the-nodes-use-your-memory">pieces</a>.</li>
+<li><strong>Cards:</strong> RTX 50 for now. RTX 30 and 40 use version 0.6 by themselves. The report names the version. On older cards it is much slower than full attention.</li>
+<li><strong>Long clips:</strong> 0.7 computes clips of up to 5 seconds at 12.5 fps and up to 1280×720. Longer or larger ones, and those computed in <a href="../your-pc.html#how-the-nodes-use-your-memory">pieces</a>, use version 0.5 by themselves.</li>
 <li><strong>Saved workflows:</strong> <code>mamad</code> stays version 0.5 and gives the same clip.</li>
 <li><strong>Check:</strong> in every clip, the first result is compared with full attention. If the error is above 30%, the clip gets full attention, and the report says so.</li>
 </ul>

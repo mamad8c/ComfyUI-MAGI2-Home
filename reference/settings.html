@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.4.1</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.5.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -282,7 +282,7 @@
 <td role="cell" data-column="Setting"><code>min_bits</code> ᴬ</td>
 <td role="cell" data-column="Default">auto</td>
 <td role="cell" data-column="Range">auto, 1, 2, 4</td>
-<td role="cell" data-column="What it does">The fewest bits an expert may get: 1, 2 or 4. auto: 2 with a LoRA and fewer than 10 steps, otherwise 1. 2 or 4 also raises bits that you set in the sampler</td>
+<td role="cell" data-column="What it does">The fewest bits an expert may get: 1, 2 or 4. auto: 2 in steps with a LoRA if the clip has fewer than 10, otherwise 1. 2 or 4 also raises bits that you set in the sampler</td>
 </tr>
 </tbody>
 </table></div>
@@ -318,6 +318,18 @@
 <td role="cell" data-column="Default">empty</td>
 <td role="cell" data-column="Range">text</td>
 <td role="cell" data-column="What it does">Layers of the model, 0 to 39, that this LoRA leaves unchanged, such as <code>0,1,38,39</code> or <code>0-1,38-39</code></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>first_step</code></td>
+<td role="cell" data-column="Default">1</td>
+<td role="cell" data-column="Range">1 to 10000</td>
+<td role="cell" data-column="What it does">The LoRA works from this step on. The steps before it run without it and are as long as in a clip of 16 steps. Only the scheduler <em>simple</em> changes the length of the steps</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>last_step</code></td>
+<td role="cell" data-column="Default">10000</td>
+<td role="cell" data-column="Range">1 to 10000</td>
+<td role="cell" data-column="What it does">The LoRA works up to this step. 10000: to the end</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>
@@ -356,6 +368,18 @@
 <td role="cell" data-column="Default">empty</td>
 <td role="cell" data-column="Range">text</td>
 <td role="cell" data-column="What it does">Layers of the model, 0 to 39, that this LoRA leaves unchanged</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>first_step</code></td>
+<td role="cell" data-column="Default">1</td>
+<td role="cell" data-column="Range">1 to 10000</td>
+<td role="cell" data-column="What it does">The LoRA works from this step on. ComfyUI's scheduler sets the length of the steps</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>last_step</code></td>
+<td role="cell" data-column="Default">10000</td>
+<td role="cell" data-column="Range">1 to 10000</td>
+<td role="cell" data-column="What it does">The LoRA works up to this step. 10000: to the end</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>

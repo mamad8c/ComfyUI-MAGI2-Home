@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.6.0</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.7.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -88,6 +88,7 @@
 <p class="where help">Help</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#270">2.7.0</a></li>
 <li class="l2"><a href="#260">2.6.0</a></li>
 <li class="l2"><a href="#250">2.5.0</a></li>
 <li class="l2"><a href="#241">2.4.1</a></li>
@@ -104,6 +105,17 @@
 </ul>
 </details><div class="text">
 
+<h2 id="270">2.7.0<a class="anchor" href="#270" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li><em>Small Steps</em>: <code>upscaler</code> enlarges the clip directly in the latents with <a href="https://huggingface.co/LBH-123-AI/Wan-latent-Resizer">LBH's small network</a> (102 MB), in 0.1 s instead of 6 s for 5 s of video</li>
+<li><em>Load LoRA</em>: <code>sound_strength</code> gives the sound another strength than the picture. <code>skip_layers</code> can also weaken single layers, such as <code>38:0.5</code>, and <code>auto</code> leaves out the layers that are known to do harm. <a href="reference/settings.html#magi-2-home-load-lora">Settings</a></li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li><em>Small Steps</em>: some sizes, such as 992 wide with scale 0.75, stopped the run</li>
+<li><em>Small Steps</em> with Alissonerdx's QTIP files: the clip could start again from the first step after the change of size, mostly on cards with much memory</li>
+</ul>
 <h2 id="260">2.6.0<a class="anchor" href="#260" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
@@ -316,6 +328,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#270">2.7.0</a></li>
 <li class="l2"><a href="#260">2.6.0</a></li>
 <li class="l2"><a href="#250">2.5.0</a></li>
 <li class="l2"><a href="#241">2.4.1</a></li>

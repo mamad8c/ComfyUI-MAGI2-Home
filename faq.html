@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.1</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -112,7 +112,7 @@
 <li class="l3"><a href="#125-or-25-frames-per-second">12.5 or 25 frames per second?</a></li>
 <li class="l3"><a href="#can-it-do-720p-and-how-long-can-a-clip-be">Can it do 720p, and how long can a clip be?</a></li>
 <li class="l3"><a href="#how-much-quality-do-i-lose-below-2-bits">How much quality do I lose below 2 bits?</a></li>
-<li class="l3"><a href="#do-more-bits-make-the-sound-clearer">Do more bits make the sound clearer?</a></li>
+<li class="l3"><a href="#the-sound-is-dull-what-can-i-do">The sound is dull. What can I do?</a></li>
 <li class="l3"><a href="#can-i-give-the-last-steps-more-bits">Can I give the last steps more bits?</a></li>
 <li class="l3"><a href="#what-does-1-bit-mean-in-the-log">What does &#34;1 bit&#34; mean in the log?</a></li>
 <li class="l2"><a href="#your-pc">Your PC</a></li>
@@ -123,6 +123,9 @@
 <li class="l3"><a href="#does-it-wear-out-my-ssd">Does it wear out my SSD?</a></li>
 <li class="l3"><a href="#the-card-runs-out-of-memory-what-can-i-do">The card runs out of memory. What can I do?</a></li>
 <li class="l3"><a href="#does-it-run-on-windows">Does it run on Windows?</a></li>
+<li class="l2"><a href="#updates">Updates</a></li>
+<li class="l3"><a href="#how-do-i-update">How do I update?</a></li>
+<li class="l3"><a href="#can-i-switch-this-off">Can I switch this off?</a></li>
 <li class="l2"><a href="#files">Files</a></li>
 <li class="l3"><a href="#which-file-do-i-download">Which file do I download?</a></li>
 <li class="l3"><a href="#can-i-use-the-files-of-alissonerdx-or-mesmertech">Can I use the files of Alissonerdx or mesmertech?</a></li>
@@ -161,8 +164,8 @@
 <p>Yes: 5 seconds at 1280×720 took 2 min 1 s on an RTX 5090 in <a href="workflows/720p.html#faster">8 steps, the first ones smaller</a>, and 7 min 43 s on an RTX 4090 in 16 steps. 30 seconds took 10 min 39 s on an RTX 5090, in 8 steps. <a href="workflows/720p.html">1280×720</a>, <a href="workflows/30-seconds.html">30 seconds</a>, <a href="your-pc.html#the-longest-clip">the longest clip for your card</a></p>
 <h3 id="how-much-quality-do-i-lose-below-2-bits">How much quality do I lose below 2 bits?<a class="anchor" href="#how-much-quality-do-i-lose-below-2-bits" aria-label="Link to this section">#</a></h3>
 <p>At 1.58 bits on average, the default, the error in the picture is the same as with 2 bits for every expert, and in the sound about half. The experts that matter most for your clip get 2 or 4 bits, the others 1. <a href="reference/how-it-works.html#why-it-is-built-this-way">How it works</a></p>
-<h3 id="do-more-bits-make-the-sound-clearer">Do more bits make the sound clearer?<a class="anchor" href="#do-more-bits-make-the-sound-clearer" aria-label="Link to this section">#</a></h3>
-<p>No. The dull treble comes from the model or its sound decoder.</p>
+<h3 id="the-sound-is-dull-what-can-i-do">The sound is dull. What can I do?<a class="anchor" href="#the-sound-is-dull-what-can-i-do" aria-label="Link to this section">#</a></h3>
+<p>More bits or steps don't help: the dull treble comes from the model or its sound decoder. Describe a <a href="prompts.html#speech">close microphone</a> in the prompt. With a LoRA, also compare the same seed with <code>sound_strength</code> 0 in <em>Load LoRA</em>.</p>
 <h3 id="can-i-give-the-last-steps-more-bits">Can I give the last steps more bits?<a class="anchor" href="#can-i-give-the-last-steps-more-bits" aria-label="Link to this section">#</a></h3>
 <p>Yes, with a plan in <code>bits</code> of <em>Sampler (Advanced)</em>: <code>2.25*13+4*3</code> takes 2.25 bits in the first 13 steps and 4 in the last three. The numbers behind the stars must add up to your steps.</p>
 <h3 id="what-does-1-bit-mean-in-the-log">What does &quot;1 bit&quot; mean in the log?<a class="anchor" href="#what-does-1-bit-mean-in-the-log" aria-label="Link to this section">#</a></h3>
@@ -182,6 +185,12 @@
 <p>Close other programs that use the card, or make the clip smaller or shorter. <a href="troubleshooting.html#the-card">Troubleshooting</a></p>
 <h3 id="does-it-run-on-windows">Does it run on Windows?<a class="anchor" href="#does-it-run-on-windows" aria-label="Link to this section">#</a></h3>
 <p>Yes. <a href="your-pc.html#windows">This check</a> tests your PC before you download the weights.</p>
+<h2 id="updates">Updates<a class="anchor" href="#updates" aria-label="Link to this section">#</a></h2>
+<h3 id="how-do-i-update">How do I update?<a class="anchor" href="#how-do-i-update" aria-label="Link to this section">#</a></h3>
+<p>When a new version is out, <em>Load Model</em> says so. Click the line, press <em>Update</em>, then restart ComfyUI.</p>
+<p>Or close ComfyUI and start the installer in the folder of these nodes: <code>install_windows.bat</code> on Windows, <code>python3 installer.py</code> on Linux.</p>
+<h3 id="can-i-switch-this-off">Can I switch this off?<a class="anchor" href="#can-i-switch-this-off" aria-label="Link to this section">#</a></h3>
+<p>Yes, in ComfyUI's settings: <em>Say when a new version is out</em>. Then the nodes don't ask GitHub for new versions.</p>
 <h2 id="files">Files<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <h3 id="which-file-do-i-download">Which file do I download?<a class="anchor" href="#which-file-do-i-download" aria-label="Link to this section">#</a></h3>
 <p><em>Download</em> in <em>Load Model</em> proposes the best one for your SSD, from 113 to 318 GB. <a href="weights.html">Which weights?</a></p>
@@ -227,7 +236,7 @@
 <li class="l3"><a href="#125-or-25-frames-per-second">12.5 or 25 frames per second?</a></li>
 <li class="l3"><a href="#can-it-do-720p-and-how-long-can-a-clip-be">Can it do 720p, and how long can a clip be?</a></li>
 <li class="l3"><a href="#how-much-quality-do-i-lose-below-2-bits">How much quality do I lose below 2 bits?</a></li>
-<li class="l3"><a href="#do-more-bits-make-the-sound-clearer">Do more bits make the sound clearer?</a></li>
+<li class="l3"><a href="#the-sound-is-dull-what-can-i-do">The sound is dull. What can I do?</a></li>
 <li class="l3"><a href="#can-i-give-the-last-steps-more-bits">Can I give the last steps more bits?</a></li>
 <li class="l3"><a href="#what-does-1-bit-mean-in-the-log">What does &#34;1 bit&#34; mean in the log?</a></li>
 <li class="l2"><a href="#your-pc">Your PC</a></li>
@@ -238,6 +247,9 @@
 <li class="l3"><a href="#does-it-wear-out-my-ssd">Does it wear out my SSD?</a></li>
 <li class="l3"><a href="#the-card-runs-out-of-memory-what-can-i-do">The card runs out of memory. What can I do?</a></li>
 <li class="l3"><a href="#does-it-run-on-windows">Does it run on Windows?</a></li>
+<li class="l2"><a href="#updates">Updates</a></li>
+<li class="l3"><a href="#how-do-i-update">How do I update?</a></li>
+<li class="l3"><a href="#can-i-switch-this-off">Can I switch this off?</a></li>
 <li class="l2"><a href="#files">Files</a></li>
 <li class="l3"><a href="#which-file-do-i-download">Which file do I download?</a></li>
 <li class="l3"><a href="#can-i-use-the-files-of-alissonerdx-or-mesmertech">Can I use the files of Alissonerdx or mesmertech?</a></li>

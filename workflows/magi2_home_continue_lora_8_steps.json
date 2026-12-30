@@ -6,11 +6,11 @@
    "id": 1,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    40,
-    100
+    980,
+    530
    ],
    "size": [
-    460,
+    400,
     114
    ],
    "flags": {},
@@ -49,8 +49,8 @@
    "id": 2,
    "type": "MAGI2HomeTextEncode",
    "pos": [
-    40,
-    574
+    440,
+    110
    ],
    "size": [
     460,
@@ -94,8 +94,8 @@
    "id": 3,
    "type": "MAGI2HomeContinue",
    "pos": [
-    580,
-    900
+    440,
+    440
    ],
    "size": [
     460,
@@ -152,8 +152,8 @@
    "id": 4,
    "type": "VAELoader",
    "pos": [
-    40,
-    1360
+    980,
+    1040
    ],
    "size": [
     300,
@@ -191,8 +191,8 @@
    "id": 5,
    "type": "MAGI2HomeLoadLoRA",
    "pos": [
-    580,
-    300
+    1440,
+    530
    ],
    "size": [
     420,
@@ -237,8 +237,8 @@
    "id": 6,
    "type": "MAGI2HomeKSampler",
    "pos": [
-    1140,
-    470
+    1920,
+    110
    ],
    "size": [
     360,
@@ -307,12 +307,12 @@
    "id": 7,
    "type": "PreviewAny",
    "pos": [
-    1620,
-    540
+    3000,
+    700
    ],
    "size": [
-    300,
-    160
+    520,
+    200
    ],
    "flags": {},
    "order": 7,
@@ -340,8 +340,8 @@
    "id": 8,
    "type": "MAGI2HomeDecode",
    "pos": [
-    2020,
-    460
+    2340,
+    110
    ],
    "size": [
     260,
@@ -397,8 +397,8 @@
    "id": 9,
    "type": "CreateVideo",
    "pos": [
-    2360,
-    420
+    2660,
+    110
    ],
    "size": [
     260,
@@ -451,8 +451,8 @@
    "id": 10,
    "type": "SaveVideo",
    "pos": [
-    2700,
-    450
+    3000,
+    110
    ],
    "size": [
     520,
@@ -494,7 +494,7 @@
    ],
    "size": [
     320,
-    360
+    440
    ],
    "flags": {},
    "order": 11,
@@ -504,18 +504,18 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Choose the clip that goes on. Say in the prompt what happens next.\n\n*seconds* is how much is added. *Save Video* gets the old and the new part as one clip. For more, load that one.\n\nHere with 8 steps and a LoRA by Alissonerdx. For 16 steps, bypass *Load LoRA* (Ctrl+B) and set *steps* to 16. The LoRA goes into models/loras: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.8.1 of these nodes or newer. *Continue Clip* is still experimental."
+    "Your clip goes on, and *Save Video* gets the old and the new part as one clip.\n\n1. Choose the clip in *Your clip*.\n2. In the prompt, say what happens next.\n3. In *Continue Clip*, `seconds` is how much is added.\n4. Press *Run*.\n\nTo go on again, choose the finished clip.\n\nHere with 8 steps and [Alissonerdx's LoRA](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors). For 16 steps, bypass *Load LoRA* (Ctrl+B) and set `steps` to 16.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.1 of these nodes or newer. *Continue Clip* is still experimental."
    ]
   },
   {
    "id": 12,
    "type": "LoadVideo",
    "pos": [
-    40,
-    894
+    60,
+    110
    ],
    "size": [
-    460,
+    320,
     410
    ],
    "flags": {},
@@ -647,7 +647,44 @@
    "VAE"
   ]
  ],
- "groups": [],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Choose your clip, write what happens next",
+   "bounding": [
+    40,
+    20,
+    880,
+    1110
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Leave these as they are for your first clip",
+   "bounding": [
+    960,
+    20,
+    1980,
+    1110
+   ],
+   "color": "#444444",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3. Press Run. The longer clip appears here",
+   "bounding": [
+    2980,
+    20,
+    560,
+    1110
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
  "config": {},
  "extra": {},
  "version": 0.4

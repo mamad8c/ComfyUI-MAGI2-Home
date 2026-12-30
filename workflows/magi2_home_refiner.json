@@ -547,7 +547,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "896 x 512 at 12.5 fps becomes 1920 x 1088 at 25 fps, in one more step. The sound stays.\n\n**The Refiner needs two files**\n\n1. [magi2_refiner_int8_convrot.safetensors](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/4b2635dd015e0e0d448cc88b98e4cde8fdf4ee07/magi2_refiner/magi2_refiner_int8_convrot.safetensors) (7.0 GB), into models/diffusion_models/magi2_refiner\n2. [adapters.pt](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/4b2635dd015e0e0d448cc88b98e4cde8fdf4ee07/loras/refiner_w1t7_1step_r128/adapters.pt) (1.2 GB), into models/loras/refiner_w1t7_1step_r128\n\nThen refresh the page.\n\nOther files are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.0 of these nodes or newer. New in it: *Refiner*."
+    "896 x 512 at 12.5 fps becomes 1920 x 1088 at 25 fps, in one more step. The sound stays.\n\n**First time:** press *Download* in *Refiner* (8.2 GB), then Run.\n\nOther files are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.0 of these nodes or newer. New in it: *Refiner*. *Download* in it needs 2.8.2."
    ]
   }
  ],

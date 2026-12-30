@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.1</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -204,7 +204,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>The LoRA for 8 steps and the refiner are optional: <a href="workflows/lora-8-steps.html">8 steps</a>, <a href="workflows/refiner.html">1920×1088 at 25 fps</a>.</p>
+<p>Optional: the <a href="workflows/lora-8-steps.html">LoRA for 8 steps</a>, the <a href="workflows/refiner.html">refiner</a>, and a <a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">faster network that enlarges small steps</a>, <code>wan2.2_latent_upscaler_v1_mamad8.safetensors</code> (60 MB), for <a href="workflows/30-seconds.html#smaller-first-steps-in-other-clips"><em>Small Steps</em></a>.</p>
 <h2 id="entropack">EntroPack<a class="anchor" href="#entropack" aria-label="Link to this section">#</a></h2>
 <p>Put one <a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main">EntroPack file</a>, such as <code>entropack_2.3b_unified.safetensors</code>, into <code>models/diffusion_models</code> and choose it in <em>Load Model</em>. No extra Python packages are needed.</p>
 <div class="table many" tabindex="0" role="region" aria-label="Table: Bits, 1.7, 2, 2.3, 3, 3.4"><table role="table">

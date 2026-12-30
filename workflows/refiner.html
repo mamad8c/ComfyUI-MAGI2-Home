@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.1</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -104,6 +104,7 @@
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#time">Time</a></li>
+<li class="l2"><a href="#download-by-hand">Download by hand</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
 </ul>
 </details><div class="text">
@@ -112,9 +113,9 @@
 <div class="get"><a class="button" href="magi2_home_refiner.json" download aria-label="Download workflow magi2_home_refiner.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_refiner.json</code> </span></div><a class="shot" href="../pictures/magi2_home_refiner-large.webp"><img src="../pictures/magi2_home_refiner.webp" width="3000" height="834" alt="magi2_home_refiner.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>Download <a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/4b2635dd015e0e0d448cc88b98e4cde8fdf4ee07/magi2_refiner/magi2_refiner_int8_convrot.safetensors">magi2_refiner_int8_convrot.safetensors</a> (7.0 GB) into <code>models/diffusion_models/magi2_refiner</code>.</li>
-<li>Download <a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/4b2635dd015e0e0d448cc88b98e4cde8fdf4ee07/loras/refiner_w1t7_1step_r128/adapters.pt">adapters.pt</a> (1.2 GB) into <code>models/loras/refiner_w1t7_1step_r128</code>.</li>
-<li>Open the workflow and press Run.</li>
+<li>Open the workflow.</li>
+<li>In <em>Refiner</em>, press <em>Download</em> (8.2 GB).</li>
+<li>Press Run.</li>
 </ol>
 <p>In your own workflow, connect <em>MAGI-2 Home Refiner</em> between the sampler and <em>Decode</em>, and the text to its <code>positive</code>.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
@@ -147,10 +148,17 @@
 <p>Start from 896×512 at 12.5 fps. A clip at 25 fps becomes 50 fps. <a href="../reference/settings.html#magi-2-home-refiner">All settings</a></p>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
 <p>5 seconds take 2 min 42 s on an RTX 5090, from Run to the finished MP4: 8 steps, the refiner (39 s) and the decoding (32 s). The refiner uses 10.4 GB of the card. Limited to 7.2 GB, it took 54 s: the clip's data then waits in RAM.</p>
+<h2 id="download-by-hand">Download by hand<a class="anchor" href="#download-by-hand" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/4b2635dd015e0e0d448cc88b98e4cde8fdf4ee07/magi2_refiner/magi2_refiner_int8_convrot.safetensors">magi2_refiner_int8_convrot.safetensors</a>, 7.0 GB, into <code>models/diffusion_models/magi2_refiner</code></li>
+<li><a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/4b2635dd015e0e0d448cc88b98e4cde8fdf4ee07/loras/refiner_w1t7_1step_r128/adapters.pt">adapters.pt</a>, 1.2 GB, into <code>models/loras/refiner_w1t7_1step_r128</code></li>
+</ul>
+<p>Then refresh the page. <a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/4b2635dd015e0e0d448cc88b98e4cde8fdf4ee07/magi2_refiner/magi2_refiner_bf16.safetensors">magi2_refiner_bf16.safetensors</a> (13.5 GB) is the unpacked version of the first file.</p>
+<p>Without a browser: <code>python custom_nodes/ComfyUI-MAGI2-Mamad/download.py --refiner</code></p>
 <h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>A face changes.</strong> The refiner redraws small and smeared faces. Lower <code>noise</code>, or start from a larger clip.</li>
-<li><strong>&quot;The refiner was not found&quot;</strong> The files must lie in the folders of steps 1 and 2. Then refresh the page.</li>
+<li><strong>&quot;… is missing&quot;</strong> Press <em>Download</em> in <em>Refiner</em>.</li>
 </ul>
 <p>The refiner is a model by Sand.ai, the LoRA is by <a href="https://huggingface.co/gc558/MAGI-2-preview-F1-Distill-RL-LoRAs">gc558</a>. Alissonerdx converted the weights.</p>
 
@@ -163,6 +171,7 @@
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#time">Time</a></li>
+<li class="l2"><a href="#download-by-hand">Download by hand</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
 </ul>
 </aside> </main>

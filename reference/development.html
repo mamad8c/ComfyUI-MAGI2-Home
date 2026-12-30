@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.1</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -227,6 +227,10 @@
 <td role="cell" data-column="Content">the list of all files with links and SHA-256, and their download</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Place"><code>engine/updates.py</code>, <code>web/updates.js</code></td>
+<td role="cell" data-column="Content">says when a new version is out and installs it. <code>MAGI2_HOME_CHANGELOG</code> makes it read another changelog: a file or an address, for a look</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Place"><code>web/messages.js</code></td>
 <td role="cell" data-column="Content">messages on the page</td>
 </tr>
@@ -276,6 +280,10 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Test"><code>python tests/test_download.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_updates.py</code></td>
 <td role="cell" data-column="Needs"></td>
 </tr>
 <tr role="row">

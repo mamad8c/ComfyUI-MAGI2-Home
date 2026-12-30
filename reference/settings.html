@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.1</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -1458,9 +1458,9 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>upscaler</code></td>
-<td role="cell" data-column="Default">pixels</td>
-<td role="cell" data-column="Range">pixels, files in <code>models/latent_upscale_models</code></td>
-<td role="cell" data-column="What it does">How the clip grows. pixels: decoded, enlarged, encoded again. <a href="https://huggingface.co/LBH-123-AI/Wan-latent-Resizer">wan2.2_latent_resizer_fp16.safetensors</a> (102 MB): directly in the latents, 0.1 s instead of 6 s for 5 s of video at 1280×720, 0.2 s instead of 34 s for 30 s, but it blurs the borders of people who move</td>
+<td role="cell" data-column="Default">picture upscaler (mamad8)</td>
+<td role="cell" data-column="Range">picture upscaler (mamad8), pixels, files in <code>models/latent_upscale_models</code></td>
+<td role="cell" data-column="What it does">How the clip grows. <em>picture upscaler (mamad8)</em>: decoded, enlarged by our network, encoded again. The sharpest, about 7 s for 5 s of video at 1280×720. pixels: the same way with a plain filter. Two files stay in the latents and take 0.1 s, but people who move get less clean edges: <a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">wan2.2_latent_upscaler_v1_mamad8.safetensors</a> (60 MB), LBH's network trained further, and <a href="https://huggingface.co/LBH-123-AI/Wan-latent-Resizer">wan2.2_latent_resizer_fp16.safetensors</a> (102 MB), LBH's own. Choose one, then press <em>Download</em> in the node</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>
@@ -1471,7 +1471,7 @@
 </tbody>
 </table></div>
 <h2 id="magi-2-home-refiner">MAGI-2 Home Refiner<a class="anchor" href="#magi-2-home-refiner" aria-label="Link to this section">#</a></h2>
-<p>Makes a finished clip about twice as large and gives it twice the frames, in one step. The sound stays. It goes between the sampler and <em>Decode</em>, and needs <a href="../workflows/refiner.html#steps">two files</a>.</p>
+<p>Makes a finished clip about twice as large and gives it twice the frames, in one step. The sound stays. It goes between the sampler and <em>Decode</em>, and needs <a href="../workflows/refiner.html#download-by-hand">two files</a>: press <em>Download</em> in the node.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">

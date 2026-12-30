@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.1</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -105,6 +105,7 @@
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#for-one-scene">For one scene</a></li>
 <li class="l2"><a href="#time">Time</a></li>
+<li class="l2"><a href="#example">Example</a></li>
 <li class="l2"><a href="#files">Files</a></li>
 <li class="l2"><a href="#without-a-browser">Without a browser</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
@@ -113,7 +114,7 @@
 
 <p>Write several scenes. Each one goes on where the last one ends, with its movement, light and voice. You look at each, make a bad one again, and get one clip.</p>
 <p>Experimental: fine textures come out a little sharper from scene to scene.</p>
-<div class="get"><a class="button" href="magi2_home_scenes.json" download aria-label="Download workflow magi2_home_scenes.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_scenes.json</code> </span></div><a class="shot" href="../pictures/magi2_home_scenes-large.webp"><img src="../pictures/magi2_home_scenes.webp" width="3000" height="932" alt="magi2_home_scenes.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<div class="get"><a class="button" href="magi2_home_scenes.json" download aria-label="Download workflow magi2_home_scenes.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_scenes.json</code> </span></div><a class="shot" href="../pictures/magi2_home_scenes-large.webp"><img src="../pictures/magi2_home_scenes.webp" width="3000" height="1086" alt="magi2_home_scenes.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
 <li>In <em>Scenes</em>, write what happens. A line <code>---</code> begins the next scene. Name the people as they look, in every scene.</li>
@@ -193,7 +194,28 @@
 </table></div>
 <p>References, LoRAs, <em>Small Steps</em> and <em>Attention</em> work as in other workflows.</p>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
-<p>Three scenes of 3 seconds at 640×368 take 4 min 35 s on an RTX 5090, from Run to the finished MP4.</p>
+<p>On an RTX 5090 at 640×368, from Run to the finished MP4:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Scenes of 3 seconds, Time"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Scenes of 3 seconds</th>
+<th role="columnheader">Time</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Scenes of 3 seconds">2</td>
+<td role="cell" data-column="Time">3 min 37 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Scenes of 3 seconds">3</td>
+<td role="cell" data-column="Time">4 min 35 s</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="example">Example<a class="anchor" href="#example" aria-label="Link to this section">#</a></h2>
+<p><img src="../samples/harbour_scenes.webp" alt="A woman walks her dog along a harbour wall, crouches beside it, then runs laughing towards the camera" /></p>
+<p>The three scenes of the workflow, at 640×368.</p>
 <h2 id="files">Files<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <p>Everything lies in <code>output/magi2_scenes/NAME</code>: the finished clips, and in <code>scenes</code> every take with its sound and latents. No take is ever replaced.</p>
 <h2 id="without-a-browser">Without a browser<a class="anchor" href="#without-a-browser" aria-label="Link to this section">#</a></h2>
@@ -214,6 +236,7 @@
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#for-one-scene">For one scene</a></li>
 <li class="l2"><a href="#time">Time</a></li>
+<li class="l2"><a href="#example">Example</a></li>
 <li class="l2"><a href="#files">Files</a></li>
 <li class="l2"><a href="#without-a-browser">Without a browser</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>

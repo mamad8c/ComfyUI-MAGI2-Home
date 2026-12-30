@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.1</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -104,6 +104,7 @@
 <li class="l2"><a href="#best-quality-16-steps">Best quality: 16 steps</a></li>
 <li class="l2"><a href="#faster">Faster</a></li>
 <li class="l2"><a href="#time">Time</a></li>
+<li class="l2"><a href="#larger-than-1280720">Larger than 1280×720</a></li>
 <li class="l2"><a href="#example">Example</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
 </ul>
@@ -121,7 +122,6 @@
 <h2 id="faster">Faster<a class="anchor" href="#faster" aria-label="Link to this section">#</a></h2>
 <div class="get"><a class="button" href="magi2_home_small_steps.json" download aria-label="Download workflow magi2_home_small_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_small_steps.json</code> </span></div><a class="shot" href="../pictures/magi2_home_small_steps-large.webp"><img src="../pictures/magi2_home_small_steps.webp" width="3000" height="928" alt="magi2_home_small_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <p>8 steps with <a href="lora-8-steps.html">Alissonerdx's LoRA</a>, which <em>Download</em> in <em>Load Model</em> fetches. Step 1 is made at 640×368, steps 2 to 6 at 960×544, the last two at full size. A little softer than 16 steps at full size.</p>
-<p>Larger still: <a href="refiner.html">1920×1088 at 25 fps</a>.</p>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Card, RAM, Steps, 5 seconds take"><table role="table">
 <thead>
@@ -166,6 +166,14 @@
 </tbody>
 </table></div>
 <p><a href="../results.html#clips">All times</a>, <a href="../your-pc.html#the-longest-clip">the longest clip for your card</a></p>
+<h2 id="larger-than-1280720">Larger than 1280×720<a class="anchor" href="#larger-than-1280720" aria-label="Link to this section">#</a></h2>
+<p><a href="refiner.html">The refiner</a> turns a finished clip into 1920×1088 at 25 fps.</p>
+<p>To make a larger clip directly, set <code>width</code> and <code>height</code> to multiples of 16, such as 1440 and 1088. Leave <code>video_shift</code> at 7.</p>
+<ul>
+<li><strong>Best quality:</strong> 16 steps.</li>
+<li><strong>Faster:</strong> 8 steps with <a href="lora-8-steps.html">Alissonerdx's LoRA</a> and <a href="attention.html#mamad-attn">Mamad-Attn</a>.</li>
+</ul>
+<p>5 seconds at 1440×1072 took about 22 minutes in 16 steps and 7 to 9 minutes in 8 steps, on an RTX PRO 4500.</p>
 <h2 id="example">Example<a class="anchor" href="#example" aria-label="Link to this section">#</a></h2>
 <div class="clips n1"><figure><video controls loop playsinline preload="none" width="1280" height="720" poster="../samples/moose_720p-still.webp" aria-label="Moose at 1280×720" src="../samples/moose_720p.mp4"></video><figcaption><b>Moose at 1280×720</b> <a href="../clips.html#moose-at-1280720">Prompt</a></figcaption></figure></div>
 <h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
@@ -183,6 +191,7 @@
 <li class="l2"><a href="#best-quality-16-steps">Best quality: 16 steps</a></li>
 <li class="l2"><a href="#faster">Faster</a></li>
 <li class="l2"><a href="#time">Time</a></li>
+<li class="l2"><a href="#larger-than-1280720">Larger than 1280×720</a></li>
 <li class="l2"><a href="#example">Example</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
 </ul>

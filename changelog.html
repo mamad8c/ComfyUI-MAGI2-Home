@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.4</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.5</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -66,9 +66,11 @@
     <li><a href="workflows/continue.html">Continue a clip</a></li>
     <li><a href="workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="workflows/improve.html">Improve a clip</a></li>
-    <li><a href="workflows/bridge.html">Join two clips, or make a loop</a></li>
+    <li><a href="workflows/join.html">Join clips into a film</a></li>
+    <li><a href="workflows/bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="workflows/new-sound.html">New sound for a video</a></li>
     <li><a href="workflows/refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="workflows/try-values.html">What does this setting do?</a></li>
     <li><a href="workflows/compare.html">Compare clips</a></li>
     <li><a href="workflows/save.html">Save a clip for Discord or for editing</a></li>
    </ul>
@@ -117,6 +119,7 @@
 <p class="where reference">Reference</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#285">2.8.5</a></li>
 <li class="l2"><a href="#284">2.8.4</a></li>
 <li class="l2"><a href="#283">2.8.3</a></li>
 <li class="l2"><a href="#282">2.8.2</a></li>
@@ -139,34 +142,55 @@
 </ul>
 </details><div class="text">
 
-<h2 id="284">2.8.4<a class="anchor" href="#284" aria-label="Link to this section">#</a></h2>
+<h2 id="285">2.8.5<a class="anchor" href="#285" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
-<li>A finished clip goes on with one press: <em>Continue it</em>, <em>Change some seconds</em> or <em>Improve it</em> below the video</li>
-<li><a href="workflows/save.html"><em>Save Clip</em></a>: <code>show_settings</code> puts size, steps, LoRA, card and time in a line below the picture. <em>Copy for Discord</em> copies them as text</li>
-<li><a href="workflows/main.html#your-own-people">Your own people</a>: choose a picture, and it switches itself on and goes into the prompt</li>
-<li><a href="clips.html">Gallery</a>: twelve clips, each with its prompt, settings, time and workflow</li>
-<li>Three more MAGI-2 <a href="workflows/text-to-video.html#as-one-block">blocks</a>: <em>Continue Clip</em>, <em>Improve Clip</em> and <em>References</em></li>
-<li><a href="workflows/change-seconds.html"><em>Change Seconds</em></a>: drag two handles below the clip</li>
-<li><a href="workflows/improve.html"><em>Improve Clip</em></a>: <em>Paint the area</em> opens the mask editor on the frame you stopped at</li>
-<li><em>Empty Latent</em>: choose <code>shape</code> and <code>size</code>, such as 9:16 at 720p or the shape of your picture</li>
-<li><em>Empty Latent</em>: <code>frames</code> gives a clip exactly that many frames</li>
-<li><em>Save Latent</em> keeps a clip before decoding, all clips of a batch in one file. <em>Load Latent</em> opens it again for <em>Decode</em>, <em>Refiner</em> or a sampler. ComfyUI's own <em>Save Latent</em> and <em>Load Latent</em> work with our clips too</li>
+<li><a href="workflows/try-values.html">Several values of a setting</a>: one Run makes a clip for each value and shows them side by side, with the value above each. <em>Try Values</em></li>
+<li><a href="workflows/join.html">Put clips together</a>: two clips, or a whole folder, become one film, with hard cuts or soft ones. Works without a graphics card. <em>Join Clips</em></li>
+<li>When a clip stops with an error, the node says why, often with a button that repairs it: another size, the missing <em>Load VAE</em>, <em>Decode it again</em></li>
+<li><a href="workflows/scenes.html">Several short scenes made as one clip</a>: in <em>Scenes</em>, set <code>together</code> to 10. Scenes of up to 10 seconds in all are then made at once, as far as it fits your PC</li>
+<li><em>Compare Clips</em>: choose how many clips stand in one row</li>
+<li><a href="your-pc.html#what-to-take">What to take for your PC</a>, from 8 to 32 GB of graphics memory, and <a href="faq.html">answers to common questions</a></li>
+<li><a href="workflows/30-seconds.html#the-upscaler">A second upscaler to choose</a> in <em>Small Steps</em>, v2: cleaner edges, a softer picture. v1 stays the default</li>
 </ul>
 <p><strong>Better</strong></p>
 <ul>
-<li>Examples open at a readable size. In the main workflow, prompt, download and finished video stand side by side</li>
-<li><em>Empty Latent</em> says when the prompt describes another length, and makes them match</li>
-<li><a href="workflows/refiner.html"><em>Refiner</em></a>: <code>size</code> <em>same size</em> doubles the frames and leaves the size. Experimental</li>
-<li><em>Scenes</em>: a project with many takes starts without a wait</li>
-<li>Messages say what is wrong and what to press. <a href="troubleshooting.html">Troubleshooting</a> has an entry for each</li>
+<li>Example workflows open without ComfyUI's download window, which left out MAGI-2 itself. <em>Download</em> in <em>Load Model</em> fetches everything</li>
+<li><em>Choose Quality</em> on <em>Fast</em> makes a 5 s clip at 1280×720 about 5 s sooner. The same seed gives a slightly different clip. Press <em>Download</em> once (60 MB)</li>
+<li>A new Run closes the old error messages</li>
 </ul>
 <p><strong>Fixed</strong></p>
 <ul>
-<li>Nodes no longer grow when a workflow is loaded again or a change is undone</li>
-<li><em>Decode</em>: loud peaks no longer crackle; they are lowered softly</li>
-<li><em>Test full size</em> works again</li>
-<li><em>Improve Clip</em>: an area painted in ComfyUI's mask editor is now made completely new. Before, part of the old picture stayed in it</li>
+<li>The line with your settings below a clip looks the same on every PC</li>
+</ul>
+<h2 id="284">2.8.4<a class="anchor" href="#284" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li><a href="workflows/continue.html">Go on from a finished clip</a> with one button below it: make it longer, change some seconds, or improve it</li>
+<li><a href="workflows/main.html#your-own-people">Put yourself or friends into a clip</a>: choose a photo in the main workflow, then press <em>Use the picture</em> below the prompt</li>
+<li><a href="clips.html">Twelve example clips</a>, each with its prompt, its settings and the time it took. Download the workflow and make your own version</li>
+<li><a href="workflows/save.html">Show how a clip was made</a>: a line below the picture names size, steps, graphics card and time. One button copies it as text for Discord</li>
+<li><a href="workflows/change-seconds.html">Change a part of a clip</a>: drag two handles below the video to choose the seconds</li>
+<li><a href="workflows/improve.html">Improve only one place in the picture</a>: stop the video there and paint over it</li>
+<li>Choose a shape such as 9:16 and a size such as 720p from two menus, or take the shape of your photo. <em>Empty Latent</em></li>
+<li>A clip of exactly as many frames as you need. <em>Empty Latent</em>, <code>frames</code></li>
+<li>Keep a clip before it becomes a video, and make the video later without computing the clip again. <em>Save Latent</em>, <em>Load Latent</em></li>
+<li>Making a clip longer, improving it, and using photos of people: each is now <a href="workflows/text-to-video.html#as-one-block">a single block</a> for your own workflows</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>Example workflows open large enough to read. In the main workflow, the prompt, the download button and the finished video stand side by side</li>
+<li>When your prompt describes a longer or shorter clip than you set, <em>Empty Latent</em> says so and corrects it with one press</li>
+<li><a href="workflows/refiner.html">Smoother movement</a> without a larger picture: <em>Refiner</em>, <code>size</code> <em>same size</em>, doubles the frames. Experimental</li>
+<li>Films with many attempts per scene start without a wait. <em>Scenes</em></li>
+<li>Error messages say what is wrong and what to press. <a href="troubleshooting.html">More help for each</a></li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>Nodes became taller each time you opened a workflow or undid a change. Now they keep their size</li>
+<li>Loud moments in the sound no longer crackle</li>
+<li>The button <em>Test full size</em> in <em>Time Estimate</em> showed an error. Now it shows how long a step takes</li>
+<li>Places you painted over in <em>Improve Clip</em> kept a part of the old picture. Now they are made completely new</li>
 </ul>
 <h2 id="283">2.8.3<a class="anchor" href="#283" aria-label="Link to this section">#</a></h2>
 <p><strong>Start here</strong></p>
@@ -498,6 +522,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#285">2.8.5</a></li>
 <li class="l2"><a href="#284">2.8.4</a></li>
 <li class="l2"><a href="#283">2.8.3</a></li>
 <li class="l2"><a href="#282">2.8.2</a></li>

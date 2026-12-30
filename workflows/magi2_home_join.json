@@ -1,0 +1,258 @@
+{
+ "last_node_id": 5,
+ "last_link_id": 3,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadVideo",
+   "pos": [
+    60,
+    110
+   ],
+   "size": [
+    320,
+    410
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadVideo"
+   },
+   "widgets_values": [
+    "clip.mp4",
+    "image"
+   ],
+   "title": "First clip"
+  },
+  {
+   "id": 2,
+   "type": "LoadVideo",
+   "pos": [
+    60,
+    590
+   ],
+   "size": [
+    320,
+    410
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadVideo"
+   },
+   "widgets_values": [
+    "next.mp4",
+    "image"
+   ],
+   "title": "Second clip"
+  },
+  {
+   "id": 3,
+   "type": "MAGI2HomeJoinClips",
+   "pos": [
+    440,
+    110
+   ],
+   "size": [
+    400,
+    470
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clips.clip_1",
+     "label": "clip_1",
+     "type": "VIDEO,IMAGE",
+     "shape": 7,
+     "link": 1
+    },
+    {
+     "name": "clips.clip_2",
+     "label": "clip_2",
+     "type": "VIDEO,IMAGE",
+     "shape": 7,
+     "link": 2
+    },
+    {
+     "name": "clips.clip_3",
+     "label": "clip_3",
+     "type": "VIDEO,IMAGE",
+     "shape": 7,
+     "link": null
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "shape": 7,
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeJoinClips"
+   },
+   "widgets_values": [
+    "",
+    "cut",
+    0.5,
+    "pad",
+    true,
+    "high",
+    "",
+    "",
+    0.02,
+    0,
+    0,
+    0.0,
+    12.5
+   ]
+  },
+  {
+   "id": 4,
+   "type": "SaveVideo",
+   "pos": [
+    940,
+    110
+   ],
+   "size": [
+    520,
+    620
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "film/MAGI-2",
+    "mp4",
+    "auto",
+    "auto"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "MarkdownNote",
+   "pos": [
+    -320,
+    100
+   ],
+   "size": [
+    320,
+    440
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "Clips become one film, in the order of the slots. From any program, and without a graphics card.\n\n1. Choose your clips. More clips: copy a *Load Video* and connect it to the next free slot.\n2. In *Join Clips*, choose the `transition` and its `seconds`.\n3. Press *Run*.\n\n**Many clips:** write their folder into `folder` and bypass the *Load Video* nodes (Ctrl+B). They come in the order of their names.\n\nThe first clip decides size and frame rate.\n\nNeeds version 2.8.5 of these nodes or newer."
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   3,
+   0,
+   "VIDEO"
+  ],
+  [
+   2,
+   2,
+   0,
+   3,
+   1,
+   "VIDEO"
+  ],
+  [
+   3,
+   3,
+   0,
+   4,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Choose your clips and the transition",
+   "bounding": [
+    40,
+    20,
+    840,
+    1010
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Press Run. The film appears here",
+   "bounding": [
+    920,
+    20,
+    560,
+    1010
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

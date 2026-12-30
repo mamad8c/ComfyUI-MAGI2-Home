@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.4</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.5</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -66,9 +66,11 @@
     <li><a href="../workflows/continue.html">Continue a clip</a></li>
     <li><a href="../workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="../workflows/improve.html">Improve a clip</a></li>
-    <li><a href="../workflows/bridge.html">Join two clips, or make a loop</a></li>
+    <li><a href="../workflows/join.html">Join clips into a film</a></li>
+    <li><a href="../workflows/bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="../workflows/new-sound.html">New sound for a video</a></li>
     <li><a href="../workflows/refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="../workflows/try-values.html">What does this setting do?</a></li>
     <li><a href="../workflows/compare.html">Compare clips</a></li>
     <li><a href="../workflows/save.html">Save a clip for Discord or for editing</a></li>
    </ul>
@@ -151,6 +153,8 @@
 <li class="l2"><a href="#magi-2-home-refiner">MAGI-2 Home Refiner</a></li>
 <li class="l2"><a href="#magi-2-home-decode">MAGI-2 Home Decode</a></li>
 <li class="l2"><a href="#magi-2-home-save-clip">MAGI-2 Home Save Clip</a></li>
+<li class="l2"><a href="#magi-2-home-join-clips">MAGI-2 Home Join Clips</a></li>
+<li class="l2"><a href="#magi-2-home-try-values">MAGI-2 Home Try Values</a></li>
 <li class="l2"><a href="#magi-2-home-compare-clips">MAGI-2 Home Compare Clips</a></li>
 <li class="l2"><a href="#magi-2-home-save-latent">MAGI-2 Home Save Latent</a></li>
 <li class="l2"><a href="#magi-2-home-load-latent">MAGI-2 Home Load Latent</a></li>
@@ -1685,7 +1689,7 @@
 <td role="cell" data-column="Setting"><code>together</code></td>
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 3600</td>
-<td role="cell" data-column="What it does">How many seconds of scenes are made in one pass, without a join between them. <em>scene again</em> makes all of them again. Finished scenes stay as they are. 0: every scene by itself</td>
+<td role="cell" data-column="What it does">10: scenes of up to 10 s in all are made in one Run, without a join, as far as it fits your PC. Another number is used as you type it. <em>scene again</em> makes all of them again. Finished scenes stay as they are. 0: every scene by itself</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>every_scene</code> ᴬ</td>
@@ -2129,9 +2133,9 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>upscaler</code></td>
-<td role="cell" data-column="Default">picture upscaler (mamad8)</td>
-<td role="cell" data-column="Range">picture upscaler (mamad8), pixels, files in <code>models/latent_upscale_models</code></td>
-<td role="cell" data-column="What it does">How the clip grows. Two files stay in latent space and take 0.1 s: <a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">wan2.2_latent_upscaler_v1_mamad8.safetensors</a> (60 MB), LBH's network trained further by us, and <a href="https://huggingface.co/LBH-123-AI/Wan-latent-Resizer">wan2.2_latent_resizer_fp16.safetensors</a> (102 MB), LBH's own. Choose one, then press <em>Download</em> in the node. pixels and <em>picture upscaler (mamad8)</em> decode the clip, enlarge it and encode it again: about 7 s for 5 s of video at 1280×720. Edges of people who move come out cleaner</td>
+<td role="cell" data-column="Default">wan2.2_latent_upscaler_v1_mamad8.safetensors</td>
+<td role="cell" data-column="Range">files in <code>models/latent_upscale_models</code>, picture upscaler (mamad8), pixels</td>
+<td role="cell" data-column="What it does">How the clip grows. The files stay in latent space: <a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">wan2.2_latent_upscaler_v1_mamad8.safetensors</a> (60 MB, 0.2 s) gives the crisper picture. v2 (224 MB, about 2 s) keeps straight lines straight, such as window bars, in a slightly softer picture. It is meant for the last enlargement and needs ComfyUI's own <em>Load VAE</em> with <code>wan2.2_vae.safetensors</code>. Both are ours, <a href="https://huggingface.co/LBH-123-AI/Wan-latent-Resizer">wan2.2_latent_resizer_fp16.safetensors</a> (102 MB) is LBH's. Choose one, then press <em>Download</em>. pixels and <em>picture upscaler (mamad8)</em> decode the clip, enlarge it and encode it again: about 7 s for 5 s of video at 1280×720</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>
@@ -2378,6 +2382,126 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="magi-2-home-join-clips">MAGI-2 Home Join Clips<a class="anchor" href="#magi-2-home-join-clips" aria-label="Link to this section">#</a></h2>
+<p>Clips in a row become one film, from any program. Connect <em>Save Video</em>. Example: <code>magi2_home_join.json</code>. <a href="../workflows/join.html">How to use it</a></p>
+<p>The first clip decides size and frame rate. A clip without sound stays silent at its place.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Default</th>
+<th role="columnheader">Range</th>
+<th role="columnheader">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>folder</code></td>
+<td role="cell" data-column="Default">empty</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">All videos of this folder, in the order of their names, after the connected clips. A full path, or a folder in ComfyUI's output or input folder. Save the film into another one, or it is part of the next film</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>transition</code></td>
+<td role="cell" data-column="Default">cut</td>
+<td role="cell" data-column="Range">cut, dissolve, through black</td>
+<td role="cell" data-column="What it does">dissolve: the clips overlap, so each transition makes the film shorter. through black: half of the time at the end of one clip, half at the start of the next</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>seconds</code></td>
+<td role="cell" data-column="Default">0.5</td>
+<td role="cell" data-column="Range">0 to 60, steps of 0.1</td>
+<td role="cell" data-column="What it does">Length of the transition, at most half of the shorter clip</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>frame_fit</code></td>
+<td role="cell" data-column="Default">pad</td>
+<td role="cell" data-column="Range">pad, crop</td>
+<td role="cell" data-column="What it does">For clips of another shape. pad: black bars. crop: fills the picture</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>same_loudness</code></td>
+<td role="cell" data-column="Default">on</td>
+<td role="cell" data-column="Range">on, off</td>
+<td role="cell" data-column="What it does">All clips as loud as the first one with sound, changed by at most 12 dB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>quality</code></td>
+<td role="cell" data-column="Default">high</td>
+<td role="cell" data-column="Range">high, lossless</td>
+<td role="cell" data-column="What it does">high: MP4, plays everywhere. lossless: a large MOV for further editing</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>cut_start</code>, <code>cut_end</code> ᴬ</td>
+<td role="cell" data-column="Default">empty</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">Seconds to cut off each clip: <code>0.5, 0, 1</code>. One number: for all clips</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>sound_fade</code> ᴬ</td>
+<td role="cell" data-column="Default">0.02</td>
+<td role="cell" data-column="Range">0 to 5, steps of 0.01</td>
+<td role="cell" data-column="What it does">For <em>cut</em>: seconds in which one sound passes into the next, against clicks</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>width</code>, <code>height</code> ᴬ</td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 16,384, steps of 2</td>
+<td role="cell" data-column="What it does">0: those of the first clip</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>film_fps</code> ᴬ</td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 1000</td>
+<td role="cell" data-column="What it does">Frames per second of the film. 0: those of the first clip</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>fps</code> ᴬ</td>
+<td role="cell" data-column="Default">12.5</td>
+<td role="cell" data-column="Range">0.1 to 1000</td>
+<td role="cell" data-column="What it does">Only for clips that come as pictures. Connect <code>fps</code> of <em>MAGI-2 Home Decode</em></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>clips</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">Videos or pictures, in the film's order. A new slot appears when the last one is connected. Several clips from one <em>Decode</em> need only one slot</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>audio</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">The sound of clips that come as pictures</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../workflows/join.html#what-stays-unchanged">What stays unchanged, bit for bit</a></p>
+<h2 id="magi-2-home-try-values">MAGI-2 Home Try Values<a class="anchor" href="#magi-2-home-try-values" aria-label="Link to this section">#</a></h2>
+<p>One Run makes everything behind this node once for every value. <em>Compare Clips</em> shows the results with their values. Connect <code>value</code> to a setting of any node. Example: <code>magi2_home_try_values.json</code>. <a href="../workflows/try-values.html">How to use it</a></p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Default</th>
+<th role="columnheader">Range</th>
+<th role="columnheader">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>values</code></td>
+<td role="cell" data-column="Default">empty</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does"><code>0.4, 0.6, 0.8</code> or <code>euler, lcm</code>. <code>1-4</code>: 1, 2, 3, 4. <code>0.2-0.8:0.2</code>: in steps of 0.2. <code>on, off</code>: a switch. <code>all</code>: every choice of a menu. Prompts: one per line</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>place</code> ᴬ</td>
+<td role="cell" data-column="Default">auto</td>
+<td role="cell" data-column="Range">auto, columns, rows</td>
+<td role="cell" data-column="What it does">With two of these nodes: where its values stand. auto: the first in columns, the second in rows</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="magi-2-home-compare-clips">MAGI-2 Home Compare Clips<a class="anchor" href="#magi-2-home-compare-clips" aria-label="Link to this section">#</a></h2>
 <p>Several clips in one video, each with its name below it. Connect <em>Save Video</em>. Example: <code>magi2_home_compare.json</code>.</p>
 <p>Sizes, lengths and frame rates may differ: a shorter clip holds its last picture.</p>
@@ -2462,6 +2586,12 @@
 <td role="cell" data-column="Default">12.5</td>
 <td role="cell" data-column="Range">0.1 to 1000</td>
 <td role="cell" data-column="What it does">Only for clips that come as pictures. Connect <code>fps</code> of <em>MAGI-2 Home Decode</em></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>columns</code> ᴬ</td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 3200</td>
+<td role="cell" data-column="What it does">For auto and grid: how many clips stand beside each other. 0: chosen for you</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>clips</code></td>
@@ -2573,6 +2703,8 @@
 <li class="l2"><a href="#magi-2-home-refiner">MAGI-2 Home Refiner</a></li>
 <li class="l2"><a href="#magi-2-home-decode">MAGI-2 Home Decode</a></li>
 <li class="l2"><a href="#magi-2-home-save-clip">MAGI-2 Home Save Clip</a></li>
+<li class="l2"><a href="#magi-2-home-join-clips">MAGI-2 Home Join Clips</a></li>
+<li class="l2"><a href="#magi-2-home-try-values">MAGI-2 Home Try Values</a></li>
 <li class="l2"><a href="#magi-2-home-compare-clips">MAGI-2 Home Compare Clips</a></li>
 <li class="l2"><a href="#magi-2-home-save-latent">MAGI-2 Home Save Latent</a></li>
 <li class="l2"><a href="#magi-2-home-load-latent">MAGI-2 Home Load Latent</a></li>

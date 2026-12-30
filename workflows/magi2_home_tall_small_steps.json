@@ -76,14 +76,7 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeTextEncode",
-    "models": [
-     {
-      "name": "qwen3.5_27b_w4a8_int.safetensors",
-      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/56b78a60c4d55a9777d7a5eaa51a47ff7e3136d6/qwen3.5_27b_w4a8_int.safetensors",
-      "directory": "text_encoders"
-     }
-    ]
+    "Node name for S&R": "MAGI2HomeTextEncode"
    },
    "widgets_values": [
     "qwen3.5_27b_w4a8_int.safetensors",
@@ -169,14 +162,7 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "VAELoader",
-    "models": [
-     {
-      "name": "wan2.2_vae.safetensors",
-      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/vae/wan2.2_vae.safetensors",
-      "directory": "vae"
-     }
-    ]
+    "Node name for S&R": "VAELoader"
    },
    "widgets_values": [
     "wan2.2_vae.safetensors"
@@ -213,14 +199,7 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeLoadLoRA",
-    "models": [
-     {
-      "name": "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
-      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
-      "directory": "loras"
-     }
-    ]
+    "Node name for S&R": "MAGI2HomeLoadLoRA"
    },
    "widgets_values": [
     "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
@@ -526,7 +505,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "An upright clip for phones: 5 seconds at 720×1280 in 8 steps.\n\nSay in the prompt what fills the height: a person from the knees up, a tower, a tree.\n\nFaster for a first try: 512×896.\n\nStep 1 is made at half the size, steps 2 to 6 at three quarters, the last two at full size.\n\nThe LoRA by Alissonerdx goes into models/loras. Our clips were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.2 of these nodes or newer. New in it: the *upscaler* in *Small Steps*."
+    "An upright clip for phones: 5 seconds at 720×1280 in 8 steps.\n\nSay in the prompt what fills the height: a person from the knees up, a tower, a tree.\n\nFaster for a first try: 512×896.\n\nStep 1 is made at half the size, steps 2 to 6 at three quarters, the last two at full size.\n\nThe LoRA by Alissonerdx goes into models/loras. Our clips were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.3 of these nodes or newer."
    ]
   },
   {
@@ -578,7 +557,7 @@
    "type": "MAGI2HomeSmallSteps",
    "pos": [
     1540,
-    530
+    110
    ],
    "size": [
     340,
@@ -614,7 +593,7 @@
    "widgets_values": [
     1,
     0.5,
-    "picture upscaler (mamad8)"
+    "wan2.2_latent_upscaler_v1_mamad8.safetensors"
    ]
   },
   {
@@ -622,7 +601,7 @@
    "type": "MAGI2HomeSmallSteps",
    "pos": [
     1540,
-    760
+    530
    ],
    "size": [
     340,
@@ -658,7 +637,7 @@
    "widgets_values": [
     6,
     0.75,
-    "picture upscaler (mamad8)"
+    "wan2.2_latent_upscaler_v1_mamad8.safetensors"
    ]
   }
  ],

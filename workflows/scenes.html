@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Several scenes · MAGI-2 Home</title>
-<meta name="description" content="Write several scenes. Each one goes on where the last one ends, with its movement, light and voice. You look at each, make a bad one again, and get one clip.">
+<meta name="description" content="Write several scenes. Each one goes on where the last one ends, with its movement, light and voice. You look at each, make a bad one again, and get one...">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/scenes.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Several scenes">
-<meta property="og:description" content="Write several scenes. Each one goes on where the last one ends, with its movement, light and voice. You look at each, make a bad one again, and get one clip.">
+<meta property="og:description" content="Write several scenes. Each one goes on where the last one ends, with its movement, light and voice. You look at each, make a bad one again, and get one...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css?5a28fb83">
 <script src="../site.js?5a28fb83" data-root="../"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.4</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.5</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -66,9 +66,11 @@
     <li><a href="continue.html">Continue a clip</a></li>
     <li><a href="change-seconds.html">Change some seconds</a></li>
     <li><a href="improve.html">Improve a clip</a></li>
-    <li><a href="bridge.html">Join two clips, or make a loop</a></li>
+    <li><a href="join.html">Join clips into a film</a></li>
+    <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="new-sound.html">New sound for a video</a></li>
     <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="try-values.html">What does this setting do?</a></li>
     <li><a href="compare.html">Compare clips</a></li>
     <li><a href="save.html">Save a clip for Discord or for editing</a></li>
    </ul>
@@ -128,7 +130,7 @@
 </ul>
 </details><div class="text">
 
-<p>Write several scenes. Each one goes on where the last one ends, with its movement, light and voice. You look at each, make a bad one again, and get one clip.</p>
+<p>Write several scenes. Each one goes on where the last one ends, with its movement, light and voice. You look at each, make a bad one again, and get one clip. Several short scenes can also be made in one Run, without a join: <code>together</code>.</p>
 <p>Experimental: fine textures come out a little sharper from scene to scene.</p>
 <div class="get"><a class="button" href="magi2_home_scenes.json" download aria-label="Download workflow magi2_home_scenes.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_scenes.json</code> </span></div><a class="shot" href="../pictures/magi2_home_scenes-large.webp"><img src="../pictures/magi2_home_scenes.webp" width="3000" height="1086" alt="magi2_home_scenes.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
@@ -136,10 +138,10 @@
 <li>In <em>Scenes</em>, write what happens. A line <code>---</code> begins the next scene. Name the people as they look, in every scene.</li>
 <li>Give the clip a <code>name</code>.</li>
 <li>Press Run. <em>Save Scene</em> shows the clip so far.</li>
-<li>Good: press Run for the next scene. Bad: set <code>run</code> to <em>scene again</em> and press Run. It gets another seed.</li>
+<li>Good: press Run for the next scene. Bad: set <code>run</code> to <em>scene again</em> and press Run. It gets another seed. Scenes made in one Run are made again together.</li>
 <li>Go on with <em>next scene</em>, or let <em>all scenes</em> make the rest without stopping.</li>
 </ol>
-<p>After a restart it goes on where it was. If you change the text of a scene, that scene and the ones after it are made again.</p>
+<p>After a restart it goes on where it was. If you change the text of a scene, that scene, those made in one Run with it and the ones after it are made again.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
 <p>All in <em>Scenes</em>.</p>
 <div class="table" tabindex="0" role="region" aria-label="Table: Setting, What to do"><table role="table">
@@ -172,7 +174,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>together</code></td>
-<td role="cell" data-column="What to do">0 makes every scene by itself. 10 makes neighbours of up to 10 seconds in all in one pass: no join between them, but <em>scene again</em> makes all of them again. Finished scenes stay as they are</td>
+<td role="cell" data-column="What to do">0: every scene by itself. 10: scenes of up to 10 seconds in all are made in one Run, without a join, as far as it fits your PC. Another number is used as you type it. Finished scenes stay as they are</td>
 </tr>
 </tbody>
 </table></div>
@@ -214,7 +216,7 @@
 </table></div>
 <p>References, LoRAs, <em>Small Steps</em> and <em>Attention</em> work as in other workflows.</p>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
-<p>On an RTX 5090 at 640×368, from Run to the finished MP4:</p>
+<p>On an RTX 5090 at 640×368, every scene by itself, from Run to the finished MP4:</p>
 <div class="table" tabindex="0" role="region" aria-label="Table: Scenes of 3 seconds, Time"><table role="table">
 <thead>
 <tr role="row">
@@ -236,6 +238,8 @@
 <h2 id="example">Example<a class="anchor" href="#example" aria-label="Link to this section">#</a></h2>
 <p><img src="../samples/harbour_scenes.webp" alt="A woman walks her dog along a harbour wall, crouches beside it, then runs laughing towards the camera" /></p>
 <p>The three scenes of the workflow, at 640×368.</p>
+<p><img src="../samples/harbour_together.webp" alt="The same three scenes on another harbour wall: she walks, crouches beside the dog, runs towards the camera" /></p>
+<p>The same scenes with <code>together</code> at 10: one pass, no join. <a href="../samples/harbour.mp4">Clip</a>, 2 min 28 s on an RTX 5090 with the QTIP Mix.</p>
 <h2 id="files">Files<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <p>Everything lies in <code>output/magi2_scenes/NAME</code>: the finished clips, and in <code>scenes</code> every take with its sound and latents. No take is ever replaced.</p>
 <h2 id="without-a-browser">Without a browser<a class="anchor" href="#without-a-browser" aria-label="Link to this section">#</a></h2>

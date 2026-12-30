@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.4</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.5</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -66,9 +66,11 @@
     <li><a href="../workflows/continue.html">Continue a clip</a></li>
     <li><a href="../workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="../workflows/improve.html">Improve a clip</a></li>
-    <li><a href="../workflows/bridge.html">Join two clips, or make a loop</a></li>
+    <li><a href="../workflows/join.html">Join clips into a film</a></li>
+    <li><a href="../workflows/bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="../workflows/new-sound.html">New sound for a video</a></li>
     <li><a href="../workflows/refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="../workflows/try-values.html">What does this setting do?</a></li>
     <li><a href="../workflows/compare.html">Compare clips</a></li>
     <li><a href="../workflows/save.html">Save a clip for Discord or for editing</a></li>
    </ul>
@@ -177,6 +179,14 @@
 <tr role="row">
 <td role="cell" data-column="Place"><code>engine/shown.py</code></td>
 <td role="cell" data-column="Content"><em>Save Clip</em>: the line below the picture, and the settings in the file</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>join_node.py</code>, <code>engine/join.py</code></td>
+<td role="cell" data-column="Content"><em>Join Clips</em></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>try_node.py</code>, <code>engine/try_values.py</code>, <code>web/try_values.js</code></td>
+<td role="cell" data-column="Content"><em>Try Values</em></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Place"><code>latent_node.py</code>, <code>engine/latent_file.py</code></td>
@@ -339,8 +349,24 @@
 <td role="cell" data-column="Needs">Node.js instead of Python</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Test"><code>node tests/test_panel_height.mjs</code></td>
+<td role="cell" data-column="Needs">Node.js instead of Python</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Test"><code>python tests/test_shown.py</code></td>
 <td role="cell" data-column="Needs">FFmpeg and Node.js</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_join.py COMFYUI</code></td>
+<td role="cell" data-column="Needs">ComfyUI's folder</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_try_values.py</code>, <code>node tests/test_try_values.mjs</code></td>
+<td role="cell" data-column="Needs">Python and Node.js</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_registry.py</code></td>
+<td role="cell" data-column="Needs">Git</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Test"><code>python tests/test_time_left.py</code></td>

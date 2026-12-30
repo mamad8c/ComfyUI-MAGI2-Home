@@ -12,14 +12,14 @@
 <meta property="og:title" content="Cheaper attention">
 <meta property="og:description" content="Full attention compares every token of the clip with every other. Mamad-Attn, Spark and Sol leave most of these pairs out. Experimental, off by default:...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?4b56ba8b">
-<script src="../site.js?4b56ba8b" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?fd7892c8">
+<script src="../site.js?fd7892c8" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.3.3</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.4.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -47,6 +47,7 @@
    <ul>
     <li><a href="text-to-video.html">Text to video</a></li>
     <li><a href="720p.html">1280×720</a></li>
+    <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
     <li><a href="first-picture.html">Start or end with your picture</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="references.html">Follow a person, object, place or voice</a></li>
@@ -143,7 +144,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><a href="time-estimate.html">Time estimate</a> calculates it for your PC. A clip that is computed <a href="../your-pc.html#how-the-nodes-use-your-memory">in pieces</a> always gets full attention.</p>
+<p><a href="time-estimate.html">Time estimate</a> calculates it for your PC. A clip that is computed <a href="../your-pc.html#how-the-nodes-use-your-memory">in pieces</a> gets full attention with Spark and Sol, and on cards older than RTX 30.</p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
 <li>Open the workflow. To try Mamad-Attn, set the size in <em>Empty Latent</em> to 1280×720.</li>
@@ -153,7 +154,7 @@
 </ol><figure class="one"><img src="../pictures/node_attention.webp" width="468" height="320" loading="lazy" alt="The Attention node"></figure>
 <p>In a workflow of your own, the node goes between <em>Load Model</em>, or <em>Load LoRA</em>, and the sampler.</p>
 <h2 id="mamad-attn">Mamad-Attn<a class="anchor" href="#mamad-attn" aria-label="Link to this section">#</a></h2>
-<p>Our own method, <code>mamad</code>: tokens are grouped, and each group picks the single tokens that matter most to it and compares them exactly, about 1 in 5 pairs. The rest counts through averages; sound and text always see everything.</p>
+<p>Our own method, <code>mamad</code>: tokens are grouped, and each group picks the single tokens that matter most to it and compares them exactly, about 1 in 5 pairs. The rest counts through averages; sound and text always see everything. From 190,000 picture tokens on, such as 30 seconds at 960×544, it compares fewer pairs, to be faster.</p>
 <p><strong>Experimental.</strong> Tuned on two scenes. Other scenes may come out worse.</p>
 <p>We have judged two scenes, 5 seconds each, with <code>first_step</code> 1. A knight at 1280×720, with Alissonerdx's LoRA, looked as good as with full attention, but it is one of the scenes we tuned on. A moose at 640×368, a new scene, passed too: with 16 steps without spots, with the LoRA in some clips with a faint pale spot in the first two frames.</p>
 <ul>
@@ -165,7 +166,7 @@
 <li><strong>Check:</strong> in every clip, the first result is compared with full attention for 256 tokens. The report names the error. Above 30%, the clip gets full attention.</li>
 <li><strong>References and several clips at once</strong> work: with 8 reference pictures and two prompts at 896×512, actions, faces and text were the same as with full attention. References are always computed exactly, so with many of them it saves less or nothing.</li>
 <li><strong><code>cfg</code> above 1</strong> runs, but we have not tested it.</li>
-<li><strong>Clips computed in pieces</strong> get full attention. The report says so.</li>
+<li><strong>Clips computed in pieces</strong> work, too, on RTX 30, 40 and 50: <a href="30-seconds.html">30 seconds at 1280×720</a>.</li>
 </ul>
 <p><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">Send us your clips and times</a>, good or bad, above all if you see spots.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
@@ -254,8 +255,8 @@
 <h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Specks or spots with <code>mamad</code>.</strong> Set <code>method</code> to <code>full</code>.</li>
-<li><strong>No time is saved.</strong> The SSD sets the pace, or the clip is computed in pieces.</li>
-<li><strong>The clip stops because the card is full.</strong> With Spark or Sol, a clip that has begun cannot go on in pieces. Set <code>method</code> to <code>full</code>, or make the clip smaller or shorter.</li>
+<li><strong>No time is saved.</strong> The SSD sets the pace, the clip is small, or it is computed in pieces with Spark, Sol or an older card.</li>
+<li><strong>The clip stops because the card is full.</strong> With cheaper attention, a clip that has begun cannot go on in pieces. Set <code>method</code> to <code>full</code>, or make the clip smaller or shorter.</li>
 <li><strong>Something small is missing or different.</strong> Raise <code>keep</code>, or go back to <code>full</code>.</li>
 <li><strong>&quot;This version of comfy_kitchen has no Sol-Attn and Spark-Attn for this card.&quot;</strong> Update ComfyUI.</li>
 </ul>

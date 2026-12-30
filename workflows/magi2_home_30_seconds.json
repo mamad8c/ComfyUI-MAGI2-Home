@@ -1,0 +1,783 @@
+{
+ "last_node_id": 14,
+ "last_link_id": 16,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MAGI2HomeLoadModel",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    460,
+    114
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeLoadModel"
+   },
+   "widgets_values": [
+    "magi2_1-2-4bit.safetensors",
+    "auto",
+    0,
+    -1,
+    -1.0,
+    0.0,
+    "auto",
+    3,
+    true,
+    true,
+    true,
+    1.0,
+    "auto"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "MAGI2HomeTextEncode",
+   "pos": [
+    40,
+    574
+   ],
+   "size": [
+    460,
+    260
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "references",
+     "type": "MAGI2_REFERENCES,MAGI2_REF_SPEC",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "text",
+     "type": "CONDITIONING,MAGI2_COND,MAGI2_TEXT",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeTextEncode"
+   },
+   "widgets_values": [
+    "qwen3.5_27b_w4a8_int.safetensors",
+    "A 30-second photorealistic horror film in first-person view, seen directly through the eyes of Daniel, a terrified man on the run. Clean full-frame widescreen picture, sharp from edge to edge. Four shots, joined by hard cuts.\n\nShot 1, short. A long corridor in the Backrooms: damp beige carpet, low ceiling, humming fluorescent tubes, old yellow wallpaper with a pattern of faded brown flowers. Daniel's bare right hand reaches out and touches one of the printed flowers while he mutters in a hoarse voice: \"Day three. Still no way out.\" The flower unfolds under his finger into a real orange and black butterfly and flutters away. He whispers: \"What?\"\n\nShot 2, short. Looking down the same corridor. The humming stops. In one fast wave, from the far end towards us, all the flowers on both walls open into thousands of orange and black butterflies. The right wall bulges and rips open, and a huge four-legged monster bursts out. Its whole body is covered in a thick, living coat of orange and black butterflies, their wings beating all over its back, shoulders and legs. Between the wings, dark roses and thorny stems. Its head is one giant dark red rose. The petals peel back from a round throat full of thorn teeth, and it roars straight at us.\n\nShot 3, the longest shot, one continuous and violently fast chase. Daniel runs for his life, looking back over his shoulder. The view bounces hard up and down with every step, the walls streak past in motion blur. Butterflies cover both walls and burst into the air in clouds as the monster charges through them. It gallops towards us on the carpet, faster than he can run, getting bigger and bigger. He screams: \"Go, go, go!\" Then it jumps up onto the left wall and gallops along the wall itself: its body is turned completely sideways, all four feet are on the wallpaper, its back points at the opposite wall, and the carpet below it is empty. Its claws rip long strips of wallpaper loose and the lights burst as it passes. It overtakes the light, leaps off the wall straight at our face, the thorn mouth wide open. Daniel spins around: right in front of him is a white door with warm light beneath it. His hand slams down the handle, he crashes through, and the door bangs shut behind him.\n\nShot 4. Sudden calm. A cosy living room in golden evening light, a ticking clock, soup steaming on the table. A woman in a green sweater stands close to us, in front of old yellow wallpaper with a pattern of faded brown flowers. She turns to us with a relieved smile and says at once: \"Daniel? You're home!\" While she is still speaking, the flowers on the wall behind her begin to open, one after another, into orange and black butterflies. The clock stops. Her smile fades at the look on his face, and she asks: \"What is it?\" Now the whole wall behind her is alive with beating wings. It bulges, tears open, and the giant dark red rose slowly pushes out right behind her shoulder. She hears the rustling and turns her head. The petals peel open. Cut to black.\n\nLook: gritty realism, natural motion blur, tactile detail on dusty wings, wet petals and torn paper. Sickly greenish-yellow light in the corridor, warm golden light in the living room.\n\nSound, loud and close: electric hum, pounding footsteps, ragged panting, screaming, thousands of wings swelling into a storm, ripping paper, bursting lights, a deep deafening roar. After the door bangs shut: only breathing and a ticking clock, then the dry rustle of wings growing behind her. No music."
+   ]
+  },
+  {
+   "id": 3,
+   "type": "MAGI2HomeEmptyLatent",
+   "pos": [
+    40,
+    894
+   ],
+   "size": [
+    460,
+    240
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "first_frame",
+     "type": "IMAGE,MAGI2_FRAME,MAGI2_FIRST_FRAME",
+     "link": null
+    },
+    {
+     "name": "guide_audio",
+     "type": "AUDIO",
+     "link": null
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeEmptyLatent"
+   },
+   "widgets_values": [
+    1280,
+    720,
+    30.0,
+    12.5,
+    "crop",
+    1
+   ]
+  },
+  {
+   "id": 4,
+   "type": "VAELoader",
+   "pos": [
+    1080,
+    560
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      6,
+      15,
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "wan2.2_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "widgets_values": [
+    "wan2.2_vae.safetensors"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "MAGI2HomeLoadLoRA",
+   "pos": [
+    580,
+    100
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeLoadLoRA"
+   },
+   "widgets_values": [
+    "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+    0.8,
+    "0,1"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "MAGI2HomeKSamplerAdvanced",
+   "pos": [
+    2400,
+    470
+   ],
+   "size": [
+    360,
+    420
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "link": 14
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING,MAGI2_TEXT,MAGI2_COND",
+     "link": 2
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 3
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING,MAGI2_TEXT,MAGI2_COND",
+     "link": null
+    },
+    {
+     "name": "noise",
+     "type": "NOISE",
+     "link": null
+    },
+    {
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": null
+    },
+    {
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": null
+    },
+    {
+     "name": "ref_latents",
+     "type": "MAGI2_REF_LATENTS",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      5
+     ]
+    },
+    {
+     "name": "samples",
+     "type": "MAGI2_SAMPLES",
+     "links": []
+    },
+    {
+     "name": "report",
+     "type": "STRING",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeKSamplerAdvanced"
+   },
+   "widgets_values": [
+    "enable",
+    42,
+    "fixed",
+    8,
+    1.0,
+    "euler",
+    "simple",
+    0,
+    10000,
+    "disable",
+    "balanced",
+    "1.58*8",
+    7.0,
+    3.0
+   ]
+  },
+  {
+   "id": 7,
+   "type": "PreviewAny",
+   "pos": [
+    2880,
+    540
+   ],
+   "size": [
+    300,
+    160
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 8,
+   "type": "MAGI2HomeDecode",
+   "pos": [
+    3280,
+    460
+   ],
+   "size": [
+    260,
+    100
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "MAGI2_SAMPLES,LATENT",
+     "link": 5
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      7
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": [
+      9
+     ]
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeDecode"
+   },
+   "widgets_values": [
+    "all",
+    true
+   ]
+  },
+  {
+   "id": 9,
+   "type": "CreateVideo",
+   "pos": [
+    3620,
+    420
+   ],
+   "size": [
+    260,
+    190
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 7
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "link": 8,
+     "widget": {
+      "name": "fps"
+     }
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CreateVideo"
+   },
+   "widgets_values": [
+    12.5,
+    "auto",
+    "sRGB",
+    "auto",
+    "none"
+   ]
+  },
+  {
+   "id": 10,
+   "type": "SaveVideo",
+   "pos": [
+    3960,
+    450
+   ],
+   "size": [
+    520,
+    460
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "video/MAGI-2",
+    "mp4",
+    "auto",
+    "auto"
+   ]
+  },
+  {
+   "id": 12,
+   "type": "MAGI2HomeAttention",
+   "pos": [
+    1080,
+    100
+   ],
+   "size": [
+    420,
+    270
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeAttention"
+   },
+   "widgets_values": [
+    "mamad",
+    0.0,
+    -1.0,
+    0.0,
+    "auto",
+    2,
+    10000,
+    "auto"
+   ]
+  },
+  {
+   "id": 13,
+   "type": "MAGI2HomeSmallSteps",
+   "pos": [
+    1580,
+    100
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "link": 12
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeSmallSteps"
+   },
+   "widgets_values": [
+    1,
+    0.5
+   ]
+  },
+  {
+   "id": 14,
+   "type": "MAGI2HomeSmallSteps",
+   "pos": [
+    1980,
+    100
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "link": 13
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeSmallSteps"
+   },
+   "widgets_values": [
+    6,
+    0.75
+   ]
+  },
+  {
+   "id": 11,
+   "type": "MarkdownNote",
+   "pos": [
+    -320,
+    100
+   ],
+   "size": [
+    320,
+    400
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "Experimental. One clip of 30 seconds in one go, with 8 steps. It took 10 min 42 s on an RTX 5090.\n\nStep 1 is made at 640×368, steps 2 to 6 at 960×544, the last two at 1280×720. From step 2 on with Mamad-Attn.\n\n*bits* is 1.58\\*8: with a LoRA and few steps, auto takes 2 bits and reads more from the SSD.\n\nShorter clip: lower *seconds*.\n\nPut the LoRA into models/loras. Our clips with *skip_layers* 0,1 were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   5,
+   0,
+   "MAGI2_HOME_MODEL"
+  ],
+  [
+   2,
+   2,
+   0,
+   6,
+   1,
+   "CONDITIONING,MAGI2_COND,MAGI2_TEXT"
+  ],
+  [
+   3,
+   3,
+   0,
+   6,
+   2,
+   "LATENT"
+  ],
+  [
+   4,
+   6,
+   2,
+   7,
+   0,
+   "STRING"
+  ],
+  [
+   5,
+   6,
+   0,
+   8,
+   0,
+   "LATENT"
+  ],
+  [
+   6,
+   4,
+   0,
+   8,
+   1,
+   "VAE"
+  ],
+  [
+   7,
+   8,
+   0,
+   9,
+   0,
+   "IMAGE"
+  ],
+  [
+   8,
+   8,
+   2,
+   9,
+   1,
+   "FLOAT"
+  ],
+  [
+   9,
+   8,
+   1,
+   9,
+   2,
+   "AUDIO"
+  ],
+  [
+   10,
+   9,
+   0,
+   10,
+   0,
+   "VIDEO"
+  ],
+  [
+   11,
+   5,
+   0,
+   12,
+   0,
+   "MAGI2_HOME_MODEL"
+  ],
+  [
+   12,
+   12,
+   0,
+   13,
+   0,
+   "MAGI2_HOME_MODEL"
+  ],
+  [
+   13,
+   13,
+   0,
+   14,
+   0,
+   "MAGI2_HOME_MODEL"
+  ],
+  [
+   14,
+   14,
+   0,
+   6,
+   0,
+   "MAGI2_HOME_MODEL"
+  ],
+  [
+   15,
+   4,
+   0,
+   13,
+   1,
+   "VAE"
+  ],
+  [
+   16,
+   4,
+   0,
+   14,
+   1,
+   "VAE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

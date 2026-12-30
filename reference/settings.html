@@ -12,14 +12,14 @@
 <meta property="og:title" content="Every setting">
 <meta property="og:description" content="The defaults work as they are. ComfyUI shows the same texts beside each node: select it and press i. Times are for 5 seconds at 896×512, unless noted. ᴬ...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?4b56ba8b">
-<script src="../site.js?4b56ba8b" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?fd7892c8">
+<script src="../site.js?fd7892c8" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.3.3</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.4.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -47,6 +47,7 @@
    <ul>
     <li><a href="../workflows/text-to-video.html">Text to video</a></li>
     <li><a href="../workflows/720p.html">1280×720</a></li>
+    <li><a href="../workflows/30-seconds.html">30 seconds at 1280×720</a></li>
     <li><a href="../workflows/first-picture.html">Start or end with your picture</a></li>
     <li><a href="../workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="../workflows/references.html">Follow a person, object, place or voice</a></li>
@@ -105,6 +106,7 @@
 <li class="l2"><a href="#magi-2-home-run-together">MAGI-2 Home Run Together</a></li>
 <li class="l2"><a href="#magi-2-home-for-ksampler">MAGI-2 Home for KSampler</a></li>
 <li class="l2"><a href="#magi-2-home-attention">MAGI-2 Home Attention</a></li>
+<li class="l2"><a href="#magi-2-home-small-steps">MAGI-2 Home Small Steps</a></li>
 <li class="l2"><a href="#magi-2-home-decode">MAGI-2 Home Decode</a></li>
 <li class="l2"><a href="#magi-2-home-load-latent">MAGI-2 Home Load Latent</a></li>
 <li class="l2"><a href="#magi-2-home-sampler-old">MAGI-2 Home Sampler (old)</a></li>
@@ -151,6 +153,11 @@
 <td role="cell" data-column="I want">cheaper attention</td>
 <td role="cell" data-column="Setting"><a href="../workflows/attention.html"><em>Attention</em></a></td>
 <td role="cell" data-column="Price">small changes in the picture</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="I want">a faster large clip</td>
+<td role="cell" data-column="Setting"><a href="../workflows/30-seconds.html"><em>Small Steps</em></a></td>
+<td role="cell" data-column="Price">a little softer</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="I want">a clip in fewer steps</td>
@@ -953,8 +960,8 @@
 <h2 id="magi-2-home-attention">MAGI-2 Home Attention<a class="anchor" href="#magi-2-home-attention" aria-label="Link to this section">#</a></h2>
 <p>Cheaper attention, between <em>Load Model</em> or <em>Load LoRA</em> and the sampler. Experimental. It changes the picture a little, and can change what happens. Without this node, and with <code>method</code> on full, every token meets every other token.</p><figure class="one"><img src="../pictures/node_attention_advanced.webp" width="468" height="384" loading="lazy" alt="Attention with its advanced inputs, all automatic"></figure>
 <p>Choose <code>method</code>; the node sets the rest, and the report shows what it used. Values that you set stay, also those in saved workflows. If something runs differently from what you chose, the first lines of the report say CHANGED and why.</p>
-<p>It is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. <em>Time Estimate</em> counts it. Tested on an RTX 5090 only. Sound and text always use full attention; with mamad, references too. With sol and spark, parts of references can be left out, which we have not tested. A clip that is computed in pieces gets full attention.</p>
-<p><strong>mamad</strong> is Mamad-Attn, our own: it compares about 1 in 5 pairs exactly, chosen token by token; the rest counts through averages. Judged in two scenes so far, both with <code>first_step</code> 1, one of them a scene it was tuned on: if you see specks or dark spots, use full.</p>
+<p>It is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. <em>Time Estimate</em> counts it. Tested on an RTX 5090 only. Sound and text always use full attention; with mamad, references too. With sol and spark, parts of references can be left out, which we have not tested. With sol and spark, and on cards older than RTX 30, a clip that is computed in pieces gets full attention.</p>
+<p><strong>mamad</strong> is Mamad-Attn, our own: it compares about 1 in 5 pairs exactly, chosen token by token; the rest counts through averages. From 190,000 picture tokens on, such as 30 s at 960×544, it compares fewer pairs, to be faster. Judged in two scenes so far, both with <code>first_step</code> 1, one of them a scene it was tuned on: if you see specks or dark spots, use full.</p>
 <p>On an RTX 5090, mamad takes as long as full attention at 896×512 and 5 seconds. Larger or longer clips are faster with it, if the card does not wait for the SSD; smaller ones are slower, and very small ones, below 2,048 picture tokens, get full attention. With many references it saves less or nothing. Not tested with <code>cfg</code> above 1.</p>
 <p>RTX 30, 40 and 50 use our own kernels for mamad. We tested all three sets on an RTX 5090, and have no times from an RTX 30 or 40 yet. In every clip, their first result on your card is compared with full attention for 256 tokens; if the error is above 30%, the clip gets full attention. Older cards use plain PyTorch, much slower than full attention.</p>
 <p><strong>sol</strong> and <strong>spark</strong> need a current ComfyUI. With them, a clip doesn't change to pieces when the card gets full: after the <code>retries</code> of <em>Load Model</em>, it stops with an error.</p>
@@ -1021,6 +1028,45 @@
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
 <td role="cell" data-column="What it does">From <em>Load Model</em> or <em>Load LoRA</em></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="magi-2-home-small-steps">MAGI-2 Home Small Steps<a class="anchor" href="#magi-2-home-small-steps" aria-label="Link to this section">#</a></h2>
+<p>Makes the first steps at a smaller size, which is faster. Then the clip is enlarged and finished at its own size. Experimental. An example: <em>30 seconds at 1280×720</em>, <code>magi2_home_30_seconds.json</code>.</p>
+<p>For two smaller sizes, connect the node twice.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Default</th>
+<th role="columnheader">Range</th>
+<th role="columnheader">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>small_steps</code></td>
+<td role="cell" data-column="Default">4</td>
+<td role="cell" data-column="Range">0 to 10000</td>
+<td role="cell" data-column="What it does">How many steps are small, counted from the start of the clip, also in a second node. More: faster and a little softer. The last step always has the clip's own size. 0: none</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>scale</code></td>
+<td role="cell" data-column="Default">0.75</td>
+<td role="cell" data-column="Range">0.05 to 1, steps of 0.05</td>
+<td role="cell" data-column="What it does">Width and height of the small steps, as a part of the clip's own. In our test, 0.5 damaged fine details</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>vae</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does"><code>wan2.2_vae.safetensors</code>, from <em>Load VAE</em>. It enlarges the clip</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>model</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">From <em>Load Model</em>, <em>Load LoRA</em>, <em>Attention</em> or another <em>Small Steps</em></td>
 </tr>
 </tbody>
 </table></div>
@@ -1110,6 +1156,7 @@
 <li class="l2"><a href="#magi-2-home-run-together">MAGI-2 Home Run Together</a></li>
 <li class="l2"><a href="#magi-2-home-for-ksampler">MAGI-2 Home for KSampler</a></li>
 <li class="l2"><a href="#magi-2-home-attention">MAGI-2 Home Attention</a></li>
+<li class="l2"><a href="#magi-2-home-small-steps">MAGI-2 Home Small Steps</a></li>
 <li class="l2"><a href="#magi-2-home-decode">MAGI-2 Home Decode</a></li>
 <li class="l2"><a href="#magi-2-home-load-latent">MAGI-2 Home Load Latent</a></li>
 <li class="l2"><a href="#magi-2-home-sampler-old">MAGI-2 Home Sampler (old)</a></li>

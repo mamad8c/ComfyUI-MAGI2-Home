@@ -12,14 +12,14 @@
 <meta property="og:title" content="Your PC">
 <meta property="og:description" content="Find your PC here. The nodes adapt to card, RAM and SSD by themselves; this page says when you should help. All times are in Results.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?4b56ba8b">
-<script src="./site.js?4b56ba8b" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?fd7892c8">
+<script src="./site.js?fd7892c8" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.3.3</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.4.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -47,6 +47,7 @@
    <ul>
     <li><a href="workflows/text-to-video.html">Text to video</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
+    <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
     <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
     <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
@@ -160,7 +161,7 @@
 <li>Between the pieces, the clip's data can wait in RAM.</li>
 <li>Trunk layers that do not fit on the card wait in RAM. Those that do not fit there either are read from the SSD in every step.</li>
 </ul>
-<p>Saving memory takes time, but the steps give the same result, bit for bit. Only the decoding can differ: on a small or full card, <em>Decode</em> makes the pictures in overlapping parts, which changes them a little.</p>
+<p>Saving memory takes time, but with full attention the steps give the same result, bit for bit. Only the decoding can differ: on a small or full card, <em>Decode</em> makes the pictures in overlapping parts, which changes them a little.</p>
 <p>If the card still fills up, the finished steps are kept and the current one is repeated with less on the card.</p>
 <p>The <a href="reference/report.html">report</a> says what was chosen. To decide yourself, use <code>piece_tokens</code>, <code>waiting_tokens</code> and <code>trunk_from_ssd</code> in <a href="reference/settings.html#magi-2-home-load-model">Load Model</a>.</p>
 <h2 id="the-longest-clip">The longest clip<a class="anchor" href="#the-longest-clip" aria-label="Link to this section">#</a></h2>
@@ -264,8 +265,8 @@
 </table></div>
 <p>¹ Or more: we calculated no further. ² 5 seconds <a href="#a-card-with-less-than-20-gb">worked</a> with 32 GB of RAM.</p>
 <p>The real limit can differ by about 3 seconds at 1280×720, 6 at 896×512 and 11 at 640×368. The table covers the steps only: with 16 GB of RAM, we have checked text encoder and decoder with one clip, 5 seconds at 640×368.</p>
-<p><strong>A clip that fits can still take more than an hour.</strong> One step of 30 seconds at 1280×720 took 5 min 11 s on an RTX 5090; by calculation, 16 steps take about 83 minutes. <a href="workflows/time-estimate.html">Time estimate</a> shows the time for your PC.</p>
-<p>The longest clip we have made with the nodes is 10 seconds. We do not know how good longer ones are.</p>
+<p><strong>A clip that fits can still take more than an hour.</strong> One step of 30 seconds at 1280×720 took 5 min 11 s on an RTX 5090; by calculation, 16 steps take about 83 minutes. <a href="workflows/30-seconds.html">8 steps, six of them smaller, with Mamad-Attn</a> took 10 min 42 s. <a href="workflows/time-estimate.html">Time estimate</a> shows the time for your PC.</p>
+<p>The longest clip we have made with the nodes is 30 seconds.</p>
 <h2 id="a-slow-ssd">A slow SSD<a class="anchor" href="#a-slow-ssd" aria-label="Link to this section">#</a></h2>
 <p>Every step reads experts from the SSD: about 80 to 90 GB with 32 GB of RAM. On a fast card, the SSD therefore sets the pace. The same RTX 5090 with 24 GB of card memory and 32 GB of RAM took</p>
 <ul>

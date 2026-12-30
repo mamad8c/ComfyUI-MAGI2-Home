@@ -12,14 +12,14 @@
 <meta property="og:title" content="6 steps with Alissonerdx&#39;s LoRA">
 <meta property="og:description" content="This LoRA by Alissonerdx (work in progress) lets MAGI-2 finish in 6 steps instead of 16. It is a fast preview, not equal to 16 steps: shadows get darker,...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?4b56ba8b">
-<script src="../site.js?4b56ba8b" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?fd7892c8">
+<script src="../site.js?fd7892c8" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.3.3</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.4.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -47,6 +47,7 @@
    <ul>
     <li><a href="text-to-video.html">Text to video</a></li>
     <li><a href="720p.html">1280×720</a></li>
+    <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
     <li><a href="first-picture.html">Start or end with your picture</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="references.html">Follow a person, object, place or voice</a></li>
@@ -144,7 +145,7 @@
 <p>With <code>skip_layers</code> at <code>0,1</code>, these clips looked right, each made alone: a moose, a chess game, two of a crowded station and two of a street market. In a fast dance, the turns skip. We judged still frames, not the sound.</p>
 <p>Two runs of four prompts were made without layers 0, 1, 38 and 39; five of the eight clips looked right. In the others, a second man wore the same suit, a fox had five legs in some frames, and a boy walked towards the camera instead of running across. <a href="../results.html#what-was-judged">Results</a></p>
 <h2 id="other-loras">Other LoRAs<a class="anchor" href="#other-loras" aria-label="Link to this section">#</a></h2>
-<p>Alissonerdx's newer v4, <code>magi2_dmd2_v4_4-6step_WIP_g0120</code>, loads completely. We have not judged its clips yet.</p>
+<p>Alissonerdx's newer v4, <code>magi2_dmd2_v4_4-6step_WIP_g0120</code>, loads completely. In our tests with 6 steps its clips were darker than with v3.</p>
 <p><em>MAGI-2 Home Load LoRA</em> takes LoRAs made for MAGI-2. Put several in a row to combine them. The weights file is not changed. For ComfyUI's <em>KSampler</em>, use <em>MAGI-2 Home Load LoRA (KSampler)</em>.</p>
 <h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>
 <ul>

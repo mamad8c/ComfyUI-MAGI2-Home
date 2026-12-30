@@ -12,14 +12,14 @@
 <meta property="og:title" content="FAQ">
 <meta property="og:description" content="5 seconds at 896×512 took 2 min 11 s on an RTX 5090 with 24 GB in use, 3 min 45 s on an RTX 4090 and 9 min 26 s on an RTX 4000 Ada, each with a fast SSD....">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?4b56ba8b">
-<script src="./site.js?4b56ba8b" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?fd7892c8">
+<script src="./site.js?fd7892c8" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.3.3</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.4.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -47,6 +47,7 @@
    <ul>
     <li><a href="workflows/text-to-video.html">Text to video</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
+    <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
     <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
     <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
@@ -142,8 +143,9 @@
 <h3 id="is-it-125-or-25-frames-per-second-why-do-clips-look-choppy">Is it 12.5 or 25 frames per second? Why do clips look choppy?<a class="anchor" href="#is-it-125-or-25-frames-per-second-why-do-clips-look-choppy" aria-label="Link to this section">#</a></h3>
 <p>Both, you choose: <code>fps</code> in <em>Empty Latent</em> is 12.5 by default, which can look choppy. 25 means twice the frames, so a longer time. All our clips and times are at 12.5; 25 is not tested yet. <a href="reference/settings.html#magi-2-home-empty-latent">Settings</a></p>
 <h3 id="how-long-can-a-clip-be-can-it-do-720p">How long can a clip be? Can it do 720p?<a class="anchor" href="#how-long-can-a-clip-be-can-it-do-720p" aria-label="Link to this section">#</a></h3>
-<p>We tested 5 seconds, at up to 1280×720: that took 5 min 15 s on an RTX 5090 with 24 GB in use and 7 min 43 s on an RTX 4090. In a crowd at this size, a small face can smear for a few frames. One clip of 10 seconds at 896×512 took 7 min 11 s on an RTX 5090 with 24 GB in use, 32 GB of RAM and an SSD at 3.7 GB/s. It runs through without a break, but a suitcase disappears behind a passer-by. With a faster SSD, the length counts more.</p>
-<p>Longer clips fit too: by our calculation, up to 44 seconds at 1280×720 with a 24 GB card and 32 GB of RAM. They take long: about 83 minutes for 30 seconds on an RTX 5090, also calculated. <a href="your-pc.html#the-longest-clip">The longest clip for your card</a>, <a href="workflows/720p.html">1280×720</a></p>
+<p>30 seconds at 1280×720 took 10 min 42 s on an RTX 5090, in 8 steps, six of them smaller. <a href="workflows/30-seconds.html">30 seconds</a></p>
+<p>5 seconds at 1280×720 in 16 steps took 5 min 15 s on an RTX 5090 with 24 GB in use and 7 min 43 s on an RTX 4090. In a crowd at this size, a small face can smear for a few frames. One clip of 10 seconds at 896×512 took 7 min 11 s on an RTX 5090 with 24 GB in use, 32 GB of RAM and an SSD at 3.7 GB/s. It runs through without a break, but a suitcase disappears behind a passer-by. With a faster SSD, the length counts more.</p>
+<p>Longer clips fit too: by our calculation, up to 44 seconds at 1280×720 with a 24 GB card and 32 GB of RAM. With 16 steps, all at full size and with full attention, 30 seconds take about 83 minutes on an RTX 5090, also calculated. <a href="your-pc.html#the-longest-clip">The longest clip for your card</a>, <a href="workflows/720p.html">1280×720</a></p>
 <h3 id="how-much-quality-do-i-lose-below-2-bits">How much quality do I lose below 2 bits?<a class="anchor" href="#how-much-quality-do-i-lose-below-2-bits" aria-label="Link to this section">#</a></h3>
 <p>At our 1.58 bits on average, the error in the picture is the same as with 2 bits for every expert, and in the sound about half. The experts that matter most for your clip get 2 or 4 bits, the others 1. At 1.25 bits on average, people in the background changed. <a href="reference/how-it-works.html#why-it-is-built-this-way">How it works</a></p>
 <h2 id="your-pc">Your PC<a class="anchor" href="#your-pc" aria-label="Link to this section">#</a></h2>

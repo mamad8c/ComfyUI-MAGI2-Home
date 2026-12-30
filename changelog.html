@@ -12,14 +12,14 @@
 <meta property="og:title" content="Changelog">
 <meta property="og:description" content="New">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?4b56ba8b">
-<script src="./site.js?4b56ba8b" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?fd7892c8">
+<script src="./site.js?fd7892c8" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.3.3</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.4.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -47,6 +47,7 @@
    <ul>
     <li><a href="workflows/text-to-video.html">Text to video</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
+    <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
     <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
     <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
@@ -87,6 +88,7 @@
 <p class="where help">Help</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#240">2.4.0</a></li>
 <li class="l2"><a href="#233">2.3.3</a></li>
 <li class="l2"><a href="#232">2.3.2</a></li>
 <li class="l2"><a href="#231">2.3.1</a></li>
@@ -99,6 +101,20 @@
 </ul>
 </details><div class="text">
 
+<h2 id="240">2.4.0<a class="anchor" href="#240" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a> in one go: an example workflow with 8 steps. Our test on an RTX 5090 took 10 min 42 s</li>
+<li><em>Small Steps</em>: makes the first steps at a smaller size, then enlarges the clip and finishes it at its own. Connect it twice for two sizes. Experimental</li>
+</ul>
+<p><strong>Changed</strong></p>
+<ul>
+<li>Mamad-Attn 0.4 compares fewer pairs in long clips, from 190,000 picture tokens on, such as 30 seconds at 960×544. They are faster and come out different than in 2.3.3. Shorter clips stay the same</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>Mamad-Attn also works in clips that are computed in pieces, such as long ones. Until now they got full attention</li>
+</ul>
 <h2 id="233">2.3.3<a class="anchor" href="#233" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
@@ -256,6 +272,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#240">2.4.0</a></li>
 <li class="l2"><a href="#233">2.3.3</a></li>
 <li class="l2"><a href="#232">2.3.2</a></li>
 <li class="l2"><a href="#231">2.3.1</a></li>

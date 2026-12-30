@@ -119,7 +119,7 @@ function finder() {
       // The same PC with a fast and a slow SSD, or with one and several clips: both are shown.
       const near = all.filter(([d, r]) => d === all[0][0] && r.card === all[0][1].card).map(a => a[1]).filter((r, i, l) => l.findIndex(o => o.ssd === r.ssd && o.workflow === r.workflow) === i)
         .sort((a, b) => a.workflow.length - b.workflow.length || b.ssd_n - a.ssd_n).slice(0, 4);
-      time = near.length ? `<div><h4>Measured on the closest PC</h4>${near.map(r => run(r, card, ram)).join("")}</div>`
+      time = near.length ? `<div><h4>Measured on the closest PC</h4>${near.map(r => run(r, card, ram)).join("")}${want.time_note ? `<p class="small">${esc(want.time_note)}</p>` : ""}</div>`
         : `<div><h4>Time</h4><p class="small">Not measured ${weights.run ? "with this weight file" : "for this workflow"}. ${want.time && !weights.run ? `<a href="${esc(want.url)}#time">What we know</a>` : ""}</p></div>`;
       const note = data.notes.find(({ when: w }) => card.gb >= (w.card_min ?? 0) && card.gb <= (w.card_max ?? 999) && ram.gb >= (w.ram_min ?? 0) && ram.gb <= (w.ram_max ?? 999));
       const tell = `<a href="${esc(data.issues)}">Tell us</a>`;
@@ -134,10 +134,10 @@ function finder() {
         : form.weights.value === "0" ? `<div><h4>Weights</h4><p class="small"><a href="#your-first-clip">Download them</a> before the first clip.</p></div>` : ""}
       ${want.settings.length ? `<div><h4>Settings that matter</h4><dl>${want.settings.map(([k, v]) => `<dt><code>${esc(k)}</code></dt><dd>${esc(v)}</dd>`).join("")}</dl></div>` : ""}
       ${time}</div>`;
-    store.set("finder220", JSON.stringify([form.want.value, form.card.value, form.ram.value, form.weights.value]));
+    store.set("finder240", JSON.stringify([form.want.value, form.card.value, form.ram.value, form.weights.value]));
   };
   try {
-    const [w, c, r, f] = JSON.parse(store.get("finder220"));
+    const [w, c, r, f] = JSON.parse(store.get("finder240"));
     if (data.wants[w] && data.cards[c] && data.rams[r] && data.weights[f]) [form.want.value, form.card.value, form.ram.value, form.weights.value] = [w, c, r, f];
   } catch {}
   form.onchange = show;

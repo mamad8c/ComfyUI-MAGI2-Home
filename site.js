@@ -36,13 +36,13 @@ function menu() {
 }
 
 function copyButtons() {
-  for (const pre of $$(".text pre")) {
+  for (const pre of $$(".text pre, .text blockquote:not(.alert)")) {
     const box = document.createElement("div"), button = document.createElement("button");
     box.className = "code"; button.className = "copy"; button.type = "button"; button.textContent = "Copy";
     pre.replaceWith(box); box.append(pre, button);
     pre.tabIndex = 0;
     button.onclick = async () => {
-      const text = pre.textContent.replace(/\n$/, "");
+      const text = pre.textContent.trim();
       try { await navigator.clipboard.writeText(text); button.textContent = "Copied"; }
       catch { getSelection().selectAllChildren(pre); button.textContent = "Press Ctrl+C"; }
       setTimeout(() => button.textContent = "Copy", 2000);

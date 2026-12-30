@@ -113,7 +113,7 @@ h2 > code, h3 > code, h4 > code { background: none !important; padding: 0 !impor
 .code { position: relative; }
 pre { padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); overflow-x: auto; }
 pre code { font-size: 14px; }
-.code pre { padding-right: 88px; }
+.code pre, .code blockquote { padding-right: 88px; }
 .shell { white-space: pre-wrap; overflow-wrap: anywhere; }
 .shell span { display: block; padding-left: 2ch; text-indent: -2ch; }
 .shell i { display: inline-block; max-width: 100%; text-indent: 0; font-style: normal; }
@@ -290,7 +290,7 @@ mark { background: var(--mark); color: var(--ink); border-radius: 2px; }
   main { padding: 32px 24px 64px; }
 }
 @media (max-width: 767px) {
-  .code pre { padding: 48px 16px 16px; }
+  .code pre, .code blockquote { padding: 48px 16px 16px; }
   .table.list :is(table, tbody, tr, td) { display: block; }
   .table.list thead { display: none; }
   .table.list tr { padding: 12px 16px; }

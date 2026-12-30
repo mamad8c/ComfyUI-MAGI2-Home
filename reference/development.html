@@ -12,14 +12,14 @@
 <meta property="og:title" content="Development">
 <meta property="og:description" content="Run them in the folder of the pack, with ComfyUI&#39;s Python. test_sound.py needs a model file, the sound decoder. Tests that are not listed say in their first...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?cb1240ac">
-<script src="../site.js?cb1240ac" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?5a28fb83">
+<script src="../site.js?5a28fb83" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.3</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.4</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -42,7 +42,7 @@
     <li><a href="../your-pc.html">Your PC</a></li>
     <li><a href="../without-a-card.html">Without a card of your own</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
-    <li><a href="../clips.html">Clips</a></li>
+    <li><a href="../clips.html">Gallery</a></li>
    </ul>
   </section>
   <section class="workflows">
@@ -175,6 +175,14 @@
 <td role="cell" data-column="Content">decoding pictures and sound, saving a clip whose decoding failed</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Place"><code>engine/shown.py</code></td>
+<td role="cell" data-column="Content"><em>Save Clip</em>: the line below the picture, and the settings in the file</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>latent_node.py</code>, <code>engine/latent_file.py</code></td>
+<td role="cell" data-column="Content"><em>Save Latent</em>, and ComfyUI's own <em>Save Latent</em> and <em>Load Latent</em> for clips with sound</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Place"><code>engine/session.py</code></td>
 <td role="cell" data-column="Content">one run: checks, planning, new tries, what stays in RAM</td>
 </tr>
@@ -259,6 +267,10 @@
 <td role="cell" data-column="Content"><em>Copy for Discord</em></td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Place"><code>web/shapes.js</code></td>
+<td role="cell" data-column="Content"><code>shape</code> and <code>size</code> in <em>Empty Latent</em></td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Place"><code>web/fold.js</code>, <code>web/templates.js</code>, <code>workflows/*.jpg</code></td>
 <td role="cell" data-column="Content"><em>More settings</em> on every node; the order and the pictures of the example workflows</td>
 </tr>
@@ -319,8 +331,16 @@
 <td role="cell" data-column="Needs">Node.js instead of Python</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Test"><code>node tests/test_finished.mjs</code></td>
+<td role="cell" data-column="Test"><code>node tests/test_finished.mjs</code>, <code>node tests/test_shapes.mjs</code></td>
 <td role="cell" data-column="Needs">Node.js instead of Python</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>node tests/test_clip_handles.mjs</code></td>
+<td role="cell" data-column="Needs">Node.js instead of Python</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_shown.py</code></td>
+<td role="cell" data-column="Needs">FFmpeg and Node.js</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Test"><code>python tests/test_time_left.py</code></td>
@@ -363,6 +383,10 @@
 <td role="cell" data-column="Needs"></td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_shapes.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Test"><code>python tests/test_when.py</code></td>
 <td role="cell" data-column="Needs"></td>
 </tr>
@@ -392,6 +416,10 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Test"><code>python tests/test_rescue.py COMFYUI</code></td>
+<td role="cell" data-column="Needs">ComfyUI's folder</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_latent_file.py COMFYUI</code></td>
 <td role="cell" data-column="Needs">ComfyUI's folder</td>
 </tr>
 <tr role="row">

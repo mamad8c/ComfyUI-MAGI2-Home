@@ -12,14 +12,14 @@
 <meta property="og:title" content="Every setting">
 <meta property="og:description" content="The defaults work as they are. ComfyUI shows the same texts beside each node: select it and press i. Times are for 5 seconds at 896×512, unless noted. ᴬ...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?cb1240ac">
-<script src="../site.js?cb1240ac" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?5a28fb83">
+<script src="../site.js?5a28fb83" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.3</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.4</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -42,7 +42,7 @@
     <li><a href="../your-pc.html">Your PC</a></li>
     <li><a href="../without-a-card.html">Without a card of your own</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
-    <li><a href="../clips.html">Clips</a></li>
+    <li><a href="../clips.html">Gallery</a></li>
    </ul>
   </section>
   <section class="workflows">
@@ -152,6 +152,7 @@
 <li class="l2"><a href="#magi-2-home-decode">MAGI-2 Home Decode</a></li>
 <li class="l2"><a href="#magi-2-home-save-clip">MAGI-2 Home Save Clip</a></li>
 <li class="l2"><a href="#magi-2-home-compare-clips">MAGI-2 Home Compare Clips</a></li>
+<li class="l2"><a href="#magi-2-home-save-latent">MAGI-2 Home Save Latent</a></li>
 <li class="l2"><a href="#magi-2-home-load-latent">MAGI-2 Home Load Latent</a></li>
 <li class="l2"><a href="#magi-2-home-sampler-old">MAGI-2 Home Sampler (old)</a></li>
 </ul>
@@ -1049,16 +1050,34 @@
 </thead>
 <tbody>
 <tr role="row">
+<td role="cell" data-column="Setting"><code>shape</code></td>
+<td role="cell" data-column="Default">16:9</td>
+<td role="cell" data-column="Range">16:9, 9:16 (phone), 1:1, 7:5, 4:3, 3:4, 21:9, as first_frame, custom</td>
+<td role="cell" data-column="What it does">Fills in <code>width</code> and <code>height</code>. <em>as first_frame</em>: the shape of the picture connected there</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>size</code></td>
+<td role="cell" data-column="Default">medium</td>
+<td role="cell" data-column="Range">small, medium, 720p, 1080p, custom</td>
+<td role="cell" data-column="What it does">Fills in <code>width</code> and <code>height</code>. Larger shows more detail and takes longer</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Setting"><code>width</code>, <code>height</code></td>
 <td role="cell" data-column="Default">896, 512</td>
 <td role="cell" data-column="Range">16 to 16384, steps of 16</td>
-<td role="cell" data-column="What it does">The size. Usual: 640×368, 896×512, 1280×720. <em>Time Estimate</em> shows what a size costs</td>
+<td role="cell" data-column="What it does">The size in numbers. <em>Time Estimate</em> shows what a size costs</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>seconds</code></td>
 <td role="cell" data-column="Default">5</td>
 <td role="cell" data-column="Range">0 to 3600, steps of 0.1</td>
 <td role="cell" data-column="What it does">The length, rounded up to the next one possible. 0: one still picture, without sound</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>frames</code> ᴬ</td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 100,000</td>
+<td role="cell" data-column="What it does">Exactly this many frames instead of <code>seconds</code>. 0: <code>seconds</code> counts. 1: one still picture. <em>Decode</em> cuts to this number, ComfyUI's <em>VAE Decode</em> does not. With <code>first_frame</code> and <code>last_frame</code>, the clip can end up to three frames before the last one</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>fps</code></td>
@@ -2187,8 +2206,8 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>size</code></td>
 <td role="cell" data-column="Default">about 2.1 times</td>
-<td role="cell" data-column="Range">about 2.1 times, 2 times</td>
-<td role="cell" data-column="What it does">about 2.1 times: the sizes that the refiner learned, 896×512 becomes 1920×1088. 2 times: exactly twice</td>
+<td role="cell" data-column="Range">about 2.1 times, 2 times, same size</td>
+<td role="cell" data-column="What it does">about 2.1 times: the sizes that the refiner learned, 896×512 becomes 1920×1088. 2 times: exactly twice. same size: only twice the frames</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>seed</code></td>
@@ -2328,10 +2347,16 @@
 <td role="cell" data-column="What it does">AAC for sharing, lossless for editing</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Setting"><code>show_settings</code></td>
+<td role="cell" data-column="Default">off</td>
+<td role="cell" data-column="Range">off, on, on with the seed</td>
+<td role="cell" data-column="What it does">A line below the picture: size, seconds, steps, LoRA strength, attention, card and the time from <em>Run</em> to the finished clip. The picture stays as it is</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Setting"><code>keep_workflow</code> ᴬ</td>
 <td role="cell" data-column="Default">on</td>
 <td role="cell" data-column="Range">on, off</td>
-<td role="cell" data-column="What it does">Puts prompt and workflow into the file. Off: before you share private settings</td>
+<td role="cell" data-column="What it does">Puts prompt and workflow into the file. The file then also tells your card, RAM, SSD speed and the time of each step. Off: before you share private settings</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>images</code></td>
@@ -2452,8 +2477,40 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="magi-2-home-save-latent">MAGI-2 Home Save Latent<a class="anchor" href="#magi-2-home-save-latent" aria-label="Link to this section">#</a></h2>
+<p>Saves video and sound as they come from the sampler, before <em>Decode</em>. <a href="#magi-2-home-load-latent"><em>Load Latent</em></a> opens them again. The numbers stay exactly as they are, so the decoded clip is the same. 5 seconds at 1280×720 take about 12 MB.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Default</th>
+<th role="columnheader">Range</th>
+<th role="columnheader">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>samples</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">Either output of the sampler. All clips of a batch go into one file, clips of different sizes into one each</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>filename_prefix</code></td>
+<td role="cell" data-column="Default">MAGI-2</td>
+<td role="cell" data-column="Range">any name</td>
+<td role="cell" data-column="What it does">The file's name in <code>output/latents</code>. A number is added. <code>fox/take</code> goes into the folder <code>fox</code></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>keep_workflow</code> ᴬ</td>
+<td role="cell" data-column="Default">on</td>
+<td role="cell" data-column="Range">on, off</td>
+<td role="cell" data-column="What it does">The file holds the workflow with your prompt: drop it on the page to open it. Turn off before sharing private settings</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="magi-2-home-load-latent">MAGI-2 Home Load Latent<a class="anchor" href="#magi-2-home-load-latent" aria-label="Link to this section">#</a></h2>
-<p>Loads a clip whose decoding failed, so that it doesn't have to be computed again. <em>Decode</em> saves such a clip in <code>output/latents</code>. Connect <code>samples</code> to <em>Decode</em>.</p><figure class="one"><img src="../pictures/node_load_latent.webp" width="468" height="156" loading="lazy" alt="The Load Latent node"></figure>
+<p>Loads clips from <em>Save Latent</em>, and those that <em>Decode</em> saved because it failed.</p><figure class="one"><img src="../pictures/node_load_latent.webp" width="468" height="156" loading="lazy" alt="The Load Latent node"></figure>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">
@@ -2468,10 +2525,11 @@
 <td role="cell" data-column="Setting"><code>file</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">saved clips</td>
-<td role="cell" data-column="What it does">A clip from that folder, the newest first</td>
+<td role="cell" data-column="What it does">From <code>output/latents</code>, the newest first. Clips whose decoding failed come last. A file saved just now appears after pressing <em>R</em></td>
 </tr>
 </tbody>
 </table></div>
+<p><code>samples</code> goes to <em>Decode</em> or <em>Refiner</em>. <code>latent</code> goes to a sampler: to change the clip with <code>denoise</code> below 1, or to do the steps that are missing.</p>
 <h2 id="magi-2-home-sampler-old">MAGI-2 Home Sampler (old)<a class="anchor" href="#magi-2-home-sampler-old" aria-label="Link to this section">#</a></h2>
 <p>The sampler of version 1, kept for saved workflows. For new ones, use <em>MAGI-2 Home Empty Latent</em> and <em>MAGI-2 Home Sampler</em>, which explain the same settings.</p>
 
@@ -2516,6 +2574,7 @@
 <li class="l2"><a href="#magi-2-home-decode">MAGI-2 Home Decode</a></li>
 <li class="l2"><a href="#magi-2-home-save-clip">MAGI-2 Home Save Clip</a></li>
 <li class="l2"><a href="#magi-2-home-compare-clips">MAGI-2 Home Compare Clips</a></li>
+<li class="l2"><a href="#magi-2-home-save-latent">MAGI-2 Home Save Latent</a></li>
 <li class="l2"><a href="#magi-2-home-load-latent">MAGI-2 Home Load Latent</a></li>
 <li class="l2"><a href="#magi-2-home-sampler-old">MAGI-2 Home Sampler (old)</a></li>
 </ul>

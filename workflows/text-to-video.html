@@ -12,14 +12,14 @@
 <meta property="og:title" content="Text to video">
 <meta property="og:description" content="A prompt becomes a clip with sound, in 16 steps: the best quality. For half the time or a longer clip, use the main workflow.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?cb1240ac">
-<script src="../site.js?cb1240ac" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?5a28fb83">
+<script src="../site.js?5a28fb83" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.3</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.4</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -42,7 +42,7 @@
     <li><a href="../your-pc.html">Your PC</a></li>
     <li><a href="../without-a-card.html">Without a card of your own</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
-    <li><a href="../clips.html">Clips</a></li>
+    <li><a href="../clips.html">Gallery</a></li>
    </ul>
   </section>
   <section class="workflows">
@@ -189,6 +189,21 @@
 <td role="cell" data-column="You get">a clip that starts with it</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Block"><em>MAGI-2 References</em></td>
+<td role="cell" data-column="You give">up to three pictures, videos or sounds, and a prompt that names them</td>
+<td role="cell" data-column="You get"><a href="references.html">a clip that follows them</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Block"><em>MAGI-2 Continue Clip</em></td>
+<td role="cell" data-column="You give">a clip, and what happens next</td>
+<td role="cell" data-column="You get"><a href="continue.html">the whole clip, old part and new</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Block"><em>MAGI-2 Improve Clip</em></td>
+<td role="cell" data-column="You give">a clip, and the clip as it should be; a painted area, if you like</td>
+<td role="cell" data-column="You get"><a href="improve.html">cleaner detail or a larger size</a></td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Block"><em>MAGI-2 Refine</em></td>
 <td role="cell" data-column="You give">a clip from any program, and its prompt</td>
 <td role="cell" data-column="You get"><a href="refiner.html">about twice the size, twice the frames</a></td>
@@ -243,7 +258,7 @@
 <p>For a sharper one, put <a href="https://huggingface.co/lightx2v/Autoencoders/blob/main/lighttaew2_2.safetensors">lighttaew2_2.safetensors</a> (46 MB) in <code>models/vae_approx</code> and restart ComfyUI.</p><figure class="recording"><video autoplay muted loop playsinline controls preload="metadata" src="../pictures/sampler_preview.mp4" poster="../pictures/sampler_preview-still.webp" width="810" height="1342" aria-label="The sampler node plays the clip while it computes"></video><figcaption>The preview with lighttaew2_2.safetensors: steps 8 to 11 of 16 at 640×368, real speed on a card with more than 24 GB.</figcaption></figure>
 <p>To switch it off, set <em>Live preview method</em> in ComfyUI's settings to <code>none</code>.</p>
 <h2 id="example">Example<a class="anchor" href="#example" aria-label="Link to this section">#</a></h2>
-<div class="clips n2"><figure><video controls loop playsinline preload="none" width="896" height="512" poster="../samples/station-still.webp" aria-label="Station" src="../samples/station.mp4"></video><figcaption><b>Station</b> <a href="../clips.html#station">Prompt</a></figcaption></figure><figure><video controls loop playsinline preload="none" width="896" height="512" poster="../samples/fox-still.webp" aria-label="Fox in the snow" src="../samples/fox.mp4"></video><figcaption><b>Fox</b> <a href="../clips.html#fox-in-the-snow">Prompt</a></figcaption></figure><figure><video controls loop playsinline preload="none" width="896" height="512" poster="../samples/moose-still.webp" aria-label="The same at 896×512" src="../samples/moose.mp4"></video><figcaption><b>Moose</b> <a href="../clips.html#the-same-at-896512">Prompt</a></figcaption></figure></div>
+<div class="clips n2"><figure><video controls loop playsinline preload="none" width="896" height="512" poster="../samples/station-still.webp" aria-label="The station clip at 896×512" src="../samples/station.mp4"></video><figcaption><b>Station</b> <a href="../clips.html#station">Prompt</a></figcaption></figure><figure><video controls loop playsinline preload="none" width="896" height="512" poster="../samples/fox-still.webp" aria-label="A fox crosses fresh snow" src="../samples/fox.mp4"></video><figcaption><b>Fox</b> <a href="../clips.html#fox-in-the-snow">Prompt</a></figcaption></figure><figure><video controls loop playsinline preload="none" width="896" height="512" poster="../samples/moose-still.webp" aria-label="The moose clip at 896×512" src="../samples/moose.mp4"></video><figcaption><b>Moose</b> <a href="../clips.html#the-same-at-896512">Prompt</a></figcaption></figure></div>
 <h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>A fast turn breaks.</strong> Try another seed, or describe a slower movement.</li>
@@ -253,7 +268,7 @@
 
 </div>
 <nav class="turn" aria-label="Previous and next page">
-<a rel="prev" href="../clips.html"><small>Previous</small>Clips</a><a rel="next" href="../prompts.html"><small>Next</small>Write a prompt</a></nav>
+<a rel="prev" href="../clips.html"><small>Previous</small>Gallery</a><a rel="next" href="../prompts.html"><small>Next</small>Write a prompt</a></nav>
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/text-to-video.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>

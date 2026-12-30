@@ -7,10 +7,10 @@
    "type": "MAGI2HomeLoadModel",
    "pos": [
     600,
-    530
+    110
    ],
    "size": [
-    400,
+    520,
     114
    ],
    "flags": {},
@@ -87,7 +87,7 @@
    },
    "widgets_values": [
     "qwen3.5_27b_w4a8_int.safetensors",
-    "Absurd Neighbours Multi-Contest (High-Energy Rapid-Fire Edition)\nDuration: 30 seconds\nAspect ratio: 16:9 Horizontal\nOverall style: Realistic cinematic sports-broadcast texture mixed with slight comedy exaggeration, bright even stadium lighting (5600K), sharp detail on faces and bodies, subtle film grain; fast cutting with smooth handheld tracking and occasional low-angle hero shots; no subtitles, watermarks, or UI.\n\nSUBJECT / Character Binding:\n[Bruno]: a stout man of about fifty-five, bald, with a big grey moustache and red cheeks, in a red tracksuit, consistent throughout.\n[Olga]: a tall woman of about seventy with short white curls and round glasses, in a purple tracksuit, consistent throughout.\n[Kofi]: a tall, thin Black man of about thirty with short hair and a gap between his front teeth, in a yellow tracksuit, consistent throughout.\n[Mei]: a small Chinese woman of about forty with a long black ponytail and a completely serious face, in a green tracksuit, consistent throughout.\nEach one keeps the same face, body shape and tracksuit colour in all three contests.\n\nENVIRONMENT:\nBright indoor arena with a raised contest stage, a long spaghetti table on one side, open floor space in the center, and a simple plain sports backdrop. Crowd blurred in the background.\n\nAUDIO:\nNo dialogue. Upbeat high-energy electronic sports music with strong drums and bass. Clear slurping and chewing sounds during the spaghetti round, rattling chair wheels and squeaking shoes in the race, and a loud rubber squeak at the catch in the final round. Music swells on the final catch.\n\n--------------------------------------------------------------------------------\n\nSHOT 1 (0.0s–8.0s) | Spaghetti Eating Contest\nAll four sit side by side at a long table piled with plates of spaghetti.\n0.0s Rapid side-tracking shot past the four of them already mid-bite.\n2.0s Quick cuts: Bruno stuffing spaghetti into his mouth with both hands, sauce on his moustache; Olga calmly winding one perfect forkful; Kofi sucking in a single endless noodle; Mei eating fast without blinking.\n5.5s Low-angle push-in as empty plates pile up; Mei clearly has the tallest stack, Bruno stares at it with full cheeks.\nCamera: Fast 35mm handheld tracking + hard cuts between close-ups of faces and hands.\n\nSHOT 2 (8.0s–18.0s) | Office Chair Race\nThe four sit on office chairs with wheels in a line on the open floor.\n8.0s Wide shot of all four pushing off backward with their feet at the same moment.\n9.5s Individual hero shots:\n- Bruno kicking hard, his chair spinning around itself.\n- Olga gliding past with her legs stretched out and her arms crossed.\n- Kofi paddling with a broom like in a canoe.\n- Mei leaning low over her chair like a motorcycle racer.\n14.0s Group shot: all four roll through the red finish ribbon together and bump softly into a wall of big foam blocks, which tumbles over them.\nCamera: Low 24mm hero angles close to the wheels + quick cuts, following at the speed of the chairs.\n\nSHOT 3 (18.0s–30.0s) | Giant Duck Catch Contest\nA yellow rubber duck as big as an armchair is launched into the air.\n18.0s The duck arcs high; all four look up and start moving.\n20.5s Tracking shot as they run and jump to catch it.\n23.0s Olga leaps highest and catches the duck cleanly in the air with both arms.\n25.5s She lands, holds the duck up triumphantly over her head while the others slow down and look at her.\n27.5s Final wide shot: Olga in the center with the duck, Bruno pointing and laughing, Kofi clapping, Mei giving one small nod. Freeze on the group.\nCamera: Dynamic 35mm tracking + one slow-motion mid-air catch moment, then normal speed for the landing and final pose.\n\n--------------------------------------------------------------------------------\n\nNEGATIVE CONSTRAINTS:\nNo subtitles, logos, watermarks, face-swapping between the four, body morphing, extra limbs, or clothing changes mid-shot. Faces, body shapes and tracksuit colours must stay the same in all shots. No speech or dialogue."
+    "Absurd Neighbours Multi-Contest (High-Energy Rapid-Fire Edition)\nDuration: 30 seconds\nOverall style: Realistic cinematic sports-broadcast texture mixed with slight comedy exaggeration, bright even stadium lighting (5600K), sharp detail on faces and bodies, subtle film grain; fast cutting with smooth handheld tracking and occasional low-angle hero shots; no subtitles, watermarks, or UI.\n\nSUBJECT / Character Binding:\n[Bruno]: a stout man of about fifty-five, bald, with a big grey moustache and red cheeks, in a red tracksuit, consistent throughout.\n[Olga]: a tall woman of about seventy with short white curls and round glasses, in a purple tracksuit, consistent throughout.\n[Kofi]: a tall, thin Black man of about thirty with short hair and a gap between his front teeth, in a yellow tracksuit, consistent throughout.\n[Mei]: a small Chinese woman of about forty with a long black ponytail and a completely serious face, in a green tracksuit, consistent throughout.\nEach one keeps the same face, body shape and tracksuit colour in every shot.\n\nENVIRONMENT:\nBright indoor arena with a raised contest stage, a long spaghetti table on one side, open floor space in the center, and a simple plain sports backdrop. Crowd blurred in the background.\n\nAUDIO:\nNo dialogue. Upbeat high-energy electronic sports music with strong drums and bass.\n\n--------------------------------------------------------------------------------\n\nSHOT 1 (0.0s–8.0s) | Spaghetti Eating Contest\nAll four sit side by side at a long table piled with plates of spaghetti.\n0.0s Rapid side-tracking shot past the four of them already mid-bite.\n2.0s Quick cuts: Bruno stuffing spaghetti into his mouth with both hands, sauce on his moustache; Olga calmly winding one perfect forkful; Kofi sucking in a single endless noodle; Mei eating fast without blinking.\n5.5s Low-angle push-in as empty plates pile up; Mei clearly has the tallest stack, Bruno stares at it with full cheeks.\nCamera: Fast 35mm handheld tracking + hard cuts between close-ups of faces and hands.\nSound: Clear slurping and chewing.\n\nSHOT 2 (8.0s–18.0s) | Office Chair Race\nThe four sit on office chairs with wheels in a line on the open floor.\n8.0s Wide shot of all four pushing off backward with their feet at the same moment.\n9.5s Individual hero shots:\n- Bruno kicking hard, his chair spinning around itself.\n- Olga gliding past with her legs stretched out and her arms crossed.\n- Kofi paddling with a broom like in a canoe.\n- Mei leaning low over her chair like a motorcycle racer.\n14.0s Group shot: all four roll through the red finish ribbon together and bump softly into a wall of big foam blocks, which tumbles over them.\nCamera: Low 24mm hero angles close to the wheels + quick cuts, following at the speed of the chairs.\nSound: Rattling chair wheels, squeaking shoes.\n\nSHOT 3 (18.0s–30.0s) | Giant Duck Catch Contest\nA yellow rubber duck as big as an armchair is launched into the air.\n18.0s The duck arcs high; all four look up and start moving.\n20.5s Tracking shot as they run and jump to catch it.\n23.0s Olga leaps highest and catches the duck cleanly in the air with both arms.\n25.5s She lands, holds the duck up triumphantly over her head while the others slow down and look at her.\n27.5s Final wide shot: Olga in the center with the duck, Bruno pointing and laughing, Kofi clapping, Mei giving one small nod. Freeze on the group.\nCamera: Dynamic 35mm tracking + one slow-motion mid-air catch moment, then normal speed for the landing and final pose.\nSound: A loud rubber squeak at the catch. The music swells.\n\n--------------------------------------------------------------------------------\n\nNEGATIVE CONSTRAINTS:\nNo subtitles, logos, watermarks, face-swapping between the four, body morphing, extra limbs, or clothing changes mid-shot. Faces, body shapes and tracksuit colours must stay the same in all shots. No speech or dialogue."
    ]
   },
   {
@@ -146,7 +146,7 @@
    "id": 4,
    "type": "VAELoader",
    "pos": [
-    600,
+    1200,
     1040
    ],
    "size": [
@@ -187,7 +187,7 @@
    "id": 5,
    "type": "MAGI2HomeLoadLoRA",
    "pos": [
-    1060,
+    1200,
     530
    ],
    "size": [
@@ -233,7 +233,7 @@
    "id": 6,
    "type": "MAGI2HomeKSamplerAdvanced",
    "pos": [
-    1920,
+    2060,
     110
    ],
    "size": [
@@ -330,12 +330,12 @@
    "id": 7,
    "type": "PreviewAny",
    "pos": [
-    3000,
-    700
+    2480,
+    360
    ],
    "size": [
-    520,
-    200
+    580,
+    300
    ],
    "flags": {},
    "order": 6,
@@ -363,7 +363,7 @@
    "id": 8,
    "type": "MAGI2HomeDecode",
    "pos": [
-    2340,
+    2480,
     110
    ],
    "size": [
@@ -420,7 +420,7 @@
    "id": 9,
    "type": "CreateVideo",
    "pos": [
-    2660,
+    2800,
     110
    ],
    "size": [
@@ -474,12 +474,12 @@
    "id": 10,
    "type": "SaveVideo",
    "pos": [
-    3000,
-    110
+    600,
+    560
    ],
    "size": [
     520,
-    460
+    420
    ],
    "flags": {},
    "order": 9,
@@ -527,14 +527,14 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Our best workflow: 30 seconds with sound in one go, 720×512, 8 steps.\n\n**First try:** `seconds` 5. The prompt then needs one shot, not three.\n\n**Your own clip:** keep the form of the prompt. Say who is in it, where, what one hears, then each shot with its times.\n\n**Your own people:** hold Ctrl, drag a box around the six purple nodes below and press Ctrl+B. Choose your pictures. In the prompt, replace the four lines under SUBJECT:\n\n`ref_1 Named [Bruno]: real face and body, consistent throughout.`\n\n`ref_2 Named [Olga]: real face and body, consistent throughout.`\n\n`ref_3 Named [Kofi]: real face and body, consistent throughout.`\n\n`ref_4 Named [Mei]: real face and body, consistent throughout.`\n\nFewer people: switch off the pictures you don't need, from the last one on.\n\n**Faster:** `first_step` 2 in *Attention*, or fewer seconds.\n\n**More detail:** 1280×720.\n\n**Upscaler:** it stays in latent space, 0.1 s. For cleaner fine lines, such as window bars: *pixels* or *picture upscaler (mamad8)* in both *Small Steps*, slower.\n\nFiles are missing? Press *Download* in *Load Model*: it fetches them all.\n\nNeeds version 2.8.3 of these nodes or newer. New in it: our own latent *upscaler* in *Small Steps*."
+    "Our best workflow: 30 seconds with sound in one go, 720×512, 8 steps.\n\n**First try:** `seconds` 5, then *Only shot 1*. That makes 8 seconds.\n\n**Your own clip:** keep the form of the prompt. Say who is in it, where, what one hears, then each shot with its times.\n\n**Your own people:** choose a picture in *ref_1* below. It switches itself on. Then press *Use the picture* under the prompt. Up to four people.\n\n**Faster:** `first_step` 2 in *Attention*, or fewer seconds.\n\n**More detail:** 1280×720.\n\n**Upscaler:** it stays in latent space, 0.1 s. For cleaner fine lines, such as window bars: *pixels* or *picture upscaler (mamad8)* in both *Small Steps*, slower.\n\n**Files are missing?** Press *Download* in *Load Model*: it fetches them all.\n\nNeeds version 2.8.4 of these nodes or newer."
    ]
   },
   {
    "id": 12,
    "type": "MAGI2HomeAttention",
    "pos": [
-    1060,
+    1200,
     720
    ],
    "size": [
@@ -578,8 +578,8 @@
    "id": 13,
    "type": "MAGI2HomeSmallSteps",
    "pos": [
-    1540,
-    530
+    1680,
+    110
    ],
    "size": [
     320,
@@ -629,8 +629,8 @@
    "id": 14,
    "type": "MAGI2HomeSmallSteps",
    "pos": [
-    1540,
-    760
+    1680,
+    530
    ],
    "size": [
     320,
@@ -1153,11 +1153,11 @@
   },
   {
    "id": 2,
-   "title": "2. Leave these as they are for your first clip",
+   "title": "Settings: leave these as they are for your first clip",
    "bounding": [
-    580,
+    1180,
     20,
-    2360,
+    1900,
     1110
    ],
    "color": "#444444",
@@ -1165,9 +1165,9 @@
   },
   {
    "id": 3,
-   "title": "3. Press Run. Your video appears here",
+   "title": "2. Press Download, then Run. Your video appears here",
    "bounding": [
-    2980,
+    580,
     20,
     560,
     1110
@@ -1177,7 +1177,7 @@
   },
   {
    "id": 4,
-   "title": "Your own people: select these six nodes, press Ctrl+B",
+   "title": "Your own people: choose a picture here",
    "bounding": [
     40,
     1160,

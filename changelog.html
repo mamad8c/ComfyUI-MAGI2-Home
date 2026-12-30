@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Changelog · MAGI-2 Home</title>
-<meta name="description" content="Start here">
+<meta name="description" content="New">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/changelog.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Changelog">
-<meta property="og:description" content="Start here">
+<meta property="og:description" content="New">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?cb1240ac">
-<script src="./site.js?cb1240ac" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?5a28fb83">
+<script src="./site.js?5a28fb83" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.3</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.4</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -42,7 +42,7 @@
     <li><a href="your-pc.html">Your PC</a></li>
     <li><a href="without-a-card.html">Without a card of your own</a></li>
     <li><a href="weights.html">Which weights?</a></li>
-    <li><a href="clips.html">Clips</a></li>
+    <li><a href="clips.html">Gallery</a></li>
    </ul>
   </section>
   <section class="workflows">
@@ -117,6 +117,7 @@
 <p class="where reference">Reference</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#284">2.8.4</a></li>
 <li class="l2"><a href="#283">2.8.3</a></li>
 <li class="l2"><a href="#282">2.8.2</a></li>
 <li class="l2"><a href="#281">2.8.1</a></li>
@@ -138,6 +139,35 @@
 </ul>
 </details><div class="text">
 
+<h2 id="284">2.8.4<a class="anchor" href="#284" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li>A finished clip goes on with one press: <em>Continue it</em>, <em>Change some seconds</em> or <em>Improve it</em> below the video</li>
+<li><a href="workflows/save.html"><em>Save Clip</em></a>: <code>show_settings</code> puts size, steps, LoRA, card and time in a line below the picture. <em>Copy for Discord</em> copies them as text</li>
+<li><a href="workflows/main.html#your-own-people">Your own people</a>: choose a picture, and it switches itself on and goes into the prompt</li>
+<li><a href="clips.html">Gallery</a>: twelve clips, each with its prompt, settings, time and workflow</li>
+<li>Three more MAGI-2 <a href="workflows/text-to-video.html#as-one-block">blocks</a>: <em>Continue Clip</em>, <em>Improve Clip</em> and <em>References</em></li>
+<li><a href="workflows/change-seconds.html"><em>Change Seconds</em></a>: drag two handles below the clip</li>
+<li><a href="workflows/improve.html"><em>Improve Clip</em></a>: <em>Paint the area</em> opens the mask editor on the frame you stopped at</li>
+<li><em>Empty Latent</em>: choose <code>shape</code> and <code>size</code>, such as 9:16 at 720p or the shape of your picture</li>
+<li><em>Empty Latent</em>: <code>frames</code> gives a clip exactly that many frames</li>
+<li><em>Save Latent</em> keeps a clip before decoding, all clips of a batch in one file. <em>Load Latent</em> opens it again for <em>Decode</em>, <em>Refiner</em> or a sampler. ComfyUI's own <em>Save Latent</em> and <em>Load Latent</em> work with our clips too</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>Examples open at a readable size. In the main workflow, prompt, download and finished video stand side by side</li>
+<li><em>Empty Latent</em> says when the prompt describes another length, and makes them match</li>
+<li><a href="workflows/refiner.html"><em>Refiner</em></a>: <code>size</code> <em>same size</em> doubles the frames and leaves the size. Experimental</li>
+<li><em>Scenes</em>: a project with many takes starts without a wait</li>
+<li>Messages say what is wrong and what to press. <a href="troubleshooting.html">Troubleshooting</a> has an entry for each</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>Nodes no longer grow when a workflow is loaded again or a change is undone</li>
+<li><em>Decode</em>: loud peaks no longer crackle; they are lowered softly</li>
+<li><em>Test full size</em> works again</li>
+<li><em>Improve Clip</em>: an area painted in ComfyUI's mask editor is now made completely new. Before, part of the old picture stayed in it</li>
+</ul>
 <h2 id="283">2.8.3<a class="anchor" href="#283" aria-label="Link to this section">#</a></h2>
 <p><strong>Start here</strong></p>
 <ul>
@@ -468,6 +498,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#284">2.8.4</a></li>
 <li class="l2"><a href="#283">2.8.3</a></li>
 <li class="l2"><a href="#282">2.8.2</a></li>
 <li class="l2"><a href="#281">2.8.1</a></li>

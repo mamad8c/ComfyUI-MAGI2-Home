@@ -12,14 +12,14 @@
 <meta property="og:title" content="Save a clip for Discord or for editing">
 <meta property="og:description" content="MAGI-2 Home Save Clip writes the clip as H.264, H.265 or ProRes, in a quality you choose, or as large as Discord allows.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?cb1240ac">
-<script src="../site.js?cb1240ac" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?5a28fb83">
+<script src="../site.js?5a28fb83" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.3</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.4</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -42,7 +42,7 @@
     <li><a href="../your-pc.html">Your PC</a></li>
     <li><a href="../without-a-card.html">Without a card of your own</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
-    <li><a href="../clips.html">Clips</a></li>
+    <li><a href="../clips.html">Gallery</a></li>
    </ul>
   </section>
   <section class="workflows">
@@ -118,6 +118,7 @@
 <h1 id="save-a-clip-for-discord-or-for-editing">Save a clip for Discord or for editing</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#open-the-workflow-of-a-clip">Open the workflow of a clip</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
 </ul>
@@ -131,7 +132,15 @@
 </ol>
 <p>It needs FFmpeg. If it is missing, install <code>imageio-ffmpeg</code> with ComfyUI's Python and restart ComfyUI.</p>
 <p><strong>For Discord:</strong> switch on <code>fits_discord</code>. The node takes the best quality under 10 MB, for an account without Nitro.</p>
-<p><strong>Your prompt is in the file,</strong> with the whole workflow. Before you share a clip, you can switch off <code>keep_workflow</code> under <em>More settings</em>.</p>
+<p><strong>Your prompt is in the file,</strong> with the whole workflow. The file also tells your card, RAM, SSD speed and the time of each step. Before you share a clip, you can switch off <code>keep_workflow</code> under <em>More settings</em>.</p>
+<p><strong>&quot;Which settings, and how long did it take?&quot;</strong> Set <code>show_settings</code> to <em>on</em>: a line below the picture says it.</p>
+<blockquote>
+<p>896×512 · 5 s · 8 steps · LoRA v3 at 0.4 · Mamad-Attn · RTX 5090 · made in 3 min 37 s</p>
+</blockquote>
+<p>For the text of a message, press <em>Copy for Discord</em> below the node. <em>Copy settings from a file…</em> does the same for a clip you made earlier. Clips from before 2.8.4 and from <em>Save Video</em> give size and settings, but no card and no time.</p>
+<h2 id="open-the-workflow-of-a-clip">Open the workflow of a clip<a class="anchor" href="#open-the-workflow-of-a-clip" aria-label="Link to this section">#</a></h2>
+<p>Drop the clip onto ComfyUI's empty canvas. It works with every <code>codec</code>, and with clips from <em>Save Video</em>.</p>
+<p><strong>From Discord:</strong> take the clip with <em>Download</em>. A copy that was made smaller has lost its workflow.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
 <div class="table" tabindex="0" role="region" aria-label="Table: Setting, What to do"><table role="table">
 <thead>
@@ -150,6 +159,10 @@
 <td role="cell" data-column="What to do">Higher keeps more detail and makes a larger file</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Setting"><code>show_settings</code></td>
+<td role="cell" data-column="What to do"><em>on</em> adds the line, <em>on, with the seed</em> also the seed</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Setting"><code>ten_bit</code>, advanced</td>
 <td role="cell" data-column="What to do">Finer gradients in H.264 and H.265, if your player shows them. ProRes always has them</td>
 </tr>
@@ -163,7 +176,7 @@
 <h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>The browser shows no picture.</strong> Use H.264 without <code>ten_bit</code>, or open the file in a video player.</li>
-<li><strong>Too large for Discord even so.</strong> Make the clip shorter or smaller.</li>
+<li><strong>&quot;too long or too large for Discord's 10 MB&quot;</strong> under the node: the clip was saved in the <code>quality</code> you chose. Make it shorter or smaller.</li>
 </ul>
 
 </div>
@@ -173,6 +186,7 @@
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#open-the-workflow-of-a-clip">Open the workflow of a clip</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
 </ul>

@@ -12,14 +12,14 @@
 <meta property="og:title" content="Improve a clip">
 <meta property="og:description" content="A finished clip, also from another model, goes through MAGI-2&#39;s last steps once more: cleaner detail, at its own size or larger. Or paint an area, and only...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?cb1240ac">
-<script src="../site.js?cb1240ac" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?5a28fb83">
+<script src="../site.js?5a28fb83" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.3</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.4</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -42,7 +42,7 @@
     <li><a href="../your-pc.html">Your PC</a></li>
     <li><a href="../without-a-card.html">Without a card of your own</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
-    <li><a href="../clips.html">Clips</a></li>
+    <li><a href="../clips.html">Gallery</a></li>
    </ul>
   </section>
   <section class="workflows">
@@ -126,6 +126,7 @@
 
 <p>A finished clip, also from another model, goes through MAGI-2's last steps once more: cleaner detail, at its own size or larger. Or paint an area, and only that is made again. Its sound can stay.</p>
 <div class="get"><a class="button" href="magi2_home_improve.json" download aria-label="Download workflow magi2_home_improve.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_improve.json</code> </span></div><a class="shot" href="../pictures/magi2_home_improve-large.webp"><img src="../pictures/magi2_home_improve.webp" width="3000" height="932" alt="magi2_home_improve.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<p>Also as <a href="text-to-video.html#as-one-block">one block</a> for your own workflows: <em>MAGI-2 Improve Clip</em>.</p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
 <li>Choose the clip in <em>Your clip</em>.</li>
@@ -136,8 +137,8 @@
 <p>In your own workflow, <em>Improve Clip</em> takes the place of <em>Empty Latent</em>. Leave <code>denoise</code> in the sampler at 1.</p>
 <h2 id="change-only-one-area">Change only one area<a class="anchor" href="#change-only-one-area" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>Put a picture of the clip into <em>Load Image</em>, right-click it, choose <em>Open in Mask Editor</em> and paint the area.</li>
-<li>Connect its <code>MASK</code> to <code>area</code> of <em>Improve Clip</em>.</li>
+<li>Stop the clip in <em>Load Video</em> at a frame that shows the area well.</li>
+<li>Click <em>Paint the area</em> in <em>Improve Clip</em>, paint it in the mask editor, and save.</li>
 <li>Set <code>strength</code> to 0.7 or more, and say in the prompt what should be there.</li>
 </ol>
 <p>One mask counts for the whole clip. If the thing moves, connect one mask for each frame, from any node that follows objects.</p>

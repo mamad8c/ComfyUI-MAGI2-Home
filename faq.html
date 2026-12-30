@@ -12,14 +12,14 @@
 <meta property="og:title" content="FAQ">
 <meta property="og:description" content="5 seconds at 896×512 in 16 steps took 2 min 4 s on an RTX 5090, 3 min 45 s on an RTX 4090 and 9 min 26 s on an RTX 4000 Ada, each with a fast SSD. More...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?cb1240ac">
-<script src="./site.js?cb1240ac" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?5a28fb83">
+<script src="./site.js?5a28fb83" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.3</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.4</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -42,7 +42,7 @@
     <li><a href="your-pc.html">Your PC</a></li>
     <li><a href="without-a-card.html">Without a card of your own</a></li>
     <li><a href="weights.html">Which weights?</a></li>
-    <li><a href="clips.html">Clips</a></li>
+    <li><a href="clips.html">Gallery</a></li>
    </ul>
   </section>
   <section class="workflows">
@@ -144,6 +144,8 @@
 <h3 id="can-i-do-something-else-while-it-runs">Can I do something else while it runs?<a class="anchor" href="#can-i-do-something-else-while-it-runs" aria-label="Link to this section">#</a></h3>
 <p>Yes. The browser tab shows the time left, then &quot;Finished&quot;. For a soft tone or a notification, open ComfyUI's settings and look under <em>MAGI-2 Home</em>.</p>
 <h2 id="quality">Quality<a class="anchor" href="#quality" aria-label="Link to this section">#</a></h2>
+<h3 id="why-does-a-clip-of-5-seconds-have-65-frames">Why does a clip of 5 seconds have 65 frames?<a class="anchor" href="#why-does-a-clip-of-5-seconds-have-65-frames" aria-label="Link to this section">#</a></h3>
+<p>5 seconds at 12.5 frames per second are 63 frames. The nodes compute two more, which nearly stand still, and <em>Decode</em> removes them.</p>
 <h3 id="125-or-25-frames-per-second">12.5 or 25 frames per second?<a class="anchor" href="#125-or-25-frames-per-second" aria-label="Link to this section">#</a></h3>
 <p><code>fps</code> in <em>Empty Latent</em> is 12.5 by default, which can look choppy. 25 is smoother and has twice the frames: with a fast SSD it takes about twice as long, with a slow one hardly longer. The model was made for both.</p>
 <h3 id="can-it-do-720p-and-how-long-can-a-clip-be">Can it do 720p, and how long can a clip be?<a class="anchor" href="#can-it-do-720p-and-how-long-can-a-clip-be" aria-label="Link to this section">#</a></h3>
@@ -158,11 +160,11 @@
 <p>The average bits per expert weight in that step. The first step takes 1, because it hardly changes the clip. With a LoRA and fewer than 10 steps, no expert gets less than 2.</p>
 <h2 id="your-pc">Your PC<a class="anchor" href="#your-pc" aria-label="Link to this section">#</a></h2>
 <h3 id="does-it-run-on-my-card">Does it run on my card?<a class="anchor" href="#does-it-run-on-my-card" aria-label="Link to this section">#</a></h3>
-<p>On NVIDIA cards of the RTX 30, 40 and 50 generation, <a href="your-pc.html#your-card">from 8 GB</a>. AMD, Intel and Apple do not work. For AMD there is a <a href="https://github.com/patientx/MAGI-2-ComfyUI">fork of Alissonerdx's nodes</a>.</p>
+<p>On NVIDIA cards of the RTX 30, 40 and 50 generation, <a href="your-pc.html#your-card">from 8 GB</a>. AMD, Intel and Macs do not work; <a href="without-a-card.html">a rented card</a> does. For AMD there is a <a href="https://github.com/patientx/MAGI-2-ComfyUI">fork of Alissonerdx's nodes</a>.</p>
 <h3 id="does-the-model-have-to-fit-in-vram-or-ram">Does the model have to fit in VRAM or RAM?<a class="anchor" href="#does-the-model-have-to-fit-in-vram-or-ram" aria-label="Link to this section">#</a></h3>
 <p>No. The nodes read what each step needs from the SSD. 32 GB of RAM are enough, and <a href="your-pc.html#less-than-32-gb-of-ram">less can work</a>.</p>
 <h3 id="why-is-part-of-my-cards-memory-free">Why is part of my card's memory free?<a class="anchor" href="#why-is-part-of-my-cards-memory-free" aria-label="Link to this section">#</a></h3>
-<p>1 GB stays free for the screen and other programs (<code>keep_free_gb</code>), and more is needed only at the peak of a step. If the clip waits for the SSD, more memory in use would not make it faster.</p>
+<p>That is normal, also while the card computes at 99%: the model is read in pieces, so it never has to fill the card. 1 GB stays free for the screen and other programs (<code>keep_free_gb</code>), and more is needed only at the peak of a step. If the clip waits for the SSD, more memory in use would not make it faster.</p>
 <h3 id="what-do-i-gain-with-128-gb-of-ram-or-more">What do I gain with 128 GB of RAM or more?<a class="anchor" href="#what-do-i-gain-with-128-gb-of-ram-or-more" aria-label="Link to this section">#</a></h3>
 <p>With the defaults, a step needs 92 GB of experts, so about 110 GB of RAM are enough. More helps with more bits: <code>quality</code> <em>best</em> needs 130 GB per step, <code>min_bits</code> 4 needs 232 GB.</p>
 <h3 id="does-it-wear-out-my-ssd">Does it wear out my SSD?<a class="anchor" href="#does-it-wear-out-my-ssd" aria-label="Link to this section">#</a></h3>
@@ -186,7 +188,7 @@
 <h3 id="which-file-do-i-download">Which file do I download?<a class="anchor" href="#which-file-do-i-download" aria-label="Link to this section">#</a></h3>
 <p><em>Download</em> in <em>Load Model</em> proposes the best one for your SSD, from 113 to 318 GB. <a href="weights.html">Which weights?</a></p>
 <h3 id="can-i-use-the-files-of-alissonerdx-or-mesmertech">Can I use the files of Alissonerdx or mesmertech?<a class="anchor" href="#can-i-use-the-files-of-alissonerdx-or-mesmertech" aria-label="Link to this section">#</a></h3>
-<p>Yes, and then you need no other weights. <a href="weights.html">Which weights?</a></p>
+<p>Yes, and then you need no other weights. The names tell whose they are: <code>magi2_1-2-4bit</code> is ours, <code>magi2_qtip_…</code>, <code>magi2_w4a8_int</code> and <code>entropack_…</code> are by Alissonerdx, <em>INT4 ConvRot</em> is by mesmertech. All are made from Sand.ai's MAGI-2. <a href="weights.html">Which weights?</a></p>
 <h3 id="does-your-file-work-in-other-nodes">Does your file work in other nodes?<a class="anchor" href="#does-your-file-work-in-other-nodes" aria-label="Link to this section">#</a></h3>
 <p>It is made for ours.</p>
 <h3 id="i-only-want-4-bits-which-file">I only want 4 bits. Which file?<a class="anchor" href="#i-only-want-4-bits-which-file" aria-label="Link to this section">#</a></h3>

@@ -65,11 +65,11 @@
    "type": "MAGI2HomeTextEncodeSeveral",
    "pos": [
     60,
-    110
+    400
    ],
    "size": [
     460,
-    520
+    600
    ],
    "flags": {},
    "order": 1,
@@ -82,6 +82,10 @@
       "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/56b78a60c4d55a9777d7a5eaa51a47ff7e3136d6/qwen3.5_27b_w4a8_int.safetensors",
       "directory": "text_encoders"
      }
+    ],
+    "example_prompts": [
+     "80bj3l",
+     "f50b4t"
     ]
    },
    "inputs": [],
@@ -119,7 +123,7 @@
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
     60,
-    700
+    110
    ],
    "size": [
     460,
@@ -487,10 +491,10 @@
    "inputs": [],
    "outputs": [],
    "widgets_values": [
-    "Two prompts, two videos, computed together.\n\n**More prompts:** choose the number in `prompts`. A box appears for each. `batch_size` follows by itself.\n\n**One prompt, several seeds:** use *MAGI-2 Home Text Encode* and set `batch_size` in *MAGI-2 Home Empty Latent*. The clips take seed, seed + 1 and so on.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
+    "Two prompts, two videos, computed together.\n\n**More prompts:** press *Add prompt*, or paste a whole list into a box: every prompt gets a box of its own. `batch_size` follows by itself.\n\n**One prompt, several seeds:** use *MAGI-2 Home Text Encode* and set `batch_size` in *MAGI-2 Home Empty Latent*. The clips take seed, seed + 1 and so on.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
    ],
    "widgets_values_named": {
-    "text": "Two prompts, two videos, computed together.\n\n**More prompts:** choose the number in `prompts`. A box appears for each. `batch_size` follows by itself.\n\n**One prompt, several seeds:** use *MAGI-2 Home Text Encode* and set `batch_size` in *MAGI-2 Home Empty Latent*. The clips take seed, seed + 1 and so on."
+    "text": "Two prompts, two videos, computed together.\n\n**More prompts:** press *Add prompt*, or paste a whole list into a box: every prompt gets a box of its own. `batch_size` follows by itself.\n\n**One prompt, several seeds:** use *MAGI-2 Home Text Encode* and set `batch_size` in *MAGI-2 Home Empty Latent*. The clips take seed, seed + 1 and so on."
    },
    "color": "#432",
    "bgcolor": "#653"

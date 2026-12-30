@@ -12,14 +12,14 @@
 <meta property="og:title" content="FAQ">
 <meta property="og:description" content="5 seconds at 896×512 in 16 steps took 2 min 4 s on an RTX 5090, 3 min 45 s on an RTX 4090 and 9 min 26 s on an RTX 4000 Ada, each with a fast SSD. More...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?2acd9b85">
-<script src="./site.js?2acd9b85" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?cb1240ac">
+<script src="./site.js?cb1240ac" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.2</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.3</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -37,8 +37,10 @@
     <li><a href="index.html">Overview</a></li>
     <li><a href="index.html#your-first-clip">Your first clip</a></li>
     <li><a href="index.html#finder">Find your workflow</a></li>
+    <li><a href="workflows/main.html">The main workflow</a></li>
     <li><a href="workflows.html">All workflows</a></li>
     <li><a href="your-pc.html">Your PC</a></li>
+    <li><a href="without-a-card.html">Without a card of your own</a></li>
     <li><a href="weights.html">Which weights?</a></li>
     <li><a href="clips.html">Clips</a></li>
    </ul>
@@ -48,13 +50,27 @@
    <ul>
     <li><a href="workflows/text-to-video.html">Text to video</a></li>
     <li><a href="prompts.html">Write a prompt</a></li>
+    <li><a href="workflows/idea.html">A prompt from one sentence</a></li>
     <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
-    <li><a href="workflows/continue.html">Continue a clip</a></li>
     <li><a href="workflows/scenes.html">Several scenes</a></li>
     <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="workflows/rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
+   </ul>
+  </section>
+  <section class="edit">
+   <h2>Edit and finish</h2>
+   <ul>
+    <li><a href="workflows/continue.html">Continue a clip</a></li>
+    <li><a href="workflows/change-seconds.html">Change some seconds</a></li>
+    <li><a href="workflows/improve.html">Improve a clip</a></li>
+    <li><a href="workflows/bridge.html">Join two clips, or make a loop</a></li>
+    <li><a href="workflows/new-sound.html">New sound for a video</a></li>
+    <li><a href="workflows/refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="workflows/compare.html">Compare clips</a></li>
+    <li><a href="workflows/save.html">Save a clip for Discord or for editing</a></li>
    </ul>
   </section>
   <section class="pc">
@@ -62,17 +78,17 @@
    <ul>
     <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
-    <li><a href="workflows/refiner.html">1920×1088 at 25 fps</a></li>
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
    </ul>
   </section>
   <section class="workflows">
-   <h2>With other nodes</h2>
+   <h2>With other programs</h2>
    <ul>
     <li><a href="workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="workflows/make-clip.html">From the command line</a></li>
    </ul>
   </section>
   <section class="help">
@@ -102,45 +118,13 @@
 <h1 id="faq">FAQ</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#speed">Speed</a></li>
-<li class="l3"><a href="#how-long-does-a-clip-take-on-my-card">How long does a clip take on my card?</a></li>
-<li class="l3"><a href="#how-few-steps-can-i-use">How few steps can I use?</a></li>
-<li class="l3"><a href="#why-do-people-appear-twice-or-look-wrong-with-alissonerdxs-lora">Why do people appear twice or look wrong with Alissonerdx&#39;s LoRA?</a></li>
-<li class="l3"><a href="#why-does-a-20-second-clip-take-hardly-longer-than-a-10-second-one">Why does a 20-second clip take hardly longer than a 10-second one?</a></li>
-<li class="l3"><a href="#can-i-use-sol-spark-or-sage-attention">Can I use Sol, Spark or Sage attention?</a></li>
-<li class="l3"><a href="#what-is-mamad-attn">What is Mamad-Attn?</a></li>
 <li class="l2"><a href="#quality">Quality</a></li>
-<li class="l3"><a href="#125-or-25-frames-per-second">12.5 or 25 frames per second?</a></li>
-<li class="l3"><a href="#can-it-do-720p-and-how-long-can-a-clip-be">Can it do 720p, and how long can a clip be?</a></li>
-<li class="l3"><a href="#how-much-quality-do-i-lose-below-2-bits">How much quality do I lose below 2 bits?</a></li>
-<li class="l3"><a href="#the-sound-is-dull-what-can-i-do">The sound is dull. What can I do?</a></li>
-<li class="l3"><a href="#can-i-give-the-last-steps-more-bits">Can I give the last steps more bits?</a></li>
-<li class="l3"><a href="#what-does-1-bit-mean-in-the-log">What does &#34;1 bit&#34; mean in the log?</a></li>
 <li class="l2"><a href="#your-pc">Your PC</a></li>
-<li class="l3"><a href="#does-it-run-on-my-card">Does it run on my card?</a></li>
-<li class="l3"><a href="#does-the-model-have-to-fit-in-vram-or-ram">Does the model have to fit in VRAM or RAM?</a></li>
-<li class="l3"><a href="#why-is-part-of-my-cards-memory-free">Why is part of my card&#39;s memory free?</a></li>
-<li class="l3"><a href="#what-do-i-gain-with-128-gb-of-ram-or-more">What do I gain with 128 GB of RAM or more?</a></li>
-<li class="l3"><a href="#does-it-wear-out-my-ssd">Does it wear out my SSD?</a></li>
-<li class="l3"><a href="#the-card-runs-out-of-memory-what-can-i-do">The card runs out of memory. What can I do?</a></li>
-<li class="l3"><a href="#does-it-run-on-windows">Does it run on Windows?</a></li>
+<li class="l2"><a href="#waiting-for-a-clip">Waiting for a clip</a></li>
 <li class="l2"><a href="#updates">Updates</a></li>
-<li class="l3"><a href="#how-do-i-update">How do I update?</a></li>
-<li class="l3"><a href="#can-i-switch-this-off">Can I switch this off?</a></li>
 <li class="l2"><a href="#files">Files</a></li>
-<li class="l3"><a href="#which-file-do-i-download">Which file do I download?</a></li>
-<li class="l3"><a href="#can-i-use-the-files-of-alissonerdx-or-mesmertech">Can I use the files of Alissonerdx or mesmertech?</a></li>
-<li class="l3"><a href="#does-your-file-work-in-other-nodes">Does your file work in other nodes?</a></li>
-<li class="l3"><a href="#i-only-want-4-bits-which-file">I only want 4 bits. Which file?</a></li>
-<li class="l3"><a href="#which-4-bits-are-in-your-file">Which 4 bits are in your file?</a></li>
-<li class="l3"><a href="#which-lora-loader-do-i-use">Which LoRA loader do I use?</a></li>
-<li class="l3"><a href="#why-is-the-model-so-big-if-only-a-part-of-it-is-active">Why is the model so big if only a part of it is active?</a></li>
 <li class="l2"><a href="#prompts-pictures-and-sound">Prompts, pictures and sound</a></li>
-<li class="l3"><a href="#do-i-have-to-rewrite-my-prompt">Do I have to rewrite my prompt?</a></li>
-<li class="l3"><a href="#can-i-leave-out-the-picture-nodes">Can I leave out the picture nodes?</a></li>
-<li class="l3"><a href="#does-it-work-with-ksampler-and-other-magi-2-nodes">Does it work with KSampler and other MAGI-2 nodes?</a></li>
-<li class="l3"><a href="#do-files-for-the-magi-2-preview-work">Do files for the MAGI-2 preview work?</a></li>
 <li class="l2"><a href="#licence">Licence</a></li>
-<li class="l3"><a href="#can-i-use-it-commercially">Can I use it commercially?</a></li>
 </ul>
 </details><div class="text">
 
@@ -157,6 +141,8 @@
 <p>Spark, Sol and our own Mamad-Attn, yes: with the <em>Attention</em> node. They save time in large or long clips with a fast SSD. Sage is not built in. <a href="workflows/attention.html">Cheaper attention</a></p>
 <h3 id="what-is-mamad-attn">What is Mamad-Attn?<a class="anchor" href="#what-is-mamad-attn" aria-label="Link to this section">#</a></h3>
 <p>Our own attention. Each part of the clip is compared exactly only with the parts that matter most to it, which saves time in large and long clips. <a href="workflows/attention.html#mamad-attn">Mamad-Attn</a></p>
+<h3 id="can-i-do-something-else-while-it-runs">Can I do something else while it runs?<a class="anchor" href="#can-i-do-something-else-while-it-runs" aria-label="Link to this section">#</a></h3>
+<p>Yes. The browser tab shows the time left, then &quot;Finished&quot;. For a soft tone or a notification, open ComfyUI's settings and look under <em>MAGI-2 Home</em>.</p>
 <h2 id="quality">Quality<a class="anchor" href="#quality" aria-label="Link to this section">#</a></h2>
 <h3 id="125-or-25-frames-per-second">12.5 or 25 frames per second?<a class="anchor" href="#125-or-25-frames-per-second" aria-label="Link to this section">#</a></h3>
 <p><code>fps</code> in <em>Empty Latent</em> is 12.5 by default, which can look choppy. 25 is smoother and has twice the frames: with a fast SSD it takes about twice as long, with a slow one hardly longer. The model was made for both.</p>
@@ -165,14 +151,14 @@
 <h3 id="how-much-quality-do-i-lose-below-2-bits">How much quality do I lose below 2 bits?<a class="anchor" href="#how-much-quality-do-i-lose-below-2-bits" aria-label="Link to this section">#</a></h3>
 <p>At 1.58 bits on average, the default, the error in the picture is the same as with 2 bits for every expert, and in the sound about half. The experts that matter most for your clip get 2 or 4 bits, the others 1. <a href="reference/how-it-works.html#why-it-is-built-this-way">How it works</a></p>
 <h3 id="the-sound-is-dull-what-can-i-do">The sound is dull. What can I do?<a class="anchor" href="#the-sound-is-dull-what-can-i-do" aria-label="Link to this section">#</a></h3>
-<p>More bits or steps don't help: the dull treble comes from the model or its sound decoder. Describe a <a href="prompts.html#speech">close microphone</a> in the prompt. With a LoRA, also compare the same seed with <code>sound_strength</code> 0 in <em>Load LoRA</em>.</p>
+<p>Set <code>treble_db</code> in <em>Decode</em> to 3: with the same seed, this takes seconds. If quiet words get lost, switch on <code>even_loudness</code> there too. For the next clip, describe a <a href="prompts.html#speech">close microphone</a> in the prompt. With a LoRA, also compare the same seed with <code>sound_strength</code> 0 in <em>Load LoRA</em>.</p>
 <h3 id="can-i-give-the-last-steps-more-bits">Can I give the last steps more bits?<a class="anchor" href="#can-i-give-the-last-steps-more-bits" aria-label="Link to this section">#</a></h3>
 <p>Yes, with a plan in <code>bits</code> of <em>Sampler (Advanced)</em>: <code>2.25*13+4*3</code> takes 2.25 bits in the first 13 steps and 4 in the last three. The numbers behind the stars must add up to your steps.</p>
 <h3 id="what-does-1-bit-mean-in-the-log">What does &quot;1 bit&quot; mean in the log?<a class="anchor" href="#what-does-1-bit-mean-in-the-log" aria-label="Link to this section">#</a></h3>
 <p>The average bits per expert weight in that step. The first step takes 1, because it hardly changes the clip. With a LoRA and fewer than 10 steps, no expert gets less than 2.</p>
 <h2 id="your-pc">Your PC<a class="anchor" href="#your-pc" aria-label="Link to this section">#</a></h2>
 <h3 id="does-it-run-on-my-card">Does it run on my card?<a class="anchor" href="#does-it-run-on-my-card" aria-label="Link to this section">#</a></h3>
-<p>On NVIDIA cards of the RTX 30, 40 and 50 generation, <a href="your-pc.html#your-card">from 8 GB</a>. AMD, Intel and Apple do not work.</p>
+<p>On NVIDIA cards of the RTX 30, 40 and 50 generation, <a href="your-pc.html#your-card">from 8 GB</a>. AMD, Intel and Apple do not work. For AMD there is a <a href="https://github.com/patientx/MAGI-2-ComfyUI">fork of Alissonerdx's nodes</a>.</p>
 <h3 id="does-the-model-have-to-fit-in-vram-or-ram">Does the model have to fit in VRAM or RAM?<a class="anchor" href="#does-the-model-have-to-fit-in-vram-or-ram" aria-label="Link to this section">#</a></h3>
 <p>No. The nodes read what each step needs from the SSD. 32 GB of RAM are enough, and <a href="your-pc.html#less-than-32-gb-of-ram">less can work</a>.</p>
 <h3 id="why-is-part-of-my-cards-memory-free">Why is part of my card's memory free?<a class="anchor" href="#why-is-part-of-my-cards-memory-free" aria-label="Link to this section">#</a></h3>
@@ -185,6 +171,11 @@
 <p>Close other programs that use the card, or make the clip smaller or shorter. <a href="troubleshooting.html#the-card">Troubleshooting</a></p>
 <h3 id="does-it-run-on-windows">Does it run on Windows?<a class="anchor" href="#does-it-run-on-windows" aria-label="Link to this section">#</a></h3>
 <p>Yes. <a href="your-pc.html#windows">This check</a> tests your PC before you download the weights.</p>
+<h2 id="waiting-for-a-clip">Waiting for a clip<a class="anchor" href="#waiting-for-a-clip" aria-label="Link to this section">#</a></h2>
+<h3 id="how-do-i-know-that-a-clip-is-finished">How do I know that a clip is finished?<a class="anchor" href="#how-do-i-know-that-a-clip-is-finished" aria-label="Link to this section">#</a></h3>
+<p>The browser tab shows the time left, then <em>Finished</em> or <em>Stopped</em> until you look at the page again. In ComfyUI's settings, under <em>MAGI-2 Home</em>, you can add a soft tone and a notification from your system, for every run or for the last one of the queue.</p>
+<h3 id="why-does-my-browser-show-no-notification">Why does my browser show no notification?<a class="anchor" href="#why-does-my-browser-show-no-notification" aria-label="Link to this section">#</a></h3>
+<p>Browsers allow notifications if you open ComfyUI at <code>localhost</code> or over https, and allow them for the page. The tone works at every address.</p>
 <h2 id="updates">Updates<a class="anchor" href="#updates" aria-label="Link to this section">#</a></h2>
 <h3 id="how-do-i-update">How do I update?<a class="anchor" href="#how-do-i-update" aria-label="Link to this section">#</a></h3>
 <p>When a new version is out, <em>Load Model</em> says so. Click the line, press <em>Update</em>, then restart ComfyUI.</p>
@@ -226,45 +217,13 @@
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#speed">Speed</a></li>
-<li class="l3"><a href="#how-long-does-a-clip-take-on-my-card">How long does a clip take on my card?</a></li>
-<li class="l3"><a href="#how-few-steps-can-i-use">How few steps can I use?</a></li>
-<li class="l3"><a href="#why-do-people-appear-twice-or-look-wrong-with-alissonerdxs-lora">Why do people appear twice or look wrong with Alissonerdx&#39;s LoRA?</a></li>
-<li class="l3"><a href="#why-does-a-20-second-clip-take-hardly-longer-than-a-10-second-one">Why does a 20-second clip take hardly longer than a 10-second one?</a></li>
-<li class="l3"><a href="#can-i-use-sol-spark-or-sage-attention">Can I use Sol, Spark or Sage attention?</a></li>
-<li class="l3"><a href="#what-is-mamad-attn">What is Mamad-Attn?</a></li>
 <li class="l2"><a href="#quality">Quality</a></li>
-<li class="l3"><a href="#125-or-25-frames-per-second">12.5 or 25 frames per second?</a></li>
-<li class="l3"><a href="#can-it-do-720p-and-how-long-can-a-clip-be">Can it do 720p, and how long can a clip be?</a></li>
-<li class="l3"><a href="#how-much-quality-do-i-lose-below-2-bits">How much quality do I lose below 2 bits?</a></li>
-<li class="l3"><a href="#the-sound-is-dull-what-can-i-do">The sound is dull. What can I do?</a></li>
-<li class="l3"><a href="#can-i-give-the-last-steps-more-bits">Can I give the last steps more bits?</a></li>
-<li class="l3"><a href="#what-does-1-bit-mean-in-the-log">What does &#34;1 bit&#34; mean in the log?</a></li>
 <li class="l2"><a href="#your-pc">Your PC</a></li>
-<li class="l3"><a href="#does-it-run-on-my-card">Does it run on my card?</a></li>
-<li class="l3"><a href="#does-the-model-have-to-fit-in-vram-or-ram">Does the model have to fit in VRAM or RAM?</a></li>
-<li class="l3"><a href="#why-is-part-of-my-cards-memory-free">Why is part of my card&#39;s memory free?</a></li>
-<li class="l3"><a href="#what-do-i-gain-with-128-gb-of-ram-or-more">What do I gain with 128 GB of RAM or more?</a></li>
-<li class="l3"><a href="#does-it-wear-out-my-ssd">Does it wear out my SSD?</a></li>
-<li class="l3"><a href="#the-card-runs-out-of-memory-what-can-i-do">The card runs out of memory. What can I do?</a></li>
-<li class="l3"><a href="#does-it-run-on-windows">Does it run on Windows?</a></li>
+<li class="l2"><a href="#waiting-for-a-clip">Waiting for a clip</a></li>
 <li class="l2"><a href="#updates">Updates</a></li>
-<li class="l3"><a href="#how-do-i-update">How do I update?</a></li>
-<li class="l3"><a href="#can-i-switch-this-off">Can I switch this off?</a></li>
 <li class="l2"><a href="#files">Files</a></li>
-<li class="l3"><a href="#which-file-do-i-download">Which file do I download?</a></li>
-<li class="l3"><a href="#can-i-use-the-files-of-alissonerdx-or-mesmertech">Can I use the files of Alissonerdx or mesmertech?</a></li>
-<li class="l3"><a href="#does-your-file-work-in-other-nodes">Does your file work in other nodes?</a></li>
-<li class="l3"><a href="#i-only-want-4-bits-which-file">I only want 4 bits. Which file?</a></li>
-<li class="l3"><a href="#which-4-bits-are-in-your-file">Which 4 bits are in your file?</a></li>
-<li class="l3"><a href="#which-lora-loader-do-i-use">Which LoRA loader do I use?</a></li>
-<li class="l3"><a href="#why-is-the-model-so-big-if-only-a-part-of-it-is-active">Why is the model so big if only a part of it is active?</a></li>
 <li class="l2"><a href="#prompts-pictures-and-sound">Prompts, pictures and sound</a></li>
-<li class="l3"><a href="#do-i-have-to-rewrite-my-prompt">Do I have to rewrite my prompt?</a></li>
-<li class="l3"><a href="#can-i-leave-out-the-picture-nodes">Can I leave out the picture nodes?</a></li>
-<li class="l3"><a href="#does-it-work-with-ksampler-and-other-magi-2-nodes">Does it work with KSampler and other MAGI-2 nodes?</a></li>
-<li class="l3"><a href="#do-files-for-the-magi-2-preview-work">Do files for the MAGI-2 preview work?</a></li>
 <li class="l2"><a href="#licence">Licence</a></li>
-<li class="l3"><a href="#can-i-use-it-commercially">Can I use it commercially?</a></li>
 </ul>
 </aside> </main>
 </div>

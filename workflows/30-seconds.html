@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>30 seconds at 1280×720 · MAGI-2 Home</title>
-<meta name="description" content="One clip in one go, not joined from shorter ones. It is fast because of 8 steps with Alissonerdx&#39;s LoRA, smaller first steps and our own attention. Experimental.">
+<meta name="description" content="10 min 39 s on an RTX 5090 with 94 GB of RAM and an SSD at 12.2 GB/s. The run used the card&#39;s whole 32 GB and up to 84 GB of RAM. Time estimate calculates...">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/30-seconds.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="30 seconds at 1280×720">
-<meta property="og:description" content="One clip in one go, not joined from shorter ones. It is fast because of 8 steps with Alissonerdx&#39;s LoRA, smaller first steps and our own attention. Experimental.">
+<meta property="og:description" content="10 min 39 s on an RTX 5090 with 94 GB of RAM and an SSD at 12.2 GB/s. The run used the card&#39;s whole 32 GB and up to 84 GB of RAM. Time estimate calculates...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?2acd9b85">
-<script src="../site.js?2acd9b85" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?cb1240ac">
+<script src="../site.js?cb1240ac" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.2</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.3</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -37,8 +37,10 @@
     <li><a href="../index.html">Overview</a></li>
     <li><a href="../index.html#your-first-clip">Your first clip</a></li>
     <li><a href="../index.html#finder">Find your workflow</a></li>
+    <li><a href="main.html">The main workflow</a></li>
     <li><a href="../workflows.html">All workflows</a></li>
     <li><a href="../your-pc.html">Your PC</a></li>
+    <li><a href="../without-a-card.html">Without a card of your own</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
     <li><a href="../clips.html">Clips</a></li>
    </ul>
@@ -48,13 +50,27 @@
    <ul>
     <li><a href="text-to-video.html">Text to video</a></li>
     <li><a href="../prompts.html">Write a prompt</a></li>
+    <li><a href="idea.html">A prompt from one sentence</a></li>
     <li><a href="first-picture.html">Start or end with your picture</a></li>
-    <li><a href="continue.html">Continue a clip</a></li>
     <li><a href="scenes.html">Several scenes</a></li>
     <li><a href="references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
+   </ul>
+  </section>
+  <section class="edit">
+   <h2>Edit and finish</h2>
+   <ul>
+    <li><a href="continue.html">Continue a clip</a></li>
+    <li><a href="change-seconds.html">Change some seconds</a></li>
+    <li><a href="improve.html">Improve a clip</a></li>
+    <li><a href="bridge.html">Join two clips, or make a loop</a></li>
+    <li><a href="new-sound.html">New sound for a video</a></li>
+    <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="compare.html">Compare clips</a></li>
+    <li><a href="save.html">Save a clip for Discord or for editing</a></li>
    </ul>
   </section>
   <section class="pc">
@@ -62,17 +78,17 @@
    <ul>
     <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="720p.html">1280×720</a></li>
-    <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
     <li><a href="30-seconds.html" aria-current="page">30 seconds at 1280×720</a></li>
     <li><a href="attention.html">Cheaper attention</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
    </ul>
   </section>
   <section class="workflows">
-   <h2>With other nodes</h2>
+   <h2>With other programs</h2>
    <ul>
     <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="make-clip.html">From the command line</a></li>
    </ul>
   </section>
   <section class="help">
@@ -101,7 +117,6 @@
 <p class="where pc">Faster, larger, longer</p>
 <h1 id="30-seconds-at-1280720">30 seconds at 1280×720</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
-<li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#what-happens">What happens</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
@@ -110,15 +125,9 @@
 </ul>
 </details><div class="text">
 
-<p>One clip in one go, not joined from shorter ones. It is fast because of 8 steps with Alissonerdx's LoRA, smaller first steps and our own attention. <strong>Experimental.</strong></p>
+<p><a href="main.html">The main workflow</a> makes 30 seconds in one go. This one is set to 1280×720. <strong>Experimental.</strong></p>
 <div class="get"><a class="button" href="magi2_home_30_seconds.json" download aria-label="Download workflow magi2_home_30_seconds.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_30_seconds.json</code> </span></div><a class="shot" href="../pictures/magi2_home_30_seconds-large.webp"><img src="../pictures/magi2_home_30_seconds.webp" width="3000" height="932" alt="magi2_home_30_seconds.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <div class="clips n1"><figure><video controls playsinline preload="none" width="1280" height="720" poster="../samples/30_seconds_720p-still.webp" aria-label="A hand touches a flower on the wallpaper and it becomes a butterfly; a monster made of roses and butterflies chases the camera; a woman at home stands in front of a wall full of butterflies" src="../samples/30_seconds_720p.mp4"></video><figcaption>Made with this workflow in ComfyUI: 10 min 39 s on an RTX 5090, 8 steps, seed 42. The cuts came out as short dissolves, and the monster runs with only its front paws on the wall.</figcaption></figure></div>
-<h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
-<ol>
-<li>Open the workflow and press <em>Download</em> in <em>Load Model</em>. The <a href="lora-8-steps.html">LoRA</a> is already ticked.</li>
-<li>Press Run.</li>
-<li>Next, write <a href="../prompts.html#several-scenes">your own prompt</a>.</li>
-</ol>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
 <p>10 min 39 s on an RTX 5090 with 94 GB of RAM and an SSD at 12.2 GB/s. The run used the card's whole 32 GB and up to 84 GB of RAM. <a href="time-estimate.html">Time estimate</a> calculates it for your PC.</p>
 <h2 id="what-happens">What happens<a class="anchor" href="#what-happens" aria-label="Link to this section">#</a></h2>
@@ -225,17 +234,16 @@
 <li><strong>More small steps:</strong> faster, and a little softer.</li>
 <li><strong><code>scale</code> 0.5:</strong> damages fine details. Use it for the first step only.</li>
 <li><strong>Two sizes:</strong> connect the node twice, as in this workflow.</li>
-<li><strong><code>upscaler</code>:</strong> <em>picture upscaler (mamad8)</em> is the sharpest and lies in these nodes. To save about 6 seconds in a clip of 5 seconds, choose <a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">our network for latents</a> and press <em>Download</em> in the node; people who move then get less clean edges.</li>
+<li><strong><code>upscaler</code>:</strong> <a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">wan2.2_latent_upscaler_v1_mamad8</a> stays in latent space and takes 0.1 s. Choose it, then press <em>Download</em> in the node. <em>picture upscaler (mamad8)</em> and <em>pixels</em> decode the clip and encode it again: slower, with cleaner edges on people who move.</li>
 </ul>
 <p><a href="../reference/settings.html#magi-2-home-small-steps">All settings</a></p>
 
 </div>
 <nav class="turn" aria-label="Previous and next page">
-<a rel="prev" href="refiner.html"><small>Previous</small>1920×1088 at 25 fps</a><a rel="next" href="attention.html"><small>Next</small>Cheaper attention</a></nav>
+<a rel="prev" href="720p.html"><small>Previous</small>1280×720</a><a rel="next" href="attention.html"><small>Next</small>Cheaper attention</a></nav>
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/30-seconds.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
-<li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#what-happens">What happens</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>

@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Changelog · MAGI-2 Home</title>
-<meta name="description" content="New">
+<meta name="description" content="Start here">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/changelog.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Changelog">
-<meta property="og:description" content="New">
+<meta property="og:description" content="Start here">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?2acd9b85">
-<script src="./site.js?2acd9b85" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?cb1240ac">
+<script src="./site.js?cb1240ac" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.2</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.3</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -37,8 +37,10 @@
     <li><a href="index.html">Overview</a></li>
     <li><a href="index.html#your-first-clip">Your first clip</a></li>
     <li><a href="index.html#finder">Find your workflow</a></li>
+    <li><a href="workflows/main.html">The main workflow</a></li>
     <li><a href="workflows.html">All workflows</a></li>
     <li><a href="your-pc.html">Your PC</a></li>
+    <li><a href="without-a-card.html">Without a card of your own</a></li>
     <li><a href="weights.html">Which weights?</a></li>
     <li><a href="clips.html">Clips</a></li>
    </ul>
@@ -48,13 +50,27 @@
    <ul>
     <li><a href="workflows/text-to-video.html">Text to video</a></li>
     <li><a href="prompts.html">Write a prompt</a></li>
+    <li><a href="workflows/idea.html">A prompt from one sentence</a></li>
     <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
-    <li><a href="workflows/continue.html">Continue a clip</a></li>
     <li><a href="workflows/scenes.html">Several scenes</a></li>
     <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="workflows/rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
+   </ul>
+  </section>
+  <section class="edit">
+   <h2>Edit and finish</h2>
+   <ul>
+    <li><a href="workflows/continue.html">Continue a clip</a></li>
+    <li><a href="workflows/change-seconds.html">Change some seconds</a></li>
+    <li><a href="workflows/improve.html">Improve a clip</a></li>
+    <li><a href="workflows/bridge.html">Join two clips, or make a loop</a></li>
+    <li><a href="workflows/new-sound.html">New sound for a video</a></li>
+    <li><a href="workflows/refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="workflows/compare.html">Compare clips</a></li>
+    <li><a href="workflows/save.html">Save a clip for Discord or for editing</a></li>
    </ul>
   </section>
   <section class="pc">
@@ -62,17 +78,17 @@
    <ul>
     <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
-    <li><a href="workflows/refiner.html">1920×1088 at 25 fps</a></li>
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
    </ul>
   </section>
   <section class="workflows">
-   <h2>With other nodes</h2>
+   <h2>With other programs</h2>
    <ul>
     <li><a href="workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="workflows/make-clip.html">From the command line</a></li>
    </ul>
   </section>
   <section class="help">
@@ -101,6 +117,7 @@
 <p class="where reference">Reference</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#283">2.8.3</a></li>
 <li class="l2"><a href="#282">2.8.2</a></li>
 <li class="l2"><a href="#281">2.8.1</a></li>
 <li class="l2"><a href="#280">2.8.0</a></li>
@@ -121,6 +138,47 @@
 </ul>
 </details><div class="text">
 
+<h2 id="283">2.8.3<a class="anchor" href="#283" aria-label="Link to this section">#</a></h2>
+<p><strong>Start here</strong></p>
+<ul>
+<li><a href="workflows/main.html"><em>The main workflow</em></a>: up to 30 seconds in one go, 8 steps, with up to four pictures of your people</li>
+</ul>
+<p><strong>New: edit and finish clips, also from other programs</strong></p>
+<ul>
+<li><a href="workflows/change-seconds.html"><em>Change Seconds</em></a>: make a part of a clip again with other words; the rest stays. Experimental</li>
+<li><a href="workflows/improve.html"><em>Improve Clip</em></a>: cleaner detail, a larger size, or only a painted area changed. Experimental</li>
+<li><a href="workflows/bridge.html"><em>Bridge</em></a>: the seconds between two clips, or a loop. Experimental</li>
+<li><a href="workflows/compare.html"><em>Compare Clips</em></a>: several clips in one video, with their names</li>
+<li><a href="workflows/new-sound.html"><em>New Sound</em></a>: speech and noises for any video. Experimental</li>
+<li><a href="workflows/save.html"><em>Save Clip</em></a>: H.264, H.265 or ProRes in the quality you choose, or the best that fits Discord</li>
+<li><em>Decode</em>: more treble for a <a href="faq.html#the-sound-is-dull-what-can-i-do">dull sound</a>, and even loudness</li>
+<li><em>Encode Clip</em>: the <a href="workflows/refiner.html">refiner</a> for a video from any program</li>
+</ul>
+<p><strong>New: easier to begin</strong></p>
+<ul>
+<li><a href="workflows/text-to-video.html#fast-good-or-best"><em>Choose Quality</em></a>: Fast, Good or Best, with the time on your PC behind each</li>
+<li><a href="workflows/idea.html"><em>Idea</em></a>: one sentence becomes a long prompt, on your own PC. Experimental</li>
+<li><a href="prompts.html"><em>Prompt</em></a>: menus for shot, camera, light, look and sound, and twelve examples</li>
+<li>MAGI-2 as <a href="workflows/text-to-video.html#as-one-block">one block</a>: Text to Video, Picture to Video and Refine, for your own workflows. <em>Nodes</em> &gt; <em>Comfy Blueprints</em> &gt; <em>MAGI-2 Home</em></li>
+<li><a href="without-a-card.html">Without a card of your own</a>: a notebook for Google Colab, one line for rented machines</li>
+<li><a href="workflows/rough-scene.html">A rough 3D scene becomes a film</a>: your cuts and camera, your people. Experimental</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>A list of prompts overnight: <a href="workflows/make-clip.html">from the command line</a></li>
+<li><em>Scenes</em>: <a href="workflows/scenes.html"><code>together</code></a> makes neighbouring scenes in one pass, without a join. Experimental</li>
+<li><a href="workflows/several-clips.html">Several prompts</a>: <em>Add prompt</em> makes a new box. Paste a whole list, or drop a text file, and every prompt gets a box of its own</li>
+<li>Stop <a href="workflows/several-clips.html">one clip of several</a>; the others go on</li>
+<li>The browser tab shows the time left. A tone or a notification, if you like: <a href="faq.html#can-i-do-something-else-while-it-runs">FAQ</a></li>
+<li>The same prompt is not encoded again after a restart</li>
+<li>Help texts on the nodes in Chinese, Japanese, Korean, French, Spanish, Portuguese, Russian, Italian and Turkish, and clearer ones in English</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li><em>Continue Clip</em> and <em>Scenes</em>: the join is much harder to see. The moving pattern after it is weaker, and fine detail stays nearly the same. In a workflow from an older version, set <code>memory_until</code> to 0.5 and <code>match_detail</code> to 1</li>
+<li><em>Continue Clip</em>: <code>memory_seconds</code> 0 is really without memory</li>
+<li><em>Continue Clip</em>, <em>Bridge</em> and <em>Scenes</em>: a LoRA or <em>Attention</em> that starts at a later step starts at the right one</li>
+</ul>
 <h2 id="282">2.8.2<a class="anchor" href="#282" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
@@ -410,6 +468,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#283">2.8.3</a></li>
 <li class="l2"><a href="#282">2.8.2</a></li>
 <li class="l2"><a href="#281">2.8.1</a></li>
 <li class="l2"><a href="#280">2.8.0</a></li>

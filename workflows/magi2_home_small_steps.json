@@ -526,7 +526,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "5 seconds at 1280×720 in 8 steps. Step 1 is made at 640×368, steps 2 to 6 at 960×544, the last two at full size. Faster, and a little softer.\n\n*upscaler* in *Small Steps*: the picture upscaler is the sharpest. The two files save about 6 seconds, but people who move get less clean edges.\n\nThe LoRA by Alissonerdx goes into models/loras. Our clips were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.2 of these nodes or newer. New in it: a sharper *upscaler* in *Small Steps*."
+    "5 seconds at 1280×720 in 8 steps. Step 1 is made at 640×368, steps 2 to 6 at 960×544, the last two at full size. Faster, and a little softer.\n\n*upscaler* in *Small Steps*: the two files stay in latent space and save about 6 seconds. With the picture upscaler, people who move get cleaner edges.\n\nThe LoRA by Alissonerdx goes into models/loras. Our clips were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.2 of these nodes or newer. New in it: the *upscaler* in *Small Steps*."
    ]
   },
   {

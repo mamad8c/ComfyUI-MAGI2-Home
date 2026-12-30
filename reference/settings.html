@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.5.0</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.6.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -113,7 +113,7 @@
 </ul>
 </details><div class="text">
 
-<p>The defaults work as they are. ComfyUI shows the same texts beside each node: select it and press <em>i</em>. Times are for 5 seconds at 896×512, unless noted. ᴬ marks advanced inputs, which ComfyUI hides until you open them.</p>
+<p>The defaults work as they are. ComfyUI shows the same texts beside each node: select it and press <em>i</em>. Times are for 5 seconds at 896×512, unless noted. ᴬ marks settings that are folded away: <em>More settings</em> on the node shows them (in Nodes 2.0: <em>Show advanced inputs</em>). One that you changed stays visible.</p>
 <p><strong>Which setting changes what</strong></p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: I want, Setting, Price"><table role="table">
 <thead>
@@ -177,7 +177,7 @@
 </tbody>
 </table></div>
 <h2 id="magi-2-home-load-model">MAGI-2 Home Load Model<a class="anchor" href="#magi-2-home-load-model" aria-label="Link to this section">#</a></h2>
-<p>Chooses the weights and how much RAM and card memory they may use. The defaults are for a PC with 24 GB of card memory and 32 GB of RAM.</p><figure class="one"><img src="../pictures/node_load_model_advanced.webp" width="568" height="600" loading="lazy" alt="Load Model with its advanced inputs"></figure>
+<p>Chooses the weights and how much RAM and card memory they may use. Auto fits your card, RAM and SSD.</p><figure class="one"><img src="../pictures/node_load_model_advanced.webp" width="568" height="600" loading="lazy" alt="Load Model with its advanced inputs"></figure>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">
@@ -190,15 +190,15 @@
 <tbody>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>
-<td role="cell" data-column="Default">—</td>
-<td role="cell" data-column="Range">installed files</td>
-<td role="cell" data-column="What it does">The weights: our file, or from Alissonerdx <code>magi2_qtip_2bit.safetensors</code> or <code>magi2_w4a8_int.safetensors</code> (4 bits). With theirs, leave <code>trunk</code> on auto; <code>quality</code>, <code>bits</code> and <code>min_bits</code> change nothing, because every expert has the same bits. The 4-bit file reads three times as much per step as ours: use it with a fast SSD. Use both at 896×512 or larger: at 640×368, small faces broke in a few frames</td>
+<td role="cell" data-column="Default">auto</td>
+<td role="cell" data-column="Range">auto, installed files</td>
+<td role="cell" data-column="What it does">The weights. auto: our file if you have it, otherwise the smallest one from Alissonerdx, because it is read fastest. Unfinished downloads are left out, and the log names the file. Or choose: our file, or from Alissonerdx <code>magi2_qtip_2bit.safetensors</code>, the QTIP Mix with 1.5 and 2 bits, or <code>magi2_w4a8_int.safetensors</code> (4 bits). With theirs, leave <code>trunk</code> on auto; <code>quality</code>, <code>bits</code> and <code>min_bits</code> change nothing, because their bits are fixed. The 4-bit file reads three times as much per step as ours: use it with a fast SSD. Use them at 896×512 or larger: at 640×368, small faces broke in a few frames</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>ram_gb</code></td>
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 10000</td>
-<td role="cell" data-column="What it does">GB of RAM for the experts, kept for the next clip. 0: all free RAM, minus 6 GB and room for the pictures, at most 140 GB. More is faster. If ComfyUI closes while it loads, another program took the RAM: close it, or enter fewer GB here</td>
+<td role="cell" data-column="What it does">GB of RAM for the experts, kept for the next clip. 0: what is free, minus a tenth (at least 6 GB) and room for the pictures, up to what the clip can use: about 105 to 120 GB with the defaults, up to about 260 GB with <code>min_bits</code> 4. A number you enter is not limited, except by the free RAM. If ComfyUI closes while it loads, another program took the RAM: close it, or enter fewer GB here</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>trunk</code> ᴬ</td>
@@ -282,7 +282,7 @@
 <td role="cell" data-column="Setting"><code>min_bits</code> ᴬ</td>
 <td role="cell" data-column="Default">auto</td>
 <td role="cell" data-column="Range">auto, 1, 2, 4</td>
-<td role="cell" data-column="What it does">The fewest bits an expert may get: 1, 2 or 4. auto: 2 in steps with a LoRA if the clip has fewer than 10, otherwise 1. 2 or 4 also raises bits that you set in the sampler</td>
+<td role="cell" data-column="What it does">The fewest bits an expert may get: 1, 2 or 4. auto: 2 in steps with a LoRA if the clip has fewer than 10, otherwise 1. If you type <code>bits</code> in the sampler, such as <code>1.58*8</code>, auto leaves them as they are. 2 or 4 also raises typed bits</td>
 </tr>
 </tbody>
 </table></div>
@@ -290,7 +290,7 @@
 <h2 id="magi-2-home-load-lora">MAGI-2 Home Load LoRA<a class="anchor" href="#magi-2-home-load-lora" aria-label="Link to this section">#</a></h2>
 <p>Between <em>Load Model</em> and the sampler. Several in a row are combined. The LoRA works beside the weights; nothing is converted.</p>
 <p>For 6 steps instead of 16, see <a href="../workflows/lora-6-steps.html">6 steps with a LoRA</a>.</p>
-<p>Below 10 steps, every expert gets at least 2 bits (<code>min_bits</code> in <em>Load Model</em>), because experts at 1 bit left coloured streaks.</p>
+<p>Below 10 steps, every expert gets at least 2 bits (<code>min_bits</code> in <em>Load Model</em>), because experts at 1 bit left coloured streaks. Typed <code>bits</code>, such as <code>1.58*8</code>, switch this off.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">
@@ -314,19 +314,19 @@
 <td role="cell" data-column="What it does">How strongly it works. 0 switches it off</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>skip_layers</code></td>
+<td role="cell" data-column="Setting"><code>skip_layers</code> ᴬ</td>
 <td role="cell" data-column="Default">empty</td>
 <td role="cell" data-column="Range">text</td>
 <td role="cell" data-column="What it does">Layers of the model, 0 to 39, that this LoRA leaves unchanged, such as <code>0,1,38,39</code> or <code>0-1,38-39</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>first_step</code></td>
+<td role="cell" data-column="Setting"><code>first_step</code> ᴬ</td>
 <td role="cell" data-column="Default">1</td>
 <td role="cell" data-column="Range">1 to 10000</td>
 <td role="cell" data-column="What it does">The LoRA works from this step on. The steps before it run without it and are as long as in a clip of 16 steps. Only the scheduler <em>simple</em> changes the length of the steps</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>last_step</code></td>
+<td role="cell" data-column="Setting"><code>last_step</code> ᴬ</td>
 <td role="cell" data-column="Default">10000</td>
 <td role="cell" data-column="Range">1 to 10000</td>
 <td role="cell" data-column="What it does">The LoRA works up to this step. 10000: to the end</td>
@@ -364,19 +364,19 @@
 <td role="cell" data-column="What it does">How strongly it works. 0 switches it off</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>skip_layers</code></td>
+<td role="cell" data-column="Setting"><code>skip_layers</code> ᴬ</td>
 <td role="cell" data-column="Default">empty</td>
 <td role="cell" data-column="Range">text</td>
 <td role="cell" data-column="What it does">Layers of the model, 0 to 39, that this LoRA leaves unchanged</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>first_step</code></td>
+<td role="cell" data-column="Setting"><code>first_step</code> ᴬ</td>
 <td role="cell" data-column="Default">1</td>
 <td role="cell" data-column="Range">1 to 10000</td>
 <td role="cell" data-column="What it does">The LoRA works from this step on. ComfyUI's scheduler sets the length of the steps</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>last_step</code></td>
+<td role="cell" data-column="Setting"><code>last_step</code> ᴬ</td>
 <td role="cell" data-column="Default">10000</td>
 <td role="cell" data-column="Range">1 to 10000</td>
 <td role="cell" data-column="What it does">The LoRA works up to this step. 10000: to the end</td>
@@ -634,7 +634,7 @@
 <td role="cell" data-column="What it does">12.5 or 25 frames per second. 25: twice the frames, so a longer time</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>batch_size</code></td>
+<td role="cell" data-column="Setting"><code>batch_size</code> ᴬ</td>
 <td role="cell" data-column="Default">1</td>
 <td role="cell" data-column="Range">1 to 4096</td>
 <td role="cell" data-column="What it does">Several clips: one prompt with <code>seed</code>, <code>seed</code> + 1 and so on, or one prompt per clip. With euler and cfg 1 they share the reading from the SSD; with other samplers or cfg above 1 they are computed one after the other. Each further clip takes 2.84 GB of card memory. What doesn't fit runs in the next round. All clips get the same picture and sound</td>
@@ -652,7 +652,7 @@
 <td role="cell" data-column="What it does">The clip ends just before this picture, so another clip can start from it. Experimental: the model was not made for it. It works better together with <code>first_frame</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>frame_fit</code></td>
+<td role="cell" data-column="Setting"><code>frame_fit</code> ᴬ</td>
 <td role="cell" data-column="Default">crop</td>
 <td role="cell" data-column="Range">crop, pad, stretch</td>
 <td role="cell" data-column="What it does">A picture of another shape: crop, pad or stretch</td>
@@ -728,19 +728,19 @@
 <td role="cell" data-column="What it does">The model is made for 16. Fewer only with a LoRA made for it. Each step takes the same time</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>sampler_name</code></td>
+<td role="cell" data-column="Setting"><code>sampler_name</code> ᴬ</td>
 <td role="cell" data-column="Default">euler</td>
 <td role="cell" data-column="Range">ComfyUI's list</td>
 <td role="cell" data-column="What it does">euler is the model's own. heun and others compute the model twice per step</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>scheduler</code></td>
+<td role="cell" data-column="Setting"><code>scheduler</code> ᴬ</td>
 <td role="cell" data-column="Default">simple</td>
 <td role="cell" data-column="Range">ComfyUI's list</td>
 <td role="cell" data-column="What it does">How the noise falls. simple is the model's own</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>denoise</code></td>
+<td role="cell" data-column="Setting"><code>denoise</code> ᴬ</td>
 <td role="cell" data-column="Default">1</td>
 <td role="cell" data-column="Range">0 to 1</td>
 <td role="cell" data-column="What it does">Below 1, it keeps part of <code>latent_image</code> and computes fewer steps</td>
@@ -793,7 +793,7 @@
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>add_noise</code></td>
+<td role="cell" data-column="Setting"><code>add_noise</code> ᴬ</td>
 <td role="cell" data-column="Default">enable</td>
 <td role="cell" data-column="Range">enable, disable</td>
 <td role="cell" data-column="What it does">disable: <code>latent_image</code> already holds noise, from a sampler that stopped earlier</td>
@@ -811,13 +811,13 @@
 <td role="cell" data-column="What it does">MAGI-2 was made for 1, without a negative prompt. Any other value: twice the time</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>start_at_step</code>, <code>end_at_step</code></td>
+<td role="cell" data-column="Setting"><code>start_at_step</code>, <code>end_at_step</code> ᴬ</td>
 <td role="cell" data-column="Default">0, 10000</td>
 <td role="cell" data-column="Range">0 to 10000</td>
 <td role="cell" data-column="What it does">Computes only these steps</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>return_with_leftover_noise</code></td>
+<td role="cell" data-column="Setting"><code>return_with_leftover_noise</code> ᴬ</td>
 <td role="cell" data-column="Default">disable</td>
 <td role="cell" data-column="Range">disable, enable</td>
 <td role="cell" data-column="What it does">enable: leaves the noise in, for the next sampler</td>
@@ -829,7 +829,7 @@
 <td role="cell" data-column="What it does">auto: as <code>quality</code> says. A number from 1 to 4: all steps after the first; we tested 1.4 and more. A plan for each step, such as <code>1*1+2.25*15</code>. <code>rise</code>: more bits where the SSD is fast enough; the same seed then gives another clip on another PC. 3.05 instead of 1.58 makes a step 8% longer (RTX PRO 4500, SSD 11.6 GB/s)</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>video_shift</code>, <code>audio_shift</code></td>
+<td role="cell" data-column="Setting"><code>video_shift</code>, <code>audio_shift</code> ᴬ</td>
 <td role="cell" data-column="Default">7, 3</td>
 <td role="cell" data-column="Range">0.1 to 1000, steps of 0.1</td>
 <td role="cell" data-column="What it does">higher: more steps at high noise, for picture and sound</td>
@@ -983,7 +983,7 @@
 <p><code>audio_vae</code> decodes the sound with ComfyUI's own nodes.</p>
 <h2 id="magi-2-home-attention">MAGI-2 Home Attention<a class="anchor" href="#magi-2-home-attention" aria-label="Link to this section">#</a></h2>
 <p>Cheaper attention, between <em>Load Model</em> or <em>Load LoRA</em> and the sampler. Experimental. It changes the picture a little, and can change what happens. Without this node, and with <code>method</code> on full, every token meets every other token.</p><figure class="one"><img src="../pictures/node_attention_advanced.webp" width="468" height="384" loading="lazy" alt="Attention with its advanced inputs, all automatic"></figure>
-<p>Choose <code>method</code>; the node sets the rest, and the report shows what it used. Values that you set stay, also those in saved workflows. If something runs differently from what you chose, the first lines of the report say CHANGED and why.</p>
+<p>Choose <code>method</code>; the node sets the rest, and the report shows what it used. The node shows only the inputs that the method uses. Values that you set stay, also hidden ones and those in saved workflows. If something runs differently from what you chose, the first lines of the report say CHANGED and why.</p>
 <p>It is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. <em>Time Estimate</em> counts it. Tested on an RTX 5090 only. Sound and text always use full attention; with mamad, references too. With sol and spark, parts of references can be left out, which we have not tested. With sol and spark, and on cards older than RTX 30, a clip that is computed in pieces gets full attention.</p>
 <p><strong>mamad</strong> is Mamad-Attn, our own: it compares about 1 in 5 pairs exactly, chosen token by token; the rest counts through averages. From 190,000 picture tokens on, such as 30 s at 960×544, it compares fewer pairs, to be faster. Judged in two scenes so far, both with <code>first_step</code> 1, one of them a scene it was tuned on: if you see specks or dark spots, use full.</p>
 <p>On an RTX 5090, mamad takes as long as full attention at 896×512 and 5 seconds. Larger or longer clips are faster with it, if the card does not wait for the SSD; smaller ones are slower, and very small ones, below 2,048 picture tokens, get full attention. With many references it saves less or nothing. Not tested with <code>cfg</code> above 1.</p>

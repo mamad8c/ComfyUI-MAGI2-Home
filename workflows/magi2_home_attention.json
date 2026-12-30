@@ -30,7 +30,7 @@
     "Node name for S&R": "MAGI2HomeLoadModel"
    },
    "widgets_values": [
-    "magi2_1-2-4bit.safetensors",
+    "auto",
     "auto",
     0,
     -1,
@@ -483,7 +483,7 @@
    ],
    "size": [
     320,
-    360
+    420
    ],
    "flags": {},
    "order": 10,
@@ -492,7 +492,7 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "*MAGI-2 Home Attention* makes attention cheaper. Here it is off: *method* is full.\n\nTo try it, set *method* to mamad, our own Mamad-Attn, or to spark or sol. Leave the rest.\n\nIt is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. On an RTX 5090, mamad takes as long as full attention at 896×512 and 5 seconds. Larger or longer clips are faster with it, smaller ones slower.\n\nExperimental: it changes the picture a little, and can change what happens. Tested on an RTX 5090 only.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit"
+    "*MAGI-2 Home Attention* makes attention cheaper. Here it is off: *method* is full.\n\nTo try it, set *method* to mamad, our own Mamad-Attn, or to spark or sol. Leave the rest.\n\nIt is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. On an RTX 5090, mamad takes as long as full attention at 896×512 and 5 seconds. Larger or longer clips are faster with it, smaller ones slower.\n\nExperimental: it changes the picture a little, and can change what happens. Tested on an RTX 5090 only.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx. *Attention* shows only the inputs that the chosen method uses, and Mamad-Attn computes the first frames exactly."
    ],
    "title": "Note"
   }

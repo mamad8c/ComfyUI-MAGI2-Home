@@ -105,7 +105,7 @@
     "Node name for S&R": "MAGI2HomeLoadModel"
    },
    "widgets_values": [
-    "magi2_1-2-4bit.safetensors",
+    "auto",
     "auto",
     0,
     -1,
@@ -446,7 +446,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Choose the picture the clip starts with. Say in the prompt what happens next.\n\n*frame_fit* says what happens to a picture of another shape.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+    "Choose the picture the clip starts with. Say in the prompt what happens next.\n\n*frame_fit* says what happens to a picture of another shape.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
    ]
   }
  ],

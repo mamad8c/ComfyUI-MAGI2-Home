@@ -30,7 +30,7 @@
     "Node name for S&R": "MAGI2HomeLoadModel"
    },
    "widgets_values": [
-    "magi2_1-2-4bit.safetensors",
+    "auto",
     "auto",
     0,
     -1,
@@ -575,7 +575,7 @@
    ],
    "size": [
     320,
-    260
+    300
    ],
    "flags": {},
    "order": 13,
@@ -585,7 +585,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "ComfyUI's own nodes, from the prompt to the video. Only the model and the empty latent are ours.\n\nKeep cfg at 1. The same seed gives another clip than in *MAGI-2 Home Sampler*, because ComfyUI makes the noise.\n\nUse the same fps in *Empty Latent* and *Create Video*. The last two frames stand still.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+    "ComfyUI's own nodes, from the prompt to the video. Only the model and the empty latent are ours.\n\nKeep cfg at 1. The same seed gives another clip than in *MAGI-2 Home Sampler*, because ComfyUI makes the noise.\n\nUse the same fps in *Empty Latent* and *Create Video*. The last two frames stand still.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
    ]
   }
  ],

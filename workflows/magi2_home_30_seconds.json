@@ -30,7 +30,7 @@
     "Node name for S&R": "MAGI2HomeLoadModel"
    },
    "widgets_values": [
-    "magi2_1-2-4bit.safetensors",
+    "auto",
     "auto",
     0,
     -1,
@@ -632,7 +632,7 @@
    ],
    "size": [
     320,
-    400
+    440
    ],
    "flags": {},
    "order": 8,
@@ -642,7 +642,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Experimental. One clip of 30 seconds in one go, with 8 steps.\n\nStep 1 is made at 640×368, steps 2 to 6 at 960×544, the last two at 1280×720. From step 2 on with Mamad-Attn.\n\n*bits* is 1.58\\*8: with a LoRA and few steps, auto takes 2 bits and reads more from the SSD.\n\nShorter clip: lower *seconds*.\n\nPut the LoRA into models/loras. Our clips with *skip_layers* 0,1 were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+    "Experimental. One clip of 30 seconds in one go, with 8 steps.\n\nStep 1 is made at 640×368, steps 2 to 6 at 960×544, the last two at 1280×720. From step 2 on with Mamad-Attn.\n\n*bits* is 1.58\\*8: with a LoRA and few steps, auto takes 2 bits and reads more from the SSD.\n\nShorter clip: lower *seconds*.\n\nPut the LoRA into models/loras. Our clips with *skip_layers* 0,1 were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx. Mamad-Attn computes the first frames exactly."
    ]
   }
  ],

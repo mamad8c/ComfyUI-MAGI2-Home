@@ -30,7 +30,7 @@
     "Node name for S&R": "MAGI2HomeLoadModel"
    },
    "widgets_values": [
-    "magi2_1-2-4bit.safetensors",
+    "auto",
     "auto",
     0,
     -1,
@@ -475,7 +475,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "**Load Audio**: the clip keeps this sound, and the model makes a video with it. Describe the sound in the prompt too.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+    "**Load Audio**: the clip keeps this sound, and the model makes a video with it. Describe the sound in the prompt too.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Decode* gives your sound back unchanged, and *Load Model* finds your weights by itself, ours or those by Alissonerdx."
    ]
   }
  ],

@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Development · MAGI-2 Home</title>
-<meta name="description" content="Run them in the folder of the pack, with ComfyUI&#39;s Python. Only test_sound.py needs a model file.">
+<meta name="description" content="Run them in the folder of the pack, with ComfyUI&#39;s Python. Only test_sound.py needs a model file, the sound decoder.">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/reference/development.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Development">
-<meta property="og:description" content="Run them in the folder of the pack, with ComfyUI&#39;s Python. Only test_sound.py needs a model file.">
+<meta property="og:description" content="Run them in the folder of the pack, with ComfyUI&#39;s Python. Only test_sound.py needs a model file, the sound decoder.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css?3161b29e">
 <script src="../site.js?3161b29e" data-root="../"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.5.0</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.6.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -90,6 +90,7 @@
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#files">Files</a></li>
 <li class="l2"><a href="#tests">Tests</a></li>
+<li class="l3"><a href="#a-new-input-or-choice">A new input or choice</a></li>
 <li class="l2"><a href="#building-the-kernels">Building the kernels</a></li>
 <li class="l2"><a href="#repeating-our-times">Repeating our times</a></li>
 </ul>
@@ -125,7 +126,7 @@
 <td role="cell" data-column="Content">first and last picture, own sound, references</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Place"><code>attention_node.py</code>, <code>engine/sparse.py</code>, <code>engine/mamad.py</code>, <code>engine/mamad_any.py</code>, <code>engine/mamad_check.py</code></td>
+<td role="cell" data-column="Place"><code>attention_node.py</code>, <code>web/fold.js</code>, <code>engine/sparse.py</code>, <code>engine/mamad.py</code>, <code>engine/mamad_any.py</code>, <code>engine/mamad_check.py</code></td>
 <td role="cell" data-column="Content"><em>Attention</em>: Spark, Sol and Mamad-Attn</td>
 </tr>
 <tr role="row">
@@ -185,13 +186,21 @@
 <td role="cell" data-column="Content">messages on the page</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Place"><code>web/discord.js</code></td>
+<td role="cell" data-column="Content"><em>Copy for Discord</em></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Place"><code>web/fold.js</code>, <code>web/templates.js</code>, <code>workflows/*.jpg</code></td>
+<td role="cell" data-column="Content"><em>More settings</em> on every node; the order and the pictures of the example workflows</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Place"><code>web/docs/</code></td>
 <td role="cell" data-column="Content">the help pages of the nodes</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="tests">Tests<a class="anchor" href="#tests" aria-label="Link to this section">#</a></h2>
-<p>Run them in the folder of the pack, with ComfyUI's Python. Only <code>test_sound.py</code> needs a model file.</p>
+<p>Run them in the folder of the pack, with ComfyUI's Python. Only <code>test_sound.py</code> needs a model file, the sound decoder.</p>
 <div class="table" tabindex="0" role="region" aria-label="Table: Test, Needs"><table role="table">
 <thead>
 <tr role="row">
@@ -215,6 +224,26 @@
 <tr role="row">
 <td role="cell" data-column="Test"><code>python tests/test_estimate_node.py</code></td>
 <td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_find.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_qtip_mix.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_workflows.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>node tests/test_discord.mjs</code></td>
+<td role="cell" data-column="Needs">Node.js instead of Python</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_workflows.py COMFYUI</code></td>
+<td role="cell" data-column="Needs">ComfyUI's folder</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Test"><code>python tests/test_lora.py</code></td>
@@ -245,6 +274,22 @@
 <td role="cell" data-column="Needs"></td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_when.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_trouble.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_preview.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_pictures.py</code></td>
+<td role="cell" data-column="Needs"></td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Test"><code>python tests/test_frames.py COMFYUI</code></td>
 <td role="cell" data-column="Needs">ComfyUI's folder</td>
 </tr>
@@ -253,8 +298,16 @@
 <td role="cell" data-column="Needs">ComfyUI's folder</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_notes.py COMFYUI</code></td>
+<td role="cell" data-column="Needs">ComfyUI's folder</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Test"><code>python tests/test_sound.py COMFYUI ear_vae.pyt</code></td>
 <td role="cell" data-column="Needs">ComfyUI's folder and the sound decoder</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_own_sound.py COMFYUI ear_vae.pyt</code></td>
+<td role="cell" data-column="Needs">the same; also runs without the sound decoder</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Test"><code>python tests/test_files.py FOLDER</code></td>
@@ -271,6 +324,10 @@
 <tr role="row">
 <td role="cell" data-column="Test"><code>python tests/test_session.py FOLDER</code></td>
 <td role="cell" data-column="Needs">the folder that <code>test_loader.py</code> filled</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Test"><code>python tests/test_small.py FOLDER</code></td>
+<td role="cell" data-column="Needs">the same folder</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Test"><code>python tests/test_together.py FOLDER</code></td>
@@ -290,6 +347,8 @@
 </tr>
 </tbody>
 </table></div>
+<h3 id="a-new-input-or-choice">A new input or choice<a class="anchor" href="#a-new-input-or-choice" aria-label="Link to this section">#</a></h3>
+<p>Run <code>python tests/test_workflows.py COMFYUI 2.7.0</code> with the number of the version that will bring it. This adds it to <code>tests/inputs.json</code> and writes the needed version into the notes of the example workflows. In a note whose number changed, say what is new.</p>
 <h2 id="building-the-kernels">Building the kernels<a class="anchor" href="#building-the-kernels" aria-label="Link to this section">#</a></h2>
 <p>Only after a change in <code>kernels/</code>. It needs Linux, gcc, mingw-w64, PyTorch with Triton and the CUDA toolkit 12.8 or newer:</p>
 <pre class="shell"><code><span><i>sh</i> <i>kernels/build.sh</i> <i>/path/to/nvcc</i>
@@ -311,6 +370,7 @@
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#files">Files</a></li>
 <li class="l2"><a href="#tests">Tests</a></li>
+<li class="l3"><a href="#a-new-input-or-choice">A new input or choice</a></li>
 <li class="l2"><a href="#building-the-kernels">Building the kernels</a></li>
 <li class="l2"><a href="#repeating-our-times">Repeating our times</a></li>
 </ul>

@@ -209,7 +209,7 @@
     "Node name for S&R": "MAGI2HomeLoadModel"
    },
    "widgets_values": [
-    "magi2_1-2-4bit.safetensors",
+    "auto",
     "auto",
     0,
     -1,
@@ -660,7 +660,7 @@
    ],
    "size": [
     320,
-    260
+    280
    ],
    "flags": {},
    "order": 14,
@@ -670,7 +670,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Needs [MAGI-2-ComfyUI](https://github.com/alisson-anjos/MAGI-2-ComfyUI) by Alissonerdx, with its Wan2.2_VAE.pth.\n\nIts nodes, on the left, prepare prompt and references. Ours sample and decode. Its text encoder, first frame and *Decode* fit here too. Its 2-bit QTIP model file works in our *Load Model*. Its sampler can't use our model.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+    "Needs [MAGI-2-ComfyUI](https://github.com/alisson-anjos/MAGI-2-ComfyUI) by Alissonerdx, with its Wan2.2_VAE.pth.\n\nIts nodes, on the left, prepare prompt and references. Ours sample and decode. Its text encoder, first frame and *Decode* fit here too. Its 2-bit QTIP model file works in our *Load Model*. Its sampler can't use our model.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
    ]
   }
  ],

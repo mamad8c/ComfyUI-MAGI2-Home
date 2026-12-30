@@ -31,7 +31,7 @@
     "Node name for S&R": "MAGI2HomeLoadModel"
    },
    "widgets_values": [
-    "magi2_1-2-4bit.safetensors",
+    "auto",
     "auto",
     0,
     -1,
@@ -703,7 +703,7 @@
    ],
    "size": [
     320,
-    260
+    300
    ],
    "flags": {},
    "order": 15,
@@ -713,7 +713,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Two clips in one run, each with its own prompt, size, length, seed and steps. They share the reading from the SSD.\n\nMore clips: copy a prompt, an *Empty Latent* and a *Generation*, and connect them to the next free slot.\n\nThe box *Preview as Text* shows afterwards what the run took.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+    "Two clips in one run, each with its own prompt, size, length, seed and steps. They share the reading from the SSD.\n\nMore clips: copy a prompt, an *Empty Latent* and a *Generation*, and connect them to the next free slot.\n\nThe box *Preview as Text* shows afterwards what the run took.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
    ]
   }
  ],

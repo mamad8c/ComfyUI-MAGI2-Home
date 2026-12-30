@@ -6,11 +6,11 @@
    "id": 1,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    40,
-    100
+    600,
+    530
    ],
    "size": [
-    460,
+    360,
     114
    ],
    "flags": {},
@@ -30,7 +30,7 @@
     "Node name for S&R": "MAGI2HomeLoadModel"
    },
    "widgets_values": [
-    "magi2_1-2-4bit.safetensors",
+    "auto",
     "auto",
     0,
     -1,
@@ -49,8 +49,8 @@
    "id": 2,
    "type": "MAGI2HomeTextEncode",
    "pos": [
-    40,
-    574
+    60,
+    110
    ],
    "size": [
     460,
@@ -87,12 +87,12 @@
    "id": 3,
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
-    40,
-    904
+    60,
+    440
    ],
    "size": [
     460,
-    240
+    220
    ],
    "flags": {},
    "order": 2,
@@ -139,11 +139,11 @@
    "id": 4,
    "type": "VAELoader",
    "pos": [
-    1100,
-    650
+    1440,
+    530
    ],
    "size": [
-    300,
+    260,
     60
    ],
    "flags": {},
@@ -177,8 +177,8 @@
    "id": 5,
    "type": "MAGI2HomeKSampler",
    "pos": [
-    620,
-    570
+    1020,
+    110
    ],
    "size": [
     360,
@@ -247,12 +247,12 @@
    "id": 6,
    "type": "PreviewAny",
    "pos": [
-    1100,
-    780
+    2080,
+    700
    ],
    "size": [
-    300,
-    160
+    520,
+    200
    ],
    "flags": {},
    "order": 5,
@@ -280,8 +280,8 @@
    "id": 7,
    "type": "MAGI2HomeDecode",
    "pos": [
-    1500,
-    590
+    1440,
+    110
    ],
    "size": [
     260,
@@ -337,8 +337,8 @@
    "id": 8,
    "type": "CreateVideo",
    "pos": [
-    1840,
-    580
+    1740,
+    110
    ],
    "size": [
     260,
@@ -391,8 +391,8 @@
    "id": 9,
    "type": "SaveVideo",
    "pos": [
-    2180,
-    610
+    2080,
+    110
    ],
    "size": [
     520,
@@ -429,22 +429,22 @@
    "id": 10,
    "type": "MarkdownNote",
    "pos": [
-    -320,
-    100
+    -340,
+    60
    ],
    "size": [
-    320,
-    260
+    340,
+    470
    ],
    "flags": {},
    "order": 9,
    "mode": 0,
    "inputs": [],
    "outputs": [],
-   "title": "Note",
+   "title": "Your first clip",
    "properties": {},
    "widgets_values": [
-    "Write what happens, what the camera does and what one hears. Press Run.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nThe box *Preview as Text* shows afterwards what every step took and which setting changes it."
+    "**Press *Run*.** A prompt is already there.\n\n**Then try:**\n- your own prompt: what happens, what the camera does, what one hears\n- another `seed` in *Sampler*: the same prompt gives another clip\n- `seconds`, `width` and `height` in *Empty Latent*\n\n**For experts:** *More settings* on a node (in Nodes 2.0: *Show advanced inputs*) shows all the others. One that you changed stays visible.\n\n**As a simple form:** at the top left, change from *Graph* to *App*.\n\n*Preview as Text* shows afterwards what every step took and which setting changes it.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
    ]
   }
  ],
@@ -530,8 +530,80 @@
    "VIDEO"
   ]
  ],
- "groups": [],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Write your prompt, choose size and length",
+   "bounding": [
+    40,
+    20,
+    500,
+    970
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Leave these as they are for your first clip",
+   "bounding": [
+    580,
+    20,
+    1440,
+    970
+   ],
+   "color": "#444444",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3. Press Run. Your video appears here",
+   "bounding": [
+    2060,
+    20,
+    560,
+    970
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
  "config": {},
- "extra": {},
+ "extra": {
+  "linearData": {
+   "inputs": [
+    [
+     2,
+     "prompt",
+     {
+      "height": 220
+     }
+    ],
+    [
+     3,
+     "seconds"
+    ],
+    [
+     3,
+     "width"
+    ],
+    [
+     3,
+     "height"
+    ],
+    [
+     5,
+     "seed"
+    ],
+    [
+     5,
+     "steps"
+    ]
+   ],
+   "outputs": [
+    9
+   ]
+  }
+ },
  "version": 0.4
 }

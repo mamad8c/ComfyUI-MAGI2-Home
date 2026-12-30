@@ -32,7 +32,7 @@
     }
    ],
    "widgets_values": [
-    "magi2_1-2-4bit.safetensors",
+    "auto",
     "auto",
     0,
     -1,
@@ -47,7 +47,7 @@
     "auto"
    ],
    "widgets_values_named": {
-    "experts": "magi2_1-2-4bit.safetensors",
+    "experts": "auto",
     "trunk": "auto",
     "ram_gb": 0,
     "trunk_layers": -1,
@@ -469,7 +469,7 @@
    ],
    "size": [
     320,
-    260
+    300
    ],
    "flags": {},
    "order": 3,
@@ -478,7 +478,7 @@
    "inputs": [],
    "outputs": [],
    "widgets_values": [
-    "Two prompts, two videos, computed together.\n\n**More prompts:** choose the number in `prompts`. A box appears for each. `batch_size` follows by itself.\n\n**One prompt, several seeds:** use *MAGI-2 Home Text Encode* and set `batch_size` in *MAGI-2 Home Empty Latent*. The clips take seed, seed + 1 and so on."
+    "Two prompts, two videos, computed together.\n\n**More prompts:** choose the number in `prompts`. A box appears for each. `batch_size` follows by itself.\n\n**One prompt, several seeds:** use *MAGI-2 Home Text Encode* and set `batch_size` in *MAGI-2 Home Empty Latent*. The clips take seed, seed + 1 and so on.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
    ],
    "widgets_values_named": {
     "text": "Two prompts, two videos, computed together.\n\n**More prompts:** choose the number in `prompts`. A box appears for each. `batch_size` follows by itself.\n\n**One prompt, several seeds:** use *MAGI-2 Home Text Encode* and set `batch_size` in *MAGI-2 Home Empty Latent*. The clips take seed, seed + 1 and so on."

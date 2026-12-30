@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.5.0</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.6.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -90,6 +90,7 @@
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#start-the-lora-later">Start the LoRA later</a></li>
 <li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#what-we-saw">What we saw</a></li>
 <li class="l2"><a href="#other-loras">Other LoRAs</a></li>
@@ -128,7 +129,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>steps</code></td>
 <td role="cell" data-column="Node"><em>Sampler</em></td>
-<td role="cell" data-column="What to do">6, with <em>euler</em></td>
+<td role="cell" data-column="What to do">6, with <em>euler</em>. <em>lcm</em> takes as long, but in one of two scenes a visor opened by itself instead of by hand (one seed)</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>min_bits</code></td>
@@ -139,6 +140,13 @@
 </table></div>
 <p>At 1280×720 use 6 steps, too. With 4 steps, both clips of our street market failed: a person appeared twice, a cake smeared. 4 steps also failed in a crowd at 896×512.</p>
 <p>With the LoRA's layers 0 and 1, all four 6-step clips of our street market failed; without these two layers, both looked right. Over all scenes, six of our seven clips looked right without them; a fast dance failed.</p>
+<h2 id="start-the-lora-later">Start the LoRA later<a class="anchor" href="#start-the-lora-later" aria-label="Link to this section">#</a></h2>
+<p><code>first_step</code> in <em>Load LoRA</em> sets the step from which the LoRA works. The steps before it run without it and are as long as in a clip of 16 steps, so the model lays out the scene by itself.</p>
+<ul>
+<li><strong>With 8 steps or more,</strong> try <code>first_step</code> 4 or 5. In 30 seconds at 720×512 with 8 steps, <code>first_step</code> 4 brought more detail and took as long as the LoRA in all steps: 4 min 12 s and 4 min 8 s on an RTX 5090 (one scene, one seed).</li>
+<li><strong>With 6 steps,</strong> leave it at 1.</li>
+<li><strong><code>last_step</code></strong> ends a LoRA early. So two can take turns: one with strength 0.4 up to step 3, the next with 0.8 from step 4.</li>
+</ul>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
 <p>An RTX 5090 with 24 GB in use, 32 GB of RAM and an SSD at 3.5 GB/s took 3 min 45 s for 5 seconds at 896×512; 16 steps took 6 min 56 s. <a href="several-clips.html">Four prompts in one run</a> took 1 min 10 s per clip. With an SSD at 11.4 GB/s, it was 1 min 16 s for one clip and 49 s per clip for four. <a href="time-estimate.html">Time estimate</a> calculates it for your PC.</p>
 <h2 id="what-we-saw">What we saw<a class="anchor" href="#what-we-saw" aria-label="Link to this section">#</a></h2>
@@ -164,6 +172,7 @@
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#start-the-lora-later">Start the LoRA later</a></li>
 <li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#what-we-saw">What we saw</a></li>
 <li class="l2"><a href="#other-loras">Other LoRAs</a></li>

@@ -30,7 +30,7 @@
     "Node name for S&R": "MAGI2HomeLoadModel"
    },
    "widgets_values": [
-    "magi2_1-2-4bit.safetensors",
+    "auto",
     "auto",
     0,
     -1,
@@ -624,7 +624,7 @@
    ],
    "size": [
     320,
-    260
+    300
    ],
    "flags": {},
    "order": 14,
@@ -634,7 +634,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "*MAGI-2 Home for KSampler* turns the model into a normal MODEL. Noise, sampler and noise levels are ComfyUI's own nodes: replace any of them.\n\nThe same seed gives another clip than in *MAGI-2 Home Sampler*, because ComfyUI makes the noise.\n\neuler, simple, 16 steps are what MAGI-2 was made for.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\n"
+    "*MAGI-2 Home for KSampler* turns the model into a normal MODEL. Noise, sampler and noise levels are ComfyUI's own nodes: replace any of them.\n\nThe same seed gives another clip than in *MAGI-2 Home Sampler*, because ComfyUI makes the noise.\n\neuler, simple, 16 steps are what MAGI-2 was made for.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
    ]
   }
  ],

@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Your PC · MAGI-2 Home</title>
-<meta name="description" content="Find your PC here. The nodes adapt to card, RAM and SSD by themselves; this page says when you should help. All times are in Results.">
+<meta name="description" content="The nodes adapt to your card, RAM and SSD. All times: Results">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/your-pc.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Your PC">
-<meta property="og:description" content="Find your PC here. The nodes adapt to card, RAM and SSD by themselves; this page says when you should help. All times are in Results.">
+<meta property="og:description" content="The nodes adapt to your card, RAM and SSD. All times: Results">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./site.css?3161b29e">
 <script src="./site.js?3161b29e" data-root="./"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.5.0</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.6.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -88,11 +88,11 @@
 <p class="where pc">Your PC</p>
 <h1 id="your-pc">Your PC</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
-<li class="l2"><a href="#a-24-gb-card-and-32-gb-of-ram">A 24 GB card and 32 GB of RAM</a></li>
-<li class="l2"><a href="#less-than-32-gb-of-ram">Less than 32 GB of RAM</a></li>
-<li class="l2"><a href="#a-card-with-20-gb">A card with 20 GB</a></li>
 <li class="l2"><a href="#a-card-with-less-than-20-gb">A card with less than 20 GB</a></li>
+<li class="l2"><a href="#a-card-with-20-gb">A card with 20 GB</a></li>
+<li class="l2"><a href="#a-card-with-24-or-32-gb">A card with 24 or 32 GB</a></li>
 <li class="l2"><a href="#a-card-with-48-to-96-gb">A card with 48 to 96 GB</a></li>
+<li class="l2"><a href="#less-than-32-gb-of-ram">Less than 32 GB of RAM</a></li>
 <li class="l2"><a href="#how-the-nodes-use-your-memory">How the nodes use your memory</a></li>
 <li class="l2"><a href="#the-longest-clip">The longest clip</a></li>
 <li class="l2"><a href="#a-slow-ssd">A slow SSD</a></li>
@@ -103,57 +103,69 @@
 </ul>
 </details><div class="text">
 
-<p>Find your PC here. The nodes adapt to card, RAM and SSD by themselves; this page says when you should help. All times are in <a href="results.html#clips">Results</a>.</p>
-<h2 id="a-24-gb-card-and-32-gb-of-ram">A 24 GB card and 32 GB of RAM<a class="anchor" href="#a-24-gb-card-and-32-gb-of-ram" aria-label="Link to this section">#</a></h2>
-<p>Change nothing: the defaults are made for this PC. Close other programs that use the card.</p>
-<p>An RTX 5090 limited to this memory took 2 min 11 s for 5 seconds at 896×512, and 5 min 15 s at 1280×720.</p>
-<h2 id="less-than-32-gb-of-ram">Less than 32 GB of RAM<a class="anchor" href="#less-than-32-gb-of-ram" aria-label="Link to this section">#</a></h2>
-<p>24 GB worked, also at 1280×720: an RTX PRO 4000 took 5 min 54 s at 896×512. With 16 GB, <a href="#a-card-with-less-than-20-gb">an RTX 5090 with limited memory</a> made a complete clip of 5 seconds at 640×368. Layers that do not fit in RAM are then read from the SSD in every step.</p>
-<ul>
-<li>Close large programs on this PC, such as the browser. ComfyUI's page can also be opened from another device.</li>
-<li>If a message about free RAM names a number, enter it as <code>ram_gb</code> in <em>MAGI-2 Home Load Model</em>.</li>
-</ul>
+<p>The nodes adapt to your card, RAM and SSD. All times: <a href="results.html#clips">Results</a></p>
+<h2 id="a-card-with-less-than-20-gb">A card with less than 20 GB<a class="anchor" href="#a-card-with-less-than-20-gb" aria-label="Link to this section">#</a></h2>
+<p>Change nothing. With 8 GB, close other programs first. 5 seconds at 640×368 in <a href="workflows/lora-6-steps.html">6 steps with Alissonerdx's LoRA</a>:</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Card, RAM, SSD, Takes"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Card</th>
+<th role="columnheader">RAM</th>
+<th role="columnheader">SSD</th>
+<th role="columnheader">Takes</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Card">8 GB</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">5.6 GB/s</td>
+<td role="cell" data-column="Takes">2 min 35 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">12 GB</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">5.6 GB/s</td>
+<td role="cell" data-column="Takes">2 min 33 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">16 GB</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">5.6 GB/s</td>
+<td role="cell" data-column="Takes">2 min 30 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">8 GB</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">3.7 GB/s</td>
+<td role="cell" data-column="Takes">3 min 42 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">12 GB</td>
+<td role="cell" data-column="RAM">16 GB</td>
+<td role="cell" data-column="SSD">3.7 GB/s</td>
+<td role="cell" data-column="Takes">3 min 57 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Measured on an RTX 4090 and an RTX 5090 limited to this memory.</p>
 <h2 id="a-card-with-20-gb">A card with 20 GB<a class="anchor" href="#a-card-with-20-gb" aria-label="Link to this section">#</a></h2>
 <p>An RTX 4000 Ada took 9 min 26 s at 896×512 and 23 min 3 s at 1280×720.</p>
 <ul>
 <li>Keep <code>trunk_layers</code> in <em>Load Model</em> at -1. The layers that do not fit on the card then wait in RAM: 28 of 40, or 10.6 GB, at 896×512.</li>
 <li>If the <a href="reference/report.html">report</a> shows no waiting for the SSD, a smaller <code>ram_gb</code> starts faster.</li>
 </ul>
-<h2 id="a-card-with-less-than-20-gb">A card with less than 20 GB<a class="anchor" href="#a-card-with-less-than-20-gb" aria-label="Link to this section">#</a></h2>
-<p>Change nothing: the nodes compute the clip in pieces if they must. We have no such card, so we limited an RTX 5090; a real card with 8 or 12 GB is slower. Complete clips in ComfyUI, 5 seconds at 640×368 in <a href="workflows/lora-6-steps.html">6 steps with Alissonerdx's LoRA</a>, with an SSD at 3.7 GB/s:</p>
-<div class="table list" tabindex="0" role="region" aria-label="Table: Limited to, From Run to the MP4, Per step, Of it waiting for the SSD, Card memory used, at most"><table role="table">
-<thead>
-<tr role="row">
-<th role="columnheader">Limited to</th>
-<th role="columnheader">From Run to the MP4</th>
-<th role="columnheader">Per step</th>
-<th role="columnheader">Of it waiting for the SSD</th>
-<th role="columnheader">Card memory used, at most</th>
-</tr>
-</thead>
-<tbody>
-<tr role="row">
-<td role="cell" data-column="Limited to">12 GB card, 16 GB of RAM</td>
-<td role="cell" data-column="From Run to the MP4">3 min 57 s</td>
-<td role="cell" data-column="Per step">34.6 s</td>
-<td role="cell" data-column="Of it waiting for the SSD">29.5 s</td>
-<td role="cell" data-column="Card memory used, at most">9.9 GB</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Limited to">8 GB card, 32 GB of RAM</td>
-<td role="cell" data-column="From Run to the MP4">3 min 42 s</td>
-<td role="cell" data-column="Per step">31.3 s</td>
-<td role="cell" data-column="Of it waiting for the SSD">26.0 s</td>
-<td role="cell" data-column="Card memory used, at most">6.9 GB</td>
-</tr>
-</tbody>
-</table></div>
-<p>The two clips are identical, bit for bit.</p>
-<p><strong>With 8 GB, close other programs first:</strong> only 0.3 GB of the card stays free.</p>
-<p>Not tested: 8 GB with 16 GB of RAM as a complete clip, and larger or longer clips on these cards. Start with 3 seconds at 640×368 and <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">tell us what happens</a>. For people far from the camera, use 896×512.</p>
+<h2 id="a-card-with-24-or-32-gb">A card with 24 or 32 GB<a class="anchor" href="#a-card-with-24-or-32-gb" aria-label="Link to this section">#</a></h2>
+<p>Change nothing. 5 seconds at 896×512 took 2 min 4 s on an RTX 5090 and 3 min 45 s on an RTX 4090.</p>
 <h2 id="a-card-with-48-to-96-gb">A card with 48 to 96 GB<a class="anchor" href="#a-card-with-48-to-96-gb" aria-label="Link to this section">#</a></h2>
 <p>Change nothing. All layers outside the experts stay on the card, and experts fill the rest. An A40 with 48 GB took 8 min 11 s.</p>
 <p><code>unload_models</code> in <em>Load Model</em> moves ComfyUI's other models off the card before each clip. Switch it off if they fit beside MAGI-2 and you want to skip loading them again.</p>
+<h2 id="less-than-32-gb-of-ram">Less than 32 GB of RAM<a class="anchor" href="#less-than-32-gb-of-ram" aria-label="Link to this section">#</a></h2>
+<p>24 GB worked, also at 1280×720: an RTX PRO 4000 took 5 min 54 s at 896×512. With 16 GB, <a href="#a-card-with-less-than-20-gb">an RTX 5090 with limited memory</a> made a complete clip of 5 seconds at 640×368. Layers that do not fit in RAM are then read from the SSD in every step.</p>
+<ul>
+<li>Close large programs on this PC, such as the browser. ComfyUI's page can also be opened from another device.</li>
+<li>If a message about free RAM names a number, enter it as <code>ram_gb</code> in <em>MAGI-2 Home Load Model</em>.</li>
+</ul>
 <h2 id="how-the-nodes-use-your-memory">How the nodes use your memory<a class="anchor" href="#how-the-nodes-use-your-memory" aria-label="Link to this section">#</a></h2>
 <p>Before each clip, the nodes calculate what fits and choose the fastest way:</p>
 <ul>
@@ -307,11 +319,11 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/your-pc.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
-<li class="l2"><a href="#a-24-gb-card-and-32-gb-of-ram">A 24 GB card and 32 GB of RAM</a></li>
-<li class="l2"><a href="#less-than-32-gb-of-ram">Less than 32 GB of RAM</a></li>
-<li class="l2"><a href="#a-card-with-20-gb">A card with 20 GB</a></li>
 <li class="l2"><a href="#a-card-with-less-than-20-gb">A card with less than 20 GB</a></li>
+<li class="l2"><a href="#a-card-with-20-gb">A card with 20 GB</a></li>
+<li class="l2"><a href="#a-card-with-24-or-32-gb">A card with 24 or 32 GB</a></li>
 <li class="l2"><a href="#a-card-with-48-to-96-gb">A card with 48 to 96 GB</a></li>
+<li class="l2"><a href="#less-than-32-gb-of-ram">Less than 32 GB of RAM</a></li>
 <li class="l2"><a href="#how-the-nodes-use-your-memory">How the nodes use your memory</a></li>
 <li class="l2"><a href="#the-longest-clip">The longest clip</a></li>
 <li class="l2"><a href="#a-slow-ssd">A slow SSD</a></li>

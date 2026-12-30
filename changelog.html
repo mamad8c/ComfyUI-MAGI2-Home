@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Changelog · MAGI-2 Home</title>
-<meta name="description" content="Fixed">
+<meta name="description" content="New">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/changelog.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Changelog">
-<meta property="og:description" content="Fixed">
+<meta property="og:description" content="New">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./site.css?3161b29e">
 <script src="./site.js?3161b29e" data-root="./"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.5.0</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.6.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -88,6 +88,7 @@
 <p class="where help">Help</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#260">2.6.0</a></li>
 <li class="l2"><a href="#250">2.5.0</a></li>
 <li class="l2"><a href="#241">2.4.1</a></li>
 <li class="l2"><a href="#240">2.4.0</a></li>
@@ -103,6 +104,34 @@
 </ul>
 </details><div class="text">
 
+<h2 id="260">2.6.0<a class="anchor" href="#260" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li><em>Load Model</em> finds your weights by itself: <code>model</code> on auto takes our file, otherwise the smallest one from Alissonerdx. All example workflows use it, so they run with either</li>
+<li>Alissonerdx's QTIP Mix with 1.5 and 2 bits, 113 GB, runs. <a href="weights.html">Which weights?</a></li>
+<li><em>Copy for Discord</em> under the report: settings and times of your clip as short text, without file names. Nothing is posted; the prompt is added only if you tick the box. Not yet for <em>Run Together</em></li>
+<li>The note in every example workflow says which version of these nodes it needs, and what is new</li>
+<li>The nodes show the few settings that everybody needs. <em>More settings</em> shows all the others, also in ComfyUI's classic look. One that you changed stays visible, and old workflows keep their values</li>
+<li>The example workflows have pictures under <em>Templates</em>, and <em>Text to video, start here</em> comes first</li>
+<li><code>magi2_home_t2v</code> says what to change first, and can be used as a simple form: at the top left, change from <em>Graph</em> to <em>App</em></li>
+</ul>
+<p><strong>Changed</strong></p>
+<ul>
+<li>Mamad-Attn 0.5 computes the first frames exactly. With 0.4, they could get small pale spots. Clips with it come out slightly different than in 2.5.0</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>ComfyUI starts faster if you have many model folders or a network drive, and our nodes no longer wait for an unreachable drive</li>
+<li>More than 140 GB of RAM are used if the clip needs them, for example with <code>min_bits</code> 4. A number typed into <code>ram_gb</code> is no longer cut</li>
+<li><em>Attention</em> and <em>Load Model</em> say which number means automatic, and <em>Attention</em> offers only the inputs that the chosen method uses</li>
+<li>If a file is missing, the message also says how large it is</li>
+<li><code>card_check.py</code> and <code>windows_check.py</code> no longer report faults that are none</li>
+<li>More answers in the <a href="faq.html">FAQ</a></li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>Your own sound in <code>guide_audio</code> comes back unchanged. Until now, it went through the model's encoder and decoder, which changed voices and music a little. <a href="workflows/your-sound.html">Your sound</a></li>
+</ul>
 <h2 id="250">2.5.0<a class="anchor" href="#250" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
@@ -287,6 +316,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#260">2.6.0</a></li>
 <li class="l2"><a href="#250">2.5.0</a></li>
 <li class="l2"><a href="#241">2.4.1</a></li>
 <li class="l2"><a href="#240">2.4.0</a></li>

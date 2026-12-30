@@ -12,14 +12,14 @@
 <meta property="og:title" content="Troubleshooting">
 <meta property="og:description" content="Search this page for the message on your screen. &#34;…&#34; stands for the part that changes. The message itself often says what to do; here is the rest.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?fd7892c8">
-<script src="./site.js?fd7892c8" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?3161b29e">
+<script src="./site.js?3161b29e" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.4.0</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.4.1</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -221,8 +221,8 @@
 <h3 id="changed-the-clip-is--x--not--x--width-and-height-must-be-multiples-of-16">CHANGED: The clip is … x …, not … x …: width and height must be multiples of 16.<a class="anchor" href="#changed-the-clip-is--x--not--x--width-and-height-must-be-multiples-of-16" aria-label="Link to this section">#</a></h3>
 <p>Type multiples of 16, such as 896 and 512.</p>
 <h2 id="cheaper-attention">Cheaper attention<a class="anchor" href="#cheaper-attention" aria-label="Link to this section">#</a></h2>
-<h3 id="changed-attention-full-instead-of--because-this-clip-is-computed-in-pieces-and-pieces-can-only-use-full-attention">CHANGED: Attention: full instead of …, because this clip is computed in pieces, and pieces can only use full attention.<a class="anchor" href="#changed-attention-full-instead-of--because-this-clip-is-computed-in-pieces-and-pieces-can-only-use-full-attention" aria-label="Link to this section">#</a></h3>
-<p>The clip does not fit on the card at once. A smaller or shorter one may.</p>
+<h3 id="changed-attention-full-instead-of--because-this-clip-is-computed-in-pieces">CHANGED: Attention: full instead of …, because this clip is computed in pieces.<a class="anchor" href="#changed-attention-full-instead-of--because-this-clip-is-computed-in-pieces" aria-label="Link to this section">#</a></h3>
+<p>The clip does not fit on the card at once. In pieces, only full attention and Mamad-Attn work, and Mamad-Attn needs an RTX 30, 40 or 50 card. A smaller or shorter clip may fit without pieces.</p>
 <h3 id="changed-attention-full-in-the-whole-clip--was-to-start-in-step--and-the-clip-has--lower-first_step">CHANGED: Attention: full in the whole clip. … was to start in step …, and the clip has …. Lower first_step.<a class="anchor" href="#changed-attention-full-in-the-whole-clip--was-to-start-in-step--and-the-clip-has--lower-first_step" aria-label="Link to this section">#</a></h3>
 <p>Set <code>first_step</code> in <em>Attention</em> to 0: the node then chooses the step.</p>
 <h3 id="changed-attention-full-in-the-whole-clip-because-last_step--comes-before-step-">CHANGED: Attention: full in the whole clip, because last_step … comes before step ….<a class="anchor" href="#changed-attention-full-in-the-whole-clip-because-last_step--comes-before-step-" aria-label="Link to this section">#</a></h3>

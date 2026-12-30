@@ -122,10 +122,12 @@ function finder() {
       time = near.length ? `<div><h4>Measured on the closest PC</h4>${near.map(r => run(r, card, ram)).join("")}${want.time_note ? `<p class="small">${esc(want.time_note)}</p>` : ""}</div>`
         : `<div><h4>Time</h4><p class="small">Not measured ${weights.run ? "with this weight file" : "for this workflow"}. ${want.time && !weights.run ? `<a href="${esc(want.url)}#time">What we know</a>` : ""}</p></div>`;
       const note = data.notes.find(({ when: w }) => card.gb >= (w.card_min ?? 0) && card.gb <= (w.card_max ?? 999) && ram.gb >= (w.ram_min ?? 0) && ram.gb <= (w.ram_max ?? 999));
-      const tell = `<a href="${esc(data.issues)}">Tell us</a>`;
-      time = `<div><h4>Your PC</h4><p class="small">${card.note || ram.note ? `${esc([card.note, ram.note].filter(Boolean).join(" "))} Try it, and ${tell.replace("Tell", "tell")} what happens and how long it takes. <a href="${esc(note.url)}">${esc(note.link)}</a>`
+      const tell = `<a href="${esc(data.issues)}">Tell us</a>`, below = want.below;
+      // What the page of this workflow calls untested takes the place of "Change nothing".
+      const untested = below && (ram.gb < below.ram || card.gb < below.card || below.kinds.includes(card.kind)) ? below.text : "";
+      time = `<div><h4>Your PC</h4><p class="small">${card.note || ram.note || untested ? `${esc([card.note, ram.note, untested].filter(Boolean).join(" "))} Try it, and ${tell.replace("Tell", "tell")} what happens and how long it takes. <a href="${esc(note.url)}">${esc(note.link)}</a>`
         : `${esc(note.text)} <a href="${esc(note.url)}">${esc(note.link)}</a>`}</p></div>`
-        + (card.note || ram.note ? "" : time + `<p class="small">Another time on your PC? ${tell}.</p>`);
+        + (card.note || ram.note ? "" : time + (untested ? "" : `<p class="small">Another time on your PC? ${tell}.</p>`));
     }
     box.innerHTML = `<h3>${esc(want.title)}</h3><div class="in">
       <div class="row"><a class="button" href="${esc(want.download)}" download>Download workflow</a><a href="${esc(want.url)}">How to use it</a></div>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Write a prompt · MAGI-2 Home</title>
+<meta name="description" content="MAGI-2 films what the prompt says, and learned from long, detailed descriptions. Write full sentences, in this order:">
+<link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/prompts.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Write a prompt">
+<meta property="og:description" content="MAGI-2 films what the prompt says, and learned from long, detailed descriptions. Write full sentences, in this order:">
+<meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./site.css?2acd9b85">
+<script src="./site.js?2acd9b85" data-root="./"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+ <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.0</small></a>
+ <button class="find" type="button" data-search aria-label="Search">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+  <span>Search, or paste an error</span><kbd>/</kbd>
+ </button>
+ <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ <button class="icon theme" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="half" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg>
+ </button>
+</header>
+<div class="frame">
+ <nav id="nav" aria-label="Pages">
+  <section class="start">
+   <h2>Start</h2>
+   <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="index.html#your-first-clip">Your first clip</a></li>
+    <li><a href="index.html#finder">Find your workflow</a></li>
+    <li><a href="workflows.html">All workflows</a></li>
+    <li><a href="your-pc.html">Your PC</a></li>
+    <li><a href="weights.html">Which weights?</a></li>
+    <li><a href="clips.html">Clips</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>Make a clip</h2>
+   <ul>
+    <li><a href="workflows/text-to-video.html">Text to video</a></li>
+    <li><a href="prompts.html" aria-current="page">Write a prompt</a></li>
+    <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
+    <li><a href="workflows/continue.html">Continue a clip</a></li>
+    <li><a href="workflows/scenes.html">Several scenes</a></li>
+    <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="workflows/your-sound.html">A video for your sound</a></li>
+    <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
+    <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
+   </ul>
+  </section>
+  <section class="pc">
+   <h2>Faster, larger, longer</h2>
+   <ul>
+    <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="workflows/720p.html">1280×720</a></li>
+    <li><a href="workflows/refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="workflows/attention.html">Cheaper attention</a></li>
+    <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>With other nodes</h2>
+   <ul>
+    <li><a href="workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
+   </ul>
+  </section>
+  <section class="help">
+   <h2>Help</h2>
+   <ul>
+    <li><a href="troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+   </ul>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="reference/settings.html">Every setting</a></li>
+    <li><a href="reference/report.html">The report</a></li>
+    <li><a href="results.html">Results</a></li>
+    <li><a href="reference/how-it-works.html">How it works</a></li>
+    <li><a href="reference/development.html">Development</a></li>
+    <li><a href="changelog.html">Changelog</a></li>
+    <li><a href="roadmap.html">Roadmap</a></li>
+   </ul>
+  </section>
+  <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ </nav>
+ <main id="content" tabindex="-1">
+<article>
+<p class="where workflows">Make a clip</p>
+<h1 id="write-a-prompt">Write a prompt</h1>
+<details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#speech">Speech</a></li>
+<li class="l2"><a href="#no-music">No music</a></li>
+<li class="l2"><a href="#references">References</a></li>
+<li class="l2"><a href="#several-scenes">Several scenes</a></li>
+<li class="l2"><a href="#let-an-assistant-write-it">Let an assistant write it</a></li>
+<li class="l2"><a href="#five-prompts-to-copy">Five prompts to copy</a></li>
+<li class="l3"><a href="#one-person-whispers">One person whispers</a></li>
+<li class="l3"><a href="#two-people-talk">Two people talk</a></li>
+<li class="l3"><a href="#many-people-no-speech">Many people, no speech</a></li>
+<li class="l3"><a href="#a-person-and-a-place-from-pictures">A person and a place from pictures</a></li>
+<li class="l3"><a href="#four-scenes-in-30-seconds">Four scenes in 30 seconds</a></li>
+</ul>
+</details><div class="text">
+
+<p>MAGI-2 films what the prompt says, and learned from long, detailed descriptions. Write full sentences, in this order:</p>
+<ol>
+<li><strong>Style and scene:</strong> realistic or drawn, the place, the light, who is there. Give each person an age, hair and clothes.</li>
+<li><strong>What happens:</strong> one thing after the other. One or two actions fit into 5 seconds.</li>
+<li><strong>Speech:</strong> who speaks, how, and the words in quotation marks. About 12 words fit into 5 seconds.</li>
+<li><strong>Camera:</strong> &quot;The camera stays still&quot;, &quot;The camera follows her&quot;.</li>
+<li><strong>Sounds:</strong> &quot;Audio: rain on umbrellas, many footsteps.&quot;</li>
+<li><strong>Music:</strong> &quot;No music&quot;, or what it sounds like.</li>
+</ol>
+<p>The node <em>MAGI-2 Home Prompt</em> has a field for each of these. Connect it to <code>prompt</code> of <em>Text Encode</em>.</p>
+<h2 id="speech">Speech<a class="anchor" href="#speech" aria-label="Link to this section">#</a></h2>
+<p>Name the speaker by something one sees, then the voice, then the words:</p>
+<blockquote>
+<p>The older woman with silver glasses says in a calm, low voice: &quot;You changed the second page.&quot;</p>
+</blockquote>
+<p>With two speakers, give each a sentence of their own. In the node, write one line for each: <code>The older woman (in a calm, low voice): You changed the second page.</code></p>
+<h2 id="no-music">No music<a class="anchor" href="#no-music" aria-label="Link to this section">#</a></h2>
+<p>Write &quot;No music.&quot; and name the sounds one should hear instead. The node does the first by itself: <code>music</code> is set to <code>none</code>. If writing appears in the picture, add &quot;No captions.&quot;</p>
+<h2 id="references">References<a class="anchor" href="#references" aria-label="Link to this section">#</a></h2>
+<p>Use the name on the input: <code>ref_1</code>, <code>ref_2</code>. <code>@Image1</code>, <code>@Video1</code> and <code>@Audio1</code> work too. Begin with one line for each: what it shows, what to keep, what to leave out. Then use the name in the scene. <a href="#a-person-and-a-place-from-pictures">Example</a></p>
+<h2 id="several-scenes">Several scenes<a class="anchor" href="#several-scenes" aria-label="Link to this section">#</a></h2>
+<p>Say how many shots there are, then describe each in a paragraph of its own: <code>Shot 1.</code>, <code>Shot 2.</code> Put the speech into the shot in which it is said. Look and sound of the whole clip come last. <a href="#four-scenes-in-30-seconds">Example</a></p>
+<h2 id="let-an-assistant-write-it">Let an assistant write it<a class="anchor" href="#let-an-assistant-write-it" aria-label="Link to this section">#</a></h2>
+<p>Copy <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/prompt-assistant.txt">prompt-assistant.txt</a> into any AI assistant and add your idea. Paste the answer into <code>from_assistant</code> of <em>MAGI-2 Home Prompt</em>.</p>
+<p>The JSON of <a href="https://github.com/SandAI-org/MAGI-2/tree/main/inference/prompt_enhancement/prompts">Sand.ai's prompt helper</a> belongs there too. The node turns it into the text that MAGI-2 was trained with. Pasted into <em>Text Encode</em>, it loses its braces.</p>
+<h2 id="five-prompts-to-copy">Five prompts to copy<a class="anchor" href="#five-prompts-to-copy" aria-label="Link to this section">#</a></h2>
+<h3 id="one-person-whispers">One person whispers<a class="anchor" href="#one-person-whispers" aria-label="Link to this section">#</a></h3>
+<blockquote>
+<p>A continuous realistic chest-up shot in a snowy pine forest on a bright winter morning. A woman of about thirty with freckles, a green wool hat and a dark blue parka crouches in front of the camera. Right behind her a huge brown moose walks slowly from left to right between the trees, its breath steaming. She does not turn around. She looks into the lens and whispers clearly in English, “They are very hard to spot.” Her face and mouth stay fully visible. The camera stays still. Close, clear whisper, hooves crunching in the snow, one deep snort. No music, no captions.</p>
+</blockquote>
+<p><a href="samples/moose.mp4">Clip</a></p>
+<h3 id="two-people-talk">Two people talk<a class="anchor" href="#two-people-talk" aria-label="Link to this section">#</a></h3>
+<blockquote>
+<p>Realistic drama, two-shot at eye level, daylight from a large window, shallow depth of field. In a small meeting room a young man in a grey sweater pushes a printed contract across the table. An older woman with silver glasses reads it, looks up and says: &quot;You changed the second page.&quot; He swallows and answers: &quot;I was hoping you would not notice.&quot; Neither of them moves. Audio: quiet air conditioning, paper sliding on wood, their two distinct voices, a distant phone.</p>
+</blockquote>
+<p><a href="samples/office.mp4">Clip</a></p>
+<h3 id="many-people-no-speech">Many people, no speech<a class="anchor" href="#many-people-no-speech" aria-label="Link to this section">#</a></h3>
+<blockquote>
+<p>Rush hour at a wide pedestrian crossing in the rain, filmed from eye level with a still camera. Dozens of people with umbrellas in many colours cross in both directions, pass in front of each other and hide each other for a moment. A boy in a yellow raincoat runs from left to right through the crowd. Realistic, natural light, sharp reflections on the wet street. Audio: rain on umbrellas, many footsteps, a ticking crossing signal, distant traffic.</p>
+</blockquote>
+<p><a href="samples/crossing.mp4">Clip</a></p>
+<h3 id="a-person-and-a-place-from-pictures">A person and a place from pictures<a class="anchor" href="#a-person-and-a-place-from-pictures" aria-label="Link to this section">#</a></h3>
+<blockquote>
+<p>ref_1: the woman. Keep her face, her hair and her clothes. Leave out her pose and the background.
+ref_2: the kitchen. Keep the room, the furniture and the light. Leave out any people.</p>
+<p>One continuous shot of five seconds without a cut. From the first moment on, the woman from ref_1 sits at the table in the kitchen from ref_2. She pours tea into a white cup, puts the pot down and lifts the cup to her mouth. The camera stands still. Sound: tea running into the cup, the pot touching the table.</p>
+</blockquote>
+<p><a href="workflows/references.html">Workflow</a></p>
+<h3 id="four-scenes-in-30-seconds">Four scenes in 30 seconds<a class="anchor" href="#four-scenes-in-30-seconds" aria-label="Link to this section">#</a></h3>
+<details><summary>Show the prompt</summary>
+<blockquote>
+<p>A 30-second photorealistic horror film in first-person view, seen directly through the eyes of Daniel, a terrified man on the run. Clean full-frame widescreen picture, sharp from edge to edge. Four shots, joined by hard cuts.</p>
+<p>Shot 1, short. A long corridor in the Backrooms: damp beige carpet, low ceiling, humming fluorescent tubes, old yellow wallpaper with a pattern of faded brown flowers. Daniel's bare right hand reaches out and touches one of the printed flowers while he mutters in a hoarse voice: &quot;Day three. Still no way out.&quot; The flower unfolds under his finger into a real orange and black butterfly and flutters away. He whispers: &quot;What?&quot;</p>
+<p>Shot 2, short. Looking down the same corridor. The humming stops. In one fast wave, from the far end towards us, all the flowers on both walls open into thousands of orange and black butterflies. The right wall bulges and rips open, and a huge four-legged monster bursts out. Its whole body is covered in a thick, living coat of orange and black butterflies, their wings beating all over its back, shoulders and legs. Between the wings, dark roses and thorny stems. Its head is one giant dark red rose. The petals peel back from a round throat full of thorn teeth, and it roars straight at us.</p>
+<p>Shot 3, the longest shot, one continuous and violently fast chase. Daniel runs for his life, looking back over his shoulder. The view bounces hard up and down with every step, the walls streak past in motion blur. Butterflies cover both walls and burst into the air in clouds as the monster charges through them. It gallops towards us on the carpet, faster than he can run, getting bigger and bigger. He screams: &quot;Go, go, go!&quot; Then it jumps up onto the left wall and gallops along the wall itself: its body is turned completely sideways, all four feet are on the wallpaper, its back points at the opposite wall, and the carpet below it is empty. Its claws rip long strips of wallpaper loose and the lights burst as it passes. It overtakes the light, leaps off the wall straight at our face, the thorn mouth wide open. Daniel spins around: right in front of him is a white door with warm light beneath it. His hand slams down the handle, he crashes through, and the door bangs shut behind him.</p>
+<p>Shot 4. Sudden calm. A cosy living room in golden evening light, a ticking clock, soup steaming on the table. A woman in a green sweater stands close to us, in front of old yellow wallpaper with a pattern of faded brown flowers. She turns to us with a relieved smile and says at once: &quot;Daniel? You're home!&quot; While she is still speaking, the flowers on the wall behind her begin to open, one after another, into orange and black butterflies. The clock stops. Her smile fades at the look on his face, and she asks: &quot;What is it?&quot; Now the whole wall behind her is alive with beating wings. It bulges, tears open, and the giant dark red rose slowly pushes out right behind her shoulder. She hears the rustling and turns her head. The petals peel open. Cut to black.</p>
+<p>Look: gritty realism, natural motion blur, tactile detail on dusty wings, wet petals and torn paper. Sickly greenish-yellow light in the corridor, warm golden light in the living room.</p>
+<p>Sound, loud and close: electric hum, pounding footsteps, ragged panting, screaming, thousands of wings swelling into a storm, ripping paper, bursting lights, a deep deafening roar. After the door bangs shut: only breathing and a ticking clock, then the dry rustle of wings growing behind her. No music.</p>
+</blockquote>
+</details>
+<p><a href="workflows/30-seconds.html">Workflow</a></p>
+
+</div>
+<nav class="turn" aria-label="Previous and next page">
+<a rel="prev" href="workflows/text-to-video.html"><small>Previous</small>Text to video</a><a rel="next" href="workflows/first-picture.html"><small>Next</small>Start or end with your picture</a></nav>
+<p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/prompts.md">This page on GitHub</a></p>
+</article>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#speech">Speech</a></li>
+<li class="l2"><a href="#no-music">No music</a></li>
+<li class="l2"><a href="#references">References</a></li>
+<li class="l2"><a href="#several-scenes">Several scenes</a></li>
+<li class="l2"><a href="#let-an-assistant-write-it">Let an assistant write it</a></li>
+<li class="l2"><a href="#five-prompts-to-copy">Five prompts to copy</a></li>
+<li class="l3"><a href="#one-person-whispers">One person whispers</a></li>
+<li class="l3"><a href="#two-people-talk">Two people talk</a></li>
+<li class="l3"><a href="#many-people-no-speech">Many people, no speech</a></li>
+<li class="l3"><a href="#a-person-and-a-place-from-pictures">A person and a place from pictures</a></li>
+<li class="l3"><a href="#four-scenes-in-30-seconds">Four scenes in 30 seconds</a></li>
+</ul>
+</aside> </main>
+</div>
+<dialog class="search" aria-label="Search">
+ <form method="dialog">
+  <input type="search" placeholder="Search, or paste an error message" aria-label="Search all pages" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits">
+  <button class="quiet">Close</button>
+ </form>
+ <p class="state" role="status"></p>
+ <ul id="hits" role="listbox" aria-label="Results"></ul>
+</dialog>
+</body>
+</html>

@@ -90,7 +90,7 @@ function hero() {
   addEventListener("play", e => e.target.muted || $$("video").forEach(v => { if (v !== e.target && !v.muted) v === video ? toggle() : v.pause(); }), true);
 }
 
-/* The finder: the workflow for the wish, and the closest PC that was really measured. Nothing is calculated. */
+/* The finder: the workflow for the wish, and the closest PC that was really measured. Only the times for a SATA SSD are calculated, by Time Estimate. */
 function finder() {
   const form = $(".ask");
   if (!form) return;
@@ -104,13 +104,16 @@ function finder() {
   const distance = (card, ram, r) => {
     return (same(card, r) ? 0 : 1000) + Math.abs(generation(r) - card.kind) * 20 + Math.abs(card.gb - r.card_memory_n) * 4 + Math.abs(ram.gb - r.ram_n) * 2;
   };
-  const run = (r, card, ram) => {
-    const other = [same(card, r) ? "" : "card", Math.abs(ram.gb - r.ram_n) > 8 && !(ram.gb === 96 && r.ram_n > 72) ? "RAM" : ""].filter(Boolean);
+  const pace = (ssd, r) => Math.abs(Math.min(r.ssd_n, 8) - ssd.gb);
+  const run = (r, card, ram, ssd) => {
+    const other = [same(card, r) ? "" : "card", Math.abs(ram.gb - r.ram_n) > 8 && !(ram.gb >= 96 && r.ram_n > 72) ? "RAM" : "", pace(ssd, r) > 3 ? "SSD" : ""].filter(Boolean);
     const detail = r.workflow.includes(": ") ? r.workflow.split(": ")[1].replace(/^\d+$/, "$& clips") + "; " : "";
-    return `<p class="time">${esc(r.time)}</p><p class="small">${esc(r.card)}, ${esc(r.memory)}, ${esc(r.ram)} of RAM, SSD ${esc(r.ssd)}; ${/^\d/.test(detail) && !detail.startsWith("4-bit") ? `<b>${esc(detail.slice(0, -2))} in one run</b>; ` : esc(detail)}${esc(r.length)} at ${esc(r.size)}, ${esc(r.steps)} steps.${other.length ? ` <b>Other ${other.join(" and ")} than yours.</b>` : ""}${generation(r) > card.kind && r.ssd_n > 5 && (card.kind < 40 || r.card === "RTX 5090") ? " Your card is older and takes longer." : ""}</p>`;
+    return `<p class="time">${esc(r.time)}</p><p class="small">${esc(r.card)}, ${esc(r.memory)}, ${esc(r.ram)} of RAM, SSD ${esc(r.ssd)}; ${/^\d/.test(detail) && !detail.startsWith("4-bit") ? `<b>${esc(detail.slice(0, -2))} in one run</b>; ` : esc(detail)}${esc(r.length)} at ${esc(r.size)}, ${esc(r.steps)} steps.${other.length ? ` <b>Other ${other.join(", ").replace(/, (?=[^,]*$)/, " and ")} than yours.</b>` : ""}${generation(r) > card.kind && r.ssd_n > 5 && (card.kind < 40 || r.card === "RTX 5090") ? " Your card is older and takes longer." : ""}</p>`;
   };
   const show = () => {
-    const want = data.wants[form.want.value], card = data.cards[form.card.value], ram = data.rams[form.ram.value], weights = data.weights[form.weights.value];
+    const want = data.wants[form.want.value], card = data.cards[form.card.value], ram = data.rams[form.ram.value], ssd = data.ssds[form.ssd.value], weights = data.weights[form.weights.value];
+    const sata = ssd.gb < 1 && card.kind >= 30 && data.sata, slow = sata && sata.times.findLast(t => t.ram <= ram.gb) || sata && sata.times[0];
+    const model = weights.model || (slow && form.weights.value === "0" ? slow.model || sata.model : "");
     let time;
     if (card.stop) time = `<p>${esc(card.stop)}</p>`;
     else {
@@ -118,29 +121,34 @@ function finder() {
       const all = (same_size.length || !weights.run || want.size !== "896×512" ? same_size : runs(want, weights, "640×368")).map(r => [distance(card, ram, r), r]).sort((a, b) => a[0] - b[0]);
       // The same PC with a fast and a slow SSD, or with one and several clips: both are shown.
       const near = all.filter(([d, r]) => d === all[0][0] && r.card === all[0][1].card).map(a => a[1]).filter((r, i, l) => l.findIndex(o => o.ssd === r.ssd && o.workflow === r.workflow) === i)
-        .sort((a, b) => a.workflow.length - b.workflow.length || b.ssd_n - a.ssd_n).slice(0, 4);
-      time = near.length ? `<div><h4>Measured on the closest PC</h4>${near.map(r => run(r, card, ram)).join("")}${want.time_note ? `<p class="small">${esc(want.time_note)}</p>` : ""}</div>`
+        .sort((a, b) => a.workflow.length - b.workflow.length || pace(ssd, a) - pace(ssd, b)).slice(0, 4);
+      // With a slow SSD, a run with such an SSD says more than one on the same card.
+      const alike = near.length && pace(ssd, near[0]) > 3 && all.map(a => a[1]).find(r => pace(ssd, r) <= 1);
+      if (alike) near.push(alike);
+      time = near.length ? `<div><h4>Measured on the closest PC</h4>${near.map(r => run(r, card, ram, ssd)).join("")}${want.time_note ? `<p class="small">${esc(want.time_note)}</p>` : ""}</div>`
         : `<div><h4>Time</h4><p class="small">Not measured ${weights.run ? "with this weight file" : "for this workflow"}. ${want.time && !weights.run ? `<a href="${esc(want.url)}#time">What we know</a>` : ""}</p></div>`;
-      const note = data.notes.find(({ when: w }) => card.gb >= (w.card_min ?? 0) && card.gb <= (w.card_max ?? 999) && ram.gb >= (w.ram_min ?? 0) && ram.gb <= (w.ram_max ?? 999));
+      const note = data.notes.find(({ when: w }) => card.gb >= (w.card_min ?? 0) && card.gb <= (w.card_max ?? 999) && ram.gb >= (w.ram_min ?? 0) && ram.gb <= (w.ram_max ?? 999) && ssd.gb <= (w.ssd_max ?? 999));
       const tell = `<a href="${esc(data.issues)}">Tell us</a>`, below = want.below;
       // What the page of this workflow calls untested takes the place of "Change nothing".
       const untested = below && (ram.gb < below.ram || card.gb < below.card || below.kinds.includes(card.kind)) ? below.text : "";
-      time = `<div><h4>Your PC</h4><p class="small">${card.note || ram.note || untested ? `${esc([card.note, ram.note, untested].filter(Boolean).join(" "))} Try it, and ${tell.replace("Tell", "tell")} what happens and how long it takes. <a href="${esc(note.url)}">${esc(note.link)}</a>`
+      if (slow) time = `<div><h4>Your PC</h4><p class="small">${esc(sata.text)}${card.gb < 12 || ram.gb < 32 ? " Close other programs first." : ""} <a href="${esc(note.url)}">${esc(note.link)}</a></p>
+        <p class="time">${esc(slow.one)}</p><p class="small">5 seconds, ${esc(sata.settings)} and <code>${esc(slow.model || sata.model)}</code>, calculated.${slow.four ? ` <b>${esc(slow.four)} per clip</b> with four prompts in one run${card.gb < 16 ? " on a card with 16 GB, more on yours" : ""}.` : ""} ${tell} how long it takes on yours.</p></div>`;
+      else time = `<div><h4>Your PC</h4><p class="small">${card.note || ram.note || untested ? `${esc([card.note, ram.note, untested].filter(Boolean).join(" "))} Try it, and ${tell.replace("Tell", "tell")} what happens and how long it takes. <a href="${esc(note.url)}">${esc(note.link)}</a>`
         : `${esc(note.text)} <a href="${esc(note.url)}">${esc(note.link)}</a>`}</p></div>`
         + (card.note || ram.note ? "" : time + (untested ? "" : `<p class="small">Another time on your PC? ${tell}.</p>`));
     }
     box.innerHTML = `<h3>${esc(want.title)}</h3><div class="in">
       <div class="row"><a class="button" href="${esc(want.download)}" download>Download workflow</a><a href="${esc(want.url)}">How to use it</a></div>
       <p class="small"><code>${esc(want.file)}</code></p>
-      ${weights.model ? `<div><h4>Your weights</h4><p class="small">Choose <code>${esc(weights.model)}</code> as <code>model</code> in <em>Load Model</em>.${want.untested?.includes(weights.run) ? " Not tested yet with this workflow." : ""} <a href="${esc(weights.url)}">Which weights?</a></p></div>`
+      ${model ? `<div><h4>Your weights</h4><p class="small">Choose <code>${esc(model)}</code> as <code>model</code> in <em>Load Model</em>.${want.untested?.includes(weights.run) ? " Not tested yet with this workflow." : ""} <a href="${esc(weights.url)}">Which weights?</a></p></div>`
         : form.weights.value === "0" ? `<div><h4>Weights</h4><p class="small"><a href="#your-first-clip">Download them</a> before the first clip.</p></div>` : ""}
       ${want.settings.length ? `<div><h4>Settings that matter</h4><dl>${want.settings.map(([k, v]) => `<dt><code>${esc(k)}</code></dt><dd>${esc(v)}</dd>`).join("")}</dl></div>` : ""}
       ${time}</div>`;
-    store.set("finder240", JSON.stringify([form.want.value, form.card.value, form.ram.value, form.weights.value]));
+    store.set("finder280", JSON.stringify([form.want.value, form.card.value, form.ram.value, form.ssd.value, form.weights.value]));
   };
   try {
-    const [w, c, r, f] = JSON.parse(store.get("finder240"));
-    if (data.wants[w] && data.cards[c] && data.rams[r] && data.weights[f]) [form.want.value, form.card.value, form.ram.value, form.weights.value] = [w, c, r, f];
+    const [w, c, r, s, f] = JSON.parse(store.get("finder280"));
+    if (data.wants[w] && data.cards[c] && data.rams[r] && data.ssds[s] && data.weights[f]) [form.want.value, form.card.value, form.ram.value, form.ssd.value, form.weights.value] = [w, c, r, s, f];
   } catch {}
   form.onchange = show;
   form.onsubmit = e => e.preventDefault();

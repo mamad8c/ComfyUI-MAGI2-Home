@@ -1,16 +1,16 @@
 {
  "last_node_id": 15,
- "last_link_id": 16,
+ "last_link_id": 17,
  "nodes": [
   {
    "id": 1,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    40,
-    250
+    500,
+    530
    ],
    "size": [
-    460,
+    400,
     114
    ],
    "flags": {},
@@ -49,8 +49,8 @@
    "id": 2,
    "type": "MAGI2HomeForKSampler",
    "pos": [
-    580,
-    250
+    960,
+    530
    ],
    "size": [
     360,
@@ -76,8 +76,8 @@
      "name": "MODEL",
      "type": "MODEL",
      "links": [
-      2,
-      3
+      3,
+      17
      ]
     },
     {
@@ -92,7 +92,14 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeForKSampler"
+    "Node name for S&R": "MAGI2HomeForKSampler",
+    "models": [
+     {
+      "name": "qwen3.5_27b_w4a8_int.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/56b78a60c4d55a9777d7a5eaa51a47ff7e3136d6/qwen3.5_27b_w4a8_int.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
    },
    "widgets_values": [
     "qwen3.5_27b_w4a8_int.safetensors",
@@ -102,53 +109,18 @@
    ]
   },
   {
-   "id": 3,
-   "type": "Reroute",
-   "pos": [
-    960,
-    640
-   ],
-   "size": [
-    75,
-    26
-   ],
-   "flags": {},
-   "order": 2,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "",
-     "type": "*",
-     "link": 2
-    }
-   ],
-   "outputs": [
-    {
-     "name": "",
-     "type": "MODEL",
-     "links": [
-      5
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "Reroute"
-   },
-   "widgets_values": []
-  },
-  {
    "id": 4,
    "type": "RandomNoise",
    "pos": [
-    1500,
-    100
+    1380,
+    110
    ],
    "size": [
     360,
     90
    ],
    "flags": {},
-   "order": 3,
+   "order": 2,
    "mode": 0,
    "inputs": [],
    "outputs": [
@@ -172,15 +144,15 @@
    "id": 5,
    "type": "MAGI2HomeTextEncode",
    "pos": [
-    1040,
-    310
+    60,
+    110
    ],
    "size": [
     360,
     260
    ],
    "flags": {},
-   "order": 4,
+   "order": 3,
    "mode": 0,
    "inputs": [
     {
@@ -199,7 +171,14 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeTextEncode"
+    "Node name for S&R": "MAGI2HomeTextEncode",
+    "models": [
+     {
+      "name": "qwen3.5_27b_w4a8_int.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/56b78a60c4d55a9777d7a5eaa51a47ff7e3136d6/qwen3.5_27b_w4a8_int.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
    },
    "widgets_values": [
     "qwen3.5_27b_w4a8_int.safetensors",
@@ -210,15 +189,15 @@
    "id": 6,
    "type": "BasicGuider",
    "pos": [
-    1500,
-    250
+    1380,
+    260
    ],
    "size": [
     360,
     60
    ],
    "flags": {},
-   "order": 5,
+   "order": 4,
    "mode": 0,
    "inputs": [
     {
@@ -250,15 +229,15 @@
    "id": 7,
    "type": "KSamplerSelect",
    "pos": [
-    1500,
-    420
+    1380,
+    380
    ],
    "size": [
     360,
     60
    ],
    "flags": {},
-   "order": 6,
+   "order": 5,
    "mode": 0,
    "inputs": [],
    "outputs": [
@@ -281,21 +260,21 @@
    "id": 8,
    "type": "BasicScheduler",
    "pos": [
-    1500,
-    550
+    1380,
+    500
    ],
    "size": [
     360,
     110
    ],
    "flags": {},
-   "order": 7,
+   "order": 6,
    "mode": 0,
    "inputs": [
     {
      "name": "model",
      "type": "MODEL",
-     "link": 5
+     "link": 17
     }
    ],
    "outputs": [
@@ -320,15 +299,15 @@
    "id": 9,
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
-    1500,
-    760
+    60,
+    440
    ],
    "size": [
     360,
     240
    ],
    "flags": {},
-   "order": 8,
+   "order": 7,
    "mode": 0,
    "inputs": [
     {
@@ -372,15 +351,15 @@
    "id": 10,
    "type": "VAELoader",
    "pos": [
-    2060,
-    650
+    1800,
+    530
    ],
    "size": [
     280,
     60
    ],
    "flags": {},
-   "order": 9,
+   "order": 8,
    "mode": 0,
    "inputs": [],
    "outputs": [
@@ -397,7 +376,7 @@
     "models": [
      {
       "name": "wan2.2_vae.safetensors",
-      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/vae/wan2.2_vae.safetensors",
       "directory": "vae"
      }
     ]
@@ -410,15 +389,15 @@
    "id": 11,
    "type": "SamplerCustomAdvanced",
    "pos": [
-    2060,
-    440
+    1800,
+    110
    ],
    "size": [
     280,
     120
    ],
    "flags": {},
-   "order": 10,
+   "order": 9,
    "mode": 0,
    "inputs": [
     {
@@ -470,15 +449,15 @@
    "id": 12,
    "type": "MAGI2HomeDecode",
    "pos": [
-    2460,
-    570
+    2140,
+    110
    ],
    "size": [
     260,
     100
    ],
    "flags": {},
-   "order": 11,
+   "order": 10,
    "mode": 0,
    "inputs": [
     {
@@ -527,15 +506,15 @@
    "id": 13,
    "type": "CreateVideo",
    "pos": [
-    2800,
-    550
+    2460,
+    110
    ],
    "size": [
     260,
     190
    ],
    "flags": {},
-   "order": 12,
+   "order": 11,
    "mode": 0,
    "inputs": [
     {
@@ -581,15 +560,15 @@
    "id": 14,
    "type": "SaveVideo",
    "pos": [
-    3140,
-    520
+    2800,
+    110
    ],
    "size": [
     520,
     460
    ],
    "flags": {},
-   "order": 13,
+   "order": 12,
    "mode": 0,
    "inputs": [
     {
@@ -624,17 +603,17 @@
    ],
    "size": [
     320,
-    300
+    440
    ],
    "flags": {},
-   "order": 14,
+   "order": 13,
    "mode": 0,
    "inputs": [],
    "outputs": [],
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "*MAGI-2 Home for KSampler* turns the model into a normal MODEL. Noise, sampler and noise levels are ComfyUI's own nodes: replace any of them.\n\nThe same seed gives another clip than in *MAGI-2 Home Sampler*, because ComfyUI makes the noise.\n\neuler, simple, 16 steps are what MAGI-2 was made for.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
+    "*MAGI-2 Home for KSampler* turns the model into a normal MODEL. Noise, sampler and noise levels are ComfyUI's own nodes: replace any of them.\n\nThe same seed gives another clip than in *MAGI-2 Home Sampler*, because ComfyUI makes the noise.\n\neuler, simple, 16 steps are what MAGI-2 was made for.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
    ]
   }
  ],
@@ -646,14 +625,6 @@
    2,
    0,
    "MAGI2_HOME_MODEL"
-  ],
-  [
-   2,
-   2,
-   0,
-   3,
-   0,
-   "MODEL"
   ],
   [
    3,
@@ -670,14 +641,6 @@
    6,
    1,
    "CONDITIONING,MAGI2_COND,MAGI2_TEXT"
-  ],
-  [
-   5,
-   3,
-   0,
-   8,
-   0,
-   "MODEL"
   ],
   [
    6,
@@ -766,10 +729,90 @@
    14,
    0,
    "VIDEO"
+  ],
+  [
+   17,
+   2,
+   0,
+   8,
+   0,
+   "MODEL"
   ]
  ],
- "groups": [],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Write your prompt, choose size and length",
+   "bounding": [
+    40,
+    20,
+    400,
+    1000
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Leave these as they are for your first clip",
+   "bounding": [
+    480,
+    20,
+    2260,
+    1000
+   ],
+   "color": "#444444",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3. Press Run. Your video appears here",
+   "bounding": [
+    2780,
+    20,
+    560,
+    1000
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
  "config": {},
- "extra": {},
+ "extra": {
+  "linearData": {
+   "inputs": [
+    [
+     5,
+     "prompt",
+     {
+      "height": 220
+     }
+    ],
+    [
+     9,
+     "seconds"
+    ],
+    [
+     9,
+     "width"
+    ],
+    [
+     9,
+     "height"
+    ],
+    [
+     4,
+     "noise_seed"
+    ],
+    [
+     8,
+     "steps"
+    ]
+   ],
+   "outputs": [
+    14
+   ]
+  }
+ },
  "version": 0.4
 }

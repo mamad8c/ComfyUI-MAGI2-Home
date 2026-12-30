@@ -12,14 +12,14 @@
 <meta property="og:title" content="Know the time before you start">
 <meta property="og:description" content="MAGI-2 Home Time Estimate shows how long a clip will take on your PC, and what would make it faster.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?3161b29e">
-<script src="../site.js?3161b29e" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?2acd9b85">
+<script src="../site.js?2acd9b85" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.7.0</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -37,46 +37,59 @@
     <li><a href="../index.html">Overview</a></li>
     <li><a href="../index.html#your-first-clip">Your first clip</a></li>
     <li><a href="../index.html#finder">Find your workflow</a></li>
+    <li><a href="../workflows.html">All workflows</a></li>
+    <li><a href="../your-pc.html">Your PC</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
     <li><a href="../clips.html">Clips</a></li>
-    <li><a href="../faq.html">FAQ</a></li>
    </ul>
   </section>
   <section class="workflows">
-   <h2>Workflows</h2>
+   <h2>Make a clip</h2>
    <ul>
     <li><a href="text-to-video.html">Text to video</a></li>
-    <li><a href="720p.html">1280×720</a></li>
-    <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="../prompts.html">Write a prompt</a></li>
     <li><a href="first-picture.html">Start or end with your picture</a></li>
-    <li><a href="your-sound.html">A video for your sound</a></li>
+    <li><a href="continue.html">Continue a clip</a></li>
+    <li><a href="scenes.html">Several scenes</a></li>
     <li><a href="references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
-    <li><a href="lora-6-steps.html">6 steps with Alissonerdx&#39;s LoRA</a></li>
-    <li><a href="attention.html">Cheaper attention</a></li>
-    <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
-    <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
-    <li><a href="time-estimate.html" aria-current="page">Know the time before you start</a></li>
    </ul>
   </section>
   <section class="pc">
-   <h2><a href="../your-pc.html">Your PC</a></h2>
-  </section>
-  <section class="reference">
-   <h2>Reference</h2>
+   <h2>Faster, larger, longer</h2>
    <ul>
-    <li><a href="../results.html">Results</a></li>
-    <li><a href="../reference/settings.html">Every setting</a></li>
-    <li><a href="../reference/report.html">The report</a></li>
-    <li><a href="../reference/how-it-works.html">How it works</a></li>
-    <li><a href="../reference/development.html">Development</a></li>
+    <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="720p.html">1280×720</a></li>
+    <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="attention.html">Cheaper attention</a></li>
+    <li><a href="time-estimate.html" aria-current="page">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>With other nodes</h2>
+   <ul>
+    <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
    </ul>
   </section>
   <section class="help">
    <h2>Help</h2>
    <ul>
     <li><a href="../troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="../faq.html">FAQ</a></li>
+   </ul>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="../reference/settings.html">Every setting</a></li>
+    <li><a href="../reference/report.html">The report</a></li>
+    <li><a href="../results.html">Results</a></li>
+    <li><a href="../reference/how-it-works.html">How it works</a></li>
+    <li><a href="../reference/development.html">Development</a></li>
     <li><a href="../changelog.html">Changelog</a></li>
     <li><a href="../roadmap.html">Roadmap</a></li>
    </ul>
@@ -85,14 +98,12 @@
  </nav>
  <main id="content" tabindex="-1">
 <article>
-<p class="where workflows">Workflows</p>
+<p class="where pc">Faster, larger, longer</p>
 <h1 id="know-the-time-before-you-start">Know the time before you start</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#try-other-settings">Try other settings</a></li>
-<li class="l2"><a href="#how-exact-it-is">How exact it is</a></li>
-<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
-<li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
+<li class="l2"><a href="#problems">Problems</a></li>
 </ul>
 </details><div class="text">
 
@@ -100,60 +111,29 @@
 <div class="get"><a class="button" href="magi2_home_time_estimate.json" download aria-label="Download workflow magi2_home_time_estimate.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_time_estimate.json</code> </span></div><a class="shot" href="../pictures/magi2_home_time_estimate-large.webp"><img src="../pictures/magi2_home_time_estimate.webp" width="3000" height="1044" alt="magi2_home_time_estimate.json as it looks in ComfyUI"><span>Open large picture</span></a><p class="hint">The times in this picture come from a simulated PC.</p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>Open the workflow. The node stands in front of the sampler and changes nothing on the way.</li>
-<li>Press <em>Measure this PC</em>, once. It takes about 10 seconds, the first time longer.</li>
+<li>Open the workflow and press <em>Measure this PC</em>, once. It takes about 10 seconds, the first time longer.</li>
 <li>Read the time per clip.</li>
 </ol>
-<p>You can also add the node to any workflow without wires. It then finds the sampler by itself.</p>
+<p>You can also add the node to any workflow, without wires. It finds the sampler by itself.</p>
 <h2 id="try-other-settings">Try other settings<a class="anchor" href="#try-other-settings" aria-label="Link to this section">#</a></h2>
-<p>Type another size, length, number of clips or amount of RAM into the node. The new time appears at once. Your workflow stays as it is until you press <em>Set in the workflow</em>.</p>
-<p><em>Clips at once</em> shows the time per clip for each number and marks the best. <em>Faster with</em> lists changes that would save time.</p>
-<h2 id="how-exact-it-is">How exact it is<a class="anchor" href="#how-exact-it-is" aria-label="Link to this section">#</a></h2>
-<p>In three test clips on two PCs that were not used to tune it, the estimate was at most 10% too short. Without the measurement of your PC it is a rough guess, and the node says so.</p>
-<h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
-<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Node, What it does"><table role="table">
-<thead>
-<tr role="row">
-<th role="columnheader">Setting</th>
-<th role="columnheader">Node</th>
-<th role="columnheader">What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr role="row">
-<td role="cell" data-column="Setting"><em>Measure this PC</em></td>
-<td role="cell" data-column="Node"><em>Time Estimate</em></td>
-<td role="cell" data-column="What it does">Reads from the SSD and computes on the card. Close other programs first</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Setting"><em>Free card memory</em> and the other values of the PC</td>
-<td role="cell" data-column="Node"><em>Time Estimate</em></td>
-<td role="cell" data-column="What it does">Show the time on another PC</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Setting"><code>keep_timings</code></td>
-<td role="cell" data-column="Node"><em>Load Model</em>, advanced</td>
-<td role="cell" data-column="What it does">Off: finished clips are not recorded, and the estimate learns nothing</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>
+<p>Type another size, length, number of clips or amount of RAM into the node, and the new time appears at once. Your workflow stays as it is until you press <em>Set in the workflow</em>.</p>
+<p><em>Clips at once</em> marks the number with the shortest time per clip. <em>Faster with</em> lists changes that would save time.</p>
+<p>Finished clips make the estimate better, unless <code>keep_timings</code> in <em>Load Model</em> is off. Without <em>Measure this PC</em> it is a rough guess.</p>
+<h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><strong>The first clip on a rented machine takes much longer</strong> than estimated. Loading can be slow there.</li>
+<li><strong>The first clip on a rented machine takes much longer.</strong> Loading can be slow there.</li>
 <li><strong>&quot;Measuring needs 6 GB of free RAM and … GB of free memory on the card.&quot;</strong> Wait until ComfyUI is idle, or close other programs.</li>
 </ul>
 
 </div>
 <nav class="turn" aria-label="Previous and next page">
-<a rel="prev" href="other-packs.html"><small>Previous</small>With other MAGI-2 nodes</a><a rel="next" href="../your-pc.html"><small>Next</small>Your PC</a></nav>
+<a rel="prev" href="attention.html"><small>Previous</small>Cheaper attention</a><a rel="next" href="comfyui-samplers.html"><small>Next</small>ComfyUI&#39;s own samplers</a></nav>
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/time-estimate.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#try-other-settings">Try other settings</a></li>
-<li class="l2"><a href="#how-exact-it-is">How exact it is</a></li>
-<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
-<li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
+<li class="l2"><a href="#problems">Problems</a></li>
 </ul>
 </aside> </main>
 </div>

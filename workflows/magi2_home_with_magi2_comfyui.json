@@ -1,13 +1,13 @@
 {
  "last_node_id": 15,
- "last_link_id": 16,
+ "last_link_id": 17,
  "nodes": [
   {
    "id": 1,
    "type": "LoadImage",
    "pos": [
-    40,
-    630
+    60,
+    110
    ],
    "size": [
     300,
@@ -42,8 +42,8 @@
    "id": 2,
    "type": "MAGI2W4A8PromptFormat",
    "pos": [
-    960,
-    670
+    420,
+    110
    ],
    "size": [
     400,
@@ -79,8 +79,8 @@
    "id": 3,
    "type": "MAGI2W4A8ReferenceMedia",
    "pos": [
-    420,
-    600
+    960,
+    110
    ],
    "size": [
     400,
@@ -131,8 +131,8 @@
      "name": "references",
      "type": "MAGI2_REF_SPEC",
      "links": [
-      2,
-      4
+      4,
+      17
      ]
     }
    ],
@@ -147,53 +147,18 @@
    ]
   },
   {
-   "id": 4,
-   "type": "Reroute",
-   "pos": [
-    850,
-    1270
-   ],
-   "size": [
-    75,
-    26
-   ],
-   "flags": {},
-   "order": 3,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "",
-     "type": "*",
-     "link": 2
-    }
-   ],
-   "outputs": [
-    {
-     "name": "",
-     "type": "MAGI2_REF_SPEC",
-     "links": [
-      5
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "Reroute"
-   },
-   "widgets_values": []
-  },
-  {
    "id": 5,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    1400,
-    100
+    960,
+    530
    ],
    "size": [
-    460,
+    400,
     114
    ],
    "flags": {},
-   "order": 4,
+   "order": 3,
    "mode": 0,
    "inputs": [],
    "outputs": [
@@ -228,15 +193,15 @@
    "id": 6,
    "type": "MAGI2HomeTextEncode",
    "pos": [
-    1400,
-    590
+    1420,
+    110
    ],
    "size": [
     460,
     170
    ],
    "flags": {},
-   "order": 5,
+   "order": 4,
    "mode": 0,
    "inputs": [
     {
@@ -263,7 +228,14 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeTextEncode"
+    "Node name for S&R": "MAGI2HomeTextEncode",
+    "models": [
+     {
+      "name": "qwen3.5_27b_w4a8_int.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/56b78a60c4d55a9777d7a5eaa51a47ff7e3136d6/qwen3.5_27b_w4a8_int.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
    },
    "widgets_values": [
     "qwen3.5_27b_w4a8_int.safetensors",
@@ -274,15 +246,15 @@
    "id": 7,
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
-    1400,
-    820
+    420,
+    650
    ],
    "size": [
     460,
     240
    ],
    "flags": {},
-   "order": 6,
+   "order": 5,
    "mode": 0,
    "inputs": [
     {
@@ -326,21 +298,21 @@
    "id": 8,
    "type": "MAGI2W4A8EncodeReferences",
    "pos": [
-    1400,
-    1270
+    1420,
+    530
    ],
    "size": [
     460,
     130
    ],
    "flags": {},
-   "order": 7,
+   "order": 6,
    "mode": 0,
    "inputs": [
     {
      "name": "references",
      "type": "MAGI2_REF_SPEC",
-     "link": 5
+     "link": 17
     }
    ],
    "outputs": [
@@ -353,7 +325,14 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2W4A8EncodeReferences"
+    "Node name for S&R": "MAGI2W4A8EncodeReferences",
+    "models": [
+     {
+      "name": "ear_vae.pyt",
+      "url": "https://huggingface.co/earlab/EAR_VAE/resolve/5950873f1bca6d105fb873af8b68f43b05380093/pretrained_weight/ear_vae_44k.pyt",
+      "directory": "magi2"
+     }
+    ]
    },
    "widgets_values": [
     "Wan2.2_VAE.pth",
@@ -365,15 +344,15 @@
    "id": 9,
    "type": "VAELoader",
    "pos": [
-    2460,
-    680
+    960,
+    1040
    ],
    "size": [
     300,
     60
    ],
    "flags": {},
-   "order": 8,
+   "order": 7,
    "mode": 0,
    "inputs": [],
    "outputs": [
@@ -390,7 +369,7 @@
     "models": [
      {
       "name": "wan2.2_vae.safetensors",
-      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/vae/wan2.2_vae.safetensors",
       "directory": "vae"
      }
     ]
@@ -403,15 +382,15 @@
    "id": 10,
    "type": "MAGI2HomeKSampler",
    "pos": [
-    1980,
-    630
+    1940,
+    110
    ],
    "size": [
     360,
     264
    ],
    "flags": {},
-   "order": 9,
+   "order": 8,
    "mode": 0,
    "inputs": [
     {
@@ -473,15 +452,15 @@
    "id": 11,
    "type": "PreviewAny",
    "pos": [
-    2460,
-    820
+    3020,
+    700
    ],
    "size": [
-    300,
-    160
+    520,
+    200
    ],
    "flags": {},
-   "order": 10,
+   "order": 9,
    "mode": 0,
    "inputs": [
     {
@@ -506,15 +485,15 @@
    "id": 12,
    "type": "MAGI2HomeDecode",
    "pos": [
-    2860,
-    600
+    2360,
+    110
    ],
    "size": [
     260,
     100
    ],
    "flags": {},
-   "order": 11,
+   "order": 10,
    "mode": 0,
    "inputs": [
     {
@@ -563,15 +542,15 @@
    "id": 13,
    "type": "CreateVideo",
    "pos": [
-    3200,
-    590
+    2680,
+    110
    ],
    "size": [
     260,
     190
    ],
    "flags": {},
-   "order": 12,
+   "order": 11,
    "mode": 0,
    "inputs": [
     {
@@ -617,15 +596,15 @@
    "id": 14,
    "type": "SaveVideo",
    "pos": [
-    3540,
-    580
+    3020,
+    110
    ],
    "size": [
     520,
     460
    ],
    "flags": {},
-   "order": 13,
+   "order": 12,
    "mode": 0,
    "inputs": [
     {
@@ -660,17 +639,17 @@
    ],
    "size": [
     320,
-    280
+    426
    ],
    "flags": {},
-   "order": 14,
+   "order": 13,
    "mode": 0,
    "inputs": [],
    "outputs": [],
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Needs [MAGI-2-ComfyUI](https://github.com/alisson-anjos/MAGI-2-ComfyUI) by Alissonerdx, with its Wan2.2_VAE.pth.\n\nIts nodes, on the left, prepare prompt and references. Ours sample and decode. Its text encoder, first frame and *Decode* fit here too. Its 2-bit QTIP model file works in our *Load Model*. Its sampler can't use our model.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
+    "Needs [MAGI-2-ComfyUI](https://github.com/alisson-anjos/MAGI-2-ComfyUI) by Alissonerdx, with its Wan2.2_VAE.pth.\n\nIts nodes, on the left, prepare prompt and references. Ours sample and decode. Its text encoder, first frame and *Decode* fit here too. Its 2-bit QTIP model file works in our *Load Model*. Its sampler can't use our model.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
    ]
   }
  ],
@@ -682,14 +661,6 @@
    3,
    1,
    "IMAGE"
-  ],
-  [
-   2,
-   3,
-   0,
-   4,
-   0,
-   "MAGI2_REF_SPEC"
   ],
   [
    3,
@@ -705,14 +676,6 @@
    0,
    6,
    1,
-   "MAGI2_REF_SPEC"
-  ],
-  [
-   5,
-   4,
-   0,
-   8,
-   0,
    "MAGI2_REF_SPEC"
   ],
   [
@@ -802,10 +765,94 @@
    14,
    0,
    "VIDEO"
+  ],
+  [
+   17,
+   3,
+   0,
+   8,
+   0,
+   "MAGI2_REF_SPEC"
   ]
  ],
- "groups": [],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Choose your picture, write your prompt",
+   "bounding": [
+    40,
+    20,
+    860,
+    1110
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Leave these as they are for your first clip",
+   "bounding": [
+    940,
+    20,
+    2020,
+    1110
+   ],
+   "color": "#444444",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3. Press Run. Your video appears here",
+   "bounding": [
+    3000,
+    20,
+    560,
+    1110
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
  "config": {},
- "extra": {},
+ "extra": {
+  "linearData": {
+   "inputs": [
+    [
+     1,
+     "image"
+    ],
+    [
+     2,
+     "prompt",
+     {
+      "height": 220
+     }
+    ],
+    [
+     7,
+     "seconds"
+    ],
+    [
+     7,
+     "width"
+    ],
+    [
+     7,
+     "height"
+    ],
+    [
+     10,
+     "seed"
+    ],
+    [
+     10,
+     "steps"
+    ]
+   ],
+   "outputs": [
+    14
+   ]
+  }
+ },
  "version": 0.4
 }

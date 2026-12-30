@@ -6,11 +6,11 @@
    "id": 1,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    40,
-    100
+    600,
+    530
    ],
    "size": [
-    460,
+    400,
     114
    ],
    "flags": {},
@@ -49,8 +49,8 @@
    "id": 2,
    "type": "MAGI2HomeTextEncode",
    "pos": [
-    40,
-    574
+    60,
+    110
    ],
    "size": [
     460,
@@ -76,7 +76,14 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeTextEncode"
+    "Node name for S&R": "MAGI2HomeTextEncode",
+    "models": [
+     {
+      "name": "qwen3.5_27b_w4a8_int.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/56b78a60c4d55a9777d7a5eaa51a47ff7e3136d6/qwen3.5_27b_w4a8_int.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
    },
    "widgets_values": [
     "qwen3.5_27b_w4a8_int.safetensors",
@@ -87,8 +94,8 @@
    "id": 3,
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
-    40,
-    894
+    60,
+    440
    ],
    "size": [
     460,
@@ -139,8 +146,8 @@
    "id": 4,
    "type": "VAELoader",
    "pos": [
-    1080,
-    560
+    600,
+    1040
    ],
    "size": [
     300,
@@ -166,7 +173,7 @@
     "models": [
      {
       "name": "wan2.2_vae.safetensors",
-      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/vae/wan2.2_vae.safetensors",
       "directory": "vae"
      }
     ]
@@ -179,8 +186,8 @@
    "id": 5,
    "type": "MAGI2HomeLoadLoRA",
    "pos": [
-    580,
-    100
+    1060,
+    530
    ],
    "size": [
     420,
@@ -206,7 +213,14 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeLoadLoRA"
+    "Node name for S&R": "MAGI2HomeLoadLoRA",
+    "models": [
+     {
+      "name": "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+      "directory": "loras"
+     }
+    ]
    },
    "widgets_values": [
     "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
@@ -218,15 +232,15 @@
    "id": 6,
    "type": "MAGI2HomeKSamplerAdvanced",
    "pos": [
-    2400,
-    470
+    1920,
+    110
    ],
    "size": [
     360,
     420
    ],
    "flags": {},
-   "order": 9,
+   "order": 5,
    "mode": 0,
    "inputs": [
     {
@@ -315,15 +329,15 @@
    "id": 7,
    "type": "PreviewAny",
    "pos": [
-    2880,
-    540
+    3000,
+    700
    ],
    "size": [
-    300,
-    160
+    520,
+    200
    ],
    "flags": {},
-   "order": 10,
+   "order": 6,
    "mode": 0,
    "inputs": [
     {
@@ -348,15 +362,15 @@
    "id": 8,
    "type": "MAGI2HomeDecode",
    "pos": [
-    3280,
-    460
+    2340,
+    110
    ],
    "size": [
     260,
     100
    ],
    "flags": {},
-   "order": 11,
+   "order": 7,
    "mode": 0,
    "inputs": [
     {
@@ -405,15 +419,15 @@
    "id": 9,
    "type": "CreateVideo",
    "pos": [
-    3620,
-    420
+    2660,
+    110
    ],
    "size": [
     260,
     190
    ],
    "flags": {},
-   "order": 12,
+   "order": 8,
    "mode": 0,
    "inputs": [
     {
@@ -459,15 +473,15 @@
    "id": 10,
    "type": "SaveVideo",
    "pos": [
-    3960,
-    450
+    3000,
+    110
    ],
    "size": [
     520,
     460
    ],
    "flags": {},
-   "order": 13,
+   "order": 9,
    "mode": 0,
    "inputs": [
     {
@@ -494,18 +508,40 @@
    ]
   },
   {
+   "id": 11,
+   "type": "MarkdownNote",
+   "pos": [
+    -320,
+    100
+   ],
+   "size": [
+    320,
+    644
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "Experimental. One clip of 30 seconds in one go, with 8 steps.\n\nStep 1 is made at 640×368, steps 2 to 6 at 960×544, the last two at 1280×720. From step 2 on with Mamad-Attn.\n\n*bits* is 1.58\\*8: with a LoRA and few steps, auto takes 2 bits and reads more from the SSD.\n\nShorter clip: lower *seconds*.\n\nPut the LoRA into models/loras. Our clips with *skip_layers* 0,1 were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx. Mamad-Attn computes the first frames exactly."
+   ]
+  },
+  {
    "id": 12,
    "type": "MAGI2HomeAttention",
    "pos": [
-    1080,
-    100
+    1060,
+    720
    ],
    "size": [
     420,
     270
    ],
    "flags": {},
-   "order": 5,
+   "order": 11,
    "mode": 0,
    "inputs": [
     {
@@ -541,15 +577,15 @@
    "id": 13,
    "type": "MAGI2HomeSmallSteps",
    "pos": [
-    1580,
-    100
+    1540,
+    530
    ],
    "size": [
     320,
     130
    ],
    "flags": {},
-   "order": 6,
+   "order": 12,
    "mode": 0,
    "inputs": [
     {
@@ -584,15 +620,15 @@
    "id": 14,
    "type": "MAGI2HomeSmallSteps",
    "pos": [
-    1980,
-    100
+    1540,
+    760
    ],
    "size": [
     320,
     130
    ],
    "flags": {},
-   "order": 7,
+   "order": 13,
    "mode": 0,
    "inputs": [
     {
@@ -621,28 +657,6 @@
    "widgets_values": [
     6,
     0.75
-   ]
-  },
-  {
-   "id": 11,
-   "type": "MarkdownNote",
-   "pos": [
-    -320,
-    100
-   ],
-   "size": [
-    320,
-    440
-   ],
-   "flags": {},
-   "order": 8,
-   "mode": 0,
-   "inputs": [],
-   "outputs": [],
-   "title": "Note",
-   "properties": {},
-   "widgets_values": [
-    "Experimental. One clip of 30 seconds in one go, with 8 steps.\n\nStep 1 is made at 640×368, steps 2 to 6 at 960×544, the last two at 1280×720. From step 2 on with Mamad-Attn.\n\n*bits* is 1.58\\*8: with a LoRA and few steps, auto takes 2 bits and reads more from the SSD.\n\nShorter clip: lower *seconds*.\n\nPut the LoRA into models/loras. Our clips with *skip_layers* 0,1 were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx. Mamad-Attn computes the first frames exactly."
    ]
   }
  ],
@@ -776,8 +790,80 @@
    "VAE"
   ]
  ],
- "groups": [],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Write your prompt, choose size and length",
+   "bounding": [
+    40,
+    20,
+    500,
+    1110
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Leave these as they are for your first clip",
+   "bounding": [
+    580,
+    20,
+    2360,
+    1110
+   ],
+   "color": "#444444",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3. Press Run. Your video appears here",
+   "bounding": [
+    2980,
+    20,
+    560,
+    1110
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
  "config": {},
- "extra": {},
+ "extra": {
+  "linearData": {
+   "inputs": [
+    [
+     2,
+     "prompt",
+     {
+      "height": 220
+     }
+    ],
+    [
+     3,
+     "seconds"
+    ],
+    [
+     3,
+     "width"
+    ],
+    [
+     3,
+     "height"
+    ],
+    [
+     6,
+     "noise_seed"
+    ],
+    [
+     6,
+     "steps"
+    ]
+   ],
+   "outputs": [
+    10
+   ]
+  }
+ },
  "version": 0.4
 }

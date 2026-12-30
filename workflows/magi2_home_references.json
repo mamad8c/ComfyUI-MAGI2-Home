@@ -1,13 +1,13 @@
 {
- "last_node_id": 15,
- "last_link_id": 17,
+ "last_node_id": 16,
+ "last_link_id": 19,
  "nodes": [
   {
    "id": 1,
    "type": "LoadImage",
    "pos": [
-    40,
-    750
+    60,
+    470
    ],
    "size": [
     300,
@@ -42,8 +42,8 @@
    "id": 2,
    "type": "LoadVideo",
    "pos": [
-    40,
-    370
+    60,
+    110
    ],
    "size": [
     300,
@@ -71,92 +71,42 @@
   },
   {
    "id": 3,
-   "type": "MAGI2HomeReference",
+   "type": "MAGI2HomeReferences",
    "pos": [
-    400,
-    360
+    420,
+    110
    ],
    "size": [
     280,
-    180
+    140
    ],
    "flags": {},
    "order": 2,
    "mode": 0,
    "inputs": [
     {
-     "name": "references",
-     "type": "MAGI2_REFERENCES,MAGI2_REF_SPEC",
-     "link": null
-    },
-    {
-     "name": "image",
-     "type": "IMAGE",
-     "link": null
-    },
-    {
-     "name": "video",
-     "type": "VIDEO,IMAGE",
+     "name": "refs.ref_1",
+     "label": "ref_1",
+     "type": "IMAGE,VIDEO,AUDIO",
      "link": 3
     },
     {
-     "name": "audio",
-     "type": "AUDIO",
-     "link": null
-    }
-   ],
-   "outputs": [
-    {
-     "name": "references",
-     "type": "MAGI2_REFERENCES",
-     "links": [
-      2
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "MAGI2HomeReference"
-   },
-   "widgets_values": [
-    12.5,
-    false,
-    "stop"
-   ]
-  },
-  {
-   "id": 4,
-   "type": "MAGI2HomeReference",
-   "pos": [
-    400,
-    650
-   ],
-   "size": [
-    280,
-    180
-   ],
-   "flags": {},
-   "order": 3,
-   "mode": 4,
-   "inputs": [
-    {
-     "name": "references",
-     "type": "MAGI2_REFERENCES,MAGI2_REF_SPEC",
-     "link": 2
-    },
-    {
-     "name": "image",
-     "type": "IMAGE",
+     "name": "refs.ref_2",
+     "label": "ref_2",
+     "type": "IMAGE,VIDEO,AUDIO",
      "link": 1
     },
     {
-     "name": "video",
-     "type": "VIDEO,IMAGE",
+     "name": "refs.ref_3",
+     "label": "ref_3",
+     "type": "IMAGE,VIDEO,AUDIO",
      "link": null
     },
     {
-     "name": "audio",
-     "type": "AUDIO",
-     "link": null
+     "name": "references",
+     "type": "MAGI2_REFERENCES,MAGI2_REF_SPEC",
+     "link": null,
+     "shape": 7
     }
    ],
    "outputs": [
@@ -170,27 +120,28 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeReference"
+    "Node name for S&R": "MAGI2HomeReferences"
    },
    "widgets_values": [
-    12.5,
-    true,
-    "stop"
+    false,
+    "whole",
+    "one video",
+    12.5
    ]
   },
   {
    "id": 5,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    760,
-    100
+    1300,
+    530
    ],
    "size": [
-    460,
+    400,
     114
    ],
    "flags": {},
-   "order": 4,
+   "order": 3,
    "mode": 0,
    "inputs": [],
    "outputs": [
@@ -226,14 +177,14 @@
    "type": "MAGI2HomeTextEncode",
    "pos": [
     760,
-    590
+    110
    ],
    "size": [
     460,
     260
    ],
    "flags": {},
-   "order": 5,
+   "order": 4,
    "mode": 0,
    "inputs": [
     {
@@ -252,7 +203,14 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeTextEncode"
+    "Node name for S&R": "MAGI2HomeTextEncode",
+    "models": [
+     {
+      "name": "qwen3.5_27b_w4a8_int.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/56b78a60c4d55a9777d7a5eaa51a47ff7e3136d6/qwen3.5_27b_w4a8_int.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
    },
    "widgets_values": [
     "qwen3.5_27b_w4a8_int.safetensors",
@@ -263,15 +221,15 @@
    "id": 7,
    "type": "VAELoader",
    "pos": [
-    400,
-    1200
+    1300,
+    1040
    ],
    "size": [
-    280,
+    300,
     60
    ],
    "flags": {},
-   "order": 6,
+   "order": 5,
    "mode": 0,
    "inputs": [],
    "outputs": [
@@ -289,7 +247,7 @@
     "models": [
      {
       "name": "wan2.2_vae.safetensors",
-      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/vae/wan2.2_vae.safetensors",
       "directory": "vae"
      }
     ]
@@ -302,15 +260,15 @@
    "id": 8,
    "type": "MAGI2HomeEncodeReferences",
    "pos": [
-    760,
-    920
+    1300,
+    1160
    ],
    "size": [
     460,
     136
    ],
    "flags": {},
-   "order": 7,
+   "order": 6,
    "mode": 0,
    "inputs": [
     {
@@ -329,7 +287,7 @@
      "name": "ref_latents",
      "type": "MAGI2_REF_LATENTS",
      "links": [
-      7
+      18
      ]
     }
    ],
@@ -349,15 +307,15 @@
    "id": 9,
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
-    1300,
-    650
+    760,
+    440
    ],
    "size": [
-    360,
+    460,
     240
    ],
    "flags": {},
-   "order": 8,
+   "order": 7,
    "mode": 0,
    "inputs": [
     {
@@ -398,53 +356,18 @@
    ]
   },
   {
-   "id": 10,
-   "type": "Reroute",
-   "pos": [
-    1690,
-    950
-   ],
-   "size": [
-    75,
-    26
-   ],
-   "flags": {},
-   "order": 9,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "",
-     "type": "*",
-     "link": 7
-    }
-   ],
-   "outputs": [
-    {
-     "name": "",
-     "type": "MAGI2_REF_LATENTS",
-     "links": [
-      11
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "Reroute"
-   },
-   "widgets_values": []
-  },
-  {
    "id": 11,
    "type": "MAGI2HomeKSampler",
    "pos": [
-    1800,
-    580
+    1820,
+    110
    ],
    "size": [
     360,
     264
    ],
    "flags": {},
-   "order": 10,
+   "order": 8,
    "mode": 0,
    "inputs": [
     {
@@ -465,7 +388,7 @@
     {
      "name": "ref_latents",
      "type": "MAGI2_REF_LATENTS",
-     "link": 11
+     "link": 18
     }
    ],
    "outputs": [
@@ -484,7 +407,9 @@
     {
      "name": "report",
      "type": "STRING",
-     "links": []
+     "links": [
+      19
+     ]
     }
    ],
    "properties": {
@@ -504,15 +429,15 @@
    "id": 12,
    "type": "MAGI2HomeDecode",
    "pos": [
-    2280,
-    1090
+    2240,
+    110
    ],
    "size": [
     260,
     100
    ],
    "flags": {},
-   "order": 11,
+   "order": 9,
    "mode": 0,
    "inputs": [
     {
@@ -561,15 +486,15 @@
    "id": 13,
    "type": "CreateVideo",
    "pos": [
-    2620,
-    1030
+    2560,
+    110
    ],
    "size": [
     260,
     190
    ],
    "flags": {},
-   "order": 12,
+   "order": 10,
    "mode": 0,
    "inputs": [
     {
@@ -615,15 +540,15 @@
    "id": 14,
    "type": "SaveVideo",
    "pos": [
-    2960,
-    800
+    2900,
+    110
    ],
    "size": [
     520,
     460
    ],
    "flags": {},
-   "order": 13,
+   "order": 11,
    "mode": 0,
    "inputs": [
     {
@@ -658,18 +583,51 @@
    ],
    "size": [
     320,
-    380
+    542
    ],
    "flags": {},
-   "order": 14,
+   "order": 12,
    "mode": 0,
    "inputs": [],
    "outputs": [],
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "First choose your video in *Load Video*.\n\n**ref_1**: a video, 2 to 30 s, of someone who moves. The prompt says what follows it. The clip takes over the movements, but can lose them after a sudden change of direction.\n\nThese settings, 640×368 and *video_scale* 0.5, are the tested ones.\n\n**ref_2**: a picture of a person, an object, a place or a style. Off: select both purple nodes and press Ctrl+B. Experimental: four of our five test clips had a hard cut.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
+    "First choose your video in *Load Video*.\n\n**ref_1**: a video, 2 to 30 s, of someone who moves. The prompt says what follows it. The clip takes over the movements, but can lose them after a sudden change of direction.\n\nThese settings, 640×368 and *video_scale* 0.5, are the tested ones.\n\n**ref_2**: a picture of a person, an object, a place or a style. Off: select *Load Image*, purple, and press Ctrl+B. Experimental: four of our five test clips had a hard cut.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.0 of these nodes or newer. New in it: *References* takes all pictures, videos and sounds."
    ]
+  },
+  {
+   "id": 16,
+   "type": "PreviewAny",
+   "pos": [
+    2900,
+    700
+   ],
+   "size": [
+    520,
+    200
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": []
   }
  ],
  "links": [
@@ -677,29 +635,21 @@
    1,
    1,
    0,
-   4,
+   3,
    1,
-   "IMAGE"
-  ],
-  [
-   2,
-   3,
-   0,
-   4,
-   0,
-   "MAGI2_REFERENCES"
+   "IMAGE,VIDEO,AUDIO"
   ],
   [
    3,
    2,
    0,
    3,
-   2,
-   "VIDEO"
+   0,
+   "IMAGE,VIDEO,AUDIO"
   ],
   [
    4,
-   4,
+   3,
    0,
    6,
    0,
@@ -707,7 +657,7 @@
   ],
   [
    5,
-   4,
+   3,
    0,
    8,
    0,
@@ -720,14 +670,6 @@
    8,
    1,
    "VAE"
-  ],
-  [
-   7,
-   8,
-   0,
-   10,
-   0,
-   "MAGI2_REF_LATENTS"
   ],
   [
    8,
@@ -752,14 +694,6 @@
    11,
    2,
    "LATENT"
-  ],
-  [
-   11,
-   10,
-   0,
-   11,
-   3,
-   "MAGI2_REF_LATENTS"
   ],
   [
    12,
@@ -808,10 +742,102 @@
    14,
    0,
    "VIDEO"
+  ],
+  [
+   18,
+   8,
+   0,
+   11,
+   3,
+   "MAGI2_REF_LATENTS"
+  ],
+  [
+   19,
+   11,
+   2,
+   16,
+   0,
+   "STRING"
   ]
  ],
- "groups": [],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Choose what the clip follows, write your prompt",
+   "bounding": [
+    40,
+    20,
+    1200,
+    1306
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Leave these as they are for your first clip",
+   "bounding": [
+    1280,
+    20,
+    1560,
+    1306
+   ],
+   "color": "#444444",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3. Press Run. Your video appears here",
+   "bounding": [
+    2880,
+    20,
+    560,
+    1306
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
  "config": {},
- "extra": {},
+ "extra": {
+  "linearData": {
+   "inputs": [
+    [
+     2,
+     "file"
+    ],
+    [
+     6,
+     "prompt",
+     {
+      "height": 220
+     }
+    ],
+    [
+     9,
+     "seconds"
+    ],
+    [
+     9,
+     "width"
+    ],
+    [
+     9,
+     "height"
+    ],
+    [
+     11,
+     "seed"
+    ],
+    [
+     11,
+     "steps"
+    ]
+   ],
+   "outputs": [
+    14
+   ]
+  }
+ },
  "version": 0.4
 }

@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>30 seconds at 1280×720 · MAGI-2 Home</title>
-<meta name="description" content="One clip in one go, not joined from shorter ones. Three things make it faster: 8 steps with Alissonerdx&#39;s LoRA, the first six at a smaller size, and...">
+<meta name="description" content="One clip in one go, not joined from shorter ones. It is fast because of 8 steps with Alissonerdx&#39;s LoRA, smaller first steps and our own attention. Experimental.">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/30-seconds.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="30 seconds at 1280×720">
-<meta property="og:description" content="One clip in one go, not joined from shorter ones. Three things make it faster: 8 steps with Alissonerdx&#39;s LoRA, the first six at a smaller size, and...">
+<meta property="og:description" content="One clip in one go, not joined from shorter ones. It is fast because of 8 steps with Alissonerdx&#39;s LoRA, smaller first steps and our own attention. Experimental.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?3161b29e">
-<script src="../site.js?3161b29e" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?2acd9b85">
+<script src="../site.js?2acd9b85" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.7.0</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -37,46 +37,59 @@
     <li><a href="../index.html">Overview</a></li>
     <li><a href="../index.html#your-first-clip">Your first clip</a></li>
     <li><a href="../index.html#finder">Find your workflow</a></li>
+    <li><a href="../workflows.html">All workflows</a></li>
+    <li><a href="../your-pc.html">Your PC</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
     <li><a href="../clips.html">Clips</a></li>
-    <li><a href="../faq.html">FAQ</a></li>
    </ul>
   </section>
   <section class="workflows">
-   <h2>Workflows</h2>
+   <h2>Make a clip</h2>
    <ul>
     <li><a href="text-to-video.html">Text to video</a></li>
-    <li><a href="720p.html">1280×720</a></li>
-    <li><a href="30-seconds.html" aria-current="page">30 seconds at 1280×720</a></li>
+    <li><a href="../prompts.html">Write a prompt</a></li>
     <li><a href="first-picture.html">Start or end with your picture</a></li>
-    <li><a href="your-sound.html">A video for your sound</a></li>
+    <li><a href="continue.html">Continue a clip</a></li>
+    <li><a href="scenes.html">Several scenes</a></li>
     <li><a href="references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
-    <li><a href="lora-6-steps.html">6 steps with Alissonerdx&#39;s LoRA</a></li>
-    <li><a href="attention.html">Cheaper attention</a></li>
-    <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
-    <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
-    <li><a href="time-estimate.html">Know the time before you start</a></li>
    </ul>
   </section>
   <section class="pc">
-   <h2><a href="../your-pc.html">Your PC</a></h2>
-  </section>
-  <section class="reference">
-   <h2>Reference</h2>
+   <h2>Faster, larger, longer</h2>
    <ul>
-    <li><a href="../results.html">Results</a></li>
-    <li><a href="../reference/settings.html">Every setting</a></li>
-    <li><a href="../reference/report.html">The report</a></li>
-    <li><a href="../reference/how-it-works.html">How it works</a></li>
-    <li><a href="../reference/development.html">Development</a></li>
+    <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="720p.html">1280×720</a></li>
+    <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="30-seconds.html" aria-current="page">30 seconds at 1280×720</a></li>
+    <li><a href="attention.html">Cheaper attention</a></li>
+    <li><a href="time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>With other nodes</h2>
+   <ul>
+    <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
    </ul>
   </section>
   <section class="help">
    <h2>Help</h2>
    <ul>
     <li><a href="../troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="../faq.html">FAQ</a></li>
+   </ul>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="../reference/settings.html">Every setting</a></li>
+    <li><a href="../reference/report.html">The report</a></li>
+    <li><a href="../results.html">Results</a></li>
+    <li><a href="../reference/how-it-works.html">How it works</a></li>
+    <li><a href="../reference/development.html">Development</a></li>
     <li><a href="../changelog.html">Changelog</a></li>
     <li><a href="../roadmap.html">Roadmap</a></li>
    </ul>
@@ -85,29 +98,31 @@
  </nav>
  <main id="content" tabindex="-1">
 <article>
-<p class="where workflows">Workflows</p>
+<p class="where pc">Faster, larger, longer</p>
 <h1 id="30-seconds-at-1280720">30 seconds at 1280×720</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#what-happens">What happens</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
-<li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#harder-cuts">Harder cuts</a></li>
 <li class="l2"><a href="#smaller-first-steps-in-other-clips">Smaller first steps in other clips</a></li>
-<li class="l2"><a href="#try-it-on-your-card">Try it on your card</a></li>
 </ul>
 </details><div class="text">
 
-<p>One clip in one go, not joined from shorter ones. Three things make it faster: 8 steps with Alissonerdx's LoRA, the first six at a smaller size, and Mamad-Attn. <strong>Experimental.</strong></p>
-<div class="get"><a class="button" href="magi2_home_30_seconds.json" download aria-label="Download workflow magi2_home_30_seconds.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_30_seconds.json</code> </span></div>
+<p>One clip in one go, not joined from shorter ones. It is fast because of 8 steps with Alissonerdx's LoRA, smaller first steps and our own attention. <strong>Experimental.</strong></p>
+<div class="get"><a class="button" href="magi2_home_30_seconds.json" download aria-label="Download workflow magi2_home_30_seconds.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_30_seconds.json</code> </span></div><a class="shot" href="../pictures/magi2_home_30_seconds-large.webp"><img src="../pictures/magi2_home_30_seconds.webp" width="3000" height="932" alt="magi2_home_30_seconds.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <div class="clips n1"><figure><video controls playsinline preload="none" width="1280" height="720" poster="../samples/30_seconds_720p-still.webp" aria-label="A hand touches a flower on the wallpaper and it becomes a butterfly; a monster made of roses and butterflies chases the camera; a woman at home stands in front of a wall full of butterflies" src="../samples/30_seconds_720p.mp4"></video><figcaption>Made with this workflow in ComfyUI: 10 min 39 s on an RTX 5090, 8 steps, seed 42. The cuts came out as short dissolves, and the monster runs with only its front paws on the wall.</figcaption></figure></div>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>Download <a href="lora-6-steps.html#steps">Alissonerdx's LoRA v3</a> into <code>models/loras</code>.</li>
-<li>Open the workflow and press Run.</li>
-<li>Next, write <a href="text-to-video.html">your own prompt</a>.</li>
+<li>Open the workflow and press <em>Download</em> in <em>Load Model</em>. The <a href="lora-8-steps.html">LoRA</a> is already ticked.</li>
+<li>Press Run.</li>
+<li>Next, write <a href="../prompts.html#several-scenes">your own prompt</a>.</li>
 </ol>
+<h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
+<p>10 min 39 s on an RTX 5090 with 94 GB of RAM and an SSD at 12.2 GB/s. The run used the card's whole 32 GB and up to 84 GB of RAM. <a href="time-estimate.html">Time estimate</a> calculates it for your PC.</p>
 <h2 id="what-happens">What happens<a class="anchor" href="#what-happens" aria-label="Link to this section">#</a></h2>
+<p>The first steps decide what happens in the clip, the last ones add the detail.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Steps, Size, Attention"><table role="table">
 <thead>
 <tr role="row">
@@ -125,7 +140,7 @@
 <tr role="row">
 <td role="cell" data-column="Steps">2 to 6</td>
 <td role="cell" data-column="Size">960×544</td>
-<td role="cell" data-column="Attention">Mamad-Attn</td>
+<td role="cell" data-column="Attention"><a href="attention.html#mamad-attn">Mamad-Attn</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Steps">7 and 8</td>
@@ -134,7 +149,6 @@
 </tr>
 </tbody>
 </table></div>
-<p>The first steps decide what happens in the clip, the last ones add the detail.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Node, What to do"><table role="table">
 <thead>
@@ -153,7 +167,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>small_steps</code>, <code>scale</code></td>
 <td role="cell" data-column="Node">the two <em>Small Steps</em></td>
-<td role="cell" data-column="What to do">1 and 0.5, then 6 and 0.75. <code>small_steps</code> counts from the start of the clip, so the node with 6 makes steps 2 to 6. Their order does not matter</td>
+<td role="cell" data-column="What to do">1 and 0.5, then 6 and 0.75. <code>small_steps</code> counts from the start of the clip, so the node with 6 makes steps 2 to 6</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>method</code>, <code>first_step</code></td>
@@ -166,11 +180,6 @@
 <td role="cell" data-column="What to do">0.8 and <code>0,1</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>first_step</code></td>
-<td role="cell" data-column="Node"><em>Load LoRA</em></td>
-<td role="cell" data-column="What to do">1: the LoRA works in all steps. If your cuts look like dissolves, see below</td>
-</tr>
-<tr role="row">
 <td role="cell" data-column="Setting"><code>steps</code></td>
 <td role="cell" data-column="Node"><em>Sampler (Advanced)</em></td>
 <td role="cell" data-column="What to do">8, with <em>euler</em></td>
@@ -178,38 +187,59 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>bits</code></td>
 <td role="cell" data-column="Node"><em>Sampler (Advanced)</em></td>
-<td role="cell" data-column="What to do"><code>1.58*8</code>. With a LoRA, <code>auto</code> takes 2 bits and reads more from the SSD. If you see coloured streaks, try <code>auto</code></td>
+<td role="cell" data-column="What to do"><code>1.58*8</code>. <code>auto</code> takes 2 bits with a LoRA and reads more from the SSD. If you see coloured streaks, use <code>auto</code></td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
-<p>10 min 39 s on an RTX 5090, from Run to the finished MP4. It used the card's whole 32 GB, up to 84 GB of RAM and an SSD at 12.2 GB/s. <a href="time-estimate.html">Time estimate</a> calculates it for your PC.</p>
 <h2 id="harder-cuts">Harder cuts<a class="anchor" href="#harder-cuts" aria-label="Link to this section">#</a></h2>
-<p>In our test, the three cuts of the story came out as short dissolves. They were hard cuts with 10 steps and the LoRA from step 5 on: <code>steps</code> 10, <code>bits</code> <code>1.58*10</code>, <code>first_step</code> 5 in <em>Load LoRA</em> and in <em>Attention</em>, and <code>small_steps</code> 4 with <code>scale</code> 0.5, then 8 with 0.75. It took 11 min 4 s instead of 10 min 39 s (one scene, one seed).</p>
+<p>If the cuts of your story come out as short dissolves, start the LoRA later. In one scene, these settings gave hard cuts and took 11 min 4 s:</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Node, Value"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Node</th>
+<th role="columnheader">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>steps</code>, <code>bits</code></td>
+<td role="cell" data-column="Node"><em>Sampler (Advanced)</em></td>
+<td role="cell" data-column="Value">10, <code>1.58*10</code></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>first_step</code></td>
+<td role="cell" data-column="Node"><em>Load LoRA</em> and <em>Attention</em></td>
+<td role="cell" data-column="Value">5</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>small_steps</code>, <code>scale</code></td>
+<td role="cell" data-column="Node">the two <em>Small Steps</em></td>
+<td role="cell" data-column="Value">4 and 0.5, then 8 and 0.75</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="smaller-first-steps-in-other-clips">Smaller first steps in other clips<a class="anchor" href="#smaller-first-steps-in-other-clips" aria-label="Link to this section">#</a></h2>
-<p>Connect <em>MAGI-2 Home Small Steps</em> between <em>Load Model</em> and the sampler, and the Wan 2.2 VAE to its <code>vae</code>. The defaults make 4 steps at 0.75 times the width and height.</p>
+<p>For 5 seconds at 1280×720 there is a <a href="720p.html#faster">ready workflow</a>. In others, connect <em>MAGI-2 Home Small Steps</em> between <em>Load Model</em> and the sampler, and the Wan 2.2 VAE to its <code>vae</code>.</p>
 <ul>
 <li><strong>More small steps:</strong> faster, and a little softer.</li>
-<li><strong><code>scale</code> 0.5:</strong> in our test, it damaged fine details. The workflow uses it for step 1 only.</li>
-<li><strong>Two sizes:</strong> connect the node twice, as in the workflow.</li>
+<li><strong><code>scale</code> 0.5:</strong> damages fine details. Use it for the first step only.</li>
+<li><strong>Two sizes:</strong> connect the node twice, as in this workflow.</li>
 </ul>
 <p><a href="../reference/settings.html#magi-2-home-small-steps">All settings</a></p>
-<h2 id="try-it-on-your-card">Try it on your card<a class="anchor" href="#try-it-on-your-card" aria-label="Link to this section">#</a></h2>
-<p>Not tested yet with 30 seconds: less than 94 GB of RAM, less than 32 GB of card memory, and RTX 30 and 40 cards. <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">Tell us your time</a>, and what you see.</p>
 
 </div>
 <nav class="turn" aria-label="Previous and next page">
-<a rel="prev" href="720p.html"><small>Previous</small>1280×720</a><a rel="next" href="first-picture.html"><small>Next</small>Start or end with your picture</a></nav>
+<a rel="prev" href="refiner.html"><small>Previous</small>1920×1088 at 25 fps</a><a rel="next" href="attention.html"><small>Next</small>Cheaper attention</a></nav>
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/30-seconds.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#what-happens">What happens</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
-<li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#harder-cuts">Harder cuts</a></li>
 <li class="l2"><a href="#smaller-first-steps-in-other-clips">Smaller first steps in other clips</a></li>
-<li class="l2"><a href="#try-it-on-your-card">Try it on your card</a></li>
 </ul>
 </aside> </main>
 </div>

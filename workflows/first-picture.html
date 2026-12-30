@@ -12,14 +12,14 @@
 <meta property="og:title" content="Start or end with your picture">
 <meta property="og:description" content="The first frame of the clip is your picture; the model makes the rest.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?3161b29e">
-<script src="../site.js?3161b29e" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?2acd9b85">
+<script src="../site.js?2acd9b85" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.7.0</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -37,46 +37,59 @@
     <li><a href="../index.html">Overview</a></li>
     <li><a href="../index.html#your-first-clip">Your first clip</a></li>
     <li><a href="../index.html#finder">Find your workflow</a></li>
+    <li><a href="../workflows.html">All workflows</a></li>
+    <li><a href="../your-pc.html">Your PC</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
     <li><a href="../clips.html">Clips</a></li>
-    <li><a href="../faq.html">FAQ</a></li>
    </ul>
   </section>
   <section class="workflows">
-   <h2>Workflows</h2>
+   <h2>Make a clip</h2>
    <ul>
     <li><a href="text-to-video.html">Text to video</a></li>
-    <li><a href="720p.html">1280×720</a></li>
-    <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="../prompts.html">Write a prompt</a></li>
     <li><a href="first-picture.html" aria-current="page">Start or end with your picture</a></li>
-    <li><a href="your-sound.html">A video for your sound</a></li>
+    <li><a href="continue.html">Continue a clip</a></li>
+    <li><a href="scenes.html">Several scenes</a></li>
     <li><a href="references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
-    <li><a href="lora-6-steps.html">6 steps with Alissonerdx&#39;s LoRA</a></li>
-    <li><a href="attention.html">Cheaper attention</a></li>
-    <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
-    <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
-    <li><a href="time-estimate.html">Know the time before you start</a></li>
    </ul>
   </section>
   <section class="pc">
-   <h2><a href="../your-pc.html">Your PC</a></h2>
-  </section>
-  <section class="reference">
-   <h2>Reference</h2>
+   <h2>Faster, larger, longer</h2>
    <ul>
-    <li><a href="../results.html">Results</a></li>
-    <li><a href="../reference/settings.html">Every setting</a></li>
-    <li><a href="../reference/report.html">The report</a></li>
-    <li><a href="../reference/how-it-works.html">How it works</a></li>
-    <li><a href="../reference/development.html">Development</a></li>
+    <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="720p.html">1280×720</a></li>
+    <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="attention.html">Cheaper attention</a></li>
+    <li><a href="time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>With other nodes</h2>
+   <ul>
+    <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
    </ul>
   </section>
   <section class="help">
    <h2>Help</h2>
    <ul>
     <li><a href="../troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="../faq.html">FAQ</a></li>
+   </ul>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="../reference/settings.html">Every setting</a></li>
+    <li><a href="../reference/report.html">The report</a></li>
+    <li><a href="../results.html">Results</a></li>
+    <li><a href="../reference/how-it-works.html">How it works</a></li>
+    <li><a href="../reference/development.html">Development</a></li>
     <li><a href="../changelog.html">Changelog</a></li>
     <li><a href="../roadmap.html">Roadmap</a></li>
    </ul>
@@ -85,25 +98,27 @@
  </nav>
  <main id="content" tabindex="-1">
 <article>
-<p class="where workflows">Workflows</p>
+<p class="where workflows">Make a clip</p>
 <h1 id="start-or-end-with-your-picture">Start or end with your picture</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#time">Time</a></li>
-<li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
+<li class="l2"><a href="#faster-at-1280720">Faster, at 1280×720</a></li>
 <li class="l2"><a href="#the-last-picture">The last picture</a></li>
+<li class="l2"><a href="#problems">Problems</a></li>
 </ul>
 </details><div class="text">
 
 <p>The first frame of the clip is your picture; the model makes the rest.</p>
-<div class="get"><a class="button" href="magi2_home_first_frame.json" download aria-label="Download workflow magi2_home_first_frame.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_first_frame.json</code> </span></div><a class="shot" href="../pictures/magi2_home_first_frame-large.webp"><img src="../pictures/magi2_home_first_frame.webp" width="3000" height="1279" alt="magi2_home_first_frame.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<div class="get"><a class="button" href="magi2_home_first_frame.json" download aria-label="Download workflow magi2_home_first_frame.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_first_frame.json</code> </span></div><a class="shot" href="../pictures/magi2_home_first_frame-large.webp"><img src="../pictures/magi2_home_first_frame.webp" width="3000" height="1050" alt="magi2_home_first_frame.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
 <li>Choose the picture in <em>Load Image</em>.</li>
 <li>In the prompt, say what happens next: who moves, how, and what one hears.</li>
 <li>Press Run.</li>
 </ol>
+<p>To show a person without starting from the picture, use <a href="references.html">references</a>.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Node, What to do"><table role="table">
 <thead>
@@ -117,7 +132,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>width</code>, <code>height</code></td>
 <td role="cell" data-column="Node"><em>Empty Latent</em></td>
-<td role="cell" data-column="What to do">Take the shape of your picture, in steps of 16. Upright picture: 512 and 896</td>
+<td role="cell" data-column="What to do">Take the shape of your picture. For an upright one: 512 and 896</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>frame_fit</code></td>
@@ -132,74 +147,41 @@
 </tbody>
 </table></div>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
-<p>About the same as <a href="text-to-video.html#time">text to video</a>.</p>
-<h2 id="what-goes-wrong-most-often">What goes wrong most often<a class="anchor" href="#what-goes-wrong-most-often" aria-label="Link to this section">#</a></h2>
-<ul>
-<li><strong>The contrast is harder than in a clip from text alone.</strong> We saw it most in a hazy scene. More bits do not change it.</li>
-<li><strong>A similar person appears twice.</strong> This happened in a crowd. Choose a picture with few people.</li>
-<li><strong>A movement breaks.</strong> Try another seed.</li>
-<li><strong>Your picture is cut.</strong> Set the clip to the picture's shape, or <code>frame_fit</code> to <code>pad</code>.</li>
-</ul>
+<p>As for <a href="text-to-video.html#time">text to video</a>.</p>
+<h2 id="faster-at-1280720">Faster, at 1280×720<a class="anchor" href="#faster-at-1280720" aria-label="Link to this section">#</a></h2>
+<div class="get"><a class="button" href="magi2_home_first_frame_small_steps.json" download aria-label="Download workflow magi2_home_first_frame_small_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_first_frame_small_steps.json</code> </span></div><a class="shot" href="../pictures/magi2_home_first_frame_small_steps-large.webp"><img src="../pictures/magi2_home_first_frame_small_steps.webp" width="3000" height="854" alt="magi2_home_first_frame_small_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<p>8 steps with <a href="lora-8-steps.html">Alissonerdx's LoRA</a>, the first six at a smaller size. For an upright picture, set 720 and 1280.</p>
 <h2 id="the-last-picture">The last picture<a class="anchor" href="#the-last-picture" aria-label="Link to this section">#</a></h2>
-<p><strong>Experimental:</strong> the model was not made for it. 2 of our 5 test clips came out right.</p><figure class="one"><img src="../pictures/node_empty_latent.webp" width="768" height="796" loading="lazy" alt="Empty Latent with a picture on first_frame and one on last_frame"></figure>
-<div class="get"><a class="button" href="magi2_home_first_last_frame_lora_6_steps.json" download aria-label="Download workflow magi2_home_first_last_frame_lora_6_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_first_last_frame_lora_6_steps.json</code> </span></div><a class="shot" href="../pictures/magi2_home_first_last_frame_lora_6_steps-large.webp"><img src="../pictures/magi2_home_first_last_frame_lora_6_steps.webp" width="3000" height="1270" alt="magi2_home_first_last_frame_lora_6_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<p><strong>Experimental:</strong> the model was not made for it. 2 of our 5 test clips came out right, so make several seeds, for example with <code>batch_size</code>, and keep the best.</p><figure class="one"><img src="../pictures/node_empty_latent.webp" width="768" height="796" loading="lazy" alt="Empty Latent with a picture on first_frame and one on last_frame"></figure>
+<div class="get"><a class="button" href="magi2_home_first_last_frame_lora_8_steps.json" download aria-label="Download workflow magi2_home_first_last_frame_lora_8_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_first_last_frame_lora_8_steps.json</code> </span></div><a class="shot" href="../pictures/magi2_home_first_last_frame_lora_8_steps-large.webp"><img src="../pictures/magi2_home_first_last_frame_lora_8_steps.webp" width="3000" height="932" alt="magi2_home_first_last_frame_lora_8_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <ol>
-<li>Choose your pictures in <em>First picture</em> and <em>Last picture</em>. A last picture alone works less well.</li>
+<li>Press <em>Download</em> in <em>Load Model</em>, if the <a href="lora-8-steps.html">LoRA for 8 steps</a> is missing.</li>
+<li>Choose your pictures in <em>First picture</em> and <em>Last picture</em>. Without a first picture, the model often shows the last one at the beginning too.</li>
 <li>In the prompt, say how the scene gets from the first picture to the last.</li>
-<li>Make several seeds, for example with <code>batch_size</code>, and keep the best.</li>
+<li>Press Run.</li>
 </ol>
-<p>The workflow makes <a href="lora-6-steps.html">6 steps with Alissonerdx's LoRA</a>. For 16 steps, bypass <em>MAGI-2 Home Load LoRA</em> and set <code>steps</code> to 16. In a workflow of your own, connect the picture to <code>last_frame</code> of <em>MAGI-2 Home Empty Latent</em>.</p>
-<p>Our tests, at 640×368 with 16 steps and without the LoRA:</p>
-<div class="table list" tabindex="0" role="region" aria-label="Table: Given, Scene, seed, Result"><table role="table">
-<thead>
-<tr role="row">
-<th role="columnheader">Given</th>
-<th role="columnheader">Scene, seed</th>
-<th role="columnheader">Result</th>
-</tr>
-</thead>
-<tbody>
-<tr role="row">
-<td role="cell" data-column="Given">first and last</td>
-<td role="cell" data-column="Scene, seed">dancer, 42</td>
-<td role="cell" data-column="Result">right: she spins and lands in the given pose</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Given">first and last</td>
-<td role="cell" data-column="Scene, seed">station, 42</td>
-<td role="cell" data-column="Result">wrong: a second man in the same suit gets the hug</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Given">last</td>
-<td role="cell" data-column="Scene, seed">station, 42</td>
-<td role="cell" data-column="Result">right</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Given">last</td>
-<td role="cell" data-column="Scene, seed">station, 7</td>
-<td role="cell" data-column="Result">wrong: they hug at the start too</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Given">last</td>
-<td role="cell" data-column="Scene, seed">dancer, 42</td>
-<td role="cell" data-column="Result">wrong: a cut to the picture at the very end</td>
-</tr>
-</tbody>
-</table></div>
-<p>The clip ends one frame before your picture: as the last frame, the picture itself could flicker. With a first and a last picture, it can be up to 2 frames longer or shorter than you asked for. With a last picture alone, the model often shows it at the beginning too. All pictures came from our own clips; photos are not tested.</p>
-<p>To show a person without starting from the picture, use <a href="references.html">references</a>.</p>
+<p>For 16 steps, bypass <em>MAGI-2 Home Load LoRA</em> and set <code>steps</code> to 16. In a workflow of your own, connect the picture to <code>last_frame</code> of <em>MAGI-2 Home Empty Latent</em>.</p>
+<p>The clip ends one frame before your picture. With a first and a last picture, it can be up to 2 frames longer or shorter than you asked for.</p>
+<h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>The contrast is harder than in a clip from text alone,</strong> above all in haze. More bits do not change it.</li>
+<li><strong>A similar person appears twice.</strong> Choose a picture with few people.</li>
+<li><strong>A movement breaks.</strong> Try another seed.</li>
+<li><strong>Your picture is cut.</strong> Give the clip the shape of the picture, or set <code>frame_fit</code> to <code>pad</code>.</li>
+</ul>
 
 </div>
 <nav class="turn" aria-label="Previous and next page">
-<a rel="prev" href="30-seconds.html"><small>Previous</small>30 seconds at 1280×720</a><a rel="next" href="your-sound.html"><small>Next</small>A video for your sound</a></nav>
+<a rel="prev" href="../prompts.html"><small>Previous</small>Write a prompt</a><a rel="next" href="continue.html"><small>Next</small>Continue a clip</a></nav>
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/first-picture.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#time">Time</a></li>
-<li class="l2"><a href="#what-goes-wrong-most-often">What goes wrong most often</a></li>
+<li class="l2"><a href="#faster-at-1280720">Faster, at 1280×720</a></li>
 <li class="l2"><a href="#the-last-picture">The last picture</a></li>
+<li class="l2"><a href="#problems">Problems</a></li>
 </ul>
 </aside> </main>
 </div>

@@ -1,13 +1,13 @@
 {
- "last_node_id": 10,
- "last_link_id": 11,
+ "last_node_id": 11,
+ "last_link_id": 12,
  "nodes": [
   {
    "id": 1,
    "type": "LoadImage",
    "pos": [
-    40,
-    830
+    60,
+    110
    ],
    "size": [
     320,
@@ -42,11 +42,11 @@
    "id": 2,
    "type": "VAELoader",
    "pos": [
-    40,
-    1230
+    980,
+    1040
    ],
    "size": [
-    320,
+    300,
     60
    ],
    "flags": {},
@@ -68,7 +68,7 @@
     "models": [
      {
       "name": "wan2.2_vae.safetensors",
-      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/vae/wan2.2_vae.safetensors",
       "directory": "vae"
      }
     ]
@@ -81,11 +81,11 @@
    "id": 3,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    440,
-    100
+    980,
+    530
    ],
    "size": [
-    460,
+    400,
     114
    ],
    "flags": {},
@@ -125,7 +125,7 @@
    "type": "MAGI2HomeTextEncode",
    "pos": [
     440,
-    590
+    110
    ],
    "size": [
     460,
@@ -151,7 +151,14 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeTextEncode"
+    "Node name for S&R": "MAGI2HomeTextEncode",
+    "models": [
+     {
+      "name": "qwen3.5_27b_w4a8_int.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/56b78a60c4d55a9777d7a5eaa51a47ff7e3136d6/qwen3.5_27b_w4a8_int.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
    },
    "widgets_values": [
     "qwen3.5_27b_w4a8_int.safetensors",
@@ -163,7 +170,7 @@
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
     440,
-    910
+    440
    ],
    "size": [
     460,
@@ -214,8 +221,8 @@
    "id": 6,
    "type": "MAGI2HomeKSampler",
    "pos": [
-    1020,
-    600
+    1440,
+    110
    ],
    "size": [
     360,
@@ -262,7 +269,9 @@
     {
      "name": "report",
      "type": "STRING",
-     "links": []
+     "links": [
+      12
+     ]
     }
    ],
    "properties": {
@@ -282,8 +291,8 @@
    "id": 7,
    "type": "MAGI2HomeDecode",
    "pos": [
-    1500,
-    1100
+    1860,
+    110
    ],
    "size": [
     260,
@@ -339,8 +348,8 @@
    "id": 8,
    "type": "CreateVideo",
    "pos": [
-    1840,
-    1070
+    2180,
+    110
    ],
    "size": [
     260,
@@ -393,8 +402,8 @@
    "id": 9,
    "type": "SaveVideo",
    "pos": [
-    2180,
-    830
+    2520,
+    110
    ],
    "size": [
     520,
@@ -436,7 +445,7 @@
    ],
    "size": [
     320,
-    260
+    338
    ],
    "flags": {},
    "order": 9,
@@ -446,8 +455,41 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Choose the picture the clip starts with. Say in the prompt what happens next.\n\n*frame_fit* says what happens to a picture of another shape.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
+    "Choose the picture the clip starts with. Say in the prompt what happens next.\n\n*frame_fit* says what happens to a picture of another shape.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
    ]
+  },
+  {
+   "id": 11,
+   "type": "PreviewAny",
+   "pos": [
+    2520,
+    700
+   ],
+   "size": [
+    520,
+    200
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": []
   }
  ],
  "links": [
@@ -538,10 +580,94 @@
    9,
    0,
    "VIDEO"
+  ],
+  [
+   12,
+   6,
+   2,
+   11,
+   0,
+   "STRING"
   ]
  ],
- "groups": [],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Choose your picture, write your prompt",
+   "bounding": [
+    40,
+    20,
+    880,
+    1110
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Leave these as they are for your first clip",
+   "bounding": [
+    960,
+    20,
+    1500,
+    1110
+   ],
+   "color": "#444444",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3. Press Run. Your video appears here",
+   "bounding": [
+    2500,
+    20,
+    560,
+    1110
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
  "config": {},
- "extra": {},
+ "extra": {
+  "linearData": {
+   "inputs": [
+    [
+     1,
+     "image"
+    ],
+    [
+     4,
+     "prompt",
+     {
+      "height": 220
+     }
+    ],
+    [
+     5,
+     "seconds"
+    ],
+    [
+     5,
+     "width"
+    ],
+    [
+     5,
+     "height"
+    ],
+    [
+     6,
+     "seed"
+    ],
+    [
+     6,
+     "steps"
+    ]
+   ],
+   "outputs": [
+    9
+   ]
+  }
+ },
  "version": 0.4
 }

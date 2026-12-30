@@ -1,41 +1,81 @@
 {
  "last_node_id": 34,
- "last_link_id": 39,
+ "last_link_id": 42,
  "nodes": [
   {
    "id": 1,
-   "type": "MAGI2HomeReference",
+   "type": "MAGI2HomeReferences",
    "pos": [
-    380,
-    100
+    780,
+    110
    ],
    "size": [
     280,
-    180
+    260
    ],
    "flags": {},
    "order": 0,
    "mode": 0,
    "inputs": [
     {
-     "name": "references",
-     "type": "MAGI2_REFERENCES,MAGI2_REF_SPEC",
-     "link": null
-    },
-    {
-     "name": "image",
-     "type": "IMAGE",
+     "name": "refs.ref_1",
+     "label": "ref_1",
+     "type": "IMAGE,VIDEO,AUDIO",
      "link": 1
     },
     {
-     "name": "video",
-     "type": "VIDEO,IMAGE",
+     "name": "refs.ref_2",
+     "label": "ref_2",
+     "type": "IMAGE,VIDEO,AUDIO",
+     "link": 3
+    },
+    {
+     "name": "refs.ref_3",
+     "label": "ref_3",
+     "type": "IMAGE,VIDEO,AUDIO",
+     "link": 5
+    },
+    {
+     "name": "refs.ref_4",
+     "label": "ref_4",
+     "type": "IMAGE,VIDEO,AUDIO",
+     "link": 7
+    },
+    {
+     "name": "refs.ref_5",
+     "label": "ref_5",
+     "type": "IMAGE,VIDEO,AUDIO",
+     "link": 11
+    },
+    {
+     "name": "refs.ref_6",
+     "label": "ref_6",
+     "type": "IMAGE,VIDEO,AUDIO",
+     "link": 13
+    },
+    {
+     "name": "refs.ref_7",
+     "label": "ref_7",
+     "type": "IMAGE,VIDEO,AUDIO",
+     "link": 15
+    },
+    {
+     "name": "refs.ref_8",
+     "label": "ref_8",
+     "type": "IMAGE,VIDEO,AUDIO",
+     "link": 17
+    },
+    {
+     "name": "refs.ref_9",
+     "label": "ref_9",
+     "type": "IMAGE,VIDEO,AUDIO",
      "link": null
     },
     {
-     "name": "audio",
-     "type": "AUDIO",
-     "link": null
+     "name": "references",
+     "type": "MAGI2_REFERENCES,MAGI2_REF_SPEC",
+     "link": null,
+     "shape": 7
     }
    ],
    "outputs": [
@@ -43,26 +83,27 @@
      "name": "references",
      "type": "MAGI2_REFERENCES",
      "links": [
-      2
+      18,
+      19
      ]
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeReference"
+    "Node name for S&R": "MAGI2HomeReferences"
    },
    "widgets_values": [
-    12.5,
     true,
-    "stop"
-   ],
-   "title": "ref_1"
+    "whole",
+    "one video",
+    12.5
+   ]
   },
   {
    "id": 2,
    "type": "LoadImage",
    "pos": [
-    40,
-    360
+    60,
+    110
    ],
    "size": [
     300,
@@ -95,73 +136,18 @@
    "title": "Picture 1"
   },
   {
-   "id": 3,
-   "type": "MAGI2HomeReference",
-   "pos": [
-    780,
-    100
-   ],
-   "size": [
-    280,
-    180
-   ],
-   "flags": {},
-   "order": 2,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "references",
-     "type": "MAGI2_REFERENCES,MAGI2_REF_SPEC",
-     "link": 2
-    },
-    {
-     "name": "image",
-     "type": "IMAGE",
-     "link": 3
-    },
-    {
-     "name": "video",
-     "type": "VIDEO,IMAGE",
-     "link": null
-    },
-    {
-     "name": "audio",
-     "type": "AUDIO",
-     "link": null
-    }
-   ],
-   "outputs": [
-    {
-     "name": "references",
-     "type": "MAGI2_REFERENCES",
-     "links": [
-      4
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "MAGI2HomeReference"
-   },
-   "widgets_values": [
-    12.5,
-    true,
-    "stop"
-   ],
-   "title": "ref_2"
-  },
-  {
    "id": 4,
    "type": "LoadImage",
    "pos": [
-    440,
-    360
+    60,
+    510
    ],
    "size": [
     300,
     340
    ],
    "flags": {},
-   "order": 3,
+   "order": 2,
    "mode": 0,
    "inputs": [],
    "outputs": [
@@ -187,73 +173,18 @@
    "title": "Picture 2"
   },
   {
-   "id": 5,
-   "type": "MAGI2HomeReference",
-   "pos": [
-    1180,
-    100
-   ],
-   "size": [
-    280,
-    180
-   ],
-   "flags": {},
-   "order": 4,
-   "mode": 4,
-   "inputs": [
-    {
-     "name": "references",
-     "type": "MAGI2_REFERENCES,MAGI2_REF_SPEC",
-     "link": 4
-    },
-    {
-     "name": "image",
-     "type": "IMAGE",
-     "link": 5
-    },
-    {
-     "name": "video",
-     "type": "VIDEO,IMAGE",
-     "link": null
-    },
-    {
-     "name": "audio",
-     "type": "AUDIO",
-     "link": null
-    }
-   ],
-   "outputs": [
-    {
-     "name": "references",
-     "type": "MAGI2_REFERENCES",
-     "links": [
-      6
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "MAGI2HomeReference"
-   },
-   "widgets_values": [
-    12.5,
-    true,
-    "stop"
-   ],
-   "title": "ref_3: switch on for more pictures"
-  },
-  {
    "id": 6,
    "type": "LoadImage",
    "pos": [
-    840,
-    360
+    60,
+    910
    ],
    "size": [
     300,
     340
    ],
    "flags": {},
-   "order": 5,
+   "order": 3,
    "mode": 4,
    "inputs": [],
    "outputs": [
@@ -279,73 +210,18 @@
    "title": "Picture 3: switch on for more pictures"
   },
   {
-   "id": 7,
-   "type": "MAGI2HomeReference",
-   "pos": [
-    1580,
-    100
-   ],
-   "size": [
-    280,
-    180
-   ],
-   "flags": {},
-   "order": 6,
-   "mode": 4,
-   "inputs": [
-    {
-     "name": "references",
-     "type": "MAGI2_REFERENCES,MAGI2_REF_SPEC",
-     "link": 6
-    },
-    {
-     "name": "image",
-     "type": "IMAGE",
-     "link": 7
-    },
-    {
-     "name": "video",
-     "type": "VIDEO,IMAGE",
-     "link": null
-    },
-    {
-     "name": "audio",
-     "type": "AUDIO",
-     "link": null
-    }
-   ],
-   "outputs": [
-    {
-     "name": "references",
-     "type": "MAGI2_REFERENCES",
-     "links": [
-      8
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "MAGI2HomeReference"
-   },
-   "widgets_values": [
-    12.5,
-    true,
-    "stop"
-   ],
-   "title": "ref_4: switch on for more pictures"
-  },
-  {
    "id": 8,
    "type": "LoadImage",
    "pos": [
-    1240,
-    360
+    60,
+    1310
    ],
    "size": [
     300,
     340
    ],
    "flags": {},
-   "order": 7,
+   "order": 4,
    "mode": 4,
    "inputs": [],
    "outputs": [
@@ -371,143 +247,18 @@
    "title": "Picture 4: switch on for more pictures"
   },
   {
-   "id": 9,
-   "type": "Reroute",
-   "pos": [
-    1900,
-    740
-   ],
-   "size": [
-    75,
-    26
-   ],
-   "flags": {},
-   "order": 8,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "",
-     "type": "*",
-     "link": 8
-    }
-   ],
-   "outputs": [
-    {
-     "name": "",
-     "type": "MAGI2_REFERENCES",
-     "links": [
-      9
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "Reroute"
-   },
-   "widgets_values": []
-  },
-  {
-   "id": 10,
-   "type": "Reroute",
-   "pos": [
-    250,
-    780
-   ],
-   "size": [
-    75,
-    26
-   ],
-   "flags": {},
-   "order": 9,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "",
-     "type": "*",
-     "link": 9
-    }
-   ],
-   "outputs": [
-    {
-     "name": "",
-     "type": "MAGI2_REFERENCES",
-     "links": [
-      10
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "Reroute"
-   },
-   "widgets_values": []
-  },
-  {
-   "id": 11,
-   "type": "MAGI2HomeReference",
-   "pos": [
-    380,
-    960
-   ],
-   "size": [
-    280,
-    180
-   ],
-   "flags": {},
-   "order": 10,
-   "mode": 4,
-   "inputs": [
-    {
-     "name": "references",
-     "type": "MAGI2_REFERENCES,MAGI2_REF_SPEC",
-     "link": 10
-    },
-    {
-     "name": "image",
-     "type": "IMAGE",
-     "link": 11
-    },
-    {
-     "name": "video",
-     "type": "VIDEO,IMAGE",
-     "link": null
-    },
-    {
-     "name": "audio",
-     "type": "AUDIO",
-     "link": null
-    }
-   ],
-   "outputs": [
-    {
-     "name": "references",
-     "type": "MAGI2_REFERENCES",
-     "links": [
-      12
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "MAGI2HomeReference"
-   },
-   "widgets_values": [
-    12.5,
-    true,
-    "stop"
-   ],
-   "title": "ref_5: switch on for more pictures"
-  },
-  {
    "id": 12,
    "type": "LoadImage",
    "pos": [
-    40,
-    1220
+    420,
+    110
    ],
    "size": [
     300,
     340
    ],
    "flags": {},
-   "order": 11,
+   "order": 5,
    "mode": 4,
    "inputs": [],
    "outputs": [
@@ -533,73 +284,18 @@
    "title": "Picture 5: switch on for more pictures"
   },
   {
-   "id": 13,
-   "type": "MAGI2HomeReference",
-   "pos": [
-    780,
-    960
-   ],
-   "size": [
-    280,
-    180
-   ],
-   "flags": {},
-   "order": 12,
-   "mode": 4,
-   "inputs": [
-    {
-     "name": "references",
-     "type": "MAGI2_REFERENCES,MAGI2_REF_SPEC",
-     "link": 12
-    },
-    {
-     "name": "image",
-     "type": "IMAGE",
-     "link": 13
-    },
-    {
-     "name": "video",
-     "type": "VIDEO,IMAGE",
-     "link": null
-    },
-    {
-     "name": "audio",
-     "type": "AUDIO",
-     "link": null
-    }
-   ],
-   "outputs": [
-    {
-     "name": "references",
-     "type": "MAGI2_REFERENCES",
-     "links": [
-      14
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "MAGI2HomeReference"
-   },
-   "widgets_values": [
-    12.5,
-    true,
-    "stop"
-   ],
-   "title": "ref_6: switch on for more pictures"
-  },
-  {
    "id": 14,
    "type": "LoadImage",
    "pos": [
-    440,
-    1220
+    420,
+    510
    ],
    "size": [
     300,
     340
    ],
    "flags": {},
-   "order": 13,
+   "order": 6,
    "mode": 4,
    "inputs": [],
    "outputs": [
@@ -625,73 +321,18 @@
    "title": "Picture 6: switch on for more pictures"
   },
   {
-   "id": 15,
-   "type": "MAGI2HomeReference",
-   "pos": [
-    1180,
-    960
-   ],
-   "size": [
-    280,
-    180
-   ],
-   "flags": {},
-   "order": 14,
-   "mode": 4,
-   "inputs": [
-    {
-     "name": "references",
-     "type": "MAGI2_REFERENCES,MAGI2_REF_SPEC",
-     "link": 14
-    },
-    {
-     "name": "image",
-     "type": "IMAGE",
-     "link": 15
-    },
-    {
-     "name": "video",
-     "type": "VIDEO,IMAGE",
-     "link": null
-    },
-    {
-     "name": "audio",
-     "type": "AUDIO",
-     "link": null
-    }
-   ],
-   "outputs": [
-    {
-     "name": "references",
-     "type": "MAGI2_REFERENCES",
-     "links": [
-      16
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "MAGI2HomeReference"
-   },
-   "widgets_values": [
-    12.5,
-    true,
-    "stop"
-   ],
-   "title": "ref_7: switch on for more pictures"
-  },
-  {
    "id": 16,
    "type": "LoadImage",
    "pos": [
-    840,
-    1220
+    420,
+    910
    ],
    "size": [
     300,
     340
    ],
    "flags": {},
-   "order": 15,
+   "order": 7,
    "mode": 4,
    "inputs": [],
    "outputs": [
@@ -717,74 +358,18 @@
    "title": "Picture 7: switch on for more pictures"
   },
   {
-   "id": 17,
-   "type": "MAGI2HomeReference",
-   "pos": [
-    1580,
-    960
-   ],
-   "size": [
-    280,
-    180
-   ],
-   "flags": {},
-   "order": 16,
-   "mode": 4,
-   "inputs": [
-    {
-     "name": "references",
-     "type": "MAGI2_REFERENCES,MAGI2_REF_SPEC",
-     "link": 16
-    },
-    {
-     "name": "image",
-     "type": "IMAGE",
-     "link": 17
-    },
-    {
-     "name": "video",
-     "type": "VIDEO,IMAGE",
-     "link": null
-    },
-    {
-     "name": "audio",
-     "type": "AUDIO",
-     "link": null
-    }
-   ],
-   "outputs": [
-    {
-     "name": "references",
-     "type": "MAGI2_REFERENCES",
-     "links": [
-      18,
-      19
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "MAGI2HomeReference"
-   },
-   "widgets_values": [
-    12.5,
-    true,
-    "stop"
-   ],
-   "title": "ref_8: switch on for more pictures"
-  },
-  {
    "id": 18,
    "type": "LoadImage",
    "pos": [
-    1240,
-    1220
+    420,
+    1310
    ],
    "size": [
     300,
     340
    ],
    "flags": {},
-   "order": 17,
+   "order": 8,
    "mode": 4,
    "inputs": [],
    "outputs": [
@@ -813,15 +398,15 @@
    "id": 19,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    2200,
-    500
+    1660,
+    530
    ],
    "size": [
-    460,
+    400,
     114
    ],
    "flags": {},
-   "order": 18,
+   "order": 9,
    "mode": 0,
    "inputs": [],
    "outputs": [
@@ -856,18 +441,25 @@
    "id": 20,
    "type": "MAGI2HomeTextEncodeSeveral",
    "pos": [
-    2200,
-    990
+    1120,
+    110
    ],
    "size": [
     460,
     700
    ],
    "flags": {},
-   "order": 19,
+   "order": 10,
    "mode": 0,
    "properties": {
-    "Node name for S&R": "MAGI2HomeTextEncodeSeveral"
+    "Node name for S&R": "MAGI2HomeTextEncodeSeveral",
+    "models": [
+     {
+      "name": "qwen3.5_27b_w4a8_int.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/56b78a60c4d55a9777d7a5eaa51a47ff7e3136d6/qwen3.5_27b_w4a8_int.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
    },
    "inputs": [
     {
@@ -904,15 +496,15 @@
    "id": 21,
    "type": "VAELoader",
    "pos": [
-    1560,
-    1820
+    1660,
+    1040
    ],
    "size": [
     300,
     60
    ],
    "flags": {},
-   "order": 20,
+   "order": 11,
    "mode": 0,
    "inputs": [],
    "outputs": [
@@ -921,7 +513,7 @@
      "type": "VAE",
      "links": [
       20,
-      33
+      42
      ]
     }
    ],
@@ -930,7 +522,7 @@
     "models": [
      {
       "name": "wan2.2_vae.safetensors",
-      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/vae/wan2.2_vae.safetensors",
       "directory": "vae"
      }
     ]
@@ -943,15 +535,15 @@
    "id": 22,
    "type": "MAGI2HomeEncodeReferences",
    "pos": [
-    2200,
-    1800
+    1660,
+    1160
    ],
    "size": [
     460,
     136
    ],
    "flags": {},
-   "order": 21,
+   "order": 12,
    "mode": 0,
    "inputs": [
     {
@@ -970,7 +562,7 @@
      "name": "ref_latents",
      "type": "MAGI2_REF_LATENTS",
      "links": [
-      29
+      40
      ]
     }
    ],
@@ -990,15 +582,15 @@
    "id": 23,
    "type": "MAGI2HomeLoadLoRA",
    "pos": [
-    2760,
-    500
+    2180,
+    530
    ],
    "size": [
     420,
     120
    ],
    "flags": {},
-   "order": 22,
+   "order": 13,
    "mode": 0,
    "inputs": [
     {
@@ -1017,11 +609,18 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeLoadLoRA"
+    "Node name for S&R": "MAGI2HomeLoadLoRA",
+    "models": [
+     {
+      "name": "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+      "directory": "loras"
+     }
+    ]
    },
    "widgets_values": [
     "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
-    1.0,
+    0.8,
     "0,1"
    ]
   },
@@ -1029,15 +628,15 @@
    "id": 24,
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
-    2760,
-    1300
+    1120,
+    880
    ],
    "size": [
-    360,
+    460,
     230
    ],
    "flags": {},
-   "order": 23,
+   "order": 14,
    "mode": 0,
    "properties": {
     "Node name for S&R": "MAGI2HomeEmptyLatent"
@@ -1093,15 +692,15 @@
    "id": 25,
    "type": "MAGI2HomeTimeEstimate",
    "pos": [
-    3300,
-    920
+    2660,
+    110
    ],
    "size": [
     400,
     850
    ],
    "flags": {},
-   "order": 24,
+   "order": 15,
    "mode": 0,
    "inputs": [
     {
@@ -1162,15 +761,15 @@
    "id": 26,
    "type": "MAGI2HomeKSampler",
    "pos": [
-    3960,
-    920
+    3120,
+    110
    ],
    "size": [
     360,
     264
    ],
    "flags": {},
-   "order": 25,
+   "order": 16,
    "mode": 0,
    "inputs": [
     {
@@ -1191,7 +790,7 @@
     {
      "name": "ref_latents",
      "type": "MAGI2_REF_LATENTS",
-     "link": 30
+     "link": 40
     }
    ],
    "outputs": [
@@ -1221,7 +820,7 @@
    "widgets_values": [
     42,
     "fixed",
-    6,
+    8,
     "euler",
     "simple",
     1.0,
@@ -1232,15 +831,15 @@
    "id": 27,
    "type": "PreviewAny",
    "pos": [
-    4440,
-    1110
+    4200,
+    700
    ],
    "size": [
-    300,
-    160
+    520,
+    200
    ],
    "flags": {},
-   "order": 26,
+   "order": 17,
    "mode": 0,
    "inputs": [
     {
@@ -1265,15 +864,15 @@
    "id": 28,
    "type": "MAGI2HomeDecode",
    "pos": [
-    4940,
-    930
+    3540,
+    110
    ],
    "size": [
     260,
     100
    ],
    "flags": {},
-   "order": 27,
+   "order": 18,
    "mode": 0,
    "inputs": [
     {
@@ -1284,7 +883,7 @@
     {
      "name": "vae",
      "type": "VAE",
-     "link": 35
+     "link": 42
     }
    ],
    "outputs": [
@@ -1322,15 +921,15 @@
    "id": 29,
    "type": "CreateVideo",
    "pos": [
-    5280,
-    890
+    3860,
+    110
    ],
    "size": [
     260,
     190
    ],
    "flags": {},
-   "order": 28,
+   "order": 19,
    "mode": 0,
    "inputs": [
     {
@@ -1376,15 +975,15 @@
    "id": 30,
    "type": "SaveVideo",
    "pos": [
-    5620,
-    900
+    4200,
+    110
    ],
    "size": [
     520,
     460
    ],
    "flags": {},
-   "order": 29,
+   "order": 20,
    "mode": 0,
    "inputs": [
     {
@@ -1411,129 +1010,24 @@
    ]
   },
   {
-   "id": 31,
-   "type": "Reroute",
-   "pos": [
-    3760,
-    1840
-   ],
-   "size": [
-    75,
-    26
-   ],
-   "flags": {},
-   "order": 30,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "",
-     "type": "*",
-     "link": 29
-    }
-   ],
-   "outputs": [
-    {
-     "name": "",
-     "type": "MAGI2_REF_LATENTS",
-     "links": [
-      30
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "Reroute"
-   },
-   "widgets_values": []
-  },
-  {
-   "id": 32,
-   "type": "Reroute",
-   "pos": [
-    2200,
-    2060
-   ],
-   "size": [
-    75,
-    26
-   ],
-   "flags": {},
-   "order": 31,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "",
-     "type": "*",
-     "link": 33
-    }
-   ],
-   "outputs": [
-    {
-     "name": "",
-     "type": "VAE",
-     "links": [
-      34
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "Reroute"
-   },
-   "widgets_values": []
-  },
-  {
-   "id": 33,
-   "type": "Reroute",
-   "pos": [
-    4740,
-    2060
-   ],
-   "size": [
-    75,
-    26
-   ],
-   "flags": {},
-   "order": 32,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "",
-     "type": "*",
-     "link": 34
-    }
-   ],
-   "outputs": [
-    {
-     "name": "",
-     "type": "VAE",
-     "links": [
-      35
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "Reroute"
-   },
-   "widgets_values": []
-  },
-  {
    "id": 34,
    "type": "MarkdownNote",
    "pos": [
-    -360,
+    -320,
     100
    ],
    "size": [
-    340,
-    760
+    320,
+    1212
    ],
    "flags": {},
-   "order": 33,
+   "order": 21,
    "mode": 0,
    "inputs": [],
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "Several clips in one run, with your pictures and 6 steps.\n\n1. Choose your pictures in *Picture 1* and *Picture 2*. About 1 megapixel each is enough.\n2. Write one line per picture in every prompt: what it shows, what to keep, what to leave out. Then name it in the scene.\n3. Press Run.\n\n**Picture 3:** select *Picture 3* and *ref_3*, press Ctrl+B, and add to the prompts:\n\n`ref_3: the cup. Keep its shape, its colour and its pattern. Leave out the hand and the table.`\n\nIn the scene: `She pours tea into the cup from ref_3.`\n\nSwitch on 4 to 8 in the same way, in order.\n\n**More prompts:** choose the number in `prompts`. Each one becomes a video.\n\n**8 pictures:** *image_scale* 0.5 in *MAGI-2 Home Encode References* makes them four times cheaper to compute, and two prompts then fit into 24 GB at once: 258 s for two clips of 5 s at 896×512, against 454 s with 1.0. Faces, clothes and writing looked the same in our test. Measured on an RTX 5090 limited to 24 GB, 32 GB of RAM.\n\nExperimental: a clip can have a hard cut or begin with a picture itself. In one test, 2 of 3 clips had a cut.\n\n**The LoRA** by Alissonerdx goes into models/loras. Our clips with *skip_layers* 0,1 were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nWithout it: bypass *MAGI-2 Home Load LoRA* and set *steps* to 16.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
+    "Several clips in one run, with your pictures and 8 steps.\n\n1. Choose your pictures in *Picture 1* and *Picture 2*. About 1 megapixel each is enough.\n2. Write one line per picture in every prompt: what it shows, what to keep, what to leave out. Then name it in the scene.\n3. Press Run.\n\n**Picture 3:** select it, press Ctrl+B, and add to the prompts:\n\n`ref_3: the cup. Keep its shape, its colour and its pattern. Leave out the hand and the table.`\n\nIn the scene: `She pours tea into the cup from ref_3.`\n\nSwitch on 4 to 8 in the same way.\n\n**More prompts:** choose the number in `prompts`. Each one becomes a video.\n\n**8 pictures:** *image_scale* 0.5 in *MAGI-2 Home Encode References* makes them four times cheaper to compute, and two prompts then fit into 24 GB at once: 258 s for two clips of 5 s at 896×512, against 454 s with 1.0. Faces, clothes and writing looked the same in our test. Measured on an RTX 5090 limited to 24 GB, 32 GB of RAM.\n\nExperimental: a clip can have a hard cut or begin with a picture itself. In one test, 2 of 3 clips had a cut.\n\n**The LoRA** by Alissonerdx goes into models/loras. Our clips with *skip_layers* 0,1 were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nWithout it: bypass *MAGI-2 Home Load LoRA* and set *steps* to 16.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.0 of these nodes or newer. New in it: *References* takes all pictures, videos and sounds."
    ],
    "title": "Note"
   }
@@ -1544,140 +1038,68 @@
    2,
    0,
    1,
-   1,
-   "IMAGE"
+   0,
+   "IMAGE,VIDEO,AUDIO"
   ],
   [
+   3,
+   4,
+   0,
+   1,
+   1,
+   "IMAGE,VIDEO,AUDIO"
+  ],
+  [
+   5,
+   6,
+   0,
+   1,
    2,
-   1,
-   0,
-   3,
-   0,
-   "MAGI2_REFERENCES"
-  ],
-  [
-   3,
-   4,
-   0,
-   3,
-   1,
-   "IMAGE"
-  ],
-  [
-   4,
-   3,
-   0,
-   5,
-   0,
-   "MAGI2_REFERENCES"
-  ],
-  [
-   5,
-   6,
-   0,
-   5,
-   1,
-   "IMAGE"
-  ],
-  [
-   6,
-   5,
-   0,
-   7,
-   0,
-   "MAGI2_REFERENCES"
+   "IMAGE,VIDEO,AUDIO"
   ],
   [
    7,
    8,
    0,
-   7,
    1,
-   "IMAGE"
-  ],
-  [
-   8,
-   7,
-   0,
-   9,
-   0,
-   "MAGI2_REFERENCES"
-  ],
-  [
-   9,
-   9,
-   0,
-   10,
-   0,
-   "MAGI2_REFERENCES"
-  ],
-  [
-   10,
-   10,
-   0,
-   11,
-   0,
-   "MAGI2_REFERENCES"
+   3,
+   "IMAGE,VIDEO,AUDIO"
   ],
   [
    11,
    12,
    0,
-   11,
    1,
-   "IMAGE"
-  ],
-  [
-   12,
-   11,
-   0,
-   13,
-   0,
-   "MAGI2_REFERENCES"
+   4,
+   "IMAGE,VIDEO,AUDIO"
   ],
   [
    13,
    14,
    0,
-   13,
    1,
-   "IMAGE"
-  ],
-  [
-   14,
-   13,
-   0,
-   15,
-   0,
-   "MAGI2_REFERENCES"
+   5,
+   "IMAGE,VIDEO,AUDIO"
   ],
   [
    15,
    16,
    0,
-   15,
    1,
-   "IMAGE"
-  ],
-  [
-   16,
-   15,
-   0,
-   17,
-   0,
-   "MAGI2_REFERENCES"
+   6,
+   "IMAGE,VIDEO,AUDIO"
   ],
   [
    17,
    18,
    0,
-   17,
    1,
-   "IMAGE"
+   7,
+   "IMAGE,VIDEO,AUDIO"
   ],
   [
    18,
-   17,
+   1,
    0,
    20,
    0,
@@ -1685,7 +1107,7 @@
   ],
   [
    19,
-   17,
+   1,
    0,
    22,
    0,
@@ -1764,22 +1186,6 @@
    "LATENT"
   ],
   [
-   29,
-   22,
-   0,
-   31,
-   0,
-   "MAGI2_REF_LATENTS"
-  ],
-  [
-   30,
-   31,
-   0,
-   26,
-   3,
-   "MAGI2_REF_LATENTS"
-  ],
-  [
    31,
    26,
    2,
@@ -1794,30 +1200,6 @@
    28,
    0,
    "LATENT"
-  ],
-  [
-   33,
-   21,
-   0,
-   32,
-   0,
-   "VAE"
-  ],
-  [
-   34,
-   32,
-   0,
-   33,
-   0,
-   "VAE"
-  ],
-  [
-   35,
-   33,
-   0,
-   28,
-   1,
-   "VAE"
   ],
   [
    36,
@@ -1850,9 +1232,62 @@
    30,
    0,
    "VIDEO"
+  ],
+  [
+   40,
+   22,
+   0,
+   26,
+   3,
+   "MAGI2_REF_LATENTS"
+  ],
+  [
+   42,
+   21,
+   0,
+   28,
+   1,
+   "VAE"
   ]
  ],
- "groups": [],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Choose what the clip follows, write your prompt",
+   "bounding": [
+    40,
+    20,
+    1560,
+    1660
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Leave these as they are for your first clip",
+   "bounding": [
+    1640,
+    20,
+    2500,
+    1660
+   ],
+   "color": "#444444",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3. Press Run. Your videos appear here",
+   "bounding": [
+    4180,
+    20,
+    560,
+    1660
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
  "config": {},
  "extra": {},
  "version": 0.4

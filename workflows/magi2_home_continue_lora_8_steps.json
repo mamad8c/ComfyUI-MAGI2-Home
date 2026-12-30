@@ -1,6 +1,6 @@
 {
- "last_node_id": 11,
- "last_link_id": 11,
+ "last_node_id": 12,
+ "last_link_id": 13,
  "nodes": [
   {
    "id": 1,
@@ -76,41 +76,48 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeTextEncode"
+    "Node name for S&R": "MAGI2HomeTextEncode",
+    "models": [
+     {
+      "name": "qwen3.5_27b_w4a8_int.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/56b78a60c4d55a9777d7a5eaa51a47ff7e3136d6/qwen3.5_27b_w4a8_int.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
    },
    "widgets_values": [
     "qwen3.5_27b_w4a8_int.safetensors",
-    "A continuous realistic chest-up shot in a snowy pine forest on a bright winter morning. A woman of about thirty with freckles, a green wool hat and a dark blue parka crouches in front of the camera. Right behind her a huge brown moose walks slowly from left to right between the trees, its breath steaming. She does not turn around. She looks into the lens and whispers clearly in English, “They are very hard to spot.” Her face and mouth stay fully visible. The camera stays still. Close, clear whisper, hooves crunching in the snow, one deep snort. No music, no captions."
+    "The woman in the green coat and the man in the grey suit let go of each other, smiling. She says clearly in English, “Let's go home.” She takes his hand, and they walk together towards the camera, while the travellers with suitcases keep walking around them. The camera stays still. Audio: her voice, rolling suitcases, footsteps, an echoing announcement. No music, no captions."
    ]
   },
   {
    "id": 3,
-   "type": "MAGI2HomeEmptyLatent",
+   "type": "MAGI2HomeContinue",
    "pos": [
-    40,
-    894
+    580,
+    900
    ],
    "size": [
     460,
-    240
+    190
    ],
    "flags": {},
-   "order": 2,
+   "order": 4,
    "mode": 0,
    "inputs": [
     {
-     "name": "first_frame",
-     "type": "IMAGE,MAGI2_FRAME,MAGI2_FIRST_FRAME",
-     "link": null
-    },
-    {
-     "name": "guide_audio",
-     "type": "AUDIO",
-     "link": null
+     "name": "video",
+     "type": "VIDEO,IMAGE",
+     "link": 12
     },
     {
      "name": "vae",
      "type": "VAE",
+     "link": 13
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
      "link": null
     }
    ],
@@ -124,23 +131,28 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeEmptyLatent"
+    "Node name for S&R": "MAGI2HomeContinue"
    },
    "widgets_values": [
-    896,
-    512,
     5.0,
-    12.5,
+    0.0,
+    0,
+    0,
+    0.0,
     "crop",
-    1
+    1,
+    true,
+    5.0,
+    0.5,
+    12.5
    ]
   },
   {
    "id": 4,
    "type": "VAELoader",
    "pos": [
-    1620,
-    870
+    40,
+    1360
    ],
    "size": [
     300,
@@ -155,7 +167,8 @@
      "name": "VAE",
      "type": "VAE",
      "links": [
-      7
+      7,
+      13
      ]
     }
    ],
@@ -164,7 +177,7 @@
     "models": [
      {
       "name": "wan2.2_vae.safetensors",
-      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/vae/wan2.2_vae.safetensors",
       "directory": "vae"
      }
     ]
@@ -185,7 +198,7 @@
     120
    ],
    "flags": {},
-   "order": 4,
+   "order": 5,
    "mode": 0,
    "inputs": [
     {
@@ -204,11 +217,18 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeLoadLoRA"
+    "Node name for S&R": "MAGI2HomeLoadLoRA",
+    "models": [
+     {
+      "name": "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+      "directory": "loras"
+     }
+    ]
    },
    "widgets_values": [
     "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
-    1.0,
+    0.4,
     "0,1"
    ]
   },
@@ -224,7 +244,7 @@
     264
    ],
    "flags": {},
-   "order": 5,
+   "order": 6,
    "mode": 0,
    "inputs": [
     {
@@ -275,7 +295,7 @@
    "widgets_values": [
     42,
     "fixed",
-    6,
+    8,
     "euler",
     "simple",
     1.0,
@@ -294,7 +314,7 @@
     160
    ],
    "flags": {},
-   "order": 6,
+   "order": 7,
    "mode": 0,
    "inputs": [
     {
@@ -327,7 +347,7 @@
     100
    ],
    "flags": {},
-   "order": 7,
+   "order": 8,
    "mode": 0,
    "inputs": [
     {
@@ -384,7 +404,7 @@
     190
    ],
    "flags": {},
-   "order": 8,
+   "order": 9,
    "mode": 0,
    "inputs": [
     {
@@ -438,7 +458,7 @@
     460
    ],
    "flags": {},
-   "order": 9,
+   "order": 10,
    "mode": 0,
    "inputs": [
     {
@@ -476,15 +496,48 @@
     360
    ],
    "flags": {},
-   "order": 10,
+   "order": 11,
    "mode": 0,
    "inputs": [],
    "outputs": [],
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "A fast preview: 6 steps instead of 16, with a LoRA by Alissonerdx. Dark parts get darker, and some clips fail.\n\n*skip_layers* 0,1 is for this LoRA. For others, empty it and set *steps* back to 16. Several LoRAs: one node behind the other.\n\nPut the LoRA into models/loras. Our clips with *skip_layers* 0,1 were made with its first version, 184 MB: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
+    "Choose the clip that goes on. Say in the prompt what happens next.\n\n*seconds* is how much is added. *Save Video* gets the old and the new part as one clip. For more, load that one.\n\nHere with 8 steps and a LoRA by Alissonerdx. For 16 steps, bypass *Load LoRA* (Ctrl+B) and set *steps* to 16. The LoRA goes into models/loras: https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.8.0 of these nodes or newer. New in it: *Continue Clip*, still experimental."
    ]
+  },
+  {
+   "id": 12,
+   "type": "LoadVideo",
+   "pos": [
+    40,
+    894
+   ],
+   "size": [
+    460,
+    410
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadVideo"
+   },
+   "widgets_values": [
+    "clip.mp4",
+    "image"
+   ],
+   "title": "Your clip"
   }
  ],
  "links": [
@@ -575,6 +628,22 @@
    10,
    0,
    "VIDEO"
+  ],
+  [
+   12,
+   12,
+   0,
+   3,
+   0,
+   "VIDEO"
+  ],
+  [
+   13,
+   4,
+   0,
+   3,
+   1,
+   "VAE"
   ]
  ],
  "groups": [],

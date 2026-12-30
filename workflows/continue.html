@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Continue a clip · MAGI-2 Home</title>
+<meta name="description" content="Your clip goes on: same people, light and voice, and movements don&#39;t stop where the new part begins. You get the old and the new part as one clip. The old...">
+<link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/continue.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Continue a clip">
+<meta property="og:description" content="Your clip goes on: same people, light and voice, and movements don&#39;t stop where the new part begins. You get the old and the new part as one clip. The old...">
+<meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?2acd9b85">
+<script src="../site.js?2acd9b85" data-root="../"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+ <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.0</small></a>
+ <button class="find" type="button" data-search aria-label="Search">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+  <span>Search, or paste an error</span><kbd>/</kbd>
+ </button>
+ <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ <button class="icon theme" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="half" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg>
+ </button>
+</header>
+<div class="frame">
+ <nav id="nav" aria-label="Pages">
+  <section class="start">
+   <h2>Start</h2>
+   <ul>
+    <li><a href="../index.html">Overview</a></li>
+    <li><a href="../index.html#your-first-clip">Your first clip</a></li>
+    <li><a href="../index.html#finder">Find your workflow</a></li>
+    <li><a href="../workflows.html">All workflows</a></li>
+    <li><a href="../your-pc.html">Your PC</a></li>
+    <li><a href="../weights.html">Which weights?</a></li>
+    <li><a href="../clips.html">Clips</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>Make a clip</h2>
+   <ul>
+    <li><a href="text-to-video.html">Text to video</a></li>
+    <li><a href="../prompts.html">Write a prompt</a></li>
+    <li><a href="first-picture.html">Start or end with your picture</a></li>
+    <li><a href="continue.html" aria-current="page">Continue a clip</a></li>
+    <li><a href="scenes.html">Several scenes</a></li>
+    <li><a href="references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="your-sound.html">A video for your sound</a></li>
+    <li><a href="several-clips.html">Several clips in one run</a></li>
+    <li><a href="different-clips.html">Clips with different settings in one run</a></li>
+   </ul>
+  </section>
+  <section class="pc">
+   <h2>Faster, larger, longer</h2>
+   <ul>
+    <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="720p.html">1280×720</a></li>
+    <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="attention.html">Cheaper attention</a></li>
+    <li><a href="time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>With other nodes</h2>
+   <ul>
+    <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+   </ul>
+  </section>
+  <section class="help">
+   <h2>Help</h2>
+   <ul>
+    <li><a href="../troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="../faq.html">FAQ</a></li>
+   </ul>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="../reference/settings.html">Every setting</a></li>
+    <li><a href="../reference/report.html">The report</a></li>
+    <li><a href="../results.html">Results</a></li>
+    <li><a href="../reference/how-it-works.html">How it works</a></li>
+    <li><a href="../reference/development.html">Development</a></li>
+    <li><a href="../changelog.html">Changelog</a></li>
+    <li><a href="../roadmap.html">Roadmap</a></li>
+   </ul>
+  </section>
+  <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ </nav>
+ <main id="content" tabindex="-1">
+<article>
+<p class="where workflows">Make a clip</p>
+<h1 id="continue-a-clip">Continue a clip</h1>
+<details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#time">Time</a></li>
+<li class="l2"><a href="#problems">Problems</a></li>
+</ul>
+</details><div class="text">
+
+<p>Your clip goes on: same people, light and voice, and movements don't stop where the new part begins. You get the old and the new part as one clip. The old part is not computed again.</p>
+<p>Experimental: fine textures come out a little sharper after the join.</p>
+<div class="get"><a class="button" href="magi2_home_continue_lora_8_steps.json" download aria-label="Download workflow magi2_home_continue_lora_8_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_continue_lora_8_steps.json</code> </span></div><a class="shot" href="../pictures/magi2_home_continue_lora_8_steps-large.webp"><img src="../pictures/magi2_home_continue_lora_8_steps.webp" width="3000" height="1204" alt="magi2_home_continue_lora_8_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Choose the clip in <em>Load Video</em>. It can come from any program, with or without sound.</li>
+<li>In the prompt, say what happens next. Name the people as they look in the clip.</li>
+<li>In <em>Continue Clip</em>, set <code>seconds</code>: how much to add.</li>
+<li>Press Run.</li>
+</ol>
+<p>To go on again, load the finished clip.</p>
+<h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Node, What to do"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Node</th>
+<th role="columnheader">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>seconds</code></td>
+<td role="cell" data-column="Node"><em>Continue Clip</em></td>
+<td role="cell" data-column="What to do">How much to add</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>strength_model</code></td>
+<td role="cell" data-column="Node"><em>Load LoRA</em></td>
+<td role="cell" data-column="What to do">0.4, not 0.8 as elsewhere: with more, textures get sharper after the join</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>steps</code></td>
+<td role="cell" data-column="Node"><em>Sampler</em></td>
+<td role="cell" data-column="What to do">8 with the LoRA, 16 without</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>width</code>, <code>height</code></td>
+<td role="cell" data-column="Node"><em>Continue Clip</em>, advanced</td>
+<td role="cell" data-column="What to do">Leave both at 0: the clip keeps its size, up to 1280×720 in area. At a smaller size, the old part looks sharper than the new one</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>memory_seconds</code></td>
+<td role="cell" data-column="Node"><em>Continue Clip</em>, advanced</td>
+<td role="cell" data-column="What to do">5: the model sees the last 5 seconds at half size, picture and sound. With 0, movements start anew</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>match_colors</code></td>
+<td role="cell" data-column="Node"><em>Continue Clip</em>, advanced</td>
+<td role="cell" data-column="What to do">On: the new part gets the brightness, contrast and colours of the old one</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../reference/settings.html#magi-2-home-continue-clip">All settings</a></p>
+<p>References, several prompts, LoRAs, <em>Small Steps</em> and <em>Attention</em> work as in other workflows: <em>Continue Clip</em> only takes the place of <em>Empty Latent</em>.</p>
+<h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
+<p>3 min 35 s on an RTX 5090, from Run to the finished MP4: 5 new seconds at 1280×720.</p>
+<h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Most of the old clip is missing.</strong> Use <em>MAGI-2 Home Decode</em>: other decoders give only the second that the model saw and the new part.</li>
+<li><strong>The person does the same thing again.</strong> Write only what comes next, not what the clip already shows.</li>
+</ul>
+
+</div>
+<nav class="turn" aria-label="Previous and next page">
+<a rel="prev" href="first-picture.html"><small>Previous</small>Start or end with your picture</a><a rel="next" href="scenes.html"><small>Next</small>Several scenes</a></nav>
+<p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/continue.md">This page on GitHub</a></p>
+</article>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#time">Time</a></li>
+<li class="l2"><a href="#problems">Problems</a></li>
+</ul>
+</aside> </main>
+</div>
+<dialog class="search" aria-label="Search">
+ <form method="dialog">
+  <input type="search" placeholder="Search, or paste an error message" aria-label="Search all pages" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits">
+  <button class="quiet">Close</button>
+ </form>
+ <p class="state" role="status"></p>
+ <ul id="hits" role="listbox" aria-label="Results"></ul>
+</dialog>
+</body>
+</html>

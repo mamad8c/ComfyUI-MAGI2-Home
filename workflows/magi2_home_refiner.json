@@ -1,0 +1,700 @@
+{
+ "last_node_id": 12,
+ "last_link_id": 13,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MAGI2HomeLoadModel",
+   "pos": [
+    600,
+    530
+   ],
+   "size": [
+    400,
+    114
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeLoadModel"
+   },
+   "widgets_values": [
+    "auto",
+    "auto",
+    0,
+    -1,
+    -1.0,
+    0.0,
+    "auto",
+    3,
+    true,
+    true,
+    true,
+    1.0,
+    "auto"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "MAGI2HomeTextEncode",
+   "pos": [
+    60,
+    110
+   ],
+   "size": [
+    460,
+    260
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "references",
+     "type": "MAGI2_REFERENCES,MAGI2_REF_SPEC",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "text",
+     "type": "CONDITIONING,MAGI2_COND,MAGI2_TEXT",
+     "links": [
+      3,
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeTextEncode",
+    "models": [
+     {
+      "name": "qwen3.5_27b_w4a8_int.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/56b78a60c4d55a9777d7a5eaa51a47ff7e3136d6/qwen3.5_27b_w4a8_int.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "widgets_values": [
+    "qwen3.5_27b_w4a8_int.safetensors",
+    "A busy railway station hall, still camera at eye level, morning light through high windows. Travellers with suitcases walk towards the camera and away from it. A woman in a green coat waves, walks through the crowd up to a man in a grey suit, and they hug while the others keep walking around them. She says: \"You made it!\" Realistic. Audio: her voice, rolling suitcases, footsteps, an echoing announcement."
+   ]
+  },
+  {
+   "id": 3,
+   "type": "MAGI2HomeEmptyLatent",
+   "pos": [
+    60,
+    440
+   ],
+   "size": [
+    460,
+    240
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "first_frame",
+     "type": "IMAGE,MAGI2_FRAME,MAGI2_FIRST_FRAME",
+     "link": null
+    },
+    {
+     "name": "guide_audio",
+     "type": "AUDIO",
+     "link": null
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeEmptyLatent"
+   },
+   "widgets_values": [
+    896,
+    512,
+    5.0,
+    12.5,
+    "crop",
+    1
+   ]
+  },
+  {
+   "id": 4,
+   "type": "VAELoader",
+   "pos": [
+    1960,
+    530
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "wan2.2_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/vae/wan2.2_vae.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "widgets_values": [
+    "wan2.2_vae.safetensors"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "MAGI2HomeLoadLoRA",
+   "pos": [
+    1060,
+    530
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeLoadLoRA",
+    "models": [
+     {
+      "name": "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/362e27c6d2750dec5cdbe06752180253da6315e7/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+      "directory": "loras"
+     }
+    ]
+   },
+   "widgets_values": [
+    "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+    0.8,
+    "0,1"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "MAGI2HomeKSampler",
+   "pos": [
+    1540,
+    110
+   ],
+   "size": [
+    360,
+    264
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "link": 2
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING,MAGI2_TEXT,MAGI2_COND",
+     "link": 3
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 4
+    },
+    {
+     "name": "ref_latents",
+     "type": "MAGI2_REF_LATENTS",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      6
+     ]
+    },
+    {
+     "name": "samples",
+     "type": "MAGI2_SAMPLES",
+     "links": []
+    },
+    {
+     "name": "report",
+     "type": "STRING",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeKSampler"
+   },
+   "widgets_values": [
+    42,
+    "fixed",
+    8,
+    "euler",
+    "simple",
+    1.0,
+    "balanced"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "PreviewAny",
+   "pos": [
+    3080,
+    700
+   ],
+   "size": [
+    520,
+    200
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 12,
+   "type": "MAGI2HomeRefiner",
+   "pos": [
+    1960,
+    110
+   ],
+   "size": [
+    360,
+    150
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "MAGI2_SAMPLES,LATENT",
+     "link": 6
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING,MAGI2_COND,MAGI2_TEXT",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "name": "samples",
+     "type": "MAGI2_SAMPLES",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeRefiner"
+   },
+   "widgets_values": [
+    "auto",
+    "about 2.1 times",
+    42,
+    "fixed",
+    220,
+    "plain prompt",
+    0.0
+   ]
+  },
+  {
+   "id": 8,
+   "type": "MAGI2HomeDecode",
+   "pos": [
+    2380,
+    110
+   ],
+   "size": [
+    260,
+    100
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "MAGI2_SAMPLES,LATENT",
+     "link": 13
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      8
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": [
+      10
+     ]
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeDecode"
+   },
+   "widgets_values": [
+    "all",
+    true
+   ]
+  },
+  {
+   "id": 9,
+   "type": "CreateVideo",
+   "pos": [
+    2740,
+    110
+   ],
+   "size": [
+    260,
+    190
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 8
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "link": 9,
+     "widget": {
+      "name": "fps"
+     }
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CreateVideo"
+   },
+   "widgets_values": [
+    25.0,
+    "auto",
+    "sRGB",
+    "auto",
+    "none"
+   ]
+  },
+  {
+   "id": 10,
+   "type": "SaveVideo",
+   "pos": [
+    3080,
+    110
+   ],
+   "size": [
+    520,
+    460
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "video/MAGI-2",
+    "mp4",
+    "auto",
+    "auto"
+   ]
+  },
+  {
+   "id": 11,
+   "type": "MarkdownNote",
+   "pos": [
+    -320,
+    100
+   ],
+   "size": [
+    320,
+    550
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "896 x 512 at 12.5 fps becomes 1920 x 1088 at 25 fps, in one more step. The sound stays.\n\n**The Refiner needs two files**\n\n1. [magi2_refiner_int8_convrot.safetensors](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/4b2635dd015e0e0d448cc88b98e4cde8fdf4ee07/magi2_refiner/magi2_refiner_int8_convrot.safetensors) (7.0 GB), into models/diffusion_models/magi2_refiner\n2. [adapters.pt](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/4b2635dd015e0e0d448cc88b98e4cde8fdf4ee07/loras/refiner_w1t7_1step_r128/adapters.pt) (1.2 GB), into models/loras/refiner_w1t7_1step_r128\n\nThen refresh the page.\n\nOther files are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.0 of these nodes or newer. New in it: *Refiner*."
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   5,
+   0,
+   "MAGI2_HOME_MODEL"
+  ],
+  [
+   2,
+   5,
+   0,
+   6,
+   0,
+   "MAGI2_HOME_MODEL"
+  ],
+  [
+   3,
+   2,
+   0,
+   6,
+   1,
+   "CONDITIONING,MAGI2_COND,MAGI2_TEXT"
+  ],
+  [
+   4,
+   3,
+   0,
+   6,
+   2,
+   "LATENT"
+  ],
+  [
+   5,
+   6,
+   2,
+   7,
+   0,
+   "STRING"
+  ],
+  [
+   6,
+   6,
+   0,
+   12,
+   0,
+   "LATENT"
+  ],
+  [
+   7,
+   4,
+   0,
+   8,
+   1,
+   "VAE"
+  ],
+  [
+   8,
+   8,
+   0,
+   9,
+   0,
+   "IMAGE"
+  ],
+  [
+   9,
+   8,
+   2,
+   9,
+   1,
+   "FLOAT"
+  ],
+  [
+   10,
+   8,
+   1,
+   9,
+   2,
+   "AUDIO"
+  ],
+  [
+   11,
+   9,
+   0,
+   10,
+   0,
+   "VIDEO"
+  ],
+  [
+   12,
+   2,
+   0,
+   12,
+   1,
+   "CONDITIONING,MAGI2_COND,MAGI2_TEXT"
+  ],
+  [
+   13,
+   12,
+   0,
+   8,
+   0,
+   "MAGI2_SAMPLES"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Write your prompt, choose size and length",
+   "bounding": [
+    40,
+    20,
+    500,
+    1000
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Leave these as they are for your first clip",
+   "bounding": [
+    580,
+    20,
+    2440,
+    1000
+   ],
+   "color": "#444444",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3. Press Run. Your video appears here",
+   "bounding": [
+    3060,
+    20,
+    560,
+    1000
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

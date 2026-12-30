@@ -1,16 +1,16 @@
 {
- "last_node_id": 14,
- "last_link_id": 16,
+ "last_node_id": 15,
+ "last_link_id": 18,
  "nodes": [
   {
    "id": 1,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    40,
-    160
+    500,
+    530
    ],
    "size": [
-    460,
+    400,
     114
    ],
    "flags": {},
@@ -49,8 +49,8 @@
    "id": 2,
    "type": "MAGI2HomeForKSampler",
    "pos": [
-    640,
-    160
+    960,
+    530
    ],
    "size": [
     360,
@@ -90,12 +90,19 @@
      "name": "audio_vae",
      "type": "VAE",
      "links": [
-      8
+      18
      ]
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeForKSampler"
+    "Node name for S&R": "MAGI2HomeForKSampler",
+    "models": [
+     {
+      "name": "qwen3.5_27b_w4a8_int.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/56b78a60c4d55a9777d7a5eaa51a47ff7e3136d6/qwen3.5_27b_w4a8_int.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
    },
    "widgets_values": [
     "qwen3.5_27b_w4a8_int.safetensors",
@@ -108,8 +115,8 @@
    "id": 3,
    "type": "CLIPTextEncode",
    "pos": [
-    1080,
-    220
+    60,
+    110
    ],
    "size": [
     360,
@@ -146,8 +153,8 @@
    "id": 4,
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
-    1080,
-    540
+    60,
+    440
    ],
    "size": [
     360,
@@ -198,8 +205,8 @@
    "id": 5,
    "type": "KSampler",
    "pos": [
-    1520,
-    160
+    1380,
+    110
    ],
    "size": [
     320,
@@ -256,7 +263,7 @@
    "id": 6,
    "type": "LTXVSeparateAVLatent",
    "pos": [
-    1940,
+    1760,
     110
    ],
    "size": [
@@ -298,8 +305,8 @@
    "id": 7,
    "type": "VAELoader",
    "pos": [
-    1940,
-    300
+    1760,
+    530
    ],
    "size": [
     260,
@@ -323,7 +330,7 @@
     "models": [
      {
       "name": "wan2.2_vae.safetensors",
-      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/vae/wan2.2_vae.safetensors",
       "directory": "vae"
      }
     ]
@@ -333,88 +340,18 @@
    ]
   },
   {
-   "id": 8,
-   "type": "Reroute",
-   "pos": [
-    1010,
-    870
-   ],
-   "size": [
-    75,
-    26
-   ],
-   "flags": {},
-   "order": 7,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "",
-     "type": "*",
-     "link": 8
-    }
-   ],
-   "outputs": [
-    {
-     "name": "",
-     "type": "VAE",
-     "links": [
-      9
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "Reroute"
-   },
-   "widgets_values": []
-  },
-  {
-   "id": 9,
-   "type": "Reroute",
-   "pos": [
-    1960,
-    800
-   ],
-   "size": [
-    75,
-    26
-   ],
-   "flags": {},
-   "order": 8,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "",
-     "type": "*",
-     "link": 9
-    }
-   ],
-   "outputs": [
-    {
-     "name": "",
-     "type": "VAE",
-     "links": [
-      13
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "Reroute"
-   },
-   "widgets_values": []
-  },
-  {
    "id": 10,
    "type": "VAEDecode",
    "pos": [
-    2280,
-    100
+    2080,
+    110
    ],
    "size": [
     240,
     60
    ],
    "flags": {},
-   "order": 9,
+   "order": 7,
    "mode": 0,
    "inputs": [
     {
@@ -446,7 +383,7 @@
    "id": 11,
    "type": "VAEDecodeAudio",
    "pos": [
-    2280,
+    2080,
     290
    ],
    "size": [
@@ -454,7 +391,7 @@
     60
    ],
    "flags": {},
-   "order": 10,
+   "order": 8,
    "mode": 0,
    "inputs": [
     {
@@ -465,7 +402,7 @@
     {
      "name": "vae",
      "type": "VAE",
-     "link": 13
+     "link": 18
     }
    ],
    "outputs": [
@@ -486,15 +423,15 @@
    "id": 12,
    "type": "CreateVideo",
    "pos": [
-    2600,
-    220
+    2380,
+    110
    ],
    "size": [
     260,
     190
    ],
    "flags": {},
-   "order": 11,
+   "order": 9,
    "mode": 0,
    "inputs": [
     {
@@ -532,15 +469,15 @@
    "id": 13,
    "type": "SaveVideo",
    "pos": [
-    2940,
-    220
+    2720,
+    110
    ],
    "size": [
     520,
     460
    ],
    "flags": {},
-   "order": 12,
+   "order": 10,
    "mode": 0,
    "inputs": [
     {
@@ -575,17 +512,39 @@
    ],
    "size": [
     320,
-    300
+    440
    ],
    "flags": {},
-   "order": 13,
+   "order": 11,
    "mode": 0,
    "inputs": [],
    "outputs": [],
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "ComfyUI's own nodes, from the prompt to the video. Only the model and the empty latent are ours.\n\nKeep cfg at 1. The same seed gives another clip than in *MAGI-2 Home Sampler*, because ComfyUI makes the noise.\n\nUse the same fps in *Empty Latent* and *Create Video*. The last two frames stand still.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
+    "ComfyUI's own nodes, from the prompt to the video. Only the model and the empty latent are ours.\n\nKeep cfg at 1. The same seed gives another clip than in *MAGI-2 Home Sampler*, because ComfyUI makes the noise.\n\nUse the same fps in *Empty Latent* and *Create Video*. The last two frames stand still.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Load Model* finds your weights by itself, ours or those by Alissonerdx."
+   ]
+  },
+  {
+   "id": 15,
+   "type": "MarkdownNote",
+   "pos": [
+    2380,
+    360
+   ],
+   "size": [
+    260,
+    90
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "fps",
+   "properties": {},
+   "widgets_values": [
+    "*fps*: the same as in *Empty Latent*."
    ]
   }
  ],
@@ -647,22 +606,6 @@
    "LATENT"
   ],
   [
-   8,
-   2,
-   2,
-   8,
-   0,
-   "VAE"
-  ],
-  [
-   9,
-   8,
-   0,
-   9,
-   0,
-   "VAE"
-  ],
-  [
    10,
    6,
    0,
@@ -687,14 +630,6 @@
    "LATENT"
   ],
   [
-   13,
-   9,
-   0,
-   11,
-   1,
-   "VAE"
-  ],
-  [
    14,
    10,
    0,
@@ -717,10 +652,90 @@
    13,
    0,
    "VIDEO"
+  ],
+  [
+   18,
+   2,
+   2,
+   11,
+   1,
+   "VAE"
   ]
  ],
- "groups": [],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Write your prompt, choose size and length",
+   "bounding": [
+    40,
+    20,
+    400,
+    1000
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Leave these as they are for your first clip",
+   "bounding": [
+    480,
+    20,
+    2180,
+    1000
+   ],
+   "color": "#444444",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3. Press Run. Your video appears here",
+   "bounding": [
+    2700,
+    20,
+    560,
+    1000
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
  "config": {},
- "extra": {},
+ "extra": {
+  "linearData": {
+   "inputs": [
+    [
+     3,
+     "text",
+     {
+      "height": 220
+     }
+    ],
+    [
+     4,
+     "seconds"
+    ],
+    [
+     4,
+     "width"
+    ],
+    [
+     4,
+     "height"
+    ],
+    [
+     5,
+     "seed"
+    ],
+    [
+     5,
+     "steps"
+    ]
+   ],
+   "outputs": [
+    13
+   ]
+  }
+ },
  "version": 0.4
 }

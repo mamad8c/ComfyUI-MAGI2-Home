@@ -6,11 +6,11 @@
    "id": 1,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    40,
-    100
+    1120,
+    530
    ],
    "size": [
-    460,
+    400,
     114
    ],
    "flags": {},
@@ -49,8 +49,8 @@
    "id": 2,
    "type": "MAGI2HomeTextEncode",
    "pos": [
-    40,
-    574
+    580,
+    110
    ],
    "size": [
     460,
@@ -76,19 +76,26 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "MAGI2HomeTextEncode"
+    "Node name for S&R": "MAGI2HomeTextEncode",
+    "models": [
+     {
+      "name": "qwen3.5_27b_w4a8_int.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/56b78a60c4d55a9777d7a5eaa51a47ff7e3136d6/qwen3.5_27b_w4a8_int.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
    },
    "widgets_values": [
     "qwen3.5_27b_w4a8_int.safetensors",
-    "Describe what happens and what one hears in your sound: who speaks and what they say, or what makes the noise, one thing after the other. The camera stays still. Realistic."
+    "A woman of about forty with short grey hair and a dark green jumper sits in a small radio studio, close to a microphone. She looks into the camera and says in English: \"Write here what is said in your sound.\" Realistic. The camera stays still. Audio: her voice, close and clear, no music."
    ]
   },
   {
    "id": 3,
    "type": "LoadAudio",
    "pos": [
-    40,
-    894
+    60,
+    110
    ],
    "size": [
     460,
@@ -118,11 +125,11 @@
    "id": 4,
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
-    620,
-    570
+    580,
+    440
    ],
    "size": [
-    360,
+    460,
     240
    ],
    "flags": {},
@@ -170,8 +177,8 @@
    "id": 5,
    "type": "VAELoader",
    "pos": [
-    1560,
-    170
+    2000,
+    530
    ],
    "size": [
     300,
@@ -195,7 +202,7 @@
     "models": [
      {
       "name": "wan2.2_vae.safetensors",
-      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/vae/wan2.2_vae.safetensors",
       "directory": "vae"
      }
     ]
@@ -208,8 +215,8 @@
    "id": 6,
    "type": "MAGI2HomeKSampler",
    "pos": [
-    1060,
-    100
+    1580,
+    110
    ],
    "size": [
     360,
@@ -278,12 +285,12 @@
    "id": 7,
    "type": "PreviewAny",
    "pos": [
-    1560,
-    300
+    2700,
+    700
    ],
    "size": [
-    300,
-    160
+    520,
+    200
    ],
    "flags": {},
    "order": 6,
@@ -311,7 +318,7 @@
    "id": 8,
    "type": "MAGI2HomeDecode",
    "pos": [
-    1960,
+    2000,
     110
    ],
    "size": [
@@ -368,7 +375,7 @@
    "id": 9,
    "type": "CreateVideo",
    "pos": [
-    2300,
+    2360,
     110
    ],
    "size": [
@@ -422,7 +429,7 @@
    "id": 10,
    "type": "SaveVideo",
    "pos": [
-    2640,
+    2700,
     110
    ],
    "size": [
@@ -465,7 +472,7 @@
    ],
    "size": [
     320,
-    260
+    324
    ],
    "flags": {},
    "order": 10,
@@ -475,7 +482,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "**Load Audio**: the clip keeps this sound, and the model makes a video with it. Describe the sound in the prompt too.\n\nFiles and folders: https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Decode* gives your sound back unchanged, and *Load Model* finds your weights by itself, ours or those by Alissonerdx."
+    "**Load Audio**: the clip keeps this sound, and the model makes a video with it. Describe the sound in the prompt too.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.6.0 of these nodes or newer. New in it: *Decode* gives your sound back unchanged, and *Load Model* finds your weights by itself, ours or those by Alissonerdx."
    ]
   }
  ],
@@ -569,8 +576,84 @@
    "VIDEO"
   ]
  ],
- "groups": [],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Choose your sound, write your prompt",
+   "bounding": [
+    40,
+    20,
+    1020,
+    1000
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Leave these as they are for your first clip",
+   "bounding": [
+    1100,
+    20,
+    1540,
+    1000
+   ],
+   "color": "#444444",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3. Press Run. Your video appears here",
+   "bounding": [
+    2680,
+    20,
+    560,
+    1000
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
  "config": {},
- "extra": {},
+ "extra": {
+  "linearData": {
+   "inputs": [
+    [
+     3,
+     "audio"
+    ],
+    [
+     2,
+     "prompt",
+     {
+      "height": 220
+     }
+    ],
+    [
+     4,
+     "seconds"
+    ],
+    [
+     4,
+     "width"
+    ],
+    [
+     4,
+     "height"
+    ],
+    [
+     6,
+     "seed"
+    ],
+    [
+     6,
+     "steps"
+    ]
+   ],
+   "outputs": [
+    10
+   ]
+  }
+ },
  "version": 0.4
 }

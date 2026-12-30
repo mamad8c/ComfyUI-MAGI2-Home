@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Several scenes · MAGI-2 Home</title>
+<meta name="description" content="Write several scenes. Each one goes on where the last one ends, with its movement, light and voice. You look at each, make a bad one again, and get one clip.">
+<link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/scenes.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Several scenes">
+<meta property="og:description" content="Write several scenes. Each one goes on where the last one ends, with its movement, light and voice. You look at each, make a bad one again, and get one clip.">
+<meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?2acd9b85">
+<script src="../site.js?2acd9b85" data-root="../"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+ <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.0</small></a>
+ <button class="find" type="button" data-search aria-label="Search">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+  <span>Search, or paste an error</span><kbd>/</kbd>
+ </button>
+ <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ <button class="icon theme" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="half" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg>
+ </button>
+</header>
+<div class="frame">
+ <nav id="nav" aria-label="Pages">
+  <section class="start">
+   <h2>Start</h2>
+   <ul>
+    <li><a href="../index.html">Overview</a></li>
+    <li><a href="../index.html#your-first-clip">Your first clip</a></li>
+    <li><a href="../index.html#finder">Find your workflow</a></li>
+    <li><a href="../workflows.html">All workflows</a></li>
+    <li><a href="../your-pc.html">Your PC</a></li>
+    <li><a href="../weights.html">Which weights?</a></li>
+    <li><a href="../clips.html">Clips</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>Make a clip</h2>
+   <ul>
+    <li><a href="text-to-video.html">Text to video</a></li>
+    <li><a href="../prompts.html">Write a prompt</a></li>
+    <li><a href="first-picture.html">Start or end with your picture</a></li>
+    <li><a href="continue.html">Continue a clip</a></li>
+    <li><a href="scenes.html" aria-current="page">Several scenes</a></li>
+    <li><a href="references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="your-sound.html">A video for your sound</a></li>
+    <li><a href="several-clips.html">Several clips in one run</a></li>
+    <li><a href="different-clips.html">Clips with different settings in one run</a></li>
+   </ul>
+  </section>
+  <section class="pc">
+   <h2>Faster, larger, longer</h2>
+   <ul>
+    <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="720p.html">1280×720</a></li>
+    <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="attention.html">Cheaper attention</a></li>
+    <li><a href="time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>With other nodes</h2>
+   <ul>
+    <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+   </ul>
+  </section>
+  <section class="help">
+   <h2>Help</h2>
+   <ul>
+    <li><a href="../troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="../faq.html">FAQ</a></li>
+   </ul>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="../reference/settings.html">Every setting</a></li>
+    <li><a href="../reference/report.html">The report</a></li>
+    <li><a href="../results.html">Results</a></li>
+    <li><a href="../reference/how-it-works.html">How it works</a></li>
+    <li><a href="../reference/development.html">Development</a></li>
+    <li><a href="../changelog.html">Changelog</a></li>
+    <li><a href="../roadmap.html">Roadmap</a></li>
+   </ul>
+  </section>
+  <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ </nav>
+ <main id="content" tabindex="-1">
+<article>
+<p class="where workflows">Make a clip</p>
+<h1 id="several-scenes">Several scenes</h1>
+<details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#for-one-scene">For one scene</a></li>
+<li class="l2"><a href="#files">Files</a></li>
+<li class="l2"><a href="#without-a-browser">Without a browser</a></li>
+<li class="l2"><a href="#problems">Problems</a></li>
+</ul>
+</details><div class="text">
+
+<p>Write several scenes. Each one goes on where the last one ends, with its movement, light and voice. You look at each, make a bad one again, and get one clip.</p>
+<p>Experimental: fine textures come out a little sharper from scene to scene.</p>
+<div class="get"><a class="button" href="magi2_home_scenes.json" download aria-label="Download workflow magi2_home_scenes.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_scenes.json</code> </span></div><a class="shot" href="../pictures/magi2_home_scenes-large.webp"><img src="../pictures/magi2_home_scenes.webp" width="3000" height="932" alt="magi2_home_scenes.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>In <em>Scenes</em>, write what happens. A line <code>---</code> begins the next scene. Name the people as they look, in every scene.</li>
+<li>Give the clip a <code>name</code>.</li>
+<li>Press Run. <em>Save Scene</em> shows the clip so far.</li>
+<li>Good: press Run for the next scene. Bad: set <code>run</code> to <em>scene again</em> and press Run. It gets another seed.</li>
+<li>Go on with <em>next scene</em>, or let <em>all scenes</em> make the rest without stopping.</li>
+</ol>
+<p>After a restart it goes on where it was. If you change the text of a scene, that scene and the ones after it are made again.</p>
+<h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
+<p>All in <em>Scenes</em>.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Setting, What to do"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>scene</code></td>
+<td role="cell" data-column="What to do">Which one <em>scene again</em> makes. 0: the last one</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>width</code>, <code>height</code></td>
+<td role="cell" data-column="What to do">The size of all scenes</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>seconds</code></td>
+<td role="cell" data-column="What to do">The length of a scene that has none of its own</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>every_scene</code>, advanced</td>
+<td role="cell" data-column="What to do">Stands before every scene, for example how the people look</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>first_frame</code></td>
+<td role="cell" data-column="What to do">The first scene starts with this picture</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="for-one-scene">For one scene<a class="anchor" href="#for-one-scene" aria-label="Link to this section">#</a></h2>
+<p>Write these above its text, each on its own line:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Line, What it does"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Line</th>
+<th role="columnheader">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Line"><code>seconds: 8</code></td>
+<td role="cell" data-column="What it does">Its length</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Line"><code>seed: 7</code></td>
+<td role="cell" data-column="What it does">Its seed</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Line"><code>take: 1</code></td>
+<td role="cell" data-column="What it does">Uses this earlier take. Its number is in the file name</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Line"><code>cut: yes</code></td>
+<td role="cell" data-column="What it does">A new place: nothing goes on from the scene before</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Line"><code>memory: 8</code></td>
+<td role="cell" data-column="What it does">How many seconds of the clip before the model sees at half size</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Line"><code>overlap: 1</code></td>
+<td role="cell" data-column="What it does">How many it sees at full size</td>
+</tr>
+</tbody>
+</table></div>
+<p>References, LoRAs, <em>Small Steps</em> and <em>Attention</em> work as in other workflows.</p>
+<h2 id="files">Files<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
+<p>Everything lies in <code>output/magi2_scenes/NAME</code>: the finished clips, and in <code>scenes</code> every take with its sound and latents. No take is ever replaced.</p>
+<h2 id="without-a-browser">Without a browser<a class="anchor" href="#without-a-browser" aria-label="Link to this section">#</a></h2>
+<p>Send <code>workflows/api/magi2_home_scenes_api.json</code> to ComfyUI once for each scene, or once with <code>run</code> at <code>all scenes</code>.</p>
+<h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>A new LoRA or other steps change nothing.</strong> Finished scenes stay. Use <em>scene again</em>, or another <code>name</code>.</li>
+<li><strong>The person does the same thing again.</strong> Write only what comes next.</li>
+</ul>
+
+</div>
+<nav class="turn" aria-label="Previous and next page">
+<a rel="prev" href="continue.html"><small>Previous</small>Continue a clip</a><a rel="next" href="references.html"><small>Next</small>Follow a person, object, place or voice</a></nav>
+<p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/scenes.md">This page on GitHub</a></p>
+</article>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#for-one-scene">For one scene</a></li>
+<li class="l2"><a href="#files">Files</a></li>
+<li class="l2"><a href="#without-a-browser">Without a browser</a></li>
+<li class="l2"><a href="#problems">Problems</a></li>
+</ul>
+</aside> </main>
+</div>
+<dialog class="search" aria-label="Search">
+ <form method="dialog">
+  <input type="search" placeholder="Search, or paste an error message" aria-label="Search all pages" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits">
+  <button class="quiet">Close</button>
+ </form>
+ <p class="state" role="status"></p>
+ <ul id="hits" role="listbox" aria-label="Results"></ul>
+</dialog>
+</body>
+</html>

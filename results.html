@@ -12,14 +12,14 @@
 <meta property="og:title" content="Results">
 <meta property="og:description" content="What we measured and saw, with the failures. 30 December 2026.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?3161b29e">
-<script src="./site.js?3161b29e" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?2acd9b85">
+<script src="./site.js?2acd9b85" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.7.0</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -37,46 +37,59 @@
     <li><a href="index.html">Overview</a></li>
     <li><a href="index.html#your-first-clip">Your first clip</a></li>
     <li><a href="index.html#finder">Find your workflow</a></li>
+    <li><a href="workflows.html">All workflows</a></li>
+    <li><a href="your-pc.html">Your PC</a></li>
     <li><a href="weights.html">Which weights?</a></li>
     <li><a href="clips.html">Clips</a></li>
-    <li><a href="faq.html">FAQ</a></li>
    </ul>
   </section>
   <section class="workflows">
-   <h2>Workflows</h2>
+   <h2>Make a clip</h2>
    <ul>
     <li><a href="workflows/text-to-video.html">Text to video</a></li>
-    <li><a href="workflows/720p.html">1280×720</a></li>
-    <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="prompts.html">Write a prompt</a></li>
     <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
-    <li><a href="workflows/your-sound.html">A video for your sound</a></li>
+    <li><a href="workflows/continue.html">Continue a clip</a></li>
+    <li><a href="workflows/scenes.html">Several scenes</a></li>
     <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
-    <li><a href="workflows/lora-6-steps.html">6 steps with Alissonerdx&#39;s LoRA</a></li>
-    <li><a href="workflows/attention.html">Cheaper attention</a></li>
-    <li><a href="workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
-    <li><a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
-    <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
    </ul>
   </section>
   <section class="pc">
-   <h2><a href="your-pc.html">Your PC</a></h2>
-  </section>
-  <section class="reference">
-   <h2>Reference</h2>
+   <h2>Faster, larger, longer</h2>
    <ul>
-    <li><a href="results.html" aria-current="page">Results</a></li>
-    <li><a href="reference/settings.html">Every setting</a></li>
-    <li><a href="reference/report.html">The report</a></li>
-    <li><a href="reference/how-it-works.html">How it works</a></li>
-    <li><a href="reference/development.html">Development</a></li>
+    <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="workflows/720p.html">1280×720</a></li>
+    <li><a href="workflows/refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="workflows/attention.html">Cheaper attention</a></li>
+    <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>With other nodes</h2>
+   <ul>
+    <li><a href="workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
    </ul>
   </section>
   <section class="help">
    <h2>Help</h2>
    <ul>
     <li><a href="troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+   </ul>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="reference/settings.html">Every setting</a></li>
+    <li><a href="reference/report.html">The report</a></li>
+    <li><a href="results.html" aria-current="page">Results</a></li>
+    <li><a href="reference/how-it-works.html">How it works</a></li>
+    <li><a href="reference/development.html">Development</a></li>
     <li><a href="changelog.html">Changelog</a></li>
     <li><a href="roadmap.html">Roadmap</a></li>
    </ul>
@@ -91,7 +104,7 @@
 
 <p>What we measured and saw, with the failures. 30 December 2026.</p>
 <h2 id="clips">Clips<a class="anchor" href="#clips" aria-label="Link to this section">#</a></h2>
-<p>12.5 frames per second, with sound, seed 42, the full Wan 2.2 decoder. The time runs from Run to the finished MP4, for the first clip after a start of ComfyUI. We checked still frames of every clip. Those with 16 steps came out right, with one small fault: in the clip from the 4-bit file, a briefcase changes hands. Of the clips with 6 steps, some failed: see <a href="#what-was-judged">What was judged</a>.</p>
+<p>From Run to the finished MP4, for the first clip after a start of ComfyUI. All with sound, seed 42 and the full Wan 2.2 decoder, at 12.5 frames per second: 5 seconds are 65 computed frames, 30 seconds are 377.</p>
 <div class="table many" tabindex="0" role="region" aria-label="Table: Card, Card memory, RAM, SSD, Size, Length, Steps, Workflow, Time, Per step"><table role="table">
 <thead>
 <tr role="row">
@@ -458,6 +471,78 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">8 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">10.3 GB/s</td>
+<td role="cell" data-column="Size">640×368</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">8</td>
+<td role="cell" data-column="Workflow">8 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">1 min 54 s</td>
+<td role="cell" data-column="Per step">12.4 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">12 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">10.2 GB/s</td>
+<td role="cell" data-column="Size">640×368</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">8</td>
+<td role="cell" data-column="Workflow">8 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">1 min 46 s</td>
+<td role="cell" data-column="Per step">11.5 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">16 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">10.2 GB/s</td>
+<td role="cell" data-column="Size">640×368</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">8</td>
+<td role="cell" data-column="Workflow">8 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">1 min 43 s</td>
+<td role="cell" data-column="Per step">10.9 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">32 GB</td>
+<td role="cell" data-column="RAM">60 GB</td>
+<td role="cell" data-column="SSD">10.2 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">8</td>
+<td role="cell" data-column="Workflow">8 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">1 min 24 s</td>
+<td role="cell" data-column="Per step">7.7 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">32 GB</td>
+<td role="cell" data-column="RAM">60 GB</td>
+<td role="cell" data-column="SSD">10.0 GB/s</td>
+<td role="cell" data-column="Size">1280×720 ³</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">8</td>
+<td role="cell" data-column="Workflow">5 seconds at 1280×720, 8 steps</td>
+<td role="cell" data-column="Time">2 min 1 s</td>
+<td role="cell" data-column="Per step">—</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">32 GB</td>
+<td role="cell" data-column="RAM">60 GB</td>
+<td role="cell" data-column="SSD">10.0 GB/s</td>
+<td role="cell" data-column="Size">1920×1088 ⁵</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">8</td>
+<td role="cell" data-column="Workflow">The refiner</td>
+<td role="cell" data-column="Time">2 min 42 s</td>
+<td role="cell" data-column="Per step">—</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
 <td role="cell" data-column="Card memory">32 GB</td>
 <td role="cell" data-column="RAM">94 GB</td>
 <td role="cell" data-column="SSD">12.2 GB/s</td>
@@ -470,10 +555,10 @@
 </tr>
 </tbody>
 </table></div>
-<p>¹ Of 32 GB. ² Of 96 GB. ³ Step 1 at 640×368, steps 2 to 6 at 960×544. ⁴ Of 24 GB.</p>
+<p>¹ Of 32 GB. ² Of 96 GB. ³ Step 1 at 640×368, steps 2 to 6 at 960×544. ⁴ Of 24 GB. ⁵ The steps at 896×512.</p>
 <p>RAM is what the PC or container allowed. For several clips, the time is for all of them.</p>
 <h2 id="what-was-judged">What was judged<a class="anchor" href="#what-was-judged" aria-label="Link to this section">#</a></h2>
-<p>Does every action happen once and have a cause, does everybody stay the same person, is every line said once? Then stains, sharpness and sound. Most rows rest on one to three clips.</p>
+<p>Actions, people and speech first, then stains, sharpness and sound. Most rows rest on one to three clips.</p>
 <div class="table" tabindex="0" role="region" aria-label="Table: What, What we saw"><table role="table">
 <thead>
 <tr role="row">
@@ -557,7 +642,7 @@
 
 </div>
 <nav class="turn" aria-label="Previous and next page">
-<a rel="prev" href="your-pc.html"><small>Previous</small>Your PC</a><a rel="next" href="reference/settings.html"><small>Next</small>Every setting</a></nav>
+<a rel="prev" href="reference/report.html"><small>Previous</small>The report</a><a rel="next" href="reference/how-it-works.html"><small>Next</small>How it works</a></nav>
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/results.md">This page on GitHub</a></p>
 </article>
  </main>

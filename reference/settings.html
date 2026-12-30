@@ -12,14 +12,14 @@
 <meta property="og:title" content="Every setting">
 <meta property="og:description" content="The defaults work as they are. ComfyUI shows the same texts beside each node: select it and press i. Times are for 5 seconds at 896×512, unless noted. ᴬ...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?3161b29e">
-<script src="../site.js?3161b29e" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?2acd9b85">
+<script src="../site.js?2acd9b85" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.7.0</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.8.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -37,46 +37,59 @@
     <li><a href="../index.html">Overview</a></li>
     <li><a href="../index.html#your-first-clip">Your first clip</a></li>
     <li><a href="../index.html#finder">Find your workflow</a></li>
+    <li><a href="../workflows.html">All workflows</a></li>
+    <li><a href="../your-pc.html">Your PC</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
     <li><a href="../clips.html">Clips</a></li>
-    <li><a href="../faq.html">FAQ</a></li>
    </ul>
   </section>
   <section class="workflows">
-   <h2>Workflows</h2>
+   <h2>Make a clip</h2>
    <ul>
     <li><a href="../workflows/text-to-video.html">Text to video</a></li>
-    <li><a href="../workflows/720p.html">1280×720</a></li>
-    <li><a href="../workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="../prompts.html">Write a prompt</a></li>
     <li><a href="../workflows/first-picture.html">Start or end with your picture</a></li>
-    <li><a href="../workflows/your-sound.html">A video for your sound</a></li>
+    <li><a href="../workflows/continue.html">Continue a clip</a></li>
+    <li><a href="../workflows/scenes.html">Several scenes</a></li>
     <li><a href="../workflows/references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="../workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="../workflows/several-clips.html">Several clips in one run</a></li>
     <li><a href="../workflows/different-clips.html">Clips with different settings in one run</a></li>
-    <li><a href="../workflows/lora-6-steps.html">6 steps with Alissonerdx&#39;s LoRA</a></li>
-    <li><a href="../workflows/attention.html">Cheaper attention</a></li>
-    <li><a href="../workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
-    <li><a href="../workflows/other-packs.html">With other MAGI-2 nodes</a></li>
-    <li><a href="../workflows/time-estimate.html">Know the time before you start</a></li>
    </ul>
   </section>
   <section class="pc">
-   <h2><a href="../your-pc.html">Your PC</a></h2>
-  </section>
-  <section class="reference">
-   <h2>Reference</h2>
+   <h2>Faster, larger, longer</h2>
    <ul>
-    <li><a href="../results.html">Results</a></li>
-    <li><a href="settings.html" aria-current="page">Every setting</a></li>
-    <li><a href="report.html">The report</a></li>
-    <li><a href="how-it-works.html">How it works</a></li>
-    <li><a href="development.html">Development</a></li>
+    <li><a href="../workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="../workflows/720p.html">1280×720</a></li>
+    <li><a href="../workflows/refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="../workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="../workflows/attention.html">Cheaper attention</a></li>
+    <li><a href="../workflows/time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>With other nodes</h2>
+   <ul>
+    <li><a href="../workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="../workflows/other-packs.html">With other MAGI-2 nodes</a></li>
    </ul>
   </section>
   <section class="help">
    <h2>Help</h2>
    <ul>
     <li><a href="../troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="../faq.html">FAQ</a></li>
+   </ul>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="settings.html" aria-current="page">Every setting</a></li>
+    <li><a href="report.html">The report</a></li>
+    <li><a href="../results.html">Results</a></li>
+    <li><a href="how-it-works.html">How it works</a></li>
+    <li><a href="development.html">Development</a></li>
     <li><a href="../changelog.html">Changelog</a></li>
     <li><a href="../roadmap.html">Roadmap</a></li>
    </ul>
@@ -92,11 +105,16 @@
 <li class="l2"><a href="#magi-2-home-load-lora">MAGI-2 Home Load LoRA</a></li>
 <li class="l2"><a href="#magi-2-home-load-lora-ksampler">MAGI-2 Home Load LoRA (KSampler)</a></li>
 <li class="l2"><a href="#magi-2-home-text-encode">MAGI-2 Home Text Encode</a></li>
+<li class="l2"><a href="#magi-2-home-prompt">MAGI-2 Home Prompt</a></li>
 <li class="l2"><a href="#magi-2-home-text-encode-several-prompts">MAGI-2 Home Text Encode (Several Prompts)</a></li>
 <li class="l2"><a href="#magi-2-home-join-texts">MAGI-2 Home Join Texts</a></li>
+<li class="l2"><a href="#magi-2-home-references">MAGI-2 Home References</a></li>
 <li class="l2"><a href="#magi-2-home-reference">MAGI-2 Home Reference</a></li>
 <li class="l2"><a href="#magi-2-home-encode-references">MAGI-2 Home Encode References</a></li>
 <li class="l2"><a href="#magi-2-home-empty-latent">MAGI-2 Home Empty Latent</a></li>
+<li class="l2"><a href="#magi-2-home-continue-clip">MAGI-2 Home Continue Clip</a></li>
+<li class="l2"><a href="#magi-2-home-scenes">MAGI-2 Home Scenes</a></li>
+<li class="l2"><a href="#magi-2-home-save-scene">MAGI-2 Home Save Scene</a></li>
 <li class="l2"><a href="#magi-2-home-time-estimate">MAGI-2 Home Time Estimate</a></li>
 <li class="l2"><a href="#magi-2-home-sampler">MAGI-2 Home Sampler</a></li>
 <li class="l2"><a href="#magi-2-home-sampler-advanced">MAGI-2 Home Sampler (Advanced)</a></li>
@@ -107,6 +125,7 @@
 <li class="l2"><a href="#magi-2-home-for-ksampler">MAGI-2 Home for KSampler</a></li>
 <li class="l2"><a href="#magi-2-home-attention">MAGI-2 Home Attention</a></li>
 <li class="l2"><a href="#magi-2-home-small-steps">MAGI-2 Home Small Steps</a></li>
+<li class="l2"><a href="#magi-2-home-refiner">MAGI-2 Home Refiner</a></li>
 <li class="l2"><a href="#magi-2-home-decode">MAGI-2 Home Decode</a></li>
 <li class="l2"><a href="#magi-2-home-load-latent">MAGI-2 Home Load Latent</a></li>
 <li class="l2"><a href="#magi-2-home-sampler-old">MAGI-2 Home Sampler (old)</a></li>
@@ -126,7 +145,7 @@
 <tbody>
 <tr role="row">
 <td role="cell" data-column="I want">more precise experts</td>
-<td role="cell" data-column="Setting"><code>quality</code> at <code>best</code>, or <code>bits</code></td>
+<td role="cell" data-column="Setting"><code>quality</code> at <em>best</em>, or <code>bits</code></td>
 <td role="cell" data-column="Price">more GB read per step</td>
 </tr>
 <tr role="row">
@@ -138,6 +157,11 @@
 <td role="cell" data-column="I want">less RAM used</td>
 <td role="cell" data-column="Setting"><code>ram_gb</code> lower</td>
 <td role="cell" data-column="Price">slower steps with a slow SSD</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="I want">the RAM back after a clip</td>
+<td role="cell" data-column="Setting">ComfyUI's <em>Unload Models</em>, or <code>keep_ram</code> off</td>
+<td role="cell" data-column="Price">the next clip starts later</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="I want">less card memory used</td>
@@ -161,8 +185,8 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="I want">a clip in fewer steps</td>
-<td role="cell" data-column="Setting"><em>Load LoRA</em>, <code>steps</code> at 6</td>
-<td role="cell" data-column="Price">quality: see <a href="../workflows/lora-6-steps.html">the page</a></td>
+<td role="cell" data-column="Setting"><em>Load LoRA</em>, <code>steps</code> at 8</td>
+<td role="cell" data-column="Price">quality: see <a href="../workflows/lora-8-steps.html">the page</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="I want">a sharper preview, or none</td>
@@ -192,13 +216,13 @@
 <td role="cell" data-column="Setting"><code>model</code></td>
 <td role="cell" data-column="Default">auto</td>
 <td role="cell" data-column="Range">auto, installed files</td>
-<td role="cell" data-column="What it does">The weights. auto: our file if you have it, otherwise the smallest one from Alissonerdx, because it is read fastest. Unfinished downloads are left out, and the log names the file. Or choose: our file, or from Alissonerdx <code>magi2_qtip_2bit.safetensors</code>, the QTIP Mix with 1.5 and 2 bits, or <code>magi2_w4a8_int.safetensors</code> (4 bits). With theirs, leave <code>trunk</code> on auto; <code>quality</code>, <code>bits</code> and <code>min_bits</code> change nothing, because their bits are fixed. The 4-bit file reads three times as much per step as ours: use it with a fast SSD. Use them at 896×512 or larger: at 640×368, small faces broke in a few frames</td>
+<td role="cell" data-column="What it does">The weights. auto: our file if you have it, otherwise the smallest one from Alissonerdx, because it is read fastest. Unfinished downloads are left out, and the log names the file. With other files than ours, leave <code>trunk</code> on auto; <code>quality</code>, <code>bits</code> and <code>min_bits</code> change nothing, because their bits are fixed. <a href="../weights.html">Which weights?</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>ram_gb</code></td>
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 10000</td>
-<td role="cell" data-column="What it does">GB of RAM for the experts, kept for the next clip. 0: what is free, minus a tenth (at least 6 GB) and room for the pictures, up to what the clip can use: about 105 to 120 GB with the defaults, up to about 260 GB with <code>min_bits</code> 4. A number you enter is not limited, except by the free RAM. If ComfyUI closes while it loads, another program took the RAM: close it, or enter fewer GB here</td>
+<td role="cell" data-column="What it does">GB of RAM for the experts, kept for the next clip. 0: what is free, minus a tenth (at least 6 GB) and room for the pictures, up to what the clip can use: about 105 to 120 GB with the defaults, up to about 260 GB with <code>min_bits</code> 4. A number you enter is not limited, except by the free RAM. If ComfyUI closes while it loads, enter fewer GB here</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>trunk</code> ᴬ</td>
@@ -228,7 +252,7 @@
 <td role="cell" data-column="Setting"><code>read_ahead</code> ᴬ</td>
 <td role="cell" data-column="Default">auto</td>
 <td role="cell" data-column="Range">auto, on, off</td>
-<td role="cell" data-column="What it does">Reads the first step while the prompt is encoded. auto: only if the RAM is enough for both. on, with 30 GB of RAM: the first clip took 350 instead of 272 s</td>
+<td role="cell" data-column="What it does">Reads the first step while the prompt is encoded. auto: only if the RAM is enough for both. on with too little RAM: slower</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>retries</code> ᴬ</td>
@@ -246,7 +270,7 @@
 <td role="cell" data-column="Setting"><code>self_test</code> ᴬ</td>
 <td role="cell" data-column="Default">on</td>
 <td role="cell" data-column="Range">on, off</td>
-<td role="cell" data-column="What it does">Tests the card's arithmetic before the first clip, and after a new driver, card, PyTorch or version of these nodes. It takes up to 30 s, once</td>
+<td role="cell" data-column="What it does">Tests the card's arithmetic before the first clip, and after a new driver, card, PyTorch or version of these nodes. Once</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>keep_timings</code> ᴬ</td>
@@ -279,6 +303,18 @@
 <td role="cell" data-column="What it does">Reads the layers of the trunk that fit neither on the card nor in RAM from the SSD in every step. That takes longer; the clip stays the same</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Setting"><code>keep_ram</code> ᴬ</td>
+<td role="cell" data-column="Default">on</td>
+<td role="cell" data-column="Range">on, off</td>
+<td role="cell" data-column="What it does">Keeps the RAM for the next clip, which then starts sooner. Off: other programs get it back after every clip. ComfyUI's <em>Unload Models</em> gives it back too</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>resume</code> ᴬ</td>
+<td role="cell" data-column="Default">on</td>
+<td role="cell" data-column="Range">on, off</td>
+<td role="cell" data-column="What it does">After a cancel, a crash or a restart, the next <em>Run</em> with the same settings and seed goes on after the last finished step. The step is kept in <code>user/magi2_home/resume</code> until the clip is done, at most a week</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Setting"><code>min_bits</code> ᴬ</td>
 <td role="cell" data-column="Default">auto</td>
 <td role="cell" data-column="Range">auto, 1, 2, 4</td>
@@ -286,11 +322,10 @@
 </tr>
 </tbody>
 </table></div>
-<p>Only <em>MAGI-2 Home</em> samplers and <em>for KSampler</em> accept this <code>model</code>. The nodes of MAGI-2-ComfyUI cannot read our file. More: <a href="../weights.html">Which weights?</a></p>
+<p>Only <em>MAGI-2 Home</em> samplers and <em>for KSampler</em> accept this <code>model</code>.</p>
 <h2 id="magi-2-home-load-lora">MAGI-2 Home Load LoRA<a class="anchor" href="#magi-2-home-load-lora" aria-label="Link to this section">#</a></h2>
 <p>Between <em>Load Model</em> and the sampler. Several in a row are combined. The LoRA works beside the weights; nothing is converted.</p>
-<p>For 6 steps instead of 16, see <a href="../workflows/lora-6-steps.html">6 steps with a LoRA</a>.</p>
-<p>Below 10 steps, every expert gets at least 2 bits (<code>min_bits</code> in <em>Load Model</em>), because experts at 1 bit left coloured streaks. Typed <code>bits</code>, such as <code>1.58*8</code>, switch this off.</p>
+<p>For 8 steps instead of 16, see <a href="../workflows/lora-8-steps.html">8 steps with a LoRA</a>.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">
@@ -305,7 +340,7 @@
 <td role="cell" data-column="Setting"><code>lora_name</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">installed files</td>
-<td role="cell" data-column="What it does">A file from <code>models/loras</code> or <code>models/magi2/loras</code>. It costs 0.2 s per step at 896×512 and 0.4 s at 1280×720 (rank 32, 5 s, RTX 5090)</td>
+<td role="cell" data-column="What it does">A file from <code>models/loras</code> or <code>models/magi2/loras</code>. It costs less than 0.5 s per step</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>strength_model</code></td>
@@ -435,6 +470,74 @@
 </tbody>
 </table></div>
 <p>The prompt is placed inside the fixed Chinese text of Sand.ai's code. <code>text</code> also fits ComfyUI's own samplers. The encoded text of <a href="https://github.com/alisson-anjos/MAGI-2-ComfyUI">MAGI-2-ComfyUI</a> and <a href="https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper">ComfyUI-MAGI2Wrapper</a> fits our samplers.</p>
+<h2 id="magi-2-home-prompt">MAGI-2 Home Prompt<a class="anchor" href="#magi-2-home-prompt" aria-label="Link to this section">#</a></h2>
+<p>Writes the prompt from single fields, in the order that suits MAGI-2. Empty fields are left out. Connect <code>prompt</code> to <em>Text Encode</em>. <a href="../prompts.html">Write a prompt</a></p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Default</th>
+<th role="columnheader">Range</th>
+<th role="columnheader">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>scene</code></td>
+<td role="cell" data-column="Default">empty</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">The place, the light, and who is there: age, hair, clothes</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>what_happens</code></td>
+<td role="cell" data-column="Default">empty</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">One thing after the other. For several scenes, start each on a new line: <code>Shot 1. …</code></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>camera</code></td>
+<td role="cell" data-column="Default">empty</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">&quot;stays still&quot;, &quot;follows her from behind&quot;</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>speech</code></td>
+<td role="cell" data-column="Default">empty</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">One line per speaker: <code>The woman (whispering): They are hard to spot.</code></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>sounds</code></td>
+<td role="cell" data-column="Default">empty</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">What one hears besides the voices</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>music</code></td>
+<td role="cell" data-column="Default">none</td>
+<td role="cell" data-column="Range">none, quiet, described in sounds</td>
+<td role="cell" data-column="What it does">none writes &quot;No music.&quot;, quiet &quot;Quiet music in the background.&quot;</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>style</code></td>
+<td role="cell" data-column="Default">empty</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">&quot;realistic&quot;, &quot;hand-drawn cartoon&quot;</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>from_assistant</code></td>
+<td role="cell" data-column="Default">empty</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">A finished prompt from an AI assistant, or the JSON of Sand.ai's prompt helper. Used instead of all other fields</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>layout</code> ᴬ</td>
+<td role="cell" data-column="Default">sentences</td>
+<td role="cell" data-column="Range">sentences, headings</td>
+<td role="cell" data-column="What it does">headings: the fields under the headings of Sand.ai's prompt helper</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="magi-2-home-text-encode-several-prompts">MAGI-2 Home Text Encode (Several Prompts)<a class="anchor" href="#magi-2-home-text-encode-several-prompts" aria-label="Link to this section">#</a></h2>
 <p>One box per clip. The clips are computed together and share the reading from the SSD.</p>
 <p>Every prompt gets its clip, also if <code>batch_size</code> in <em>Empty Latent</em> is 1.</p>
@@ -496,12 +599,70 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="magi-2-home-references">MAGI-2 Home References<a class="anchor" href="#magi-2-home-references" aria-label="Link to this section">#</a></h2>
+<p>What the clip should follow: persons, objects, places, styles, movements, voices. Experimental. One picture, video or sound per input. In the prompt, use the names of the inputs, and say what to keep. Connect the output to <em>Text Encode</em> and to <em>Encode References</em>.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Default</th>
+<th role="columnheader">Range</th>
+<th role="columnheader">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>ref_1</code>, <code>ref_2</code> …</td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">A picture, a video or a sound. A new input appears when the last one is connected, up to 100</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>video_sound</code> ᴬ</td>
+<td role="cell" data-column="Default">on</td>
+<td role="cell" data-column="Range">on, off</td>
+<td role="cell" data-column="What it does">Also uses the sound inside the videos</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>too_long</code> ᴬ</td>
+<td role="cell" data-column="Default">whole</td>
+<td role="cell" data-column="Range">whole, cut</td>
+<td role="cell" data-column="What it does">For a video or sound of more than 30 s. whole: all of it is used. cut: only its first 30 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>several_pictures</code> ᴬ</td>
+<td role="cell" data-column="Default">one video</td>
+<td role="cell" data-column="Range">one video, one reference each</td>
+<td role="cell" data-column="What it does">When one input brings several pictures. one video: they are its frames. one reference each: the names after them move on, and the report shows the new ones</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>fps</code> ᴬ</td>
+<td role="cell" data-column="Default">12.5</td>
+<td role="cell" data-column="Range">0.01 to 1000</td>
+<td role="cell" data-column="What it does">Frames per second of a video that comes as pictures</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>detail</code></td>
+<td role="cell" data-column="Default">all</td>
+<td role="cell" data-column="Range">all, leave out what looks alike</td>
+<td role="cell" data-column="What it does"><em>leave out what looks alike</em>: smooth areas, black borders and what a video repeats are not computed, so steps are shorter. For the pictures and videos of this node</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>leave_out</code> ᴬ</td>
+<td role="cell" data-column="Default">0.5</td>
+<td role="cell" data-column="Range">0 to 0.95, steps of 0.05</td>
+<td role="cell" data-column="What it does">The most that <code>detail</code> leaves out, as a share of each picture and video. The larger number counts, here or in <em>Encode References</em></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>references</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">More references, from <em>Reference</em> or another pack. They count on after the ones here</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="magi-2-home-reference">MAGI-2 Home Reference<a class="anchor" href="#magi-2-home-reference" aria-label="Link to this section">#</a></h2>
-<p>A person, an object, a place, a style, a movement or a voice for the clip to follow. Experimental.</p>
-<ul>
-<li>Picture: the clip takes over face, hair and clothes. Four of our five test clips had a hard cut; two of them begin with the picture itself. Try several seeds and keep the best clip.</li>
-<li>Video: the clip can follow the movements. In two of three clips the robot follows the dancer's turns for 3.4 seconds. None follows her sudden change of direction (<code>video_scale</code> 0.5).</li>
-</ul>
+<p>One reference per node. For most clips, <a href="#magi-2-home-references"><em>References</em></a> is simpler; this one can give a video another sound. Experimental.</p>
 <p>One node behind the other gives <code>ref_1</code>, <code>ref_2</code> and so on. Connect the last one to <em>Text Encode</em> and to <em>Encode References</em>, use the names in the prompt, and say what to keep from each picture.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
@@ -540,7 +701,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>fps</code></td>
 <td role="cell" data-column="Default">12.5</td>
-<td role="cell" data-column="Range">1 to 120</td>
+<td role="cell" data-column="Range">0.01 to 1000</td>
 <td role="cell" data-column="What it does">Frames per second of a video that comes as single frames</td>
 </tr>
 <tr role="row">
@@ -560,7 +721,7 @@
 <p>The reference nodes of MAGI-2-ComfyUI and ComfyUI-MAGI2Wrapper fit our nodes too.</p>
 <h2 id="magi-2-home-encode-references">MAGI-2 Home Encode References<a class="anchor" href="#magi-2-home-encode-references" aria-label="Link to this section">#</a></h2>
 <p>Prepares the references for the sampler. <code>ref_latents</code> fits all our samplers and <em>for KSampler</em>.</p>
-<p>For reference videos, set <code>video_scale</code> to 0.5: this is the tested setting, and faster.</p>
+<p>For reference videos, set <code>video_scale</code> to 0.5, as in the workflow: a quarter of the computing.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">
@@ -574,14 +735,14 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>video_scale</code></td>
 <td role="cell" data-column="Default">1</td>
-<td role="cell" data-column="Range">0.05 to 4, steps of 0.05</td>
-<td role="cell" data-column="What it does">The size of reference videos. 1: at most 896×512 pixels in area. 0.5: a quarter of the tokens, less detail. Above 1: larger, not tested yet</td>
+<td role="cell" data-column="Range">0.01 to 100, steps of 0.05</td>
+<td role="cell" data-column="What it does">The size of reference videos. 1: at most 896×512 pixels in area. 0.5: a quarter of the tokens, less detail. Above 1: larger</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>image_scale</code></td>
 <td role="cell" data-column="Default">1</td>
-<td role="cell" data-column="Range">0.05 to 4, steps of 0.05</td>
-<td role="cell" data-column="What it does">The size of reference pictures. 1: about 1 megapixel. 0.5: a quarter of the tokens, less detail. Above 1: larger, not tested yet</td>
+<td role="cell" data-column="Range">0.01 to 100, steps of 0.05</td>
+<td role="cell" data-column="What it does">The size of reference pictures. 1: about 1 megapixel. 0.5: a quarter of the tokens, less detail. Above 1: larger</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>longest_side</code> ᴬ</td>
@@ -592,7 +753,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>video_fps</code> ᴬ</td>
 <td role="cell" data-column="Default">12.5</td>
-<td role="cell" data-column="Range">1 to 120, steps of 0.5</td>
+<td role="cell" data-column="Range">0.01 to 1000, steps of 0.5</td>
 <td role="cell" data-column="What it does">Frames taken from each second of a video. Other values only with our samplers. Fewer: faster, but quick movements get lost</td>
 </tr>
 <tr role="row">
@@ -604,14 +765,26 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>loudest</code> ᴬ</td>
 <td role="cell" data-column="Default">-31</td>
-<td role="cell" data-column="Range">-60 to 0</td>
+<td role="cell" data-column="Range">-200 to 0</td>
 <td role="cell" data-column="What it does">Louder reference sounds are turned down to this mean, in dB. 0: never. -31 is Sand.ai's value</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>detail</code></td>
+<td role="cell" data-column="Default">all</td>
+<td role="cell" data-column="Range">all, leave out what looks alike</td>
+<td role="cell" data-column="What it does"><em>leave out what looks alike</em>: smooth areas, black borders and what a video repeats are not computed, so steps are shorter. The clip and all sounds keep every token</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>leave_out</code> ᴬ</td>
+<td role="cell" data-column="Default">0.5</td>
+<td role="cell" data-column="Range">0 to 0.95, steps of 0.05</td>
+<td role="cell" data-column="What it does">The most that <code>detail</code> leaves out, as a share of each picture and video. Where less looks alike, less goes</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>references</code>, <code>vae</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
-<td role="cell" data-column="What it does">From <em>Reference</em>; the Wan 2.2 VAE</td>
+<td role="cell" data-column="What it does">From <em>References</em>; the Wan 2.2 VAE</td>
 </tr>
 </tbody>
 </table></div>
@@ -630,20 +803,20 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>width</code>, <code>height</code></td>
 <td role="cell" data-column="Default">896, 512</td>
-<td role="cell" data-column="Range">64 to 16384, steps of 16</td>
-<td role="cell" data-column="What it does">The size. We tested 640×368, 896×512 and 1280×720. <em>Time Estimate</em> shows what a size costs</td>
+<td role="cell" data-column="Range">16 to 16384, steps of 16</td>
+<td role="cell" data-column="What it does">The size. Usual: 640×368, 896×512, 1280×720. <em>Time Estimate</em> shows what a size costs</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>seconds</code></td>
 <td role="cell" data-column="Default">5</td>
-<td role="cell" data-column="Range">0.1 to 3600, steps of 0.1</td>
-<td role="cell" data-column="What it does">The length, rounded up to the next one possible</td>
+<td role="cell" data-column="Range">0 to 3600, steps of 0.1</td>
+<td role="cell" data-column="What it does">The length, rounded up to the next one possible. 0: one still picture, without sound</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>fps</code></td>
 <td role="cell" data-column="Default">12.5</td>
-<td role="cell" data-column="Range">12.5, 25</td>
-<td role="cell" data-column="What it does">12.5 or 25 frames per second. 25: twice the frames, so a longer time</td>
+<td role="cell" data-column="Range">0.01 to 1000</td>
+<td role="cell" data-column="What it does">Frames per second. The model was made for 12.5 and 25. More take longer</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>batch_size</code> ᴬ</td>
@@ -685,9 +858,189 @@
 </table></div>
 <p>Clips that are computed together are as good as alone, but not the same: they share the choice of the experts that get more bits. Clips that don't fit on the card together are computed one after the other and are the same as alone.</p>
 <p>To change an earlier clip, connect its latent to the sampler and lower <code>denoise</code>.</p>
+<h2 id="magi-2-home-continue-clip">MAGI-2 Home Continue Clip<a class="anchor" href="#magi-2-home-continue-clip" aria-label="Link to this section">#</a></h2>
+<p>Continues a clip with its movement, light and voice. Takes the place of <em>Empty Latent</em>. <em>Decode</em> gives the old and the new part as one clip. <a href="../workflows/continue.html">Continue a clip</a></p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Default</th>
+<th role="columnheader">Range</th>
+<th role="columnheader">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>video</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">The clip to continue: from <em>Load Video</em>, or the frames from <em>Decode</em></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>vae</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">The Wan 2.2 VAE</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>seconds</code></td>
+<td role="cell" data-column="Default">5</td>
+<td role="cell" data-column="Range">0.1 to 3600, steps of 0.1</td>
+<td role="cell" data-column="What it does">How much to add</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>seen_seconds</code> ᴬ</td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 3600, steps of 0.1</td>
+<td role="cell" data-column="What it does">How much of the clip's end the model sees at full size. 0: only the last picture. More takes longer and lets contrast rise in the new part</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>width</code>, <code>height</code> ᴬ</td>
+<td role="cell" data-column="Default">0, 0</td>
+<td role="cell" data-column="Range">0 to 16384, steps of 16</td>
+<td role="cell" data-column="What it does">0: as the clip, at most 1280×720 in area. The old part gets this size too</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>model_fps</code> ᴬ</td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 1000</td>
+<td role="cell" data-column="What it does">Frames per second that the model makes. 0: 12.5 or 25, whichever is nearer to the clip's own. The finished clip keeps its own</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>frame_fit</code> ᴬ</td>
+<td role="cell" data-column="Default">crop</td>
+<td role="cell" data-column="Range">crop, pad, stretch</td>
+<td role="cell" data-column="What it does">If the new size has another shape</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>batch_size</code> ᴬ</td>
+<td role="cell" data-column="Default">1</td>
+<td role="cell" data-column="Range">1 to 4096</td>
+<td role="cell" data-column="What it does">Several continuations to choose from</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>match_colors</code> ᴬ</td>
+<td role="cell" data-column="Default">on</td>
+<td role="cell" data-column="Range">on, off</td>
+<td role="cell" data-column="What it does">Gives the new part the brightness, contrast and colours of the old one, so that nothing jumps where they meet</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>memory_seconds</code> ᴬ</td>
+<td role="cell" data-column="Default">5</td>
+<td role="cell" data-column="Range">0 to 3600, steps of 0.5</td>
+<td role="cell" data-column="What it does">How much of the clip the model sees at a smaller size, picture and sound: so movement, voice, light and sharpness go on. More takes longer</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>memory_scale</code> ᴬ</td>
+<td role="cell" data-column="Default">0.5</td>
+<td role="cell" data-column="Range">0.05 to 1, steps of 0.05</td>
+<td role="cell" data-column="What it does">The size at which it sees them</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>audio</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">The sound of a clip that comes as frames. Beside a video, it replaces the video's own</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>fps</code> ᴬ</td>
+<td role="cell" data-column="Default">12.5</td>
+<td role="cell" data-column="Range">1 to 240</td>
+<td role="cell" data-column="What it does">Only for a clip that comes as frames</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="magi-2-home-scenes">MAGI-2 Home Scenes<a class="anchor" href="#magi-2-home-scenes" aria-label="Link to this section">#</a></h2>
+<p>Several scenes, one after the other. Each goes on where the last one ends. <a href="../workflows/scenes.html">Several scenes</a></p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Default</th>
+<th role="columnheader">Range</th>
+<th role="columnheader">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>scenes</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">A line <code>---</code> begins the next scene. <a href="../workflows/scenes.html#for-one-scene">Settings for one scene</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>name</code></td>
+<td role="cell" data-column="Default">scenes</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">The folder in <code>output/magi2_scenes</code>. Another name begins a new clip</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>run</code></td>
+<td role="cell" data-column="Default">next scene</td>
+<td role="cell" data-column="Range">next scene, scene again, all scenes</td>
+<td role="cell" data-column="What it does">The first one that is missing or outdated; another take with another seed; all that are missing, without stopping</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>scene</code></td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 10000</td>
+<td role="cell" data-column="What it does">Which one <em>scene again</em> makes. 0: the last one</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>width</code>, <code>height</code></td>
+<td role="cell" data-column="Default">896, 512</td>
+<td role="cell" data-column="Range">16 to 16384, steps of 16</td>
+<td role="cell" data-column="What it does">The size of all scenes</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>seconds</code></td>
+<td role="cell" data-column="Default">5</td>
+<td role="cell" data-column="Range">0.1 to 3600, steps of 0.1</td>
+<td role="cell" data-column="What it does">The length of a scene that has none of its own</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>vae</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">The Wan 2.2 VAE</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>first_frame</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">The first scene starts with this picture</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>every_scene</code> ᴬ</td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">Stands before the text of every scene</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>first_seed</code> ᴬ</td>
+<td role="cell" data-column="Default">42</td>
+<td role="cell" data-column="Range">0 to 2⁶⁴ − 1</td>
+<td role="cell" data-column="What it does">The second scene gets the next one, and so on</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>fps</code> ᴬ</td>
+<td role="cell" data-column="Default">12.5</td>
+<td role="cell" data-column="Range">0.01 to 1000</td>
+<td role="cell" data-column="What it does">Frames per second</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>memory_seconds</code>, <code>memory_scale</code>, <code>seen_seconds</code> ᴬ</td>
+<td role="cell" data-column="Default">5, 0.5, 0</td>
+<td role="cell" data-column="Range"></td>
+<td role="cell" data-column="What it does">As in <a href="#magi-2-home-continue-clip"><em>Continue Clip</em></a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="magi-2-home-save-scene">MAGI-2 Home Save Scene<a class="anchor" href="#magi-2-home-save-scene" aria-label="Link to this section">#</a></h2>
+<p>Keeps the scene and shows the clip with all scenes so far. <code>scene</code> comes from <em>Scenes</em>, <code>images</code> and <code>audio</code> from <em>Decode</em>. <code>samples</code> from the sampler keeps the latents of every take.</p>
 <h2 id="magi-2-home-time-estimate">MAGI-2 Home Time Estimate<a class="anchor" href="#magi-2-home-time-estimate" aria-label="Link to this section">#</a></h2>
 <p>Shows how long a clip will take on your PC, before you press Run.</p>
-<p>Press <em>Measure this PC</em> once: it takes about 10 s, the first time longer. Before that, the estimate is a rough guess. In three test clips on two PCs that were not used to tune it, the estimate was at most 10% too short. It knows our file and Alissonerdx's QTIP file, not their 4-bit file.</p>
+<p>Press <em>Measure this PC</em> once: it takes about 10 s, the first time longer. Before that, the estimate is a rough guess.</p>
 <p>Put the node in front of the sampler: model, prompt and latent go through it unchanged. Without wires, it finds the sampler in the workflow by itself.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
@@ -761,7 +1114,7 @@
 <td role="cell" data-column="Setting"><code>quality</code></td>
 <td role="cell" data-column="Default">balanced</td>
 <td role="cell" data-column="Range">fast, balanced, best</td>
-<td role="cell" data-column="What it does">Average bits per expert weight. <em>fast</em> 1.4 (judged in two scenes only), <em>balanced</em> 1.58, <em>best</em> 2.25. The first of 16 steps takes 1. <em>best</em> reads 40% more: 2% longer steps with 11.5 GB/s (RTX PRO 4500)</td>
+<td role="cell" data-column="What it does">Average bits per expert weight. <em>fast</em> 1.4, <em>balanced</em> 1.58, <em>best</em> 2.25. The first of 16 steps takes 1. <em>best</em> reads 40% more</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>
@@ -838,12 +1191,12 @@
 <td role="cell" data-column="Setting"><code>bits</code></td>
 <td role="cell" data-column="Default">auto</td>
 <td role="cell" data-column="Range">text</td>
-<td role="cell" data-column="What it does">auto: as <code>quality</code> says. A number from 1 to 4: all steps after the first; we tested 1.4 and more. A plan for each step, such as <code>1*1+2.25*15</code>. <code>rise</code>: more bits where the SSD is fast enough; the same seed then gives another clip on another PC. 3.05 instead of 1.58 makes a step 8% longer (RTX PRO 4500, SSD 11.6 GB/s)</td>
+<td role="cell" data-column="What it does">auto: as <code>quality</code> says. A number from 1 to 4: all steps after the first. A plan for each step, such as <code>1*1+2.25*15</code>. <code>rise</code>: more bits where the SSD is fast enough; the same seed then gives another clip on another PC</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>video_shift</code>, <code>audio_shift</code> ᴬ</td>
 <td role="cell" data-column="Default">7, 3</td>
-<td role="cell" data-column="Range">0.1 to 1000, steps of 0.1</td>
+<td role="cell" data-column="Range">0.01 to 1000, steps of 0.1</td>
 <td role="cell" data-column="What it does">higher: more steps at high noise, for picture and sound</td>
 </tr>
 <tr role="row">
@@ -939,7 +1292,6 @@
 </tbody>
 </table></div>
 <p><code>latents</code> goes to one <em>Decode</em> and one <em>Save Video</em> for all. <code>report</code> has a line per clip and the time of the run. If a clip fails, the others go on, and the report says why.</p>
-<p>Two clips at 1.58 bits read 28% less from the SSD than one after the other (one pair: 896×512, 5 s, and 640×368, 3 s). Both were identical to the clips made alone.</p>
 <p>Every clip gets the same bits as in a run of its own. It can still differ a little from the one made alone if the pieces for all clips don't fit (the report says so), with <em>dpm_adaptive</em>, and with <code>bits</code> at <em>rise</em>.</p>
 <h2 id="magi-2-home-for-ksampler">MAGI-2 Home for KSampler<a class="anchor" href="#magi-2-home-for-ksampler" aria-label="Link to this section">#</a></h2>
 <p>Turns the model into a <code>MODEL</code> for ComfyUI's <em>KSampler</em>, <em>SamplerCustomAdvanced</em> and other nodes. Use euler, simple, 16 steps, cfg 1.</p>
@@ -981,7 +1333,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>audio_shift</code> ᴬ</td>
 <td role="cell" data-column="Default">3</td>
-<td role="cell" data-column="Range">0.1 to 1000, steps of 0.1</td>
+<td role="cell" data-column="Range">0.01 to 1000, steps of 0.1</td>
 <td role="cell" data-column="What it does">higher: more steps at high noise, for the sound</td>
 </tr>
 <tr role="row">
@@ -996,11 +1348,11 @@
 <h2 id="magi-2-home-attention">MAGI-2 Home Attention<a class="anchor" href="#magi-2-home-attention" aria-label="Link to this section">#</a></h2>
 <p>Cheaper attention, between <em>Load Model</em> or <em>Load LoRA</em> and the sampler. Experimental. It changes the picture a little, and can change what happens. Without this node, and with <code>method</code> on full, every token meets every other token.</p><figure class="one"><img src="../pictures/node_attention_advanced.webp" width="468" height="384" loading="lazy" alt="Attention with its advanced inputs, all automatic"></figure>
 <p>Choose <code>method</code>; the node sets the rest, and the report shows what it used. The node shows only the inputs that the method uses. Values that you set stay, also hidden ones and those in saved workflows. If something runs differently from what you chose, the first lines of the report say CHANGED and why.</p>
-<p>It is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. <em>Time Estimate</em> counts it. Tested on an RTX 5090 only. Sound and text always use full attention; with mamad, references too. With sol and spark, parts of references can be left out, which we have not tested. With sol and spark, and on cards older than RTX 30, a clip that is computed in pieces gets full attention.</p>
-<p><strong>mamad</strong> is Mamad-Attn, our own: it compares about 1 in 5 pairs exactly, chosen token by token; the rest counts through averages. From 190,000 picture tokens on, such as 30 s at 960×544, it compares fewer pairs, to be faster. Judged in two scenes so far, both with <code>first_step</code> 1, one of them a scene it was tuned on: if you see specks or dark spots, use full.</p>
-<p>On an RTX 5090, mamad takes as long as full attention at 896×512 and 5 seconds. Larger or longer clips are faster with it, if the card does not wait for the SSD; smaller ones are slower, and very small ones, below 2,048 picture tokens, get full attention. With many references it saves less or nothing. Not tested with <code>cfg</code> above 1.</p>
-<p>RTX 30, 40 and 50 use our own kernels for mamad. We tested all three sets on an RTX 5090, and have no times from an RTX 30 or 40 yet. In every clip, their first result on your card is compared with full attention for 256 tokens; if the error is above 30%, the clip gets full attention. Older cards use plain PyTorch, much slower than full attention.</p>
-<p><strong>sol</strong> and <strong>spark</strong> need a current ComfyUI. With them, a clip doesn't change to pieces when the card gets full: after the <code>retries</code> of <em>Load Model</em>, it stops with an error.</p>
+<p>It is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. <em>Time Estimate</em> counts it. Sound and text always use full attention.</p>
+<ul>
+<li><strong>mamad</strong>, our own: compares about 1 in 5 pairs exactly, chosen token by token; the rest counts through averages. References are always exact. From 190,000 picture tokens on, such as 30 s at 960×544, it compares fewer pairs. Clips below 2,048 picture tokens get full attention. Made for RTX 30, 40 and 50; on older cards it is much slower than full attention. If you see specks or dark spots, use full. <a href="../workflows/attention.html#mamad-attn">Mamad-Attn</a></li>
+<li><strong>sol</strong>, <strong>spark</strong> and <strong>spark adaptive</strong> need a current ComfyUI. Parts of references can be left out. A clip that is computed in pieces gets full attention, and a clip that has begun cannot change to pieces when the card gets full: after the <code>retries</code> of <em>Load Model</em>, it stops with an error.</li>
+</ul>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">
@@ -1015,7 +1367,7 @@
 <td role="cell" data-column="Setting"><code>method</code></td>
 <td role="cell" data-column="Default">full</td>
 <td role="cell" data-column="Range">full, mamad, sol, spark, spark adaptive</td>
-<td role="cell" data-column="What it does">mamad chooses single tokens to compare exactly. sol does so with the blocks of 64 tokens that score high. spark groups similar tokens first and keeps a fixed share of the blocks. spark adaptive groups them and chooses by <code>tau</code>. We judged one clip with spark adaptive, without full attention beside it</td>
+<td role="cell" data-column="What it does">mamad chooses single tokens to compare exactly. sol does so with the blocks of 64 tokens that score high. spark groups similar tokens first and keeps a fixed share of the blocks. spark adaptive groups them and chooses by <code>tau</code>.</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>tau</code> ᴬ</td>
@@ -1045,7 +1397,7 @@
 <td role="cell" data-column="Setting"><code>first_step</code> ᴬ</td>
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 10000</td>
-<td role="cell" data-column="What it does">The steps before it use full attention. 0: automatic, step 7 of 16, 4 of 8 or 3 of 6. The first steps decide what happens in the clip. 1: more speed, but the clip will differ from the one with full attention. In our one test, mamad then made another clip, with one of four people in the background missing; sol and spark changed actions</td>
+<td role="cell" data-column="What it does">The steps before it use full attention. 0: automatic, step 7 of 16, 4 of 8 or 3 of 6. The first steps decide what happens in the clip. 1: more speed, but the clip will differ from the one with full attention</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>last_step</code> ᴬ</td>
@@ -1089,8 +1441,8 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>scale</code></td>
 <td role="cell" data-column="Default">0.75</td>
-<td role="cell" data-column="Range">0.05 to 1, steps of 0.05</td>
-<td role="cell" data-column="What it does">Width and height of the small steps, as a part of the clip's own. In our test, 0.5 damaged fine details</td>
+<td role="cell" data-column="Range">0.01 to 1, steps of 0.05</td>
+<td role="cell" data-column="What it does">Width and height of the small steps, as a part of the clip's own. 0.5 damages fine details if it is used for more than the first step</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>vae</code></td>
@@ -1102,13 +1454,75 @@
 <td role="cell" data-column="Setting"><code>upscaler</code></td>
 <td role="cell" data-column="Default">pixels</td>
 <td role="cell" data-column="Range">pixels, files in <code>models/latent_upscale_models</code></td>
-<td role="cell" data-column="What it does">How the clip grows. pixels: decoded, enlarged, encoded again. <a href="https://huggingface.co/LBH-123-AI/Wan-latent-Resizer">wan2.2_latent_resizer_fp16.safetensors</a> (102 MB): directly in the latents, 0.1 s instead of 6 s for 5 s of video at 1280×720, 0.2 s instead of 34 s for 30 s; softer where things move</td>
+<td role="cell" data-column="What it does">How the clip grows. pixels: decoded, enlarged, encoded again. <a href="https://huggingface.co/LBH-123-AI/Wan-latent-Resizer">wan2.2_latent_resizer_fp16.safetensors</a> (102 MB): directly in the latents, 0.1 s instead of 6 s for 5 s of video at 1280×720, 0.2 s instead of 34 s for 30 s, but it blurs the borders of people who move</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
 <td role="cell" data-column="What it does">From <em>Load Model</em>, <em>Load LoRA</em>, <em>Attention</em> or another <em>Small Steps</em></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="magi-2-home-refiner">MAGI-2 Home Refiner<a class="anchor" href="#magi-2-home-refiner" aria-label="Link to this section">#</a></h2>
+<p>Makes a finished clip about twice as large and gives it twice the frames, in one step. The sound stays. It goes between the sampler and <em>Decode</em>, and needs <a href="../workflows/refiner.html#steps">two files</a>.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Default</th>
+<th role="columnheader">Range</th>
+<th role="columnheader">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>refiner</code></td>
+<td role="cell" data-column="Default">auto</td>
+<td role="cell" data-column="Range">auto, installed files</td>
+<td role="cell" data-column="What it does">A file from <code>models/diffusion_models/magi2_refiner</code>. auto: BF16 if it is there, otherwise INT8</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>size</code></td>
+<td role="cell" data-column="Default">about 2.1 times</td>
+<td role="cell" data-column="Range">about 2.1 times, 2 times</td>
+<td role="cell" data-column="What it does">about 2.1 times: the sizes that the refiner learned, 896×512 becomes 1920×1088. 2 times: exactly twice</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>seed</code></td>
+<td role="cell" data-column="Default">42</td>
+<td role="cell" data-column="Range">0 to 2⁶⁴ − 1</td>
+<td role="cell" data-column="What it does">The random numbers of the details</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>noise</code> ᴬ</td>
+<td role="cell" data-column="Default">220</td>
+<td role="cell" data-column="Range">1 to 998</td>
+<td role="cell" data-column="What it does">How much is drawn anew. The refiner learned 220. Less stays closer to the clip</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>text</code> ᴬ</td>
+<td role="cell" data-column="Default">plain prompt</td>
+<td role="cell" data-column="Range">plain prompt, as in the sampler</td>
+<td role="cell" data-column="What it does">plain prompt: encoded once more, in the form that the refiner learned. as in the sampler: saves these seconds</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>seconds_at_once</code> ᴬ</td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 10,000, steps of 0.5</td>
+<td role="cell" data-column="What it does">How many seconds of the clip are computed together. 0: the whole clip if the card has room, otherwise parts that overlap</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>samples</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">From the sampler, also several clips</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>positive</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">The same text as for the sampler</td>
 </tr>
 </tbody>
 </table></div>
@@ -1139,7 +1553,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>video</code> ᴬ</td>
 <td role="cell" data-column="Default">all</td>
-<td role="cell" data-column="Range">all, 1 to 16</td>
+<td role="cell" data-column="Range">all, 1 to 100</td>
 <td role="cell" data-column="What it does">The number of one video to decode, if the sampler made several</td>
 </tr>
 <tr role="row">
@@ -1176,7 +1590,7 @@
 
 </div>
 <nav class="turn" aria-label="Previous and next page">
-<a rel="prev" href="../results.html"><small>Previous</small>Results</a><a rel="next" href="report.html"><small>Next</small>The report</a></nav>
+<a rel="prev" href="../faq.html"><small>Previous</small>FAQ</a><a rel="next" href="report.html"><small>Next</small>The report</a></nav>
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/reference/settings.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
@@ -1184,11 +1598,16 @@
 <li class="l2"><a href="#magi-2-home-load-lora">MAGI-2 Home Load LoRA</a></li>
 <li class="l2"><a href="#magi-2-home-load-lora-ksampler">MAGI-2 Home Load LoRA (KSampler)</a></li>
 <li class="l2"><a href="#magi-2-home-text-encode">MAGI-2 Home Text Encode</a></li>
+<li class="l2"><a href="#magi-2-home-prompt">MAGI-2 Home Prompt</a></li>
 <li class="l2"><a href="#magi-2-home-text-encode-several-prompts">MAGI-2 Home Text Encode (Several Prompts)</a></li>
 <li class="l2"><a href="#magi-2-home-join-texts">MAGI-2 Home Join Texts</a></li>
+<li class="l2"><a href="#magi-2-home-references">MAGI-2 Home References</a></li>
 <li class="l2"><a href="#magi-2-home-reference">MAGI-2 Home Reference</a></li>
 <li class="l2"><a href="#magi-2-home-encode-references">MAGI-2 Home Encode References</a></li>
 <li class="l2"><a href="#magi-2-home-empty-latent">MAGI-2 Home Empty Latent</a></li>
+<li class="l2"><a href="#magi-2-home-continue-clip">MAGI-2 Home Continue Clip</a></li>
+<li class="l2"><a href="#magi-2-home-scenes">MAGI-2 Home Scenes</a></li>
+<li class="l2"><a href="#magi-2-home-save-scene">MAGI-2 Home Save Scene</a></li>
 <li class="l2"><a href="#magi-2-home-time-estimate">MAGI-2 Home Time Estimate</a></li>
 <li class="l2"><a href="#magi-2-home-sampler">MAGI-2 Home Sampler</a></li>
 <li class="l2"><a href="#magi-2-home-sampler-advanced">MAGI-2 Home Sampler (Advanced)</a></li>
@@ -1199,6 +1618,7 @@
 <li class="l2"><a href="#magi-2-home-for-ksampler">MAGI-2 Home for KSampler</a></li>
 <li class="l2"><a href="#magi-2-home-attention">MAGI-2 Home Attention</a></li>
 <li class="l2"><a href="#magi-2-home-small-steps">MAGI-2 Home Small Steps</a></li>
+<li class="l2"><a href="#magi-2-home-refiner">MAGI-2 Home Refiner</a></li>
 <li class="l2"><a href="#magi-2-home-decode">MAGI-2 Home Decode</a></li>
 <li class="l2"><a href="#magi-2-home-load-latent">MAGI-2 Home Load Latent</a></li>
 <li class="l2"><a href="#magi-2-home-sampler-old">MAGI-2 Home Sampler (old)</a></li>

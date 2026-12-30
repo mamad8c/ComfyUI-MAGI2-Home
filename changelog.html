@@ -12,14 +12,14 @@
 <meta property="og:title" content="Changelog">
 <meta property="og:description" content="New">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?3161b29e">
-<script src="./site.js?3161b29e" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?2acd9b85">
+<script src="./site.js?2acd9b85" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.7.0</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.8.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -37,46 +37,59 @@
     <li><a href="index.html">Overview</a></li>
     <li><a href="index.html#your-first-clip">Your first clip</a></li>
     <li><a href="index.html#finder">Find your workflow</a></li>
+    <li><a href="workflows.html">All workflows</a></li>
+    <li><a href="your-pc.html">Your PC</a></li>
     <li><a href="weights.html">Which weights?</a></li>
     <li><a href="clips.html">Clips</a></li>
-    <li><a href="faq.html">FAQ</a></li>
    </ul>
   </section>
   <section class="workflows">
-   <h2>Workflows</h2>
+   <h2>Make a clip</h2>
    <ul>
     <li><a href="workflows/text-to-video.html">Text to video</a></li>
-    <li><a href="workflows/720p.html">1280×720</a></li>
-    <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="prompts.html">Write a prompt</a></li>
     <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
-    <li><a href="workflows/your-sound.html">A video for your sound</a></li>
+    <li><a href="workflows/continue.html">Continue a clip</a></li>
+    <li><a href="workflows/scenes.html">Several scenes</a></li>
     <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
-    <li><a href="workflows/lora-6-steps.html">6 steps with Alissonerdx&#39;s LoRA</a></li>
-    <li><a href="workflows/attention.html">Cheaper attention</a></li>
-    <li><a href="workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
-    <li><a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
-    <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
    </ul>
   </section>
   <section class="pc">
-   <h2><a href="your-pc.html">Your PC</a></h2>
-  </section>
-  <section class="reference">
-   <h2>Reference</h2>
+   <h2>Faster, larger, longer</h2>
    <ul>
-    <li><a href="results.html">Results</a></li>
-    <li><a href="reference/settings.html">Every setting</a></li>
-    <li><a href="reference/report.html">The report</a></li>
-    <li><a href="reference/how-it-works.html">How it works</a></li>
-    <li><a href="reference/development.html">Development</a></li>
+    <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="workflows/720p.html">1280×720</a></li>
+    <li><a href="workflows/refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="workflows/attention.html">Cheaper attention</a></li>
+    <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>With other nodes</h2>
+   <ul>
+    <li><a href="workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
    </ul>
   </section>
   <section class="help">
    <h2>Help</h2>
    <ul>
     <li><a href="troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+   </ul>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="reference/settings.html">Every setting</a></li>
+    <li><a href="reference/report.html">The report</a></li>
+    <li><a href="results.html">Results</a></li>
+    <li><a href="reference/how-it-works.html">How it works</a></li>
+    <li><a href="reference/development.html">Development</a></li>
     <li><a href="changelog.html" aria-current="page">Changelog</a></li>
     <li><a href="roadmap.html">Roadmap</a></li>
    </ul>
@@ -85,9 +98,10 @@
  </nav>
  <main id="content" tabindex="-1">
 <article>
-<p class="where help">Help</p>
+<p class="where reference">Reference</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#280">2.8.0</a></li>
 <li class="l2"><a href="#270">2.7.0</a></li>
 <li class="l2"><a href="#260">2.6.0</a></li>
 <li class="l2"><a href="#250">2.5.0</a></li>
@@ -105,10 +119,48 @@
 </ul>
 </details><div class="text">
 
+<h2 id="280">2.8.0<a class="anchor" href="#280" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li><em>Refiner</em> makes a finished clip larger and smoother: 1920×1088 at 25 fps from 896×512. <a href="workflows/refiner.html">Refiner</a></li>
+<li><em>Continue Clip</em> makes a clip longer and keeps its movement, light and voice. Experimental: fine detail still gets a little sharper after the join. <a href="workflows/continue.html">Continue a clip</a></li>
+<li><em>Scenes</em> makes several scenes in a row: look at each one, repeat it or go on, and get one clip. Experimental: fine textures come out a little sharper from scene to scene. <a href="workflows/scenes.html">Several scenes</a></li>
+<li>After a cancel, a crash or a restart, the next <em>Run</em> with the same settings and seed goes on after the last finished step. <code>resume</code> in <em>Load Model</em> switches it off</li>
+<li><em>Prompt</em> writes the prompt from single fields, or from an answer of ChatGPT. <a href="prompts.html">Prompts</a></li>
+<li>Installer: finds ComfyUI, installs or updates the nodes and downloads the weights that fit. On Windows double-click <code>install_windows.bat</code>, on Linux run <code>python3 installer.py</code></li>
+<li><em>Load Model</em> downloads missing files itself, proposes the best weights for your SSD and goes on after an interruption. Without a browser: <code>download.py</code>. <a href="weights.html#download">Download</a></li>
+<li>Before <em>Run</em>, every sampler says whether all files are there, whether the clip fits and how long it takes</li>
+<li>Alissonerdx's EntroPack weights run: 1.7 to 3.4 bits, 114 to 213 GB. mesmertech's INT4 ConvRot loads too, 245 GB, experimental. <a href="weights.html">Which weights?</a></li>
+<li>New example workflows, among them 1280×720 in 8 steps, a picture that speaks your sound, a given voice, tall clips and four clips to choose from. The list of templates says what each one does. <a href="workflows.html">All workflows</a></li>
+<li><code>fps</code> takes any number, and <code>seconds</code> at 0 makes one still picture</li>
+<li><em>References</em> takes all pictures, videos and sounds in one node</li>
+<li><code>keep_ram</code> off in <em>Load Model</em> gives the RAM back after every clip. ComfyUI's <em>Unload Models</em> does it too</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>The workflows with Alissonerdx's LoRA make 8 steps instead of 6, at strength 0.8, for better movement and detail. <code>lora_6_steps</code> in their names is now <code>lora_8_steps</code></li>
+<li>Less is read from the SSD: what lies on the card stays there for the next clip and while <em>Small Steps</em> changes the size, and the RAM is shared better</li>
+<li>The same weights on several SSDs are read from all of them: <code>python engine/replicas.py FILE COPY</code></li>
+<li>Shorter steps with many references: <code>detail</code> leaves out what looks alike</li>
+<li>Clips that are computed in pieces copy less and need less card memory</li>
+<li><em>Time Estimate</em> knows more cards and is closer for the first clip</li>
+<li>Clearer tooltips and messages, with a button that repairs what is missing</li>
+<li>Samples also pass through the <em>Refiner</em> of MAGI-2-ComfyUI. <a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
+<li>Wider ranges for typed values. <code>ram_gb</code> is used as you typed it; more than the PC has stops with a message</li>
+<li>Mamad-Attn also runs on small clips</li>
+<li>Shorter, clearer docs and website</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>Saved clips no longer hold the path of your model file</li>
+<li>Unfinished downloads of Alissonerdx's files are always noticed</li>
+<li>After a run that was stopped while the text was encoded, <code>keep_ram</code> off gives the RAM back too</li>
+<li><code>piece_tokens</code> set by hand reserved too much card memory for a short clip</li>
+</ul>
 <h2 id="270">2.7.0<a class="anchor" href="#270" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
-<li><em>Small Steps</em>: <code>upscaler</code> enlarges the clip directly in the latents with <a href="https://huggingface.co/LBH-123-AI/Wan-latent-Resizer">LBH's small network</a> (102 MB), in 0.1 s instead of 6 s for 5 s of video</li>
+<li><em>Small Steps</em>: <code>upscaler</code> enlarges the clip directly in the latents with <a href="https://huggingface.co/LBH-123-AI/Wan-latent-Resizer">LBH's small network</a> (102 MB), in 0.1 s instead of 6 s for 5 s of video. It blurs the borders of people who move, so pixels stays the default</li>
 <li><em>Load LoRA</em>: <code>sound_strength</code> gives the sound another strength than the picture. <code>skip_layers</code> can also weaken single layers, such as <code>38:0.5</code>, and <code>auto</code> leaves out the layers that are known to do harm. <a href="reference/settings.html#magi-2-home-load-lora">Settings</a></li>
 </ul>
 <p><strong>Fixed</strong></p>
@@ -324,10 +376,11 @@
 
 </div>
 <nav class="turn" aria-label="Previous and next page">
-<a rel="prev" href="troubleshooting.html"><small>Previous</small>Troubleshooting</a><a rel="next" href="roadmap.html"><small>Next</small>Roadmap</a></nav>
+<a rel="prev" href="reference/development.html"><small>Previous</small>Development</a><a rel="next" href="roadmap.html"><small>Next</small>Roadmap</a></nav>
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#280">2.8.0</a></li>
 <li class="l2"><a href="#270">2.7.0</a></li>
 <li class="l2"><a href="#260">2.6.0</a></li>
 <li class="l2"><a href="#250">2.5.0</a></li>

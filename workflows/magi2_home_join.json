@@ -253,6 +253,30 @@
   }
  ],
  "config": {},
- "extra": {},
+ "extra": {
+  "linearData": {
+   "inputs": [
+    [
+     1,
+     "file"
+    ],
+    [
+     2,
+     "file"
+    ],
+    [
+     3,
+     "transition"
+    ],
+    [
+     3,
+     "seconds"
+    ]
+   ],
+   "outputs": [
+    4
+   ]
+  }
+ },
  "version": 0.4
 }

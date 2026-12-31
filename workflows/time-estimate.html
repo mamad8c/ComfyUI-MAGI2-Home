@@ -12,14 +12,14 @@
 <meta property="og:title" content="Know the time before you start">
 <meta property="og:description" content="MAGI-2 Home Time Estimate shows how long a clip will take on your PC, and what would make it faster.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?5a28fb83">
-<script src="../site.js?5a28fb83" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?ff749693">
+<script src="../site.js?ff749693" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.9</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -39,7 +39,7 @@
     <li><a href="../index.html#finder">Find your workflow</a></li>
     <li><a href="main.html">The main workflow</a></li>
     <li><a href="../workflows.html">All workflows</a></li>
-    <li><a href="../your-pc.html">Your PC</a></li>
+    <li><a href="../your-pc.html">Which settings for my PC?</a></li>
     <li><a href="../without-a-card.html">Without a card of your own</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
     <li><a href="../clips.html">Gallery</a></li>
@@ -52,13 +52,18 @@
     <li><a href="../prompts.html">Write a prompt</a></li>
     <li><a href="idea.html">A prompt from one sentence</a></li>
     <li><a href="first-picture.html">Start or end with your picture</a></li>
+    <li><a href="talk.html">Talk</a></li>
+    <li><a href="camera-move.html">Decide how the camera moves</a></li>
     <li><a href="scenes.html">Several scenes</a></li>
+    <li><a href="storyboard.html">Storyboard: the pictures first, then the clips</a></li>
     <li><a href="references.html">Follow a person, object, place or voice</a></li>
     <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
     <li><a href="variations.html">Variations of a clip you like</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="still-pictures.html">Still pictures</a></li>
+    <li><a href="night-list.html">Many clips overnight</a></li>
    </ul>
   </section>
   <section class="edit">
@@ -67,8 +72,11 @@
     <li><a href="continue.html">Continue a clip</a></li>
     <li><a href="change-seconds.html">Change some seconds</a></li>
     <li><a href="improve.html">Improve a clip</a></li>
+    <li><a href="change-shape.html">From 16:9 to 9:16, square or wider</a></li>
     <li><a href="last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="join.html">Join clips into a film</a></li>
+    <li><a href="cut.html">Keep the good seconds, make a loop, slow motion</a></li>
+    <li><a href="mix-sound.html">Music or a voice under a clip</a></li>
     <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="new-sound.html">New sound for a video</a></li>
     <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
@@ -83,6 +91,7 @@
     <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="720p.html">1280×720</a></li>
     <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="small-steps.html">Large clips, faster</a></li>
     <li><a href="attention.html">Cheaper attention</a></li>
     <li><a href="time-estimate.html" aria-current="page">Know the time before you start</a></li>
    </ul>
@@ -92,6 +101,7 @@
    <ul>
     <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="from-other-nodes.html">Workflows made for other MAGI-2 nodes</a></li>
     <li><a href="make-clip.html">From the command line</a></li>
    </ul>
   </section>
@@ -123,6 +133,7 @@
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#try-other-settings">Try other settings</a></li>
+<li class="l2"><a href="#what-would-help">What would help?</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
 </ul>
 </details><div class="text">
@@ -139,6 +150,14 @@
 <p>Type another size, length, number of clips or amount of RAM into the node, and the new time appears at once. Your workflow stays as it is until you press <em>Set in the workflow</em>.</p>
 <p><em>Clips at once</em> marks the number with the shortest time per clip. <em>Faster with</em> lists changes that would save time.</p>
 <p>Finished clips make the estimate better, unless <code>keep_timings</code> in <em>Load Model</em> is off. Without <em>Measure this PC</em> it is a rough guess.</p>
+<h2 id="what-would-help">What would help?<a class="anchor" href="#what-would-help" aria-label="Link to this section">#</a></h2>
+<p>Open <em>What would help?</em> in the node, or click the time on a sampler.</p>
+<ul>
+<li><strong>More RAM, a faster or second SSD, another card, other weights:</strong> each with the time of the clip in your workflow, the shortest first. <em>Nothing to gain here</em> means less than 5%.</li>
+<li><strong>A PC you don't have yet:</strong> choose its card, RAM and SSD under <em>This PC</em>. The list and the best values then count for it.</li>
+<li><strong>Set the best values for this PC:</strong> puts the memory settings of <em>Load Model</em> on auto if that is faster, and takes more detail where it costs no time. If the clip does not fit, it sets the largest that does. One line says what changed, <em>Undo</em> takes it back.</li>
+</ul>
+<p>The times are calculated. A second SSD counts as the speed of both together and needs <a href="../your-pc.html#a-slow-ssd">a copy of the weights</a>.</p>
 <h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>The first clip on a rented machine takes much longer.</strong> Loading can be slow there.</li>
@@ -153,6 +172,7 @@
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#try-other-settings">Try other settings</a></li>
+<li class="l2"><a href="#what-would-help">What would help?</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
 </ul>
 </aside> </main>

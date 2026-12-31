@@ -12,14 +12,14 @@
 <meta property="og:title" content="Gallery">
 <meta property="og:description" content="Every clip with its prompt, its settings and its workflow.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?5a28fb83">
-<script src="./site.js?5a28fb83" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?ff749693">
+<script src="./site.js?ff749693" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.9</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -39,7 +39,7 @@
     <li><a href="index.html#finder">Find your workflow</a></li>
     <li><a href="workflows/main.html">The main workflow</a></li>
     <li><a href="workflows.html">All workflows</a></li>
-    <li><a href="your-pc.html">Your PC</a></li>
+    <li><a href="your-pc.html">Which settings for my PC?</a></li>
     <li><a href="without-a-card.html">Without a card of your own</a></li>
     <li><a href="weights.html">Which weights?</a></li>
     <li><a href="clips.html" aria-current="page">Gallery</a></li>
@@ -52,13 +52,18 @@
     <li><a href="prompts.html">Write a prompt</a></li>
     <li><a href="workflows/idea.html">A prompt from one sentence</a></li>
     <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
+    <li><a href="workflows/talk.html">Talk</a></li>
+    <li><a href="workflows/camera-move.html">Decide how the camera moves</a></li>
     <li><a href="workflows/scenes.html">Several scenes</a></li>
+    <li><a href="workflows/storyboard.html">Storyboard: the pictures first, then the clips</a></li>
     <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
     <li><a href="workflows/rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
     <li><a href="workflows/variations.html">Variations of a clip you like</a></li>
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="workflows/still-pictures.html">Still pictures</a></li>
+    <li><a href="workflows/night-list.html">Many clips overnight</a></li>
    </ul>
   </section>
   <section class="edit">
@@ -67,8 +72,11 @@
     <li><a href="workflows/continue.html">Continue a clip</a></li>
     <li><a href="workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="workflows/improve.html">Improve a clip</a></li>
+    <li><a href="workflows/change-shape.html">From 16:9 to 9:16, square or wider</a></li>
     <li><a href="workflows/last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="workflows/join.html">Join clips into a film</a></li>
+    <li><a href="workflows/cut.html">Keep the good seconds, make a loop, slow motion</a></li>
+    <li><a href="workflows/mix-sound.html">Music or a voice under a clip</a></li>
     <li><a href="workflows/bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="workflows/new-sound.html">New sound for a video</a></li>
     <li><a href="workflows/refiner.html">1920×1088 at 25 fps</a></li>
@@ -83,6 +91,7 @@
     <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
    </ul>
@@ -92,6 +101,7 @@
    <ul>
     <li><a href="workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="workflows/from-other-nodes.html">Workflows made for other MAGI-2 nodes</a></li>
     <li><a href="workflows/make-clip.html">From the command line</a></li>
    </ul>
   </section>
@@ -121,6 +131,7 @@
 <p class="where start">Start</p>
 <h1 id="gallery">Gallery</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#neighbours-summer-games-30-seconds">Neighbours&#39; Summer Games, 30 seconds</a></li>
 <li class="l2"><a href="#moose-at-1280720">Moose at 1280×720</a></li>
 <li class="l2"><a href="#station-at-1280720">Station at 1280×720</a></li>
 <li class="l2"><a href="#knight">Knight</a></li>
@@ -140,6 +151,10 @@
 <p>Every clip with its prompt, its settings and its workflow.</p>
 <p>Times are from Run to the finished MP4, with a fast SSD. Drop the workflow into ComfyUI. <a href="results.html#clips">More times</a></p>
 <p>Generated with MAGI-2 (AI). Not made or endorsed by Sand.ai.</p>
+<h2 id="neighbours-summer-games-30-seconds">Neighbours' Summer Games, 30 seconds<a class="anchor" href="#neighbours-summer-games-30-seconds" aria-label="Link to this section">#</a></h2>
+<video controls loop playsinline preload="none" width="720" height="512" poster="samples/summer_games-still.webp" aria-label="Four neighbours blow soap bubbles, race on office chairs and catch a rubber duck as big as an armchair" src="samples/summer_games.mp4"></video>
+<p>720×512, 30 s in one go, 8 steps with <a href="workflows/lora-8-steps.html">Alissonerdx's LoRA</a>, seed 42, weights <code>magi2_qtip_15_mix</code>. RTX 5090, 31 GB of RAM: <strong>5 min</strong></p>
+<p><strong>Workflow:</strong> <a href="workflows/main.html">the main workflow</a>. It opens with this prompt</p>
 <h2 id="moose-at-1280720">Moose at 1280×720<a class="anchor" href="#moose-at-1280720" aria-label="Link to this section">#</a></h2>
 <video controls loop playsinline preload="none" width="1280" height="720" poster="samples/moose_720p-still.webp" aria-label="A woman whispers to the camera while a moose walks past behind her" src="samples/moose_720p.mp4"></video>
 <p>1280×720, 5 s, 16 steps, seed 42. RTX 4090, 61 GB of RAM: <strong>7 min 43 s</strong></p>
@@ -238,6 +253,7 @@ The woman stands up, and she and the dog run towards the camera, laughing and ba
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/samples/README.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#neighbours-summer-games-30-seconds">Neighbours&#39; Summer Games, 30 seconds</a></li>
 <li class="l2"><a href="#moose-at-1280720">Moose at 1280×720</a></li>
 <li class="l2"><a href="#station-at-1280720">Station at 1280×720</a></li>
 <li class="l2"><a href="#knight">Knight</a></li>

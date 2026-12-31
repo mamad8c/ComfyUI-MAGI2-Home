@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>30 seconds at 1280×720 · MAGI-2 Home</title>
-<meta name="description" content="10 min 39 s on an RTX 5090 with 94 GB of RAM and an SSD at 12.2 GB/s. The run used the card&#39;s whole 32 GB and up to 84 GB of RAM. Time estimate calculates...">
+<meta name="description" content="One clip of 30 seconds with sound, in one go and 8 steps: 10 min 39 s on an RTX 5090. Experimental. The main workflow does the same at a smaller size.">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/30-seconds.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="30 seconds at 1280×720">
-<meta property="og:description" content="10 min 39 s on an RTX 5090 with 94 GB of RAM and an SSD at 12.2 GB/s. The run used the card&#39;s whole 32 GB and up to 84 GB of RAM. Time estimate calculates...">
+<meta property="og:description" content="One clip of 30 seconds with sound, in one go and 8 steps: 10 min 39 s on an RTX 5090. Experimental. The main workflow does the same at a smaller size.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?5a28fb83">
-<script src="../site.js?5a28fb83" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?ff749693">
+<script src="../site.js?ff749693" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.9</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -39,7 +39,7 @@
     <li><a href="../index.html#finder">Find your workflow</a></li>
     <li><a href="main.html">The main workflow</a></li>
     <li><a href="../workflows.html">All workflows</a></li>
-    <li><a href="../your-pc.html">Your PC</a></li>
+    <li><a href="../your-pc.html">Which settings for my PC?</a></li>
     <li><a href="../without-a-card.html">Without a card of your own</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
     <li><a href="../clips.html">Gallery</a></li>
@@ -52,13 +52,18 @@
     <li><a href="../prompts.html">Write a prompt</a></li>
     <li><a href="idea.html">A prompt from one sentence</a></li>
     <li><a href="first-picture.html">Start or end with your picture</a></li>
+    <li><a href="talk.html">Talk</a></li>
+    <li><a href="camera-move.html">Decide how the camera moves</a></li>
     <li><a href="scenes.html">Several scenes</a></li>
+    <li><a href="storyboard.html">Storyboard: the pictures first, then the clips</a></li>
     <li><a href="references.html">Follow a person, object, place or voice</a></li>
     <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
     <li><a href="variations.html">Variations of a clip you like</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="still-pictures.html">Still pictures</a></li>
+    <li><a href="night-list.html">Many clips overnight</a></li>
    </ul>
   </section>
   <section class="edit">
@@ -67,8 +72,11 @@
     <li><a href="continue.html">Continue a clip</a></li>
     <li><a href="change-seconds.html">Change some seconds</a></li>
     <li><a href="improve.html">Improve a clip</a></li>
+    <li><a href="change-shape.html">From 16:9 to 9:16, square or wider</a></li>
     <li><a href="last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="join.html">Join clips into a film</a></li>
+    <li><a href="cut.html">Keep the good seconds, make a loop, slow motion</a></li>
+    <li><a href="mix-sound.html">Music or a voice under a clip</a></li>
     <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="new-sound.html">New sound for a video</a></li>
     <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
@@ -83,6 +91,7 @@
     <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="720p.html">1280×720</a></li>
     <li><a href="30-seconds.html" aria-current="page">30 seconds at 1280×720</a></li>
+    <li><a href="small-steps.html">Large clips, faster</a></li>
     <li><a href="attention.html">Cheaper attention</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
    </ul>
@@ -92,6 +101,7 @@
    <ul>
     <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="from-other-nodes.html">Workflows made for other MAGI-2 nodes</a></li>
     <li><a href="make-clip.html">From the command line</a></li>
    </ul>
   </section>
@@ -121,20 +131,26 @@
 <p class="where pc">Faster, larger, longer</p>
 <h1 id="30-seconds-at-1280720">30 seconds at 1280×720</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#what-happens">What happens</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#harder-cuts">Harder cuts</a></li>
-<li class="l2"><a href="#smaller-first-steps-in-other-clips">Smaller first steps in other clips</a></li>
 <li class="l2"><a href="#the-upscaler">The upscaler</a></li>
 </ul>
 </details><div class="text">
 
-<p><a href="main.html">The main workflow</a> makes 30 seconds in one go. This one is set to 1280×720. <strong>Experimental.</strong></p>
+<p>One clip of 30 seconds with sound, in one go and 8 steps: 10 min 39 s on an RTX 5090. <strong>Experimental.</strong> <a href="main.html">The main workflow</a> does the same at a smaller size.</p>
 <div class="get"><a class="button" href="magi2_home_30_seconds.json" download aria-label="Download workflow magi2_home_30_seconds.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_30_seconds.json</code> In <em>Templates</em>: <em>MAGI-2 30 seconds at 1280x720</em></span></div><a class="shot" href="../pictures/magi2_home_30_seconds-large.webp"><img src="../pictures/magi2_home_30_seconds.webp" width="3000" height="932" alt="magi2_home_30_seconds.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Open the workflow. If files are missing, press <em>Download</em> in <em>Load Model</em>.</li>
+<li>Write your prompt in <em>Text Encode</em>, <a href="../prompts.html#four-shots-in-30-seconds">shot by shot</a>.</li>
+<li>Press Run.</li>
+</ol>
 <div class="clips n1"><figure><video controls playsinline preload="none" width="1280" height="720" poster="../samples/30_seconds_720p-still.webp" aria-label="A hand touches a flower on the wallpaper and it becomes a butterfly; a monster made of roses and butterflies chases the camera; a woman at home stands in front of a wall full of butterflies" src="../samples/30_seconds_720p.mp4"></video><figcaption>Made with this workflow in ComfyUI: 10 min 39 s on an RTX 5090, 8 steps, seed 42. The cuts came out as short dissolves, and the monster runs with only its front paws on the wall.</figcaption></figure></div>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
-<p>10 min 39 s on an RTX 5090 with 94 GB of RAM and an SSD at 12.2 GB/s. The run used the card's whole 32 GB and up to 84 GB of RAM. <a href="time-estimate.html">Time estimate</a> calculates it for your PC.</p>
+<p>The 10 min 39 s are from Run to the finished MP4, with 94 GB of RAM and an SSD at 12.2 GB/s. The run used the card's whole 32 GB and up to 84 GB of RAM. <a href="time-estimate.html">Time estimate</a> calculates it for your PC.</p>
 <h2 id="what-happens">What happens<a class="anchor" href="#what-happens" aria-label="Link to this section">#</a></h2>
 <p>The first steps decide what happens in the clip, the last ones add the detail.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Steps, Size, Attention"><table role="table">
@@ -181,7 +197,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>small_steps</code>, <code>scale</code></td>
 <td role="cell" data-column="Node">the two <em>Small Steps</em></td>
-<td role="cell" data-column="What to do">1 and 0.5, then 6 and 0.75. <code>small_steps</code> counts from the start of the clip, so the node with 6 makes steps 2 to 6</td>
+<td role="cell" data-column="What to do">1 and 0.5, then 6 and 0.75. <code>small_steps</code> counts from the start of the clip, so the node with 6 makes steps 2 to 6. <a href="small-steps.html">More on this node</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>method</code>, <code>first_step</code></td>
@@ -201,7 +217,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>bits</code></td>
 <td role="cell" data-column="Node"><em>Sampler (Advanced)</em></td>
-<td role="cell" data-column="What to do"><code>1.58*8</code>. <code>auto</code> takes 2 bits with a LoRA and reads more from the SSD. If you see coloured streaks, use <code>auto</code></td>
+<td role="cell" data-column="What to do"><code>1.58*8</code>. <code>auto</code> takes 2 bits with a LoRA and reads more from the SSD. If you see colored streaks, use <code>auto</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -233,79 +249,20 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="smaller-first-steps-in-other-clips">Smaller first steps in other clips<a class="anchor" href="#smaller-first-steps-in-other-clips" aria-label="Link to this section">#</a></h2>
-<p>For 5 seconds at 1280×720 there is a <a href="720p.html#faster">ready workflow</a>. In others, connect <em>MAGI-2 Home Small Steps</em> between <em>Load Model</em> and the sampler, and the Wan 2.2 VAE to its <code>vae</code>.</p>
-<ul>
-<li><strong>More small steps:</strong> faster, and a little softer.</li>
-<li><strong><code>scale</code> 0.5:</strong> damages fine details. Use it for the first step only.</li>
-<li><strong>Two sizes:</strong> connect the node twice, as in this workflow.</li>
-<li><strong><code>upscaler</code>:</strong> v1 after the first step, v2 when more than half of the steps are done. <a href="#the-upscaler">Why</a></li>
-</ul>
-<p><a href="../reference/settings.html#magi-2-home-small-steps">All settings</a></p>
 <h2 id="the-upscaler">The upscaler<a class="anchor" href="#the-upscaler" aria-label="Link to this section">#</a></h2>
-<p><em>Small Steps</em> enlarges the unfinished clip, and MAGI-2 goes on from there. <a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">Our two networks</a> do it without leaving latent space: no decoding, no encoding. <em>Download</em> fetches them.</p>
-<p>The table compares the enlarging alone.</p>
-<div class="table list" tabindex="0" role="region" aria-label="Table: upscaler, In latent space, Near to the real video ¹, Time ²"><table role="table">
-<thead>
-<tr role="row">
-<th role="columnheader"><code>upscaler</code></th>
-<th role="columnheader">In latent space</th>
-<th role="columnheader">Near to the real video ¹</th>
-<th role="columnheader">Time ²</th>
-</tr>
-</thead>
-<tbody>
-<tr role="row">
-<td role="cell" data-column="upscaler">wan2.2_latent_upscaler_v1_mamad8</td>
-<td role="cell" data-column="In latent space">yes</td>
-<td role="cell" data-column="Near to the real video ¹">29.4 dB</td>
-<td role="cell" data-column="Time ²">0.2 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="upscaler">wan2.2_latent_upscaler_v2_mamad8</td>
-<td role="cell" data-column="In latent space">yes</td>
-<td role="cell" data-column="Near to the real video ¹">32.8 dB</td>
-<td role="cell" data-column="Time ²">1.2 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="upscaler">wan2.2_latent_resizer_fp16, by LBH</td>
-<td role="cell" data-column="In latent space">yes</td>
-<td role="cell" data-column="Near to the real video ¹">25.4 dB</td>
-<td role="cell" data-column="Time ²">—</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="upscaler">picture upscaler (mamad8)</td>
-<td role="cell" data-column="In latent space">no</td>
-<td role="cell" data-column="Near to the real video ¹">34.3 dB</td>
-<td role="cell" data-column="Time ²">—</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="upscaler">pixels</td>
-<td role="cell" data-column="In latent space">no</td>
-<td role="cell" data-column="Near to the real video ¹">34.0 dB</td>
-<td role="cell" data-column="Time ²">5.4 s</td>
-</tr>
-</tbody>
-</table></div>
-<p>¹ Eight clips with fast movement, 1.33 times larger. More is better; the VAE alone reaches 36.2 dB. ² 5 seconds to 1280×720 on an RTX 5090.</p>
-<ul>
-<li><strong>v1 after the first step:</strong> the picture is still a blur, and v1 keeps its contrast.</li>
-<li><strong>v2 for the last enlargement:</strong> the picture is nearly finished, and v2 keeps its lines clean.</li>
-</ul>
-<p>The examples and <em>Choose Quality</em> are set that way, with <code>detail</code> 0.3 at the last enlargement. <em>pixels</em> comes closest to a clip made at full size, but takes longer and needs 9.9 GB of the card, v2 2.7 GB.</p>
-<p>v2 needs ComfyUI's own <em>Load VAE</em> with <code>wan2.2_vae.safetensors</code>. With another VAE, <em>Small Steps</em> takes pixels and says so in the report.</p>
+<p>v1 after step 1, v2 after step 6. <a href="small-steps.html#which-upscaler">Why, and all others compared</a></p>
 
 </div>
 <nav class="turn" aria-label="Previous and next page">
-<a rel="prev" href="720p.html"><small>Previous</small>1280×720</a><a rel="next" href="attention.html"><small>Next</small>Cheaper attention</a></nav>
+<a rel="prev" href="720p.html"><small>Previous</small>1280×720</a><a rel="next" href="small-steps.html"><small>Next</small>Large clips, faster</a></nav>
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/30-seconds.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#what-happens">What happens</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#harder-cuts">Harder cuts</a></li>
-<li class="l2"><a href="#smaller-first-steps-in-other-clips">Smaller first steps in other clips</a></li>
 <li class="l2"><a href="#the-upscaler">The upscaler</a></li>
 </ul>
 </aside> </main>

@@ -7,10 +7,10 @@
    "type": "MAGI2HomeLoadModel",
    "pos": [
     600,
-    530
+    110
    ],
    "size": [
-    400,
+    620,
     114
    ],
    "flags": {},
@@ -49,8 +49,8 @@
    "id": 2,
    "type": "MAGI2HomeTextEncode",
    "pos": [
-    600,
-    300
+    1300,
+    110
    ],
    "size": [
     420,
@@ -175,8 +175,8 @@
    "id": 4,
    "type": "VAELoader",
    "pos": [
-    600,
-    1040
+    1300,
+    760
    ],
    "size": [
     300,
@@ -207,12 +207,12 @@
    "id": 5,
    "type": "MAGI2HomeLoadLoRA",
    "pos": [
-    1060,
+    1300,
     530
    ],
    "size": [
     420,
-    120
+    160
    ],
    "flags": {},
    "order": 4,
@@ -246,12 +246,12 @@
    "id": 6,
    "type": "MAGI2HomeKSampler",
    "pos": [
-    1540,
+    1780,
     110
    ],
    "size": [
     360,
-    264
+    320
    ],
    "flags": {},
    "order": 6,
@@ -325,12 +325,12 @@
    "id": 7,
    "type": "PreviewAny",
    "pos": [
-    2300,
-    760
+    2200,
+    355
    ],
    "size": [
-    620,
-    200
+    380,
+    300
    ],
    "flags": {},
    "order": 7,
@@ -352,18 +352,19 @@
    "properties": {
     "Node name for S&R": "PreviewAny"
    },
-   "widgets_values": []
+   "widgets_values": [],
+   "title": "Report"
   },
   {
    "id": 8,
    "type": "MAGI2HomeDecode",
    "pos": [
-    1960,
+    2200,
     110
    ],
    "size": [
-    260,
-    100
+    380,
+    175
    ],
    "flags": {},
    "order": 8,
@@ -409,15 +410,17 @@
     true,
     0,
     false,
-    "auto"
+    "auto",
+    true,
+    0
    ]
   },
   {
    "id": 9,
    "type": "MAGI2HomeSaveScene",
    "pos": [
-    2300,
-    110
+    600,
+    560
    ],
    "size": [
     620,
@@ -469,7 +472,7 @@
    ],
    "size": [
     320,
-    440
+    450
    ],
    "flags": {},
    "order": 3,
@@ -479,7 +482,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Every scene has its own box, *+ Add scene* makes one more. Every *Run* makes one scene, which goes on where the last one ends.\n\n**Good?** Press *Run* again for the next scene.\n\n**Bad?** Set `run` to *scene again*: it gets another seed.\n\n*all scenes* makes the rest without stopping. For another clip, change `name`. Everything lies in output/magi2_scenes.\n\n8 steps with the LoRA by Alissonerdx. For 16 steps, bypass *Load LoRA* (Ctrl+B) and set `steps` to 16.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer. *Scenes* is still experimental."
+    "Experimental. A clip that grows scene by scene: three scenes of 3 seconds with sound, 896×512, 8 steps.\n\n1. Write what happens, one box per scene. *+ Add scene* makes one more.\n2. Press *Run*. It makes one scene, which goes on where the last one ends.\n3. **Good?** Press *Run* again for the next scene.\n4. **Bad?** Set `run` to *scene again*: it gets another seed.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\n*all scenes* makes the rest without stopping. For another clip, change `name`. Everything lies in output/magi2_scenes.\n\nFiles are missing? Press *Download* in *Load Model*, also for the LoRA by Alissonerdx.\n\nNeeds version 2.9.0 of these nodes or newer."
    ]
   }
  ],
@@ -605,37 +608,76 @@
     40,
     20,
     500,
-    1110
+    1090
    ],
    "color": "#3f789e",
    "flags": {}
   },
   {
    "id": 2,
-   "title": "2. Leave these as they are for your first clip",
+   "title": "2. Press Run for each scene. Your clip grows here",
    "bounding": [
     580,
     20,
-    1660,
-    1110
+    660,
+    1090
    ],
-   "color": "#444444",
+   "color": "#3f789e",
    "flags": {}
   },
   {
    "id": 3,
-   "title": "3. Press Run for each scene. Your clip grows here",
+   "title": "Settings: leave these as they are for your first clip",
    "bounding": [
-    2280,
+    1280,
     20,
-    660,
-    1110
+    1320,
+    1090
    ],
-   "color": "#3f789e",
+   "color": "#444444",
    "flags": {}
   }
  ],
  "config": {},
- "extra": {},
+ "extra": {
+  "linearData": {
+   "inputs": [
+    [
+     3,
+     "magi2_scenes",
+     {
+      "height": 320
+     }
+    ],
+    [
+     3,
+     "name"
+    ],
+    [
+     3,
+     "run"
+    ],
+    [
+     3,
+     "seconds"
+    ],
+    [
+     3,
+     "width"
+    ],
+    [
+     3,
+     "height"
+    ],
+    [
+     6,
+     "magi2_advisor"
+    ]
+   ],
+   "outputs": [
+    9
+   ]
+  }
+ },
  "version": 0.4
 }

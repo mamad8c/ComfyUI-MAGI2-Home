@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Decide how the camera moves · MAGI-2 Home</title>
+<meta name="description" content="Choose a picture and a move, such as push in, orbit or crane. Camera Move makes a rough video of it, and the clip follows its camera. Experimental: make...">
+<link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/camera-move.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Decide how the camera moves">
+<meta property="og:description" content="Choose a picture and a move, such as push in, orbit or crane. Camera Move makes a rough video of it, and the clip follows its camera. Experimental: make...">
+<meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?ff749693">
+<script src="../site.js?ff749693" data-root="../"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+ <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.0</small></a>
+ <button class="find" type="button" data-search aria-label="Search">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+  <span>Search, or paste an error</span><kbd>/</kbd>
+ </button>
+ <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ <button class="icon theme" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="half" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg>
+ </button>
+</header>
+<div class="frame">
+ <nav id="nav" aria-label="Pages">
+  <section class="start">
+   <h2>Start</h2>
+   <ul>
+    <li><a href="../index.html">Overview</a></li>
+    <li><a href="../index.html#your-first-clip">Your first clip</a></li>
+    <li><a href="../index.html#finder">Find your workflow</a></li>
+    <li><a href="main.html">The main workflow</a></li>
+    <li><a href="../workflows.html">All workflows</a></li>
+    <li><a href="../your-pc.html">Which settings for my PC?</a></li>
+    <li><a href="../without-a-card.html">Without a card of your own</a></li>
+    <li><a href="../weights.html">Which weights?</a></li>
+    <li><a href="../clips.html">Gallery</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>Make a clip</h2>
+   <ul>
+    <li><a href="text-to-video.html">Text to video</a></li>
+    <li><a href="../prompts.html">Write a prompt</a></li>
+    <li><a href="idea.html">A prompt from one sentence</a></li>
+    <li><a href="first-picture.html">Start or end with your picture</a></li>
+    <li><a href="talk.html">Talk</a></li>
+    <li><a href="camera-move.html" aria-current="page">Decide how the camera moves</a></li>
+    <li><a href="scenes.html">Several scenes</a></li>
+    <li><a href="storyboard.html">Storyboard: the pictures first, then the clips</a></li>
+    <li><a href="references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
+    <li><a href="your-sound.html">A video for your sound</a></li>
+    <li><a href="several-clips.html">Several clips in one run</a></li>
+    <li><a href="variations.html">Variations of a clip you like</a></li>
+    <li><a href="different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="still-pictures.html">Still pictures</a></li>
+    <li><a href="night-list.html">Many clips overnight</a></li>
+   </ul>
+  </section>
+  <section class="edit">
+   <h2>Edit and finish</h2>
+   <ul>
+    <li><a href="continue.html">Continue a clip</a></li>
+    <li><a href="change-seconds.html">Change some seconds</a></li>
+    <li><a href="improve.html">Improve a clip</a></li>
+    <li><a href="change-shape.html">From 16:9 to 9:16, square or wider</a></li>
+    <li><a href="last-pass.html">Skin and detail from MiniMax H3</a></li>
+    <li><a href="join.html">Join clips into a film</a></li>
+    <li><a href="cut.html">Keep the good seconds, make a loop, slow motion</a></li>
+    <li><a href="mix-sound.html">Music or a voice under a clip</a></li>
+    <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
+    <li><a href="new-sound.html">New sound for a video</a></li>
+    <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="try-values.html">What does this setting do?</a></li>
+    <li><a href="compare.html">Compare clips</a></li>
+    <li><a href="save.html">Save a clip for Discord or for editing</a></li>
+   </ul>
+  </section>
+  <section class="pc">
+   <h2>Faster, larger, longer</h2>
+   <ul>
+    <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="720p.html">1280×720</a></li>
+    <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="small-steps.html">Large clips, faster</a></li>
+    <li><a href="attention.html">Cheaper attention</a></li>
+    <li><a href="time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>With other programs</h2>
+   <ul>
+    <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="from-other-nodes.html">Workflows made for other MAGI-2 nodes</a></li>
+    <li><a href="make-clip.html">From the command line</a></li>
+   </ul>
+  </section>
+  <section class="help">
+   <h2>Help</h2>
+   <ul>
+    <li><a href="../troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="../faq.html">FAQ</a></li>
+   </ul>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="../reference/settings.html">Every setting</a></li>
+    <li><a href="../reference/report.html">The report</a></li>
+    <li><a href="../results.html">Results</a></li>
+    <li><a href="../reference/how-it-works.html">How it works</a></li>
+    <li><a href="../reference/development.html">Development</a></li>
+    <li><a href="../changelog.html">Changelog</a></li>
+    <li><a href="../roadmap.html">Roadmap</a></li>
+   </ul>
+  </section>
+  <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ </nav>
+ <main id="content" tabindex="-1">
+<article>
+<p class="where workflows">Make a clip</p>
+<h1 id="decide-how-the-camera-moves">Decide how the camera moves</h1>
+<details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#the-moves">The moves</a></li>
+<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#with-a-depth-picture">With a depth picture</a></li>
+<li class="l2"><a href="#in-your-own-workflow">In your own workflow</a></li>
+<li class="l2"><a href="#problems">Problems</a></li>
+</ul>
+</details><div class="text">
+
+<p>Choose a picture and a move, such as push in, orbit or crane. <em>Camera Move</em> makes a rough video of it, and the clip follows its camera. <strong>Experimental:</strong> make several seeds and keep the best.</p>
+<p><img src="../samples/camera_move.webp" alt="One picture of a woman on a pier, moved four ways: push in, pull back, slide right, crane up" /></p>
+<p><em>Four rough videos from one picture. The clip is meant to take their camera, not their look.</em></p>
+<div class="get"><a class="button" href="magi2_home_camera_move.json" download aria-label="Download workflow magi2_home_camera_move.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_camera_move.json</code> In <em>Templates</em>: <em>MAGI-2 Decide how the camera moves</em></span></div>
+<h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Choose the picture in <em>Your picture</em>. The clip starts with it.</li>
+<li>In <em>Camera Move</em>, click a move. Its symbol shows what it does.</li>
+<li>Write what happens. The words for the camera are put in for you.</li>
+<li>Press <em>Show the rough video</em>. The move appears in the node after a few seconds.</li>
+<li>Press Run.</li>
+</ol>
+<h2 id="the-moves">The moves<a class="anchor" href="#the-moves" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: Move, What the camera does"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Move</th>
+<th role="columnheader">What the camera does</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Move"><em>push in</em>, <em>pull back</em></td>
+<td role="cell" data-column="What the camera does">travels forward or backward</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Move"><em>slide left</em>, <em>slide right</em></td>
+<td role="cell" data-column="What the camera does">travels to the side</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Move"><em>crane up</em>, <em>crane down</em></td>
+<td role="cell" data-column="What the camera does">rises or sinks</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Move"><em>orbit left</em>, <em>orbit right</em></td>
+<td role="cell" data-column="What the camera does">travels around what stands in the middle</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Move"><em>pan left</em>, <em>pan right</em>, <em>tilt up</em>, <em>tilt down</em></td>
+<td role="cell" data-column="What the camera does">turns on the spot</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Move"><em>handheld</em></td>
+<td role="cell" data-column="What the camera does">stays in place, held by a hand</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Move"><em>still</em></td>
+<td role="cell" data-column="What the camera does">does not move</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: Setting, What to do"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>distance</code></td>
+<td role="cell" data-column="What to do">How far. 1 is a calm move; for pan and orbit, a turn of 20 degrees</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>easing</code></td>
+<td role="cell" data-column="What to do"><em>soft start and end</em>, or <em>steady</em> for the same speed from the first to the last frame</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting">The node <em>Seconds</em></td>
+<td role="cell" data-column="What to do">The length of the clip and of the rough video</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>move_seconds</code>, advanced</td>
+<td role="cell" data-column="What to do">Shorter than the clip: a faster move, and then the camera stays still</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>handheld</code>, advanced</td>
+<td role="cell" data-column="What to do">Adds the small movements of a hand to any move</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>picture_is</code>, advanced</td>
+<td role="cell" data-column="What to do"><em>at the end</em>: the camera arrives at your picture. Connect the picture to <code>last_frame</code> of <em>Empty Latent</em> instead of <code>first_frame</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../reference/settings.html#magi-2-home-camera-move">All settings</a></p>
+<h2 id="with-a-depth-picture">With a depth picture<a class="anchor" href="#with-a-depth-picture" aria-label="Link to this section">#</a></h2>
+<p>When a camera travels, near things pass by faster than far ones. For this, <em>Camera Move</em> has to know what is near.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: , Without depth, With depth"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader"></th>
+<th role="columnheader">Without <code>depth</code></th>
+<th role="columnheader">With <code>depth</code></th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="">How it knows</td>
+<td role="cell" data-column="Without depth">It guesses: the lower part of the picture is ground that comes closer, the middle stands halfway</td>
+<td role="cell" data-column="With depth">Any depth node, such as Depth Anything, connected to <code>depth</code></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="">Works well for</td>
+<td role="cell" data-column="Without depth"><em>push in</em>, <em>pull back</em>, <em>pan</em>, <em>tilt</em>, <em>handheld</em>, small moves of any kind</td>
+<td role="cell" data-column="With depth">every move</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="">Can't do</td>
+<td role="cell" data-column="Without depth">People and trees do not come off their background. In a wide <em>orbit</em> or <em>slide</em>, they lean</td>
+<td role="cell" data-column="With depth">See behind things: what was hidden is filled softly</td>
+</tr>
+</tbody>
+</table></div>
+<p>If near and far are swapped, set <code>depth_colors</code> to <em>black is near</em>.</p>
+<h2 id="in-your-own-workflow">In your own workflow<a class="anchor" href="#in-your-own-workflow" aria-label="Link to this section">#</a></h2>
+<p>Connect <code>rough_video</code> to <code>ref_1</code> of <a href="references.html"><em>References</em></a>, choose <em>camera and cuts</em> under <code>take</code>, and connect <code>prompt</code> to <em>Text Encode</em>. People, places and voices follow as <code>ref_2</code>, <code>ref_3</code> and so on.</p>
+<p>For a camera with cuts, or people who move in it, use <a href="rough-scene.html">a rough 3D scene</a>.</p>
+<h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>The edges of the clip are blurred.</strong> The camera went far out of the picture. Lower <code>distance</code>.</li>
+<li><strong>Nobody moves.</strong> Say in the prompt what each person does.</li>
+</ul>
+
+</div>
+<nav class="turn" aria-label="Previous and next page">
+<a rel="prev" href="talk.html"><small>Previous</small>Talk</a><a rel="next" href="scenes.html"><small>Next</small>Several scenes</a></nav>
+<p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/camera-move.md">This page on GitHub</a></p>
+</article>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#the-moves">The moves</a></li>
+<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#with-a-depth-picture">With a depth picture</a></li>
+<li class="l2"><a href="#in-your-own-workflow">In your own workflow</a></li>
+<li class="l2"><a href="#problems">Problems</a></li>
+</ul>
+</aside> </main>
+</div>
+<dialog class="search" aria-label="Search">
+ <form method="dialog">
+  <input type="search" placeholder="Search, or paste an error message" aria-label="Search all pages" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits">
+  <button class="quiet">Close</button>
+ </form>
+ <p class="state" role="status"></p>
+ <ul id="hits" role="listbox" aria-label="Results"></ul>
+</dialog>
+</body>
+</html>

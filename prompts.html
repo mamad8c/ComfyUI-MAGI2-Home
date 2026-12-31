@@ -12,14 +12,14 @@
 <meta property="og:title" content="Write a prompt">
 <meta property="og:description" content="MAGI-2 films what the prompt says, and learned from long, detailed descriptions. Write full sentences, in this order:">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?5a28fb83">
-<script src="./site.js?5a28fb83" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?ff749693">
+<script src="./site.js?ff749693" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.9</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -39,7 +39,7 @@
     <li><a href="index.html#finder">Find your workflow</a></li>
     <li><a href="workflows/main.html">The main workflow</a></li>
     <li><a href="workflows.html">All workflows</a></li>
-    <li><a href="your-pc.html">Your PC</a></li>
+    <li><a href="your-pc.html">Which settings for my PC?</a></li>
     <li><a href="without-a-card.html">Without a card of your own</a></li>
     <li><a href="weights.html">Which weights?</a></li>
     <li><a href="clips.html">Gallery</a></li>
@@ -52,13 +52,18 @@
     <li><a href="prompts.html" aria-current="page">Write a prompt</a></li>
     <li><a href="workflows/idea.html">A prompt from one sentence</a></li>
     <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
+    <li><a href="workflows/talk.html">Talk</a></li>
+    <li><a href="workflows/camera-move.html">Decide how the camera moves</a></li>
     <li><a href="workflows/scenes.html">Several scenes</a></li>
+    <li><a href="workflows/storyboard.html">Storyboard: the pictures first, then the clips</a></li>
     <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
     <li><a href="workflows/rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
     <li><a href="workflows/variations.html">Variations of a clip you like</a></li>
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="workflows/still-pictures.html">Still pictures</a></li>
+    <li><a href="workflows/night-list.html">Many clips overnight</a></li>
    </ul>
   </section>
   <section class="edit">
@@ -67,8 +72,11 @@
     <li><a href="workflows/continue.html">Continue a clip</a></li>
     <li><a href="workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="workflows/improve.html">Improve a clip</a></li>
+    <li><a href="workflows/change-shape.html">From 16:9 to 9:16, square or wider</a></li>
     <li><a href="workflows/last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="workflows/join.html">Join clips into a film</a></li>
+    <li><a href="workflows/cut.html">Keep the good seconds, make a loop, slow motion</a></li>
+    <li><a href="workflows/mix-sound.html">Music or a voice under a clip</a></li>
     <li><a href="workflows/bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="workflows/new-sound.html">New sound for a video</a></li>
     <li><a href="workflows/refiner.html">1920×1088 at 25 fps</a></li>
@@ -83,6 +91,7 @@
     <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
    </ul>
@@ -92,6 +101,7 @@
    <ul>
     <li><a href="workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="workflows/from-other-nodes.html">Workflows made for other MAGI-2 nodes</a></li>
     <li><a href="workflows/make-clip.html">From the command line</a></li>
    </ul>
   </section>
@@ -125,14 +135,14 @@
 <li class="l2"><a href="#speech">Speech</a></li>
 <li class="l2"><a href="#no-music">No music</a></li>
 <li class="l2"><a href="#references">References</a></li>
-<li class="l2"><a href="#several-scenes">Several scenes</a></li>
+<li class="l2"><a href="#several-shots-in-one-clip">Several shots in one clip</a></li>
 <li class="l2"><a href="#let-an-assistant-write-it">Let an assistant write it</a></li>
 <li class="l2"><a href="#five-prompts-to-copy">Five prompts to copy</a></li>
 <li class="l3"><a href="#one-person-whispers">One person whispers</a></li>
 <li class="l3"><a href="#two-people-talk">Two people talk</a></li>
 <li class="l3"><a href="#many-people-no-speech">Many people, no speech</a></li>
 <li class="l3"><a href="#a-person-and-a-place-from-pictures">A person and a place from pictures</a></li>
-<li class="l3"><a href="#four-scenes-in-30-seconds">Four scenes in 30 seconds</a></li>
+<li class="l3"><a href="#four-shots-in-30-seconds">Four shots in 30 seconds</a></li>
 </ul>
 </details><div class="text">
 
@@ -158,12 +168,14 @@
 <h2 id="no-music">No music<a class="anchor" href="#no-music" aria-label="Link to this section">#</a></h2>
 <p>Write &quot;No music.&quot; and name the sounds one should hear instead. The node does the first by itself: <code>music</code> is set to <code>none</code>. If writing appears in the picture, add &quot;No captions.&quot;</p>
 <h2 id="references">References<a class="anchor" href="#references" aria-label="Link to this section">#</a></h2>
-<p>Use the name on the input: <code>ref_1</code>, <code>ref_2</code>. <code>@Image1</code>, <code>@Video1</code> and <code>@Audio1</code> work too. Begin with one line for each: what it shows, what to keep, what to leave out. Then use the name in the scene. <a href="#a-person-and-a-place-from-pictures">Example</a></p>
-<h2 id="several-scenes">Several scenes<a class="anchor" href="#several-scenes" aria-label="Link to this section">#</a></h2>
-<p>Say how many shots there are, then describe each in a paragraph of its own: <code>Shot 1.</code>, <code>Shot 2.</code> Put the speech into the shot in which it is said. Look and sound of the whole clip come last. <a href="#four-scenes-in-30-seconds">Example</a></p>
+<p>Use the name on the input: <code>ref_1</code>, <code>ref_2</code>. <code>@Image1</code>, <code>@Video1</code> and <code>@Audio1</code> work too, and so do <code>&lt;image_1&gt;</code>, <code>[Image 1]</code> and <code>@图片1</code> from other tools. Type <code>@</code> in a prompt to choose from the connected references. Begin with one line for each: what it shows, what to keep, what to leave out. Then use the name in the scene. <a href="#a-person-and-a-place-from-pictures">Example</a></p>
+<h2 id="several-shots-in-one-clip">Several shots in one clip<a class="anchor" href="#several-shots-in-one-clip" aria-label="Link to this section">#</a></h2>
+<p>Say how many shots there are, then describe each in a paragraph of its own: <code>Shot 1.</code>, <code>Shot 2.</code> Put the speech into the shot in which it is said. Look and sound of the whole clip come last. For a prompt of its own for each scene, use <a href="workflows/scenes.html"><em>Scenes</em></a>. <a href="#four-shots-in-30-seconds">Example</a></p>
+<p><strong>Several people:</strong> in every shot, say how many there are and where each one stands: &quot;Exactly four people, from left to right: Bruno in red, Olga in purple, Kofi in yellow, Mei in green.&quot; Otherwise the same person can appear twice.</p>
+<p><strong>Second by second (experimental):</strong> open <em>Timeline</em> in <em>Prompt</em>. Drag the blocks in its three rows, action, speech and camera, to the second where they belong. <em>+ Cut</em> begins another shot, <em>Show prompt</em> shows the result.</p>
 <h2 id="let-an-assistant-write-it">Let an assistant write it<a class="anchor" href="#let-an-assistant-write-it" aria-label="Link to this section">#</a></h2>
 <p>Copy <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/prompt-assistant.txt">prompt-assistant.txt</a> into any AI assistant and add your idea. Paste the answer into <code>from_assistant</code> of <em>MAGI-2 Home Prompt</em>.</p>
-<p>The JSON of <a href="https://github.com/SandAI-org/MAGI-2/tree/main/inference/prompt_enhancement/prompts">Sand.ai's prompt helper</a> belongs there too. The node turns it into the text that MAGI-2 was trained with. Pasted into <em>Text Encode</em>, it loses its braces.</p>
+<p>The JSON of <a href="https://github.com/SandAI-org/MAGI-2/tree/main/inference/prompt_enhancement/prompts">Sand.ai's prompt helper</a> works there too, and in <em>Text Encode</em>. The node turns it into the text that MAGI-2 was trained with.</p>
 <h2 id="five-prompts-to-copy">Five prompts to copy<a class="anchor" href="#five-prompts-to-copy" aria-label="Link to this section">#</a></h2>
 <h3 id="one-person-whispers">One person whispers<a class="anchor" href="#one-person-whispers" aria-label="Link to this section">#</a></h3>
 <blockquote>
@@ -187,7 +199,7 @@ ref_2: the kitchen. Keep the room, the furniture and the light. Leave out any pe
 <p>One continuous shot of five seconds without a cut. From the first moment on, the woman from ref_1 sits at the table in the kitchen from ref_2. She pours tea into a white cup, puts the pot down and lifts the cup to her mouth. The camera stands still. Sound: tea running into the cup, the pot touching the table.</p>
 </blockquote>
 <p><a href="workflows/references.html">Workflow</a></p>
-<h3 id="four-scenes-in-30-seconds">Four scenes in 30 seconds<a class="anchor" href="#four-scenes-in-30-seconds" aria-label="Link to this section">#</a></h3>
+<h3 id="four-shots-in-30-seconds">Four shots in 30 seconds<a class="anchor" href="#four-shots-in-30-seconds" aria-label="Link to this section">#</a></h3>
 <details><summary>Show the prompt</summary>
 <blockquote>
 <p>A 30-second photorealistic horror film in first-person view, seen directly through the eyes of Daniel, a terrified man on the run. Clean full-frame widescreen picture, sharp from edge to edge. Four shots, joined by hard cuts.</p>
@@ -211,14 +223,14 @@ ref_2: the kitchen. Keep the room, the furniture and the light. Leave out any pe
 <li class="l2"><a href="#speech">Speech</a></li>
 <li class="l2"><a href="#no-music">No music</a></li>
 <li class="l2"><a href="#references">References</a></li>
-<li class="l2"><a href="#several-scenes">Several scenes</a></li>
+<li class="l2"><a href="#several-shots-in-one-clip">Several shots in one clip</a></li>
 <li class="l2"><a href="#let-an-assistant-write-it">Let an assistant write it</a></li>
 <li class="l2"><a href="#five-prompts-to-copy">Five prompts to copy</a></li>
 <li class="l3"><a href="#one-person-whispers">One person whispers</a></li>
 <li class="l3"><a href="#two-people-talk">Two people talk</a></li>
 <li class="l3"><a href="#many-people-no-speech">Many people, no speech</a></li>
 <li class="l3"><a href="#a-person-and-a-place-from-pictures">A person and a place from pictures</a></li>
-<li class="l3"><a href="#four-scenes-in-30-seconds">Four scenes in 30 seconds</a></li>
+<li class="l3"><a href="#four-shots-in-30-seconds">Four shots in 30 seconds</a></li>
 </ul>
 </aside> </main>
 </div>

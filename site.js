@@ -161,12 +161,12 @@ function search() {
   let index, chosen = 0;
   const norm = s => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[“”"'‘’`*]/g, "").replace(/(\d) ?x ?(\d)/g, "$1×$2").replace(/\s+/g, " ").trim();
   // What people type, and what these pages call it.
-  const known = { "720p": "1280×720", hd: "1280×720", vram: "card memory", oom: "out of memory", i2v: "your picture", t2v: "text to video", nvme: "ssd", license: "licence" };
+  const known = { "720p": "1280×720", hd: "1280×720", vram: "card memory", oom: "out of memory", i2v: "your picture", t2v: "text to video", nvme: "ssd", license: "licence", upscale: "larger", image: "picture", photo: "picture", audio: "sound", gpu: "card" };
   const load = async () => {
     if (index) return;
     const rows = await (await fetch(root + "search.json")).json();
     index = rows.map(([url, title, head, text, group]) => ({ url, title, head, text, group, t: norm(title), h: norm(head), x: norm(text),
-      parts: norm(head).split(/…|\.\.\./).map(p => p.trim()).filter(p => p.length > 2) }));
+      ways: norm(head).split(" / ").map(way => way.split(/…|\.\.\./).map(p => p.trim()).filter(p => p.length > 2)) }));      // two messages with one answer: "… / …"
   };
   const open = async () => {
     if (!dialog.open) dialog.showModal();
@@ -175,12 +175,12 @@ function search() {
   };
   const score = (d, q, words) => {
     let s = 0;
-    if (d.parts.length && d.parts.join("").length > 11) {
+    s = Math.max(0, ...d.ways.map(parts => {
       let at = 0;
-      if (d.parts.every(p => (at = q.indexOf(p, at)) >= 0 && (at += p.length))) s += 1000 + d.parts.join("").length;
-    }
+      return parts.join("").length > 11 && parts.every(p => (at = q.indexOf(p, at)) >= 0 && (at += p.length)) ? 1000 + parts.join("").length : 0;
+    }));
     if (d.h === q) s += 200;
-    if (d.h.includes(q)) s += (q.length > 20 ? 600 : 300) - Math.min(100, d.h.length - q.length);
+    if (d.h.includes(q) && !(/^\d/.test(q) && new RegExp("\\d" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(d.h))) s += (q.length > 20 ? 600 : 300) - Math.min(100, d.h.length - q.length);
     if (d.t.includes(q)) s += d.h ? 60 : 250;
     if (d.x.includes(q)) s += q.length > 20 ? 400 : 100;
     let hit = 0;

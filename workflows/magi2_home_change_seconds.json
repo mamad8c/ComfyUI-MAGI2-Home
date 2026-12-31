@@ -6,11 +6,11 @@
    "id": 1,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    980,
-    530
+    600,
+    110
    ],
    "size": [
-    400,
+    520,
     114
    ],
    "flags": {},
@@ -49,12 +49,12 @@
    "id": 2,
    "type": "MAGI2HomeTextEncode",
    "pos": [
-    440,
-    110
+    60,
+    560
    ],
    "size": [
     460,
-    260
+    300
    ],
    "flags": {},
    "order": 1,
@@ -87,8 +87,8 @@
    "id": 3,
    "type": "MAGI2HomeChangeSeconds",
    "pos": [
-    440,
-    440
+    60,
+    930
    ],
    "size": [
     460,
@@ -144,8 +144,8 @@
    "id": 4,
    "type": "VAELoader",
    "pos": [
-    980,
-    1040
+    1200,
+    760
    ],
    "size": [
     300,
@@ -176,12 +176,12 @@
    "id": 5,
    "type": "MAGI2HomeLoadLoRA",
    "pos": [
-    1440,
+    1200,
     530
    ],
    "size": [
     420,
-    120
+    160
    ],
    "flags": {},
    "order": 5,
@@ -215,12 +215,12 @@
    "id": 6,
    "type": "MAGI2HomeKSampler",
    "pos": [
-    1920,
+    1680,
     110
    ],
    "size": [
     360,
-    264
+    320
    ],
    "flags": {},
    "order": 6,
@@ -285,12 +285,12 @@
    "id": 7,
    "type": "PreviewAny",
    "pos": [
-    3000,
-    700
+    2100,
+    645
    ],
    "size": [
-    520,
-    200
+    380,
+    300
    ],
    "flags": {},
    "order": 7,
@@ -312,18 +312,19 @@
    "properties": {
     "Node name for S&R": "PreviewAny"
    },
-   "widgets_values": []
+   "widgets_values": [],
+   "title": "Report"
   },
   {
    "id": 8,
    "type": "MAGI2HomeDecode",
    "pos": [
-    2340,
+    2100,
     110
    ],
    "size": [
-    260,
-    100
+    380,
+    175
    ],
    "flags": {},
    "order": 8,
@@ -371,19 +372,21 @@
     true,
     0,
     false,
-    "auto"
+    "auto",
+    true,
+    0
    ]
   },
   {
    "id": 9,
    "type": "CreateVideo",
    "pos": [
-    2660,
-    110
+    2100,
+    355
    ],
    "size": [
-    260,
-    190
+    380,
+    220
    ],
    "flags": {},
    "order": 9,
@@ -432,12 +435,12 @@
    "id": 10,
    "type": "SaveVideo",
    "pos": [
-    3000,
-    110
+    600,
+    560
    ],
    "size": [
     520,
-    460
+    420
    ],
    "flags": {},
    "order": 10,
@@ -475,7 +478,7 @@
    ],
    "size": [
     320,
-    440
+    426
    ],
    "flags": {},
    "order": 11,
@@ -485,7 +488,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Some seconds of your clip are made again. Everything before and after them stays as it is.\n\n1. Choose the clip in *Your clip*.\n2. In *Change Seconds*, set `from` and `to`, in seconds.\n3. In the prompt, describe the clip as it shall be, with the new part in it.\n4. Press *Run*.\n\n`change` keeps the picture or the sound, if you want only the other one new.\n\n*Change Seconds* is still experimental.\n\n8 steps with the LoRA by Alissonerdx. For 16 steps, bypass *Load LoRA* (Ctrl+B) and set `steps` to 16.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
+    "Experimental. Some seconds of your clip are made again. Everything before and after them stays as it is.\n\n1. Choose the clip in *Your clip*.\n2. In *Change Seconds*, set `from` and `to`, in seconds.\n3. In the prompt, describe the whole clip, with the new part in it.\n\n**Another sentence, same picture:** set `change` to sound.\n\n**Better:** bypass *Load LoRA* (Ctrl+B) and set `steps` to 16.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.9.0 of these nodes or newer."
    ]
   },
   {
@@ -496,8 +499,8 @@
     110
    ],
    "size": [
-    320,
-    410
+    460,
+    380
    ],
    "flags": {},
    "order": 2,
@@ -635,38 +638,81 @@
    "bounding": [
     40,
     20,
-    880,
-    1110
+    500,
+    1160
    ],
    "color": "#3f789e",
    "flags": {}
   },
   {
    "id": 2,
-   "title": "2. Leave these as they are for your first clip",
+   "title": "2. Press Download, then Run. Your video appears here",
    "bounding": [
-    960,
+    580,
     20,
-    1980,
-    1110
+    560,
+    1160
    ],
-   "color": "#444444",
+   "color": "#3f789e",
    "flags": {}
   },
   {
    "id": 3,
-   "title": "3. Press Run. The whole clip appears here",
+   "title": "Settings: leave these as they are for your first clip",
    "bounding": [
-    2980,
+    1180,
     20,
-    560,
-    1110
+    1320,
+    1160
    ],
-   "color": "#3f789e",
+   "color": "#444444",
    "flags": {}
   }
  ],
  "config": {},
- "extra": {},
+ "extra": {
+  "linearData": {
+   "inputs": [
+    [
+     12,
+     "file"
+    ],
+    [
+     3,
+     "start"
+    ],
+    [
+     3,
+     "end"
+    ],
+    [
+     3,
+     "change"
+    ],
+    [
+     2,
+     "prompt",
+     {
+      "height": 220
+     }
+    ],
+    [
+     6,
+     "seed"
+    ],
+    [
+     6,
+     "steps"
+    ],
+    [
+     6,
+     "magi2_advisor"
+    ]
+   ],
+   "outputs": [
+    10
+   ]
+  }
+ },
  "version": 0.4
 }

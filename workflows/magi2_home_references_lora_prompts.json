@@ -6,12 +6,12 @@
    "id": 1,
    "type": "MAGI2HomeReferences",
    "pos": [
-    780,
+    540,
     110
    ],
    "size": [
-    280,
-    260
+    460,
+    336
    ],
    "flags": {},
    "order": 0,
@@ -106,8 +106,8 @@
     110
    ],
    "size": [
-    300,
-    340
+    220,
+    290
    ],
    "flags": {},
    "order": 1,
@@ -139,12 +139,12 @@
    "id": 4,
    "type": "LoadImage",
    "pos": [
-    60,
-    510
+    300,
+    110
    ],
    "size": [
-    300,
-    340
+    220,
+    290
    ],
    "flags": {},
    "order": 2,
@@ -176,12 +176,12 @@
    "id": 6,
    "type": "LoadImage",
    "pos": [
-    60,
-    910
+    -300,
+    1246
    ],
    "size": [
-    300,
-    340
+    246,
+    290
    ],
    "flags": {},
    "order": 3,
@@ -207,18 +207,18 @@
    "widgets_values": [
     "example.png"
    ],
-   "title": "Picture 3: switch on for more pictures"
+   "title": "Picture 3"
   },
   {
    "id": 8,
    "type": "LoadImage",
    "pos": [
-    60,
-    1310
+    -36,
+    1246
    ],
    "size": [
-    300,
-    340
+    246,
+    290
    ],
    "flags": {},
    "order": 4,
@@ -244,18 +244,18 @@
    "widgets_values": [
     "example.png"
    ],
-   "title": "Picture 4: switch on for more pictures"
+   "title": "Picture 4"
   },
   {
    "id": 12,
    "type": "LoadImage",
    "pos": [
-    420,
-    110
+    228,
+    1246
    ],
    "size": [
-    300,
-    340
+    246,
+    290
    ],
    "flags": {},
    "order": 5,
@@ -281,18 +281,18 @@
    "widgets_values": [
     "example.png"
    ],
-   "title": "Picture 5: switch on for more pictures"
+   "title": "Picture 5"
   },
   {
    "id": 14,
    "type": "LoadImage",
    "pos": [
-    420,
-    510
+    492,
+    1246
    ],
    "size": [
-    300,
-    340
+    246,
+    290
    ],
    "flags": {},
    "order": 6,
@@ -318,18 +318,18 @@
    "widgets_values": [
     "example.png"
    ],
-   "title": "Picture 6: switch on for more pictures"
+   "title": "Picture 6"
   },
   {
    "id": 16,
    "type": "LoadImage",
    "pos": [
-    420,
-    910
+    756,
+    1246
    ],
    "size": [
-    300,
-    340
+    246,
+    290
    ],
    "flags": {},
    "order": 7,
@@ -355,18 +355,18 @@
    "widgets_values": [
     "example.png"
    ],
-   "title": "Picture 7: switch on for more pictures"
+   "title": "Picture 7"
   },
   {
    "id": 18,
    "type": "LoadImage",
    "pos": [
-    420,
-    1310
+    -300,
+    1606
    ],
    "size": [
-    300,
-    340
+    246,
+    290
    ],
    "flags": {},
    "order": 8,
@@ -392,17 +392,17 @@
    "widgets_values": [
     "example.png"
    ],
-   "title": "Picture 8: switch on for more pictures"
+   "title": "Picture 8"
   },
   {
    "id": 19,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    1660,
-    530
+    1080,
+    110
    ],
    "size": [
-    400,
+    520,
     114
    ],
    "flags": {},
@@ -441,12 +441,12 @@
    "id": 20,
    "type": "MAGI2HomeTextEncodeSeveral",
    "pos": [
-    1120,
-    110
+    540,
+    516
    ],
    "size": [
     460,
-    700
+    580
    ],
    "flags": {},
    "order": 10,
@@ -493,8 +493,8 @@
    "id": 21,
    "type": "VAELoader",
    "pos": [
-    1660,
-    1040
+    1680,
+    760
    ],
    "size": [
     300,
@@ -525,12 +525,12 @@
    "id": 22,
    "type": "MAGI2HomeEncodeReferences",
    "pos": [
-    1660,
-    1160
+    1680,
+    890
    ],
    "size": [
-    460,
-    136
+    420,
+    170
    ],
    "flags": {},
    "order": 12,
@@ -572,12 +572,12 @@
    "id": 23,
    "type": "MAGI2HomeLoadLoRA",
    "pos": [
-    2180,
+    1680,
     530
    ],
    "size": [
     420,
-    120
+    160
    ],
    "flags": {},
    "order": 13,
@@ -611,12 +611,12 @@
    "id": 24,
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
-    1120,
-    880
+    60,
+    470
    ],
    "size": [
     460,
-    230
+    314
    ],
    "flags": {},
    "order": 14,
@@ -675,7 +675,7 @@
    "id": 25,
    "type": "MAGI2HomeTimeEstimate",
    "pos": [
-    2660,
+    2160,
     110
    ],
    "size": [
@@ -744,12 +744,12 @@
    "id": 26,
    "type": "MAGI2HomeKSampler",
    "pos": [
-    3120,
+    2620,
     110
    ],
    "size": [
     360,
-    264
+    320
    ],
    "flags": {},
    "order": 16,
@@ -814,12 +814,12 @@
    "id": 27,
    "type": "PreviewAny",
    "pos": [
-    4200,
-    700
+    3040,
+    645
    ],
    "size": [
-    520,
-    200
+    380,
+    300
    ],
    "flags": {},
    "order": 17,
@@ -841,18 +841,19 @@
    "properties": {
     "Node name for S&R": "PreviewAny"
    },
-   "widgets_values": []
+   "widgets_values": [],
+   "title": "Report"
   },
   {
    "id": 28,
    "type": "MAGI2HomeDecode",
    "pos": [
-    3540,
+    3040,
     110
    ],
    "size": [
-    260,
-    100
+    380,
+    175
    ],
    "flags": {},
    "order": 18,
@@ -900,19 +901,21 @@
     true,
     0,
     false,
-    "auto"
+    "auto",
+    true,
+    0
    ]
   },
   {
    "id": 29,
    "type": "CreateVideo",
    "pos": [
-    3860,
-    110
+    3040,
+    355
    ],
    "size": [
-    260,
-    190
+    380,
+    220
    ],
    "flags": {},
    "order": 19,
@@ -961,8 +964,8 @@
    "id": 30,
    "type": "SaveVideo",
    "pos": [
-    4200,
-    110
+    1080,
+    560
    ],
    "size": [
     520,
@@ -1004,7 +1007,7 @@
    ],
    "size": [
     320,
-    1212
+    487
    ],
    "flags": {},
    "order": 21,
@@ -1013,7 +1016,7 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "Several clips in one run, with your pictures and 8 steps.\n\n1. Choose your pictures in *Picture 1* and *Picture 2*.\n2. Write one line per picture in every prompt: what it shows, what to keep, what to leave out. Then name it in the scene.\n3. Press *Run*.\n\n**More pictures:** select *Picture 3*, press Ctrl+B, and add to the prompts: `ref_3: the cup. Keep its shape and its colour. Leave out the hand.` Then name ref_3 in the scene. 4 to 8 work the same way.\n\n**More prompts:** press *Add prompt*, or paste a whole list. Each one becomes a video.\n\n**8 pictures:** *image_scale* 0.5 in *MAGI-2 Home Encode References* makes them four times cheaper to compute.\n\nA hard cut in the clip? Try another seed.\n\n8 steps with the LoRA by Alissonerdx. For 16 steps, bypass *Load LoRA* (Ctrl+B) and set `steps` to 16.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
+    "Experimental. Two clips in one run with the people and places from your pictures: 5 seconds with sound, 896×512, 8 steps.\n\n1. Choose your pictures in *Picture 1* and *Picture 2*.\n2. Write one line per picture in every prompt: what it shows, what to keep, what to leave out. Then name it in the scene.\n3. Press *Run*.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\n**More pictures:** select *Picture 3*, press Ctrl+B, and write its line for ref_3 in every prompt.\n\n**More prompts:** press *Add prompt*, or paste a whole list. Each one becomes a video.\n\nA hard cut in the clip? Try another seed.\n\nFiles are missing? Press *Download* in *Load Model*, also for the LoRA by Alissonerdx.\n\nNeeds version 2.9.0 of these nodes or newer."
    ],
    "title": "Note"
   }
@@ -1239,42 +1242,108 @@
  "groups": [
   {
    "id": 1,
-   "title": "1. Choose what the clip follows, write your prompt",
+   "title": "1. Choose your pictures, write your prompts",
    "bounding": [
     40,
     20,
-    1560,
-    1660
+    980,
+    1096
    ],
    "color": "#3f789e",
    "flags": {}
   },
   {
    "id": 2,
-   "title": "2. Leave these as they are for your first clip",
+   "title": "2. Press Download, then Run. Your videos appear here",
    "bounding": [
-    1640,
+    1060,
     20,
-    2500,
-    1660
+    560,
+    1096
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Settings: leave these as they are for your first clip",
+   "bounding": [
+    1660,
+    20,
+    1780,
+    1096
    ],
    "color": "#444444",
    "flags": {}
   },
   {
-   "id": 3,
-   "title": "3. Press Run. Your videos appear here",
+   "title": "More pictures: select one, press Ctrl+B",
    "bounding": [
-    4180,
-    20,
-    560,
-    1660
+    -320,
+    1156,
+    1342,
+    760
    ],
-   "color": "#3f789e",
-   "flags": {}
+   "color": "#88a",
+   "flags": {},
+   "id": 4
   }
  ],
  "config": {},
- "extra": {},
+ "extra": {
+  "linearData": {
+   "inputs": [
+    [
+     2,
+     "image"
+    ],
+    [
+     4,
+     "image"
+    ],
+    [
+     20,
+     "prompts.prompt_1",
+     {
+      "height": 220
+     }
+    ],
+    [
+     20,
+     "prompts.prompt_2",
+     {
+      "height": 220
+     }
+    ],
+    [
+     24,
+     "seconds"
+    ],
+    [
+     24,
+     "width"
+    ],
+    [
+     24,
+     "height"
+    ],
+    [
+     26,
+     "seed"
+    ],
+    [
+     26,
+     "steps"
+    ],
+    [
+     26,
+     "magi2_advisor"
+    ]
+   ],
+   "outputs": [
+    30
+   ]
+  }
+ },
  "version": 0.4
 }

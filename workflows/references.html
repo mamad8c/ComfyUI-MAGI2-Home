@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Follow a person, object, place or voice · MAGI-2 Home</title>
-<meta name="description" content="A picture shows who or what appears in the clip. A video shows a movement. A sound gives a voice to imitate. Experimental: make several seeds and keep the best.">
+<meta name="description" content="Give the model a picture of who or what appears in the clip, a video with a movement, or a sound with a voice. Experimental: make several seeds and keep the best.">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/references.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Follow a person, object, place or voice">
-<meta property="og:description" content="A picture shows who or what appears in the clip. A video shows a movement. A sound gives a voice to imitate. Experimental: make several seeds and keep the best.">
+<meta property="og:description" content="Give the model a picture of who or what appears in the clip, a video with a movement, or a sound with a voice. Experimental: make several seeds and keep the best.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?5a28fb83">
-<script src="../site.js?5a28fb83" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?ff749693">
+<script src="../site.js?ff749693" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.9</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -39,7 +39,7 @@
     <li><a href="../index.html#finder">Find your workflow</a></li>
     <li><a href="main.html">The main workflow</a></li>
     <li><a href="../workflows.html">All workflows</a></li>
-    <li><a href="../your-pc.html">Your PC</a></li>
+    <li><a href="../your-pc.html">Which settings for my PC?</a></li>
     <li><a href="../without-a-card.html">Without a card of your own</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
     <li><a href="../clips.html">Gallery</a></li>
@@ -52,13 +52,18 @@
     <li><a href="../prompts.html">Write a prompt</a></li>
     <li><a href="idea.html">A prompt from one sentence</a></li>
     <li><a href="first-picture.html">Start or end with your picture</a></li>
+    <li><a href="talk.html">Talk</a></li>
+    <li><a href="camera-move.html">Decide how the camera moves</a></li>
     <li><a href="scenes.html">Several scenes</a></li>
+    <li><a href="storyboard.html">Storyboard: the pictures first, then the clips</a></li>
     <li><a href="references.html" aria-current="page">Follow a person, object, place or voice</a></li>
     <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
     <li><a href="variations.html">Variations of a clip you like</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="still-pictures.html">Still pictures</a></li>
+    <li><a href="night-list.html">Many clips overnight</a></li>
    </ul>
   </section>
   <section class="edit">
@@ -67,8 +72,11 @@
     <li><a href="continue.html">Continue a clip</a></li>
     <li><a href="change-seconds.html">Change some seconds</a></li>
     <li><a href="improve.html">Improve a clip</a></li>
+    <li><a href="change-shape.html">From 16:9 to 9:16, square or wider</a></li>
     <li><a href="last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="join.html">Join clips into a film</a></li>
+    <li><a href="cut.html">Keep the good seconds, make a loop, slow motion</a></li>
+    <li><a href="mix-sound.html">Music or a voice under a clip</a></li>
     <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="new-sound.html">New sound for a video</a></li>
     <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
@@ -83,6 +91,7 @@
     <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="720p.html">1280×720</a></li>
     <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="small-steps.html">Large clips, faster</a></li>
     <li><a href="attention.html">Cheaper attention</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
    </ul>
@@ -92,6 +101,7 @@
    <ul>
     <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="from-other-nodes.html">Workflows made for other MAGI-2 nodes</a></li>
     <li><a href="make-clip.html">From the command line</a></li>
    </ul>
   </section>
@@ -123,7 +133,6 @@
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#a-voice">A voice</a></li>
-<li class="l2"><a href="#a-rough-3d-scene">A rough 3D scene</a></li>
 <li class="l2"><a href="#a-person-at-1280720-8-steps">A person at 1280×720, 8 steps</a></li>
 <li class="l2"><a href="#several-pictures-several-prompts-8-steps">Several pictures, several prompts, 8 steps</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
@@ -132,20 +141,21 @@
 </ul>
 </details><div class="text">
 
-<p>A picture shows who or what appears in the clip. A video shows a movement. A sound gives a voice to imitate. <strong>Experimental:</strong> make several seeds and keep the best.</p>
+<p>Give the model a picture of who or what appears in the clip, a video with a movement, or a sound with a voice. <strong>Experimental:</strong> make several seeds and keep the best.</p>
+<p><a href="#steps">A movement or a picture</a> · <a href="#a-voice">A voice</a> · <a href="#a-person-at-1280720-8-steps">A person at 1280×720</a> · <a href="#several-pictures-several-prompts-8-steps">Several pictures, several prompts</a> · <a href="rough-scene.html">A rough 3D scene</a></p>
 <div class="get"><a class="button" href="magi2_home_references.json" download aria-label="Download workflow magi2_home_references.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_references.json</code> In <em>Templates</em>: <em>MAGI-2 Follow the movement in a video</em></span></div><a class="shot" href="../pictures/magi2_home_references-large.webp"><img src="../pictures/magi2_home_references.webp" width="3000" height="1106" alt="magi2_home_references.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <p>Also as <a href="text-to-video.html#as-one-block">one block</a> for your own workflows: <em>MAGI-2 References</em>.</p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <p>The workflow is set up for a video.</p>
 <p><strong>A video</strong></p>
 <ol>
-<li>In <em>Load Video</em>, choose a video of someone who moves, 2 to 30 seconds long.</li>
+<li>In <em>ref_1</em>, choose a video of someone who moves, 2 to 30 seconds long.</li>
 <li>In the prompt, call it <code>ref_1</code> and say what follows it. The example: a robot that dances exactly the movements of the dancer in <code>ref_1</code>.</li>
 <li>Press Run.</li>
 </ol>
 <p><strong>A picture</strong></p>
 <ol>
-<li>Select <em>Load Image</em>, purple, and press Ctrl+B to switch it on. If you want no video, switch <em>Load Video</em> off in the same way.</li>
+<li>Select <em>ref_2</em> and press Ctrl+B to switch it on. If you want no video, switch <em>ref_1</em> off in the same way.</li>
 <li>Choose the picture and call it <code>ref_2</code> in the prompt, such as &quot;The person from ref_2, with the same face, hair and clothes, sits at a table.&quot;</li>
 <li>Press Run.</li>
 </ol>
@@ -158,16 +168,20 @@
 <li>In the prompt, write the new words in quotation marks. Press Run.</li>
 </ol>
 <p>To show the person too, switch on <em>The person</em> with Ctrl+B and describe it in the prompt as <code>ref_2</code>.</p>
-<h2 id="a-rough-3d-scene">A rough 3D scene<a class="anchor" href="#a-rough-3d-scene" aria-label="Link to this section">#</a></h2>
-<p>Experimental: your video of grey figures is meant to give the camera, the cuts and the movements, your pictures the people and the place. <a href="rough-scene.html">A rough 3D scene becomes a film</a></p>
 <h2 id="a-person-at-1280720-8-steps">A person at 1280×720, 8 steps<a class="anchor" href="#a-person-at-1280720-8-steps" aria-label="Link to this section">#</a></h2>
 <div class="get"><a class="button" href="magi2_home_references_small_steps.json" download aria-label="Download workflow magi2_home_references_small_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_references_small_steps.json</code> In <em>Templates</em>: <em>MAGI-2 1280x720, person from your picture</em></span></div><a class="shot" href="../pictures/magi2_home_references_small_steps-large.webp"><img src="../pictures/magi2_home_references_small_steps.webp" width="3000" height="914" alt="magi2_home_references_small_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>
-<p>A person or an object from your picture in a new scene, with <a href="lora-8-steps.html">Alissonerdx's LoRA</a> and the first six steps at a smaller size.</p>
+<p>A person or an object from your picture in a new scene, with <a href="lora-8-steps.html">Alissonerdx's LoRA</a> and the first six steps <a href="small-steps.html">at a smaller size</a>.</p>
+<ol>
+<li>Press <em>Download</em> in <em>Load Model</em>, if files are missing.</li>
+<li>Choose the picture in <em>Person or object</em>. For a second one, select <em>Place</em> and press Ctrl+B.</li>
+<li>In the prompt, write one line per picture: what to keep, what to leave out. Then use its name in the scene, as in the example.</li>
+<li>Press Run.</li>
+</ol>
 <h2 id="several-pictures-several-prompts-8-steps">Several pictures, several prompts, 8 steps<a class="anchor" href="#several-pictures-several-prompts-8-steps" aria-label="Link to this section">#</a></h2>
 <p>Up to 8 pictures for several clips in one run, with <a href="lora-8-steps.html">Alissonerdx's LoRA</a>.</p>
 <div class="get"><a class="button" href="magi2_home_references_lora_prompts.json" download aria-label="Download workflow magi2_home_references_lora_prompts.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_references_lora_prompts.json</code> In <em>Templates</em>: <em>MAGI-2 Several pictures in several clips</em></span></div><a class="shot" href="../pictures/magi2_home_references_lora_prompts-large.webp"><img src="../pictures/magi2_home_references_lora_prompts.webp" width="3000" height="983" alt="magi2_home_references_lora_prompts.json as it looks in ComfyUI"><span>Open large picture</span></a><p class="hint">The time in this picture is an estimate, not a measurement.</p>
 <ol>
-<li>Press <em>Download</em> in <em>Load Model</em>, if the LoRA is missing.</li>
+<li>Press <em>Download</em> in <em>Load Model</em>, if files are missing.</li>
 <li>Choose your pictures in <em>Picture 1</em> and <em>Picture 2</em>. For more, select <em>Picture 3</em> to <em>Picture 8</em> and press Ctrl+B.</li>
 <li>In every prompt, write one line per picture: what it shows, what to keep, what to leave out. Then use its name in the scene. The workflow holds two examples.</li>
 <li>For more clips, raise <code>prompts</code>.</li>
@@ -211,8 +225,7 @@
 </tbody>
 </table></div>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
-<p>Every reference makes each step longer. For a clip of 5 seconds at 896×512, a picture at full size adds a seventh to what the card computes. A video of 5 seconds adds a quarter at half size and doubles it at full size.</p>
-<p>Two clips with 8 pictures took 4 min 18 s with <code>image_scale</code> 0.5 and 7 min 34 s with 1. Faces, clothes and writing stayed the same. (896×512, 5 seconds, 6 steps, RTX 5090 limited to 24 GB, 32 GB of RAM.)</p>
+<p>Every reference makes each step longer. For a clip of 5 seconds at 896×512, a picture at full size adds a seventh to what the card computes. A video of 5 seconds adds a quarter with <code>video_scale</code> 0.5 and doubles it with 1.</p>
 <h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>The clip cuts, or begins with your picture.</strong> This is common with pictures: four of our five clips did it. Try another seed. <a href="../results.html#what-was-judged">Results</a></li>
@@ -222,13 +235,12 @@
 
 </div>
 <nav class="turn" aria-label="Previous and next page">
-<a rel="prev" href="scenes.html"><small>Previous</small>Several scenes</a><a rel="next" href="rough-scene.html"><small>Next</small>A rough 3D scene becomes a film</a></nav>
+<a rel="prev" href="storyboard.html"><small>Previous</small>Storyboard: the pictures first, then the clips</a><a rel="next" href="rough-scene.html"><small>Next</small>A rough 3D scene becomes a film</a></nav>
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/references.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#a-voice">A voice</a></li>
-<li class="l2"><a href="#a-rough-3d-scene">A rough 3D scene</a></li>
 <li class="l2"><a href="#a-person-at-1280720-8-steps">A person at 1280×720, 8 steps</a></li>
 <li class="l2"><a href="#several-pictures-several-prompts-8-steps">Several pictures, several prompts, 8 steps</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>

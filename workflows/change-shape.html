@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>From 16:9 to 9:16, square or wider · MAGI-2 Home</title>
+<meta name="description" content="Experimental. Gives a finished clip, also from another model, another shape. MAGI-2 paints what is missing around it. What happens in the clip stays, and so...">
+<link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/change-shape.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="From 16:9 to 9:16, square or wider">
+<meta property="og:description" content="Experimental. Gives a finished clip, also from another model, another shape. MAGI-2 paints what is missing around it. What happens in the clip stays, and so...">
+<meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?ff749693">
+<script src="../site.js?ff749693" data-root="../"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+ <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.0</small></a>
+ <button class="find" type="button" data-search aria-label="Search">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+  <span>Search, or paste an error</span><kbd>/</kbd>
+ </button>
+ <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ <button class="icon theme" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="half" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg>
+ </button>
+</header>
+<div class="frame">
+ <nav id="nav" aria-label="Pages">
+  <section class="start">
+   <h2>Start</h2>
+   <ul>
+    <li><a href="../index.html">Overview</a></li>
+    <li><a href="../index.html#your-first-clip">Your first clip</a></li>
+    <li><a href="../index.html#finder">Find your workflow</a></li>
+    <li><a href="main.html">The main workflow</a></li>
+    <li><a href="../workflows.html">All workflows</a></li>
+    <li><a href="../your-pc.html">Which settings for my PC?</a></li>
+    <li><a href="../without-a-card.html">Without a card of your own</a></li>
+    <li><a href="../weights.html">Which weights?</a></li>
+    <li><a href="../clips.html">Gallery</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>Make a clip</h2>
+   <ul>
+    <li><a href="text-to-video.html">Text to video</a></li>
+    <li><a href="../prompts.html">Write a prompt</a></li>
+    <li><a href="idea.html">A prompt from one sentence</a></li>
+    <li><a href="first-picture.html">Start or end with your picture</a></li>
+    <li><a href="talk.html">Talk</a></li>
+    <li><a href="camera-move.html">Decide how the camera moves</a></li>
+    <li><a href="scenes.html">Several scenes</a></li>
+    <li><a href="storyboard.html">Storyboard: the pictures first, then the clips</a></li>
+    <li><a href="references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
+    <li><a href="your-sound.html">A video for your sound</a></li>
+    <li><a href="several-clips.html">Several clips in one run</a></li>
+    <li><a href="variations.html">Variations of a clip you like</a></li>
+    <li><a href="different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="still-pictures.html">Still pictures</a></li>
+    <li><a href="night-list.html">Many clips overnight</a></li>
+   </ul>
+  </section>
+  <section class="edit">
+   <h2>Edit and finish</h2>
+   <ul>
+    <li><a href="continue.html">Continue a clip</a></li>
+    <li><a href="change-seconds.html">Change some seconds</a></li>
+    <li><a href="improve.html">Improve a clip</a></li>
+    <li><a href="change-shape.html" aria-current="page">From 16:9 to 9:16, square or wider</a></li>
+    <li><a href="last-pass.html">Skin and detail from MiniMax H3</a></li>
+    <li><a href="join.html">Join clips into a film</a></li>
+    <li><a href="cut.html">Keep the good seconds, make a loop, slow motion</a></li>
+    <li><a href="mix-sound.html">Music or a voice under a clip</a></li>
+    <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
+    <li><a href="new-sound.html">New sound for a video</a></li>
+    <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="try-values.html">What does this setting do?</a></li>
+    <li><a href="compare.html">Compare clips</a></li>
+    <li><a href="save.html">Save a clip for Discord or for editing</a></li>
+   </ul>
+  </section>
+  <section class="pc">
+   <h2>Faster, larger, longer</h2>
+   <ul>
+    <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="720p.html">1280×720</a></li>
+    <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="small-steps.html">Large clips, faster</a></li>
+    <li><a href="attention.html">Cheaper attention</a></li>
+    <li><a href="time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>With other programs</h2>
+   <ul>
+    <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="from-other-nodes.html">Workflows made for other MAGI-2 nodes</a></li>
+    <li><a href="make-clip.html">From the command line</a></li>
+   </ul>
+  </section>
+  <section class="help">
+   <h2>Help</h2>
+   <ul>
+    <li><a href="../troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="../faq.html">FAQ</a></li>
+   </ul>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="../reference/settings.html">Every setting</a></li>
+    <li><a href="../reference/report.html">The report</a></li>
+    <li><a href="../results.html">Results</a></li>
+    <li><a href="../reference/how-it-works.html">How it works</a></li>
+    <li><a href="../reference/development.html">Development</a></li>
+    <li><a href="../changelog.html">Changelog</a></li>
+    <li><a href="../roadmap.html">Roadmap</a></li>
+   </ul>
+  </section>
+  <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ </nav>
+ <main id="content" tabindex="-1">
+<article>
+<p class="where edit">Edit and finish</p>
+<h1 id="from-169-to-916-square-or-wider">From 16:9 to 9:16, square or wider</h1>
+<details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#problems">Problems</a></li>
+</ul>
+</details><div class="text">
+
+<p>Experimental. Gives a finished clip, also from another model, another shape. MAGI-2 paints what is missing around it. What happens in the clip stays, and so does its sound.</p>
+<div class="get"><a class="button" href="magi2_home_change_shape.json" download aria-label="Download workflow magi2_home_change_shape.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_change_shape.json</code> In <em>Templates</em>: <em>MAGI-2 Make a clip tall, square or wide</em></span></div>
+<h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Choose the clip in <em>Your clip</em>.</li>
+<li>In the prompt, describe the whole picture, also what is above, below or beside the clip: &quot;Above them the high glass roof of the hall, below them the shiny stone floor.&quot;</li>
+<li>In <em>Change Shape</em>, choose <code>shape</code>.</li>
+<li>Press Run.</li>
+</ol>
+<p>In your own workflow, <em>Change Shape</em> takes the place of <em>Empty Latent</em>. Leave <code>denoise</code> in the sampler at 1.</p>
+<h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: Setting, What to do"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>shape</code></td>
+<td role="cell" data-column="What to do">9:16 for phones, 1:1 square, 21:9 as in the cinema</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>size</code></td>
+<td role="cell" data-column="What to do"><em>as the clip</em>: as many pixels as now. A clip of 1280×720 becomes 720×1280, and lies in it at 720×405. <em>the clip keeps its size</em>: here 1280×2272, which takes longer</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>zoom</code></td>
+<td role="cell" data-column="What to do">1 shows the whole clip. Higher: the clip is larger, its sides are cut off, and less is painted. From 16:9 to 9:16, <code>zoom</code> 1.6 paints half of the picture instead of two thirds</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>place</code></td>
+<td role="cell" data-column="What to do">Where the clip lies: middle, left, right, top or bottom</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>follow</code></td>
+<td role="cell" data-column="What to do">With a <code>zoom</code> above 1: a mask of what has to stay in the picture. One for the whole clip, or one for each frame from any node that follows objects</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>strength</code>, advanced</td>
+<td role="cell" data-column="What to do">0.9. Lower: closer to the clip's blurred edges, from which it begins. 1: from the prompt and the clip alone</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>soft_edge</code>, advanced</td>
+<td role="cell" data-column="What to do">32 pixels inside the clip's edge in which old and new blend</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../reference/settings.html#magi-2-home-change-shape">All settings</a></p>
+<h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>One can see where the clip ends.</strong> Raise <code>soft_edge</code>, and name the light and the place in the prompt.</li>
+<li><strong>Something else is painted than you want.</strong> Describe the outside in more detail, or use another <code>seed</code>. <code>batch_size</code> makes several versions.</li>
+<li><strong>&quot;Nothing is missing&quot;.</strong> The clip has that shape already, or <code>zoom</code> cuts so much off that it fills the picture.</li>
+</ul>
+
+</div>
+<nav class="turn" aria-label="Previous and next page">
+<a rel="prev" href="improve.html"><small>Previous</small>Improve a clip</a><a rel="next" href="last-pass.html"><small>Next</small>Skin and detail from MiniMax H3</a></nav>
+<p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/change-shape.md">This page on GitHub</a></p>
+</article>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#problems">Problems</a></li>
+</ul>
+</aside> </main>
+</div>
+<dialog class="search" aria-label="Search">
+ <form method="dialog">
+  <input type="search" placeholder="Search, or paste an error message" aria-label="Search all pages" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits">
+  <button class="quiet">Close</button>
+ </form>
+ <p class="state" role="status"></p>
+ <ul id="hits" role="listbox" aria-label="Results"></ul>
+</dialog>
+</body>
+</html>

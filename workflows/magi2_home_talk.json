@@ -1,0 +1,943 @@
+{
+ "last_node_id": 14,
+ "last_link_id": 23,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MAGI2HomeLoadModel",
+   "pos": [
+    600,
+    110
+   ],
+   "size": [
+    620,
+    114
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeLoadModel"
+   },
+   "widgets_values": [
+    "auto",
+    "auto",
+    0,
+    -1,
+    -1.0,
+    0.0,
+    "auto",
+    3,
+    true,
+    true,
+    true,
+    1.0,
+    "auto"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "MAGI2HomeTextEncode",
+   "pos": [
+    1300,
+    110
+   ],
+   "size": [
+    420,
+    130
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "references",
+     "type": "MAGI2_REFERENCES,MAGI2_REF_SPEC",
+     "link": 22
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "link": 3,
+     "widget": {
+      "name": "prompt"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "text",
+     "type": "CONDITIONING,MAGI2_COND,MAGI2_TEXT",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeTextEncode"
+   },
+   "widgets_values": [
+    "qwen3.5_27b_w4a8_int.safetensors",
+    ""
+   ]
+  },
+  {
+   "id": 3,
+   "type": "MAGI2HomeScenes",
+   "pos": [
+    2200,
+    110
+   ],
+   "size": [
+    460,
+    700
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 12
+    },
+    {
+     "name": "first_frame",
+     "type": "IMAGE,MAGI2_FRAME,MAGI2_FIRST_FRAME",
+     "link": 17
+    },
+    {
+     "name": "guide_audio",
+     "type": "AUDIO",
+     "link": 19
+    },
+    {
+     "name": "scenes",
+     "type": "STRING",
+     "link": 18,
+     "widget": {
+      "name": "scenes"
+     }
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "link": 20,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": 21,
+     "widget": {
+      "name": "height"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "links": [
+      3
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      5
+     ]
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "links": [
+      6
+     ]
+    },
+    {
+     "name": "scene",
+     "type": "MAGI2_SCENE",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeScenes"
+   },
+   "widgets_values": [
+    "",
+    "talk",
+    "all scenes",
+    0,
+    896,
+    512,
+    5.0,
+    "",
+    42,
+    12.5,
+    5.0,
+    0.5,
+    0.0,
+    0.08,
+    0.5,
+    0.0,
+    1.0
+   ],
+   "showAdvanced": false
+  },
+  {
+   "id": 4,
+   "type": "VAELoader",
+   "pos": [
+    1300,
+    760
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      11,
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "wan2.2_vae.safetensors"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "MAGI2HomeLoadLoRA",
+   "pos": [
+    1300,
+    530
+   ],
+   "size": [
+    420,
+    160
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeLoadLoRA"
+   },
+   "widgets_values": [
+    "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+    0.8,
+    "0,1",
+    5
+   ]
+  },
+  {
+   "id": 6,
+   "type": "MAGI2HomeKSampler",
+   "pos": [
+    1780,
+    110
+   ],
+   "size": [
+    360,
+    320
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "link": 2
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING,MAGI2_TEXT,MAGI2_COND",
+     "link": 4
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 5
+    },
+    {
+     "name": "ref_latents",
+     "type": "MAGI2_REF_LATENTS",
+     "link": 23
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": 6,
+     "widget": {
+      "name": "seed"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      8,
+      9
+     ]
+    },
+    {
+     "name": "samples",
+     "type": "MAGI2_SAMPLES",
+     "links": []
+    },
+    {
+     "name": "report",
+     "type": "STRING",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeKSampler"
+   },
+   "widgets_values": [
+    42,
+    "fixed",
+    8,
+    "euler",
+    "simple",
+    1.0,
+    "balanced"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "PreviewAny",
+   "pos": [
+    2720,
+    355
+   ],
+   "size": [
+    380,
+    300
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "title": "Report"
+  },
+  {
+   "id": 8,
+   "type": "MAGI2HomeDecode",
+   "pos": [
+    2720,
+    110
+   ],
+   "size": [
+    380,
+    175
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "MAGI2_SAMPLES,LATENT",
+     "link": 8
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      13
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": [
+      14
+     ]
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeDecode"
+   },
+   "widgets_values": [
+    "all",
+    true,
+    0,
+    false,
+    "auto",
+    true,
+    0
+   ]
+  },
+  {
+   "id": 9,
+   "type": "MAGI2HomeSaveScene",
+   "pos": [
+    600,
+    560
+   ],
+   "size": [
+    620,
+    520
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "scene",
+     "type": "MAGI2_SCENE",
+     "link": 7
+    },
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 13
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 14
+    },
+    {
+     "name": "samples",
+     "type": "MAGI2_SAMPLES,LATENT",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeSaveScene"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 11,
+   "type": "MarkdownNote",
+   "pos": [
+    -320,
+    100
+   ],
+   "size": [
+    320,
+    470
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "The person in your picture speaks your recording. 8 steps. Experimental.\n\n1. *The person*: a picture from the front.\n2. *The recording*: one person who speaks, without music.\n3. In *Talk*, type what is said in it, and press *Run*.\n\nA recording longer than 15 seconds is cut at its pauses. All scenes are made one after the other and joined.\n\n**No recording?** Select it and press Ctrl+B: the model speaks your words.\n\n**Same voice, other words:** set `recording` to *only use its voice*.\n\nUse other people's faces and voices only with their permission.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.9.0 of these nodes or newer."
+   ]
+  },
+  {
+   "id": 12,
+   "type": "LoadImage",
+   "pos": [
+    60,
+    110
+   ],
+   "size": [
+    460,
+    290
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      15,
+      17
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png"
+   ],
+   "title": "The person"
+  },
+  {
+   "id": 13,
+   "type": "LoadAudio",
+   "pos": [
+    60,
+    470
+   ],
+   "size": [
+    460,
+    140
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadAudio"
+   },
+   "widgets_values": [
+    "sound.wav"
+   ],
+   "title": "The recording"
+  },
+  {
+   "id": 14,
+   "type": "MAGI2HomeTalk",
+   "pos": [
+    60,
+    680
+   ],
+   "size": [
+    460,
+    420
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "picture",
+     "type": "IMAGE",
+     "link": 15
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "name": "scenes",
+     "type": "STRING",
+     "links": [
+      18
+     ]
+    },
+    {
+     "name": "guide_audio",
+     "type": "AUDIO",
+     "links": [
+      19
+     ]
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "links": [
+      20
+     ]
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "links": [
+      21
+     ]
+    },
+    {
+     "name": "references",
+     "type": "MAGI2_REFERENCES",
+     "links": [
+      22
+     ]
+    },
+    {
+     "name": "ref_latents",
+     "type": "MAGI2_REF_LATENTS",
+     "links": [
+      23
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeTalk"
+   },
+   "widgets_values": [
+    "Good evening. I am Dora, and I bake the bread for this town. At three in the morning I light the oven, when everybody is still asleep. By six the first people stand at my door, and I know every one of them by name.",
+    "friendly",
+    "896 x 512",
+    "play the recording",
+    "The person in the first picture",
+    "",
+    15.0,
+    0.0
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   5,
+   0,
+   "MAGI2_HOME_MODEL"
+  ],
+  [
+   2,
+   5,
+   0,
+   6,
+   0,
+   "MAGI2_HOME_MODEL"
+  ],
+  [
+   3,
+   3,
+   0,
+   2,
+   1,
+   "STRING"
+  ],
+  [
+   4,
+   2,
+   0,
+   6,
+   1,
+   "CONDITIONING,MAGI2_COND,MAGI2_TEXT"
+  ],
+  [
+   5,
+   3,
+   1,
+   6,
+   2,
+   "LATENT"
+  ],
+  [
+   6,
+   3,
+   2,
+   6,
+   4,
+   "INT"
+  ],
+  [
+   7,
+   3,
+   3,
+   9,
+   0,
+   "MAGI2_SCENE"
+  ],
+  [
+   8,
+   6,
+   0,
+   8,
+   0,
+   "LATENT"
+  ],
+  [
+   9,
+   6,
+   0,
+   9,
+   3,
+   "LATENT"
+  ],
+  [
+   10,
+   6,
+   2,
+   7,
+   0,
+   "STRING"
+  ],
+  [
+   11,
+   4,
+   0,
+   8,
+   1,
+   "VAE"
+  ],
+  [
+   12,
+   4,
+   0,
+   3,
+   0,
+   "VAE"
+  ],
+  [
+   13,
+   8,
+   0,
+   9,
+   1,
+   "IMAGE"
+  ],
+  [
+   14,
+   8,
+   1,
+   9,
+   2,
+   "AUDIO"
+  ],
+  [
+   15,
+   12,
+   0,
+   14,
+   0,
+   "IMAGE"
+  ],
+  [
+   16,
+   13,
+   0,
+   14,
+   1,
+   "AUDIO"
+  ],
+  [
+   17,
+   12,
+   0,
+   3,
+   1,
+   "IMAGE"
+  ],
+  [
+   18,
+   14,
+   0,
+   3,
+   3,
+   "STRING"
+  ],
+  [
+   19,
+   14,
+   1,
+   3,
+   2,
+   "AUDIO"
+  ],
+  [
+   20,
+   14,
+   2,
+   3,
+   4,
+   "INT"
+  ],
+  [
+   21,
+   14,
+   3,
+   3,
+   5,
+   "INT"
+  ],
+  [
+   22,
+   14,
+   4,
+   2,
+   0,
+   "MAGI2_REFERENCES"
+  ],
+  [
+   23,
+   14,
+   5,
+   6,
+   3,
+   "MAGI2_REF_LATENTS"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Choose a picture and a recording, type the words",
+   "bounding": [
+    40,
+    20,
+    500,
+    1100
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Press Download, then Run. Your video appears here",
+   "bounding": [
+    580,
+    20,
+    660,
+    1100
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Settings: leave these as they are for your first clip",
+   "bounding": [
+    1280,
+    20,
+    1840,
+    1100
+   ],
+   "color": "#444444",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "linearData": {
+   "inputs": [
+    [
+     12,
+     "image"
+    ],
+    [
+     13,
+     "audio"
+    ],
+    [
+     14,
+     "words",
+     {
+      "height": 160
+     }
+    ],
+    [
+     14,
+     "manner"
+    ],
+    [
+     14,
+     "recording"
+    ],
+    [
+     14,
+     "size"
+    ],
+    [
+     3,
+     "first_seed"
+    ],
+    [
+     6,
+     "magi2_advisor"
+    ]
+   ],
+   "outputs": [
+    9
+   ]
+  }
+ },
+ "version": 0.4
+}

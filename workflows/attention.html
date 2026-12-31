@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Cheaper attention · MAGI-2 Home</title>
-<meta name="description" content="Full attention compares every part of the clip with every other. Mamad-Attn, Spark and Sol leave most of these pairs out, which saves time in large and long...">
+<meta name="description" content="Attention makes large and long clips faster. Full attention compares every part of the clip with every other; Mamad-Attn, Spark and Sol leave most of these...">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/attention.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cheaper attention">
-<meta property="og:description" content="Full attention compares every part of the clip with every other. Mamad-Attn, Spark and Sol leave most of these pairs out, which saves time in large and long...">
+<meta property="og:description" content="Attention makes large and long clips faster. Full attention compares every part of the clip with every other; Mamad-Attn, Spark and Sol leave most of these...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?5a28fb83">
-<script src="../site.js?5a28fb83" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?ff749693">
+<script src="../site.js?ff749693" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.9</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -39,7 +39,7 @@
     <li><a href="../index.html#finder">Find your workflow</a></li>
     <li><a href="main.html">The main workflow</a></li>
     <li><a href="../workflows.html">All workflows</a></li>
-    <li><a href="../your-pc.html">Your PC</a></li>
+    <li><a href="../your-pc.html">Which settings for my PC?</a></li>
     <li><a href="../without-a-card.html">Without a card of your own</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
     <li><a href="../clips.html">Gallery</a></li>
@@ -52,13 +52,18 @@
     <li><a href="../prompts.html">Write a prompt</a></li>
     <li><a href="idea.html">A prompt from one sentence</a></li>
     <li><a href="first-picture.html">Start or end with your picture</a></li>
+    <li><a href="talk.html">Talk</a></li>
+    <li><a href="camera-move.html">Decide how the camera moves</a></li>
     <li><a href="scenes.html">Several scenes</a></li>
+    <li><a href="storyboard.html">Storyboard: the pictures first, then the clips</a></li>
     <li><a href="references.html">Follow a person, object, place or voice</a></li>
     <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
     <li><a href="variations.html">Variations of a clip you like</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="still-pictures.html">Still pictures</a></li>
+    <li><a href="night-list.html">Many clips overnight</a></li>
    </ul>
   </section>
   <section class="edit">
@@ -67,8 +72,11 @@
     <li><a href="continue.html">Continue a clip</a></li>
     <li><a href="change-seconds.html">Change some seconds</a></li>
     <li><a href="improve.html">Improve a clip</a></li>
+    <li><a href="change-shape.html">From 16:9 to 9:16, square or wider</a></li>
     <li><a href="last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="join.html">Join clips into a film</a></li>
+    <li><a href="cut.html">Keep the good seconds, make a loop, slow motion</a></li>
+    <li><a href="mix-sound.html">Music or a voice under a clip</a></li>
     <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="new-sound.html">New sound for a video</a></li>
     <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
@@ -83,6 +91,7 @@
     <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="720p.html">1280×720</a></li>
     <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="small-steps.html">Large clips, faster</a></li>
     <li><a href="attention.html" aria-current="page">Cheaper attention</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
    </ul>
@@ -92,6 +101,7 @@
    <ul>
     <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="from-other-nodes.html">Workflows made for other MAGI-2 nodes</a></li>
     <li><a href="make-clip.html">From the command line</a></li>
    </ul>
   </section>
@@ -125,12 +135,13 @@
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#mamad-attn">Mamad-Attn</a></li>
+<li class="l2"><a href="#full-attention-from-other-packages">Full attention from other packages</a></li>
 <li class="l2"><a href="#what-we-saw">What we saw</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
 </ul>
 </details><div class="text">
 
-<p>Full attention compares every part of the clip with every other. Mamad-Attn, Spark and Sol leave most of these pairs out, which saves time in large and long clips. <strong>Experimental, off by default:</strong> they change the picture a little and can change what happens.</p>
+<p><em>Attention</em> makes large and long clips faster. Full attention compares every part of the clip with every other; Mamad-Attn, Spark and Sol leave most of these pairs out. <strong>Experimental, off by default:</strong> they change the picture a little and can change what happens.</p>
 <div class="get"><a class="button" href="magi2_home_attention.json" download aria-label="Download workflow magi2_home_attention.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_attention.json</code> In <em>Templates</em>: <em>MAGI-2 Cheaper attention for long clips</em></span></div><a class="shot" href="../pictures/magi2_home_attention-large.webp"><img src="../pictures/magi2_home_attention.webp" width="3000" height="922" alt="magi2_home_attention.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <h2 id="does-it-help-on-my-pc">Does it help on my PC?<a class="anchor" href="#does-it-help-on-my-pc" aria-label="Link to this section">#</a></h2>
 <p>Only when the card, not the SSD, sets the pace: if <code>card waited for the SSD</code> in the <a href="../reference/report.html">report</a> is near 0. <a href="time-estimate.html">Time estimate</a> calculates it for your PC. For an RTX 5090 limited to 24 GB, with 32 GB of RAM and Spark, by calculation:</p>
@@ -162,11 +173,11 @@
 </table></div>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>Open the workflow and press Run. <code>method</code> in <em>MAGI-2 Home Attention</em> is <code>full</code>, so this clip has full attention.</li>
-<li>Set <code>method</code> to <code>mamad 0.7</code> and press Run again.</li>
-<li>Compare the two clips.</li>
+<li>Open the workflow and press Run. <code>method</code> in <em>Attention</em> is <code>full</code>, so this clip has full attention.</li>
+<li>Set <code>method</code> to <code>mamad 0.7</code>.</li>
+<li>Press Run again, and compare the two clips.</li>
 </ol><figure class="one"><img src="../pictures/node_attention.webp" width="468" height="320" loading="lazy" alt="The Attention node"></figure>
-<p>In a workflow of your own, the node goes between <em>Load Model</em>, or <em>Load LoRA</em>, and the sampler.</p>
+<p>In your own workflow, <em>Attention</em> goes between <em>Load Model</em>, or <em>Load LoRA</em>, and the sampler.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
 <p>The node sets everything but <code>method</code> by itself. <em>More settings</em> shows what the chosen method uses:</p>
 <div class="table" tabindex="0" role="region" aria-label="Table: Setting, What it does"><table role="table">
@@ -179,7 +190,7 @@
 <tbody>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>method</code></td>
-<td role="cell" data-column="What it does"><code>mamad 0.7</code> is our own, for RTX 50. <code>mamad</code> is its version 0.5, so that saved workflows give the same clip. <code>spark</code> and <code>sol</code> need a current ComfyUI</td>
+<td role="cell" data-column="What it does"><code>mamad 0.7</code> is our own, for RTX 50. <code>mamad</code> is its version 0.5, so saved workflows give the same clip. <code>spark</code> and <code>sol</code> need a current ComfyUI</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>first_step</code></td>
@@ -201,11 +212,45 @@
 <ul>
 <li><strong>Speed:</strong> on an RTX 5090, for 5 seconds of video at 1280×720, attention takes 4.5 s per step, full attention 9.3 s, and <code>mamad</code> (0.5) 5.2 s. Attention is only a part of each step, so the whole clip gains less.</li>
 <li><strong>Cards:</strong> RTX 50 for now. RTX 30 and 40 use version 0.6 by themselves. The report names the version. On older cards it is much slower than full attention.</li>
-<li><strong>Long clips:</strong> 0.7 computes clips of up to 5 seconds at 12.5 fps and up to 1280×720. Longer or larger ones, and those computed in <a href="../your-pc.html#how-the-nodes-use-your-memory">pieces</a>, use version 0.5 by themselves.</li>
-<li><strong>Saved workflows:</strong> <code>mamad</code> stays version 0.5 and gives the same clip.</li>
+<li><strong>Long clips:</strong> 0.7 computes clips of up to 5 seconds at 12.5 fps and up to 1280×720. Longer or larger ones, those with many references, and those computed in <a href="../your-pc.html#how-the-nodes-use-your-memory">pieces</a>, use version 0.5 by themselves.</li>
 <li><strong>Check:</strong> in every clip, the first result is compared with full attention. If the error is above 30%, the clip gets full attention, and the report says so.</li>
 </ul>
 <p><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">Send us your clips and times</a>, above all if you see spots.</p>
+<h2 id="full-attention-from-other-packages">Full attention from other packages<a class="anchor" href="#full-attention-from-other-packages" aria-label="Link to this section">#</a></h2>
+<p>Experimental. These leave nothing out, like <code>full</code>. Choose one to compare with other MAGI-2 nodes, or to check a clip.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: method, Numbers, Needs"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader"><code>method</code></th>
+<th role="columnheader">Numbers</th>
+<th role="columnheader">Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="method"><code>flash (exact)</code></td>
+<td role="cell" data-column="Numbers">16 bits</td>
+<td role="cell" data-column="Needs">nothing</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="method"><code>sageattention 2 (8-bit)</code></td>
+<td role="cell" data-column="Numbers">8 bits</td>
+<td role="cell" data-column="Needs"><code>pip install &quot;sageattention==2.2.0&quot; --no-build-isolation</code>, compiled on your PC</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="method"><code>sageattention 3 (4-bit)</code></td>
+<td role="cell" data-column="Numbers">4 bits</td>
+<td role="cell" data-column="Needs">RTX 50, Python 3.13 or newer, and <a href="https://github.com/thu-ml/SageAttention/tree/main/sageattention3_blackwell">this package</a>. Further from <code>full</code></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="method"><code>kitchen (8-bit)</code></td>
+<td role="cell" data-column="Numbers">8 bits</td>
+<td role="cell" data-column="Needs">a current ComfyUI</td>
+</tr>
+</tbody>
+</table></div>
+<p>Install packages with ComfyUI's own Python. Before the clip, the node compares the package with exact attention on this card. If the package is missing or wrong, the clip gets <code>full</code>, and the report says why.</p>
+<p>One layer of a large clip (61,700 tokens) on an RTX 5090: <code>full</code> 0.205 s, <code>kitchen (8-bit)</code> 0.207 s, <code>flash (exact)</code> 0.577 s.</p>
 <h2 id="what-we-saw">What we saw<a class="anchor" href="#what-we-saw" aria-label="Link to this section">#</a></h2>
 <p>5 seconds, RTX 5090, 16 steps, cheaper attention from step 7, one seed:</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Scene, Attention, Time, Result"><table role="table">
@@ -274,7 +319,7 @@
 
 </div>
 <nav class="turn" aria-label="Previous and next page">
-<a rel="prev" href="30-seconds.html"><small>Previous</small>30 seconds at 1280×720</a><a rel="next" href="time-estimate.html"><small>Next</small>Know the time before you start</a></nav>
+<a rel="prev" href="small-steps.html"><small>Previous</small>Large clips, faster</a><a rel="next" href="time-estimate.html"><small>Next</small>Know the time before you start</a></nav>
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/attention.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
@@ -282,6 +327,7 @@
 <li class="l2"><a href="#steps">Steps</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#mamad-attn">Mamad-Attn</a></li>
+<li class="l2"><a href="#full-attention-from-other-packages">Full attention from other packages</a></li>
 <li class="l2"><a href="#what-we-saw">What we saw</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
 </ul>

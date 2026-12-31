@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Results · MAGI-2 Home</title>
-<meta name="description" content="What we measured and saw, with the failures. 30 December 2026.">
+<meta name="description" content="How long clips took, and what came out right and wrong. 31 December 2026.">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/results.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Results">
-<meta property="og:description" content="What we measured and saw, with the failures. 30 December 2026.">
+<meta property="og:description" content="How long clips took, and what came out right and wrong. 31 December 2026.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?5a28fb83">
-<script src="./site.js?5a28fb83" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?ff749693">
+<script src="./site.js?ff749693" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.9</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -39,7 +39,7 @@
     <li><a href="index.html#finder">Find your workflow</a></li>
     <li><a href="workflows/main.html">The main workflow</a></li>
     <li><a href="workflows.html">All workflows</a></li>
-    <li><a href="your-pc.html">Your PC</a></li>
+    <li><a href="your-pc.html">Which settings for my PC?</a></li>
     <li><a href="without-a-card.html">Without a card of your own</a></li>
     <li><a href="weights.html">Which weights?</a></li>
     <li><a href="clips.html">Gallery</a></li>
@@ -52,13 +52,18 @@
     <li><a href="prompts.html">Write a prompt</a></li>
     <li><a href="workflows/idea.html">A prompt from one sentence</a></li>
     <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
+    <li><a href="workflows/talk.html">Talk</a></li>
+    <li><a href="workflows/camera-move.html">Decide how the camera moves</a></li>
     <li><a href="workflows/scenes.html">Several scenes</a></li>
+    <li><a href="workflows/storyboard.html">Storyboard: the pictures first, then the clips</a></li>
     <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
     <li><a href="workflows/rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
     <li><a href="workflows/variations.html">Variations of a clip you like</a></li>
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="workflows/still-pictures.html">Still pictures</a></li>
+    <li><a href="workflows/night-list.html">Many clips overnight</a></li>
    </ul>
   </section>
   <section class="edit">
@@ -67,8 +72,11 @@
     <li><a href="workflows/continue.html">Continue a clip</a></li>
     <li><a href="workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="workflows/improve.html">Improve a clip</a></li>
+    <li><a href="workflows/change-shape.html">From 16:9 to 9:16, square or wider</a></li>
     <li><a href="workflows/last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="workflows/join.html">Join clips into a film</a></li>
+    <li><a href="workflows/cut.html">Keep the good seconds, make a loop, slow motion</a></li>
+    <li><a href="workflows/mix-sound.html">Music or a voice under a clip</a></li>
     <li><a href="workflows/bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="workflows/new-sound.html">New sound for a video</a></li>
     <li><a href="workflows/refiner.html">1920×1088 at 25 fps</a></li>
@@ -83,6 +91,7 @@
     <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
    </ul>
@@ -92,6 +101,7 @@
    <ul>
     <li><a href="workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="workflows/from-other-nodes.html">Workflows made for other MAGI-2 nodes</a></li>
     <li><a href="workflows/make-clip.html">From the command line</a></li>
    </ul>
   </section>
@@ -127,9 +137,14 @@
 </ul>
 </details><div class="text">
 
-<p>What we measured and saw, with the failures. 30 December 2026.</p>
+<p>How long clips took, and what came out right and wrong. 31 December 2026.</p>
+<ul>
+<li><strong>On your card:</strong> <a href="your-pc.html#your-card">Your PC</a> has the short table, <a href="workflows/time-estimate.html">Time Estimate</a> calculates your clip.</li>
+<li><strong>What can go wrong:</strong> small faces, fast turns, writing. <a href="#what-was-judged">What was judged</a></li>
+</ul>
 <h2 id="clips">Clips<a class="anchor" href="#clips" aria-label="Link to this section">#</a></h2>
-<p>From Run to the finished MP4, for the first clip after a start of ComfyUI. All with sound, seed 42 and the full Wan 2.2 decoder, at 12.5 frames per second: 5 seconds are 65 computed frames, 30 seconds are 377.</p>
+<p>From Run to the finished MP4, for the first clip after a start of ComfyUI. All with sound, seed 42 and the full Wan 2.2 decoder, at 12.5 frames per second unless noted: 5 seconds are 65 computed frames, 30 seconds are 377.</p>
+<p>First 5 seconds at 896×512, then smaller and larger sizes, other lengths, several clips in one run, and finished clips made better. Within each: more steps first, then the fastest.</p>
 <div class="table many" tabindex="0" role="region" aria-label="Table: Card, Card memory, RAM, SSD, Size, Length, Steps, Workflow, Time, Per step"><table role="table">
 <thead>
 <tr role="row">
@@ -148,6 +163,30 @@
 <tbody>
 <tr role="row">
 <td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">32 GB</td>
+<td role="cell" data-column="RAM">60 GB</td>
+<td role="cell" data-column="SSD">10.2 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">2 min 4 s</td>
+<td role="cell" data-column="Per step">6.7 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">32 GB</td>
+<td role="cell" data-column="RAM">60 GB</td>
+<td role="cell" data-column="SSD">11.5 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video: <a href="clips.html#dancer">dancer</a></td>
+<td role="cell" data-column="Time">2 min 10 s</td>
+<td role="cell" data-column="Per step">6.8 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
 <td role="cell" data-column="Card memory">24 GB ¹</td>
 <td role="cell" data-column="RAM">32 GB</td>
 <td role="cell" data-column="SSD">11.4 GB/s</td>
@@ -157,6 +196,18 @@
 <td role="cell" data-column="Workflow">Text to video</td>
 <td role="cell" data-column="Time">2 min 11 s</td>
 <td role="cell" data-column="Per step">7.0 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX PRO 6000</td>
+<td role="cell" data-column="Card memory">24 GB ²</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">8.9 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video: QTIP file</td>
+<td role="cell" data-column="Time">3 min 30 s</td>
+<td role="cell" data-column="Per step">11.6 s</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">RTX 4090</td>
@@ -183,6 +234,30 @@
 <td role="cell" data-column="Per step">13.8 s</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Card">RTX 4090</td>
+<td role="cell" data-column="Card memory">24 GB</td>
+<td role="cell" data-column="RAM">61 GB</td>
+<td role="cell" data-column="SSD">7.3 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video: QTIP file</td>
+<td role="cell" data-column="Time">4 min 32 s</td>
+<td role="cell" data-column="Per step">14.3 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">24 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">11.5 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video: 4-bit file</td>
+<td role="cell" data-column="Time">5 min 31 s</td>
+<td role="cell" data-column="Per step">19.5 s</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Card">RTX PRO 4000</td>
 <td role="cell" data-column="Card memory">24 GB</td>
 <td role="cell" data-column="RAM">24 GB</td>
@@ -205,6 +280,18 @@
 <td role="cell" data-column="Workflow">Text to video</td>
 <td role="cell" data-column="Time">6 min 56 s</td>
 <td role="cell" data-column="Per step">23.2 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX PRO 6000, a 24 GB slice</td>
+<td role="cell" data-column="Card memory">24 GB</td>
+<td role="cell" data-column="RAM">31 GB</td>
+<td role="cell" data-column="SSD">9.0 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Text to video</td>
+<td role="cell" data-column="Time">7 min 51 s</td>
+<td role="cell" data-column="Per step">24.4 s</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">A40</td>
@@ -231,16 +318,160 @@
 <td role="cell" data-column="Per step">32.4 s</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Card">RTX PRO 6000, a 24 GB slice</td>
-<td role="cell" data-column="Card memory">24 GB</td>
-<td role="cell" data-column="RAM">31 GB</td>
-<td role="cell" data-column="SSD">9.0 GB/s</td>
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">32 GB</td>
+<td role="cell" data-column="RAM">60 GB</td>
+<td role="cell" data-column="SSD">10.2 GB/s</td>
 <td role="cell" data-column="Size">896×512</td>
 <td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">16</td>
-<td role="cell" data-column="Workflow">Text to video</td>
-<td role="cell" data-column="Time">7 min 51 s</td>
-<td role="cell" data-column="Per step">24.4 s</td>
+<td role="cell" data-column="Steps">8</td>
+<td role="cell" data-column="Workflow">8 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">1 min 24 s</td>
+<td role="cell" data-column="Per step">7.7 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">32 GB</td>
+<td role="cell" data-column="RAM">60 GB</td>
+<td role="cell" data-column="SSD">10 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">8</td>
+<td role="cell" data-column="Workflow">25 fps with Mamad-Attn: <a href="clips.html#knight">knight</a></td>
+<td role="cell" data-column="Time">2 min</td>
+<td role="cell" data-column="Per step">—</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">32 GB</td>
+<td role="cell" data-column="RAM">60 GB</td>
+<td role="cell" data-column="SSD">10.2 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">6</td>
+<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">1 min 10 s</td>
+<td role="cell" data-column="Per step">—</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">24 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">11.4 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">6</td>
+<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">1 min 16 s</td>
+<td role="cell" data-column="Per step">9.4 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">24 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">3.5 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">6</td>
+<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">3 min 45 s</td>
+<td role="cell" data-column="Per step">29.4 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">16 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">10.2 GB/s</td>
+<td role="cell" data-column="Size">640×368</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">8</td>
+<td role="cell" data-column="Workflow">8 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">1 min 43 s</td>
+<td role="cell" data-column="Per step">10.9 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">12 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">10.2 GB/s</td>
+<td role="cell" data-column="Size">640×368</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">8</td>
+<td role="cell" data-column="Workflow">8 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">1 min 46 s</td>
+<td role="cell" data-column="Per step">11.5 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">8 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">10.3 GB/s</td>
+<td role="cell" data-column="Size">640×368</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">8</td>
+<td role="cell" data-column="Workflow">8 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">1 min 54 s</td>
+<td role="cell" data-column="Per step">12.4 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 4090</td>
+<td role="cell" data-column="Card memory">16 GB ³</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">5.6 GB/s</td>
+<td role="cell" data-column="Size">640×368</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">6</td>
+<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">2 min 30 s</td>
+<td role="cell" data-column="Per step">21.3 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 4090</td>
+<td role="cell" data-column="Card memory">12 GB ³</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">5.6 GB/s</td>
+<td role="cell" data-column="Size">640×368</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">6</td>
+<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">2 min 33 s</td>
+<td role="cell" data-column="Per step">22.1 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 4090</td>
+<td role="cell" data-column="Card memory">8 GB ³</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">5.6 GB/s</td>
+<td role="cell" data-column="Size">640×368</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">6</td>
+<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">2 min 35 s</td>
+<td role="cell" data-column="Per step">22.4 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">8 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">3.7 GB/s</td>
+<td role="cell" data-column="Size">640×368</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">6</td>
+<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">3 min 42 s</td>
+<td role="cell" data-column="Per step">31.3 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">12 GB ¹</td>
+<td role="cell" data-column="RAM">16 GB</td>
+<td role="cell" data-column="SSD">3.7 GB/s</td>
+<td role="cell" data-column="Size">640×368</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">6</td>
+<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
+<td role="cell" data-column="Time">3 min 57 s</td>
+<td role="cell" data-column="Per step">34.6 s</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">RTX 5090</td>
@@ -292,278 +523,14 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">24 GB ¹</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="SSD">3.5 GB/s</td>
-<td role="cell" data-column="Size">896×512</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">16</td>
-<td role="cell" data-column="Workflow">Several clips: 4 prompts</td>
-<td role="cell" data-column="Time">8 min 42 s</td>
-<td role="cell" data-column="Per step">—</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">24 GB ¹</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="SSD">3.5 GB/s</td>
-<td role="cell" data-column="Size">896×512</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">6</td>
-<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
-<td role="cell" data-column="Time">3 min 45 s</td>
-<td role="cell" data-column="Per step">29.4 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">24 GB ¹</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="SSD">3.5 GB/s</td>
-<td role="cell" data-column="Size">896×512</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">6</td>
-<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA: 4 prompts</td>
-<td role="cell" data-column="Time">4 min 39 s</td>
-<td role="cell" data-column="Per step">—</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">24 GB ¹</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="SSD">11.4 GB/s</td>
-<td role="cell" data-column="Size">896×512</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">6</td>
-<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
-<td role="cell" data-column="Time">1 min 16 s</td>
-<td role="cell" data-column="Per step">9.4 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">24 GB ¹</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="SSD">11.4 GB/s</td>
-<td role="cell" data-column="Size">896×512</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">6</td>
-<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA: 4 prompts</td>
-<td role="cell" data-column="Time">3 min 15 s</td>
-<td role="cell" data-column="Per step">—</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX PRO 4000</td>
-<td role="cell" data-column="Card memory">24 GB</td>
-<td role="cell" data-column="RAM">24 GB</td>
-<td role="cell" data-column="SSD">7.4 GB/s</td>
-<td role="cell" data-column="Size">640×368</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">16</td>
-<td role="cell" data-column="Workflow">Several clips: 4 prompts</td>
-<td role="cell" data-column="Time">10 min 49 s</td>
-<td role="cell" data-column="Per step">36.9 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">A40</td>
-<td role="cell" data-column="Card memory">48 GB</td>
-<td role="cell" data-column="RAM">50 GB</td>
-<td role="cell" data-column="SSD">13.1 GB/s</td>
-<td role="cell" data-column="Size">896×512</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">16</td>
-<td role="cell" data-column="Workflow">Several clips: 2 clips</td>
-<td role="cell" data-column="Time">14 min 16 s</td>
-<td role="cell" data-column="Per step">24.7 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX PRO 6000</td>
-<td role="cell" data-column="Card memory">24 GB ²</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="SSD">8.9 GB/s</td>
-<td role="cell" data-column="Size">896×512</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">16</td>
-<td role="cell" data-column="Workflow">Text to video: QTIP file</td>
-<td role="cell" data-column="Time">3 min 30 s</td>
-<td role="cell" data-column="Per step">11.6 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 4090</td>
-<td role="cell" data-column="Card memory">24 GB</td>
-<td role="cell" data-column="RAM">61 GB</td>
-<td role="cell" data-column="SSD">7.3 GB/s</td>
-<td role="cell" data-column="Size">896×512</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">16</td>
-<td role="cell" data-column="Workflow">Text to video: QTIP file</td>
-<td role="cell" data-column="Time">4 min 32 s</td>
-<td role="cell" data-column="Per step">14.3 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">24 GB ¹</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="SSD">11.5 GB/s</td>
-<td role="cell" data-column="Size">896×512</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">16</td>
-<td role="cell" data-column="Workflow">Text to video: 4-bit file</td>
-<td role="cell" data-column="Time">5 min 31 s</td>
-<td role="cell" data-column="Per step">19.5 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">12 GB ¹</td>
-<td role="cell" data-column="RAM">16 GB</td>
-<td role="cell" data-column="SSD">3.7 GB/s</td>
-<td role="cell" data-column="Size">640×368</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">6</td>
-<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
-<td role="cell" data-column="Time">3 min 57 s</td>
-<td role="cell" data-column="Per step">34.6 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">8 GB ¹</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="SSD">3.7 GB/s</td>
-<td role="cell" data-column="Size">640×368</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">6</td>
-<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
-<td role="cell" data-column="Time">3 min 42 s</td>
-<td role="cell" data-column="Per step">31.3 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 4090</td>
-<td role="cell" data-column="Card memory">8 GB ⁴</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="SSD">5.6 GB/s</td>
-<td role="cell" data-column="Size">640×368</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">6</td>
-<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
-<td role="cell" data-column="Time">2 min 35 s</td>
-<td role="cell" data-column="Per step">22.4 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 4090</td>
-<td role="cell" data-column="Card memory">12 GB ⁴</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="SSD">5.6 GB/s</td>
-<td role="cell" data-column="Size">640×368</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">6</td>
-<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
-<td role="cell" data-column="Time">2 min 33 s</td>
-<td role="cell" data-column="Per step">22.1 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 4090</td>
-<td role="cell" data-column="Card memory">16 GB ⁴</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="SSD">5.6 GB/s</td>
-<td role="cell" data-column="Size">640×368</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">6</td>
-<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
-<td role="cell" data-column="Time">2 min 30 s</td>
-<td role="cell" data-column="Per step">21.3 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">32 GB</td>
-<td role="cell" data-column="RAM">60 GB</td>
-<td role="cell" data-column="SSD">10.2 GB/s</td>
-<td role="cell" data-column="Size">896×512</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">16</td>
-<td role="cell" data-column="Workflow">Text to video</td>
-<td role="cell" data-column="Time">2 min 4 s</td>
-<td role="cell" data-column="Per step">6.7 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">32 GB</td>
-<td role="cell" data-column="RAM">60 GB</td>
-<td role="cell" data-column="SSD">10.2 GB/s</td>
-<td role="cell" data-column="Size">896×512</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">6</td>
-<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA</td>
-<td role="cell" data-column="Time">1 min 10 s</td>
-<td role="cell" data-column="Per step">—</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">8 GB ¹</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="SSD">10.3 GB/s</td>
-<td role="cell" data-column="Size">640×368</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">8</td>
-<td role="cell" data-column="Workflow">8 steps with Alissonerdx's LoRA</td>
-<td role="cell" data-column="Time">1 min 54 s</td>
-<td role="cell" data-column="Per step">12.4 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">12 GB ¹</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="SSD">10.2 GB/s</td>
-<td role="cell" data-column="Size">640×368</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">8</td>
-<td role="cell" data-column="Workflow">8 steps with Alissonerdx's LoRA</td>
-<td role="cell" data-column="Time">1 min 46 s</td>
-<td role="cell" data-column="Per step">11.5 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">16 GB ¹</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="SSD">10.2 GB/s</td>
-<td role="cell" data-column="Size">640×368</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">8</td>
-<td role="cell" data-column="Workflow">8 steps with Alissonerdx's LoRA</td>
-<td role="cell" data-column="Time">1 min 43 s</td>
-<td role="cell" data-column="Per step">10.9 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">32 GB</td>
-<td role="cell" data-column="RAM">60 GB</td>
-<td role="cell" data-column="SSD">10.2 GB/s</td>
-<td role="cell" data-column="Size">896×512</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">8</td>
-<td role="cell" data-column="Workflow">8 steps with Alissonerdx's LoRA</td>
-<td role="cell" data-column="Time">1 min 24 s</td>
-<td role="cell" data-column="Per step">7.7 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
 <td role="cell" data-column="Card memory">32 GB</td>
 <td role="cell" data-column="RAM">60 GB</td>
 <td role="cell" data-column="SSD">10.0 GB/s</td>
-<td role="cell" data-column="Size">1280×720 ³</td>
+<td role="cell" data-column="Size">1280×720 ⁴</td>
 <td role="cell" data-column="Length">5 s</td>
 <td role="cell" data-column="Steps">8</td>
 <td role="cell" data-column="Workflow">5 seconds at 1280×720, 8 steps</td>
 <td role="cell" data-column="Time">2 min 1 s</td>
-<td role="cell" data-column="Per step">—</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">32 GB</td>
-<td role="cell" data-column="RAM">60 GB</td>
-<td role="cell" data-column="SSD">10.0 GB/s</td>
-<td role="cell" data-column="Size">1920×1088 ⁵</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">8</td>
-<td role="cell" data-column="Workflow">The refiner</td>
-<td role="cell" data-column="Time">2 min 42 s</td>
 <td role="cell" data-column="Per step">—</td>
 </tr>
 <tr role="row">
@@ -605,42 +572,6 @@
 <tr role="row">
 <td role="cell" data-column="Card">RTX 5090</td>
 <td role="cell" data-column="Card memory">32 GB</td>
-<td role="cell" data-column="RAM">60 GB</td>
-<td role="cell" data-column="SSD">9.7 GB/s</td>
-<td role="cell" data-column="Size">640×368</td>
-<td role="cell" data-column="Length">9 s</td>
-<td role="cell" data-column="Steps">8</td>
-<td role="cell" data-column="Workflow">Several scenes: 3</td>
-<td role="cell" data-column="Time">4 min 35 s</td>
-<td role="cell" data-column="Per step">—</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">32 GB</td>
-<td role="cell" data-column="RAM">60 GB</td>
-<td role="cell" data-column="SSD">11.5 GB/s</td>
-<td role="cell" data-column="Size">896×512</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">16</td>
-<td role="cell" data-column="Workflow">Text to video: <a href="clips.html#dancer">dancer</a></td>
-<td role="cell" data-column="Time">2 min 10 s</td>
-<td role="cell" data-column="Per step">6.8 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">32 GB</td>
-<td role="cell" data-column="RAM">60 GB</td>
-<td role="cell" data-column="SSD">10 GB/s</td>
-<td role="cell" data-column="Size">896×512</td>
-<td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">8</td>
-<td role="cell" data-column="Workflow">25 fps with Mamad-Attn: <a href="clips.html#knight">knight</a></td>
-<td role="cell" data-column="Time">2 min</td>
-<td role="cell" data-column="Per step">—</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="Card memory">32 GB</td>
 <td role="cell" data-column="RAM">31 GB</td>
 <td role="cell" data-column="SSD">6.6 GB/s</td>
 <td role="cell" data-column="Size">640×368</td>
@@ -653,9 +584,33 @@
 <tr role="row">
 <td role="cell" data-column="Card">RTX 5090</td>
 <td role="cell" data-column="Card memory">32 GB</td>
+<td role="cell" data-column="RAM">60 GB</td>
+<td role="cell" data-column="SSD">9.7 GB/s</td>
+<td role="cell" data-column="Size">640×368</td>
+<td role="cell" data-column="Length">9 s</td>
+<td role="cell" data-column="Steps">8</td>
+<td role="cell" data-column="Workflow">Several scenes: 3</td>
+<td role="cell" data-column="Time">4 min 35 s</td>
+<td role="cell" data-column="Per step">—</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">32 GB</td>
+<td role="cell" data-column="RAM">31 GB</td>
+<td role="cell" data-column="SSD">6.3 GB/s</td>
+<td role="cell" data-column="Size">720×512 ⁷</td>
+<td role="cell" data-column="Length">30 s</td>
+<td role="cell" data-column="Steps">8</td>
+<td role="cell" data-column="Workflow">Main workflow: <a href="clips.html#neighbours-summer-games-30-seconds">summer games</a></td>
+<td role="cell" data-column="Time">5 min</td>
+<td role="cell" data-column="Per step">—</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">32 GB</td>
 <td role="cell" data-column="RAM">94 GB</td>
 <td role="cell" data-column="SSD">12.2 GB/s</td>
-<td role="cell" data-column="Size">1280×720 ³</td>
+<td role="cell" data-column="Size">1280×720 ⁴</td>
 <td role="cell" data-column="Length">30 s</td>
 <td role="cell" data-column="Steps">8</td>
 <td role="cell" data-column="Workflow">30 seconds at 1280×720</td>
@@ -664,12 +619,72 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">24 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">3.5 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Several clips: 4 prompts</td>
+<td role="cell" data-column="Time">8 min 42 s</td>
+<td role="cell" data-column="Per step">—</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">A40</td>
+<td role="cell" data-column="Card memory">48 GB</td>
+<td role="cell" data-column="RAM">50 GB</td>
+<td role="cell" data-column="SSD">13.1 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Several clips: 2 clips</td>
+<td role="cell" data-column="Time">14 min 16 s</td>
+<td role="cell" data-column="Per step">24.7 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">24 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">11.4 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">6</td>
+<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA: 4 prompts</td>
+<td role="cell" data-column="Time">3 min 15 s</td>
+<td role="cell" data-column="Per step">—</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">24 GB ¹</td>
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="SSD">3.5 GB/s</td>
+<td role="cell" data-column="Size">896×512</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">6</td>
+<td role="cell" data-column="Workflow">6 steps with Alissonerdx's LoRA: 4 prompts</td>
+<td role="cell" data-column="Time">4 min 39 s</td>
+<td role="cell" data-column="Per step">—</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX PRO 4000</td>
+<td role="cell" data-column="Card memory">24 GB</td>
+<td role="cell" data-column="RAM">24 GB</td>
+<td role="cell" data-column="SSD">7.4 GB/s</td>
+<td role="cell" data-column="Size">640×368</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">16</td>
+<td role="cell" data-column="Workflow">Several clips: 4 prompts</td>
+<td role="cell" data-column="Time">10 min 49 s</td>
+<td role="cell" data-column="Per step">36.9 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
 <td role="cell" data-column="Card memory">32 GB</td>
 <td role="cell" data-column="RAM">125 GB</td>
 <td role="cell" data-column="SSD">5.7 GB/s</td>
 <td role="cell" data-column="Size">896×512</td>
 <td role="cell" data-column="Length">5 s</td>
-<td role="cell" data-column="Steps">8 ⁶</td>
+<td role="cell" data-column="Steps">8 ⁵</td>
 <td role="cell" data-column="Workflow">Improve Clip, from 640×368: <a href="clips.html#before-and-after-improve-clip">moose</a></td>
 <td role="cell" data-column="Time">1 min 33 s</td>
 <td role="cell" data-column="Per step">—</td>
@@ -698,12 +713,24 @@
 <td role="cell" data-column="Time">2 min 7 s</td>
 <td role="cell" data-column="Per step">—</td>
 </tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="Card memory">32 GB</td>
+<td role="cell" data-column="RAM">60 GB</td>
+<td role="cell" data-column="SSD">10.0 GB/s</td>
+<td role="cell" data-column="Size">1920×1088 ⁶</td>
+<td role="cell" data-column="Length">5 s</td>
+<td role="cell" data-column="Steps">8</td>
+<td role="cell" data-column="Workflow">The refiner</td>
+<td role="cell" data-column="Time">2 min 42 s</td>
+<td role="cell" data-column="Per step">—</td>
+</tr>
 </tbody>
 </table></div>
-<p>¹ Of 32 GB. ² Of 96 GB. ³ Step 1 at 640×368, steps 2 to 6 at 960×544. ⁴ Of 24 GB. ⁵ The steps at 896×512. ⁶ <code>strength</code> 0.35 makes 4 of them.</p>
+<p>¹ Of 32 GB. ² Of 96 GB. ³ Of 24 GB. ⁴ Step 1 at 640×368, steps 2 to 6 at 960×544. ⁵ <code>strength</code> 0.35 makes 4 of them. ⁶ The steps at 896×512. ⁷ Step 1 at half the size, steps 2 to 6 at three quarters.</p>
 <p>RAM is what the PC or container allowed. For several clips, the time is for all of them.</p>
 <h2 id="upscalers">Upscalers<a class="anchor" href="#upscalers" aria-label="Link to this section">#</a></h2>
-<p><em>Small Steps</em> with our two networks, LBH's, the picture upscaler and pixels, on the same eight clips: <a href="workflows/30-seconds.html#the-upscaler">table</a>.</p>
+<p><em>Small Steps</em> with our two networks, LBH's, the picture upscaler and pixels, on the same eight clips: <a href="workflows/small-steps.html#which-upscaler">table</a>.</p>
 <h2 id="what-was-judged">What was judged<a class="anchor" href="#what-was-judged" aria-label="Link to this section">#</a></h2>
 <p>Actions, people and speech first, then stains, sharpness and sound. Most rows rest on one to three clips.</p>
 <div class="table" tabindex="0" role="region" aria-label="Table: What, What we saw"><table role="table">
@@ -721,6 +748,10 @@
 <tr role="row">
 <td role="cell" data-column="What"><a href="samples/moose_720p.mp4">One person near the camera at 1280×720</a></td>
 <td role="cell" data-column="What we saw">right</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="What"><a href="samples/summer_games.mp4">30 seconds at 720×512</a>, the main workflow</td>
+<td role="cell" data-column="What we saw">right: four people keep face, build and clothes in every shot. At one shot change, a single picture shows both</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="What"><a href="workflows/30-seconds.html">30 seconds at 1280×720</a>: <a href="samples/30_seconds_720p.mp4">Backrooms</a></td>

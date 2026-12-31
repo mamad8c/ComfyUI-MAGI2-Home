@@ -6,11 +6,11 @@
    "id": 1,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    1300,
-    530
+    600,
+    110
    ],
    "size": [
-    400,
+    520,
     114
    ],
    "flags": {},
@@ -49,12 +49,12 @@
    "id": 2,
    "type": "MAGI2HomeTextEncode",
    "pos": [
-    760,
-    110
+    60,
+    756
    ],
    "size": [
     460,
-    260
+    300
    ],
    "flags": {},
    "order": 1,
@@ -87,12 +87,12 @@
    "id": 3,
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
-    760,
-    440
+    60,
+    1126
    ],
    "size": [
     460,
-    240
+    290
    ],
    "flags": {},
    "order": 2,
@@ -139,8 +139,8 @@
    "id": 4,
    "type": "VAELoader",
    "pos": [
-    1300,
-    1040
+    1200,
+    1100
    ],
    "size": [
     300,
@@ -173,12 +173,12 @@
    "id": 5,
    "type": "MAGI2HomeLoadLoRA",
    "pos": [
-    1820,
+    1200,
     530
    ],
    "size": [
     420,
-    120
+    160
    ],
    "flags": {},
    "order": 4,
@@ -212,12 +212,12 @@
    "id": 6,
    "type": "MAGI2HomeKSamplerAdvanced",
    "pos": [
-    2700,
+    2080,
     110
    ],
    "size": [
     360,
-    420
+    520
    ],
    "flags": {},
    "order": 5,
@@ -309,12 +309,12 @@
    "id": 7,
    "type": "PreviewAny",
    "pos": [
-    3780,
-    700
+    2500,
+    645
    ],
    "size": [
-    520,
-    200
+    380,
+    300
    ],
    "flags": {},
    "order": 6,
@@ -336,18 +336,19 @@
    "properties": {
     "Node name for S&R": "PreviewAny"
    },
-   "widgets_values": []
+   "widgets_values": [],
+   "title": "Report"
   },
   {
    "id": 8,
    "type": "MAGI2HomeDecode",
    "pos": [
-    3120,
+    2500,
     110
    ],
    "size": [
-    260,
-    100
+    380,
+    175
    ],
    "flags": {},
    "order": 7,
@@ -395,19 +396,21 @@
     true,
     0,
     false,
-    "auto"
+    "auto",
+    true,
+    0
    ]
   },
   {
    "id": 9,
    "type": "CreateVideo",
    "pos": [
-    3440,
-    110
+    2500,
+    355
    ],
    "size": [
-    260,
-    190
+    380,
+    220
    ],
    "flags": {},
    "order": 8,
@@ -456,8 +459,8 @@
    "id": 10,
    "type": "SaveVideo",
    "pos": [
-    3780,
-    110
+    600,
+    560
    ],
    "size": [
     520,
@@ -499,7 +502,7 @@
    ],
    "size": [
     320,
-    746
+    426
    ],
    "flags": {},
    "order": 10,
@@ -509,15 +512,15 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "A person or an object from your picture in a new scene, 5 seconds at 1280×720 in 8 steps.\n\nIn the prompt, one line per picture says what to keep and what to leave out. Then use its name in the scene.\n\n**A second picture:** select *Place*, press Ctrl+B, and add to the prompt: `ref_2: the café. Keep the room, the furniture and the light. Leave out any people.`\n\nA hard cut in the clip? Try another seed.\n\nFiles are missing? Press *Download* in *Load Model*, also for the LoRA by Alissonerdx.\n\nNeeds version 2.8.9 of these nodes or newer."
+    "Experimental. A person or an object from your picture in a new scene: 5 seconds with sound, 1280×720, 8 steps.\n\n1. Choose your picture in *Person or object*.\n2. In the prompt, say what to keep and what to leave out, then what `ref_1` does.\n3. Press *Run*.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\n**A second picture:** select *Place*, press Ctrl+B, and add to the prompt: `ref_2: the café. Keep the room, the furniture and the light. Leave out any people.`\n\nA hard cut in the clip? Try another seed.\n\nFiles are missing? Press *Download* in *Load Model*, also for the LoRA by Alissonerdx.\n\nNeeds version 2.9.0 of these nodes or newer."
    ]
   },
   {
    "id": 12,
    "type": "MAGI2HomeAttention",
    "pos": [
-    1820,
-    720
+    1200,
+    760
    ],
    "size": [
     420,
@@ -560,12 +563,12 @@
    "id": 13,
    "type": "MAGI2HomeSmallSteps",
    "pos": [
-    2300,
+    1680,
     110
    ],
    "size": [
     340,
-    160
+    190
    ],
    "flags": {},
    "order": 12,
@@ -597,19 +600,21 @@
    "widgets_values": [
     1,
     0.5,
-    "wan2.2_latent_upscaler_v1_mamad8.safetensors"
+    "wan2.2_latent_upscaler_v1_mamad8.safetensors",
+    0.0,
+    1.0
    ]
   },
   {
    "id": 14,
    "type": "MAGI2HomeSmallSteps",
    "pos": [
-    2300,
+    1680,
     530
    ],
    "size": [
     340,
-    160
+    190
    ],
    "flags": {},
    "order": 13,
@@ -642,6 +647,7 @@
     6,
     0.75,
     "wan2.2_latent_upscaler_v2_mamad8.safetensors",
+    0.3,
     0.3
    ]
   },
@@ -653,8 +659,8 @@
     110
    ],
    "size": [
-    300,
-    340
+    220,
+    290
    ],
    "flags": {},
    "order": 14,
@@ -686,12 +692,12 @@
    "id": 16,
    "type": "LoadImage",
    "pos": [
-    60,
-    510
+    300,
+    110
    ],
    "size": [
-    300,
-    340
+    220,
+    290
    ],
    "flags": {},
    "order": 15,
@@ -717,18 +723,18 @@
    "widgets_values": [
     "example.png"
    ],
-   "title": "Place: switch on for a second picture"
+   "title": "Place"
   },
   {
    "id": 17,
    "type": "MAGI2HomeReferences",
    "pos": [
-    420,
-    110
+    60,
+    470
    ],
    "size": [
-    280,
-    140
+    460,
+    216
    ],
    "flags": {},
    "order": 16,
@@ -783,12 +789,12 @@
    "id": 18,
    "type": "MAGI2HomeEncodeReferences",
    "pos": [
-    1300,
-    1160
+    1200,
+    1230
    ],
    "size": [
-    460,
-    136
+    420,
+    170
    ],
    "flags": {},
    "order": 17,
@@ -1008,38 +1014,38 @@
  "groups": [
   {
    "id": 1,
-   "title": "1. Choose what the clip follows, write your prompt",
+   "title": "1. Choose your picture, write your prompt",
    "bounding": [
     40,
     20,
-    1200,
-    1306
+    500,
+    1416
    ],
    "color": "#3f789e",
    "flags": {}
   },
   {
    "id": 2,
-   "title": "2. Leave these as they are for your first clip",
+   "title": "2. Press Download, then Run. Your video appears here",
    "bounding": [
-    1280,
+    580,
     20,
-    2440,
-    1306
+    560,
+    1416
    ],
-   "color": "#444444",
+   "color": "#3f789e",
    "flags": {}
   },
   {
    "id": 3,
-   "title": "3. Press Run. Your video appears here",
+   "title": "Settings: leave these as they are for your first clip",
    "bounding": [
-    3760,
+    1180,
     20,
-    560,
-    1306
+    1720,
+    1416
    ],
-   "color": "#3f789e",
+   "color": "#444444",
    "flags": {}
   }
  ],
@@ -1077,6 +1083,10 @@
     [
      6,
      "steps"
+    ],
+    [
+     6,
+     "magi2_advisor"
     ]
    ],
    "outputs": [

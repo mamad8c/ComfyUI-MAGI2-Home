@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Music or a voice under a clip · MAGI-2 Home</title>
+<meta name="description" content="Mix Sound adds music, noises or a voice to a finished clip, from any program. Music gets quieter by itself while somebody speaks. It needs no card.">
+<link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/mix-sound.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Music or a voice under a clip">
+<meta property="og:description" content="Mix Sound adds music, noises or a voice to a finished clip, from any program. Music gets quieter by itself while somebody speaks. It needs no card.">
+<meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?ff749693">
+<script src="../site.js?ff749693" data-root="../"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+ <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.0</small></a>
+ <button class="find" type="button" data-search aria-label="Search">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+  <span>Search, or paste an error</span><kbd>/</kbd>
+ </button>
+ <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ <button class="icon theme" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="half" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg>
+ </button>
+</header>
+<div class="frame">
+ <nav id="nav" aria-label="Pages">
+  <section class="start">
+   <h2>Start</h2>
+   <ul>
+    <li><a href="../index.html">Overview</a></li>
+    <li><a href="../index.html#your-first-clip">Your first clip</a></li>
+    <li><a href="../index.html#finder">Find your workflow</a></li>
+    <li><a href="main.html">The main workflow</a></li>
+    <li><a href="../workflows.html">All workflows</a></li>
+    <li><a href="../your-pc.html">Which settings for my PC?</a></li>
+    <li><a href="../without-a-card.html">Without a card of your own</a></li>
+    <li><a href="../weights.html">Which weights?</a></li>
+    <li><a href="../clips.html">Gallery</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>Make a clip</h2>
+   <ul>
+    <li><a href="text-to-video.html">Text to video</a></li>
+    <li><a href="../prompts.html">Write a prompt</a></li>
+    <li><a href="idea.html">A prompt from one sentence</a></li>
+    <li><a href="first-picture.html">Start or end with your picture</a></li>
+    <li><a href="talk.html">Talk</a></li>
+    <li><a href="camera-move.html">Decide how the camera moves</a></li>
+    <li><a href="scenes.html">Several scenes</a></li>
+    <li><a href="storyboard.html">Storyboard: the pictures first, then the clips</a></li>
+    <li><a href="references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
+    <li><a href="your-sound.html">A video for your sound</a></li>
+    <li><a href="several-clips.html">Several clips in one run</a></li>
+    <li><a href="variations.html">Variations of a clip you like</a></li>
+    <li><a href="different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="still-pictures.html">Still pictures</a></li>
+    <li><a href="night-list.html">Many clips overnight</a></li>
+   </ul>
+  </section>
+  <section class="edit">
+   <h2>Edit and finish</h2>
+   <ul>
+    <li><a href="continue.html">Continue a clip</a></li>
+    <li><a href="change-seconds.html">Change some seconds</a></li>
+    <li><a href="improve.html">Improve a clip</a></li>
+    <li><a href="change-shape.html">From 16:9 to 9:16, square or wider</a></li>
+    <li><a href="last-pass.html">Skin and detail from MiniMax H3</a></li>
+    <li><a href="join.html">Join clips into a film</a></li>
+    <li><a href="cut.html">Keep the good seconds, make a loop, slow motion</a></li>
+    <li><a href="mix-sound.html" aria-current="page">Music or a voice under a clip</a></li>
+    <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
+    <li><a href="new-sound.html">New sound for a video</a></li>
+    <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="try-values.html">What does this setting do?</a></li>
+    <li><a href="compare.html">Compare clips</a></li>
+    <li><a href="save.html">Save a clip for Discord or for editing</a></li>
+   </ul>
+  </section>
+  <section class="pc">
+   <h2>Faster, larger, longer</h2>
+   <ul>
+    <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="720p.html">1280×720</a></li>
+    <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="small-steps.html">Large clips, faster</a></li>
+    <li><a href="attention.html">Cheaper attention</a></li>
+    <li><a href="time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>With other programs</h2>
+   <ul>
+    <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="from-other-nodes.html">Workflows made for other MAGI-2 nodes</a></li>
+    <li><a href="make-clip.html">From the command line</a></li>
+   </ul>
+  </section>
+  <section class="help">
+   <h2>Help</h2>
+   <ul>
+    <li><a href="../troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="../faq.html">FAQ</a></li>
+   </ul>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="../reference/settings.html">Every setting</a></li>
+    <li><a href="../reference/report.html">The report</a></li>
+    <li><a href="../results.html">Results</a></li>
+    <li><a href="../reference/how-it-works.html">How it works</a></li>
+    <li><a href="../reference/development.html">Development</a></li>
+    <li><a href="../changelog.html">Changelog</a></li>
+    <li><a href="../roadmap.html">Roadmap</a></li>
+   </ul>
+  </section>
+  <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ </nav>
+ <main id="content" tabindex="-1">
+<article>
+<p class="where edit">Edit and finish</p>
+<h1 id="music-or-a-voice-under-a-clip">Music or a voice under a clip</h1>
+<details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#what-it-does-by-itself">What it does by itself</a></li>
+<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#good-to-know">Good to know</a></li>
+</ul>
+</details><div class="text">
+
+<p><em>Mix Sound</em> adds music, noises or a voice to a finished clip, from any program. Music gets quieter by itself while somebody speaks. It needs no card.</p>
+<div class="get"><a class="button" href="magi2_home_mix_sound.json" download aria-label="Download workflow magi2_home_mix_sound.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_mix_sound.json</code> In <em>Templates</em>: <em>MAGI-2 Music or a voice under a clip</em></span></div>
+<h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Choose your clip in <em>Load Video</em> and the sound in <em>Load Audio</em>.</li>
+<li>Set <code>added_is</code> to <em>music</em>, <em>noises</em> or <em>voice</em>.</li>
+<li>Press Run.</li>
+</ol>
+<p><strong>Straight after a MAGI-2 clip:</strong> connect <code>audio</code> of <em>Decode</em> to <code>video</code> of <em>Mix Sound</em>, and its output <code>audio</code> to <em>Create Video</em>.</p>
+<h2 id="what-it-does-by-itself">What it does by itself<a class="anchor" href="#what-it-does-by-itself" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Music</strong> lies under the voices, 10 dB lower while somebody speaks, and comes back softly. It fades in and out. If it is shorter than the clip, it starts again where it sounds most like its beginning, so the beat goes on.</li>
+<li><strong>Noises</strong>, for example from another model, become as loud as the clip's own where nobody speaks.</li>
+<li><strong>A voice</strong> is in front. The clip gets quieter under it.</li>
+<li><strong>The whole</strong> gets -14 LUFS, as on YouTube and most websites, with peaks below -1 dB.</li>
+</ul>
+<h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: Setting, What to do"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>volume_db</code></td>
+<td role="cell" data-column="What to do">Added sound too quiet: 3 or 6. Too loud: -3</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>lower_under_voice</code></td>
+<td role="cell" data-column="What to do">10 is for music. For noises that should stay almost as loud: 4. If words are hard to understand: 15</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>start</code>, advanced</td>
+<td role="cell" data-column="What to do">Second of the clip at which the added sound begins</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>keep_from_clip</code>, advanced</td>
+<td role="cell" data-column="What to do"><em>nothing</em> replaces the clip's own sound. <em>only the speech</em> keeps its voices and takes out its noises in the pauses</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>loudness</code>, advanced</td>
+<td role="cell" data-column="What to do">0 if the clip should keep its own loudness</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../reference/settings.html#magi-2-home-mix-sound">All settings</a></p>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>The music gets quieter although nobody speaks.</strong> Singing, creaking doors and engines that rev can be taken for speech. Set <code>lower_under_voice</code> to 0. The line under the node says when somebody speaks.</li>
+<li><strong>The music doesn't get quieter under a whisper.</strong> Whispering is not recognized. Set <code>volume_db</code> to -6.</li>
+<li><strong>Words of the clip are missing.</strong> <em>only the speech</em> took them for noises. Set <code>keep_from_clip</code> to <em>all</em>.</li>
+</ul>
+
+</div>
+<nav class="turn" aria-label="Previous and next page">
+<a rel="prev" href="cut.html"><small>Previous</small>Keep the good seconds, make a loop, slow motion</a><a rel="next" href="bridge.html"><small>Next</small>New seconds between two clips, or a loop</a></nav>
+<p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/mix-sound.md">This page on GitHub</a></p>
+</article>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#what-it-does-by-itself">What it does by itself</a></li>
+<li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
+<li class="l2"><a href="#good-to-know">Good to know</a></li>
+</ul>
+</aside> </main>
+</div>
+<dialog class="search" aria-label="Search">
+ <form method="dialog">
+  <input type="search" placeholder="Search, or paste an error message" aria-label="Search all pages" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits">
+  <button class="quiet">Close</button>
+ </form>
+ <p class="state" role="status"></p>
+ <ul id="hits" role="listbox" aria-label="Results"></ul>
+</dialog>
+</body>
+</html>

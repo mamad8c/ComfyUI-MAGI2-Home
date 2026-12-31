@@ -10,8 +10,8 @@
     110
    ],
    "size": [
-    320,
-    340
+    460,
+    290
    ],
    "flags": {},
    "order": 0,
@@ -42,8 +42,8 @@
    "id": 2,
    "type": "VAELoader",
    "pos": [
-    980,
-    1040
+    1200,
+    530
    ],
    "size": [
     300,
@@ -74,11 +74,11 @@
    "id": 3,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    980,
-    530
+    600,
+    110
    ],
    "size": [
-    400,
+    520,
     114
    ],
    "flags": {},
@@ -117,12 +117,12 @@
    "id": 4,
    "type": "MAGI2HomeTextEncode",
    "pos": [
-    440,
-    110
+    60,
+    470
    ],
    "size": [
     460,
-    260
+    300
    ],
    "flags": {},
    "order": 3,
@@ -155,12 +155,12 @@
    "id": 5,
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
-    440,
-    440
+    60,
+    840
    ],
    "size": [
     460,
-    240
+    290
    ],
    "flags": {},
    "order": 4,
@@ -208,12 +208,12 @@
    "id": 6,
    "type": "MAGI2HomeKSampler",
    "pos": [
-    1440,
+    1560,
     110
    ],
    "size": [
     360,
-    264
+    320
    ],
    "flags": {},
    "order": 5,
@@ -278,12 +278,12 @@
    "id": 7,
    "type": "MAGI2HomeDecode",
    "pos": [
-    1860,
+    1980,
     110
    ],
    "size": [
-    260,
-    100
+    380,
+    175
    ],
    "flags": {},
    "order": 6,
@@ -331,19 +331,21 @@
     true,
     0,
     false,
-    "auto"
+    "auto",
+    true,
+    0
    ]
   },
   {
    "id": 8,
    "type": "CreateVideo",
    "pos": [
-    2180,
-    110
+    1980,
+    355
    ],
    "size": [
-    260,
-    190
+    380,
+    220
    ],
    "flags": {},
    "order": 7,
@@ -392,8 +394,8 @@
    "id": 9,
    "type": "SaveVideo",
    "pos": [
-    2520,
-    110
+    600,
+    560
    ],
    "size": [
     520,
@@ -435,7 +437,7 @@
    ],
    "size": [
     320,
-    338
+    375
    ],
    "flags": {},
    "order": 9,
@@ -445,19 +447,19 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Choose the picture the clip starts with. Say in the prompt what happens next.\n\nThe clip takes the shape of your picture. For another one, change *shape*.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
+    "Your picture begins to move: 5 seconds with sound, 16 steps.\n\n1. Choose your picture in *Load Image*.\n2. In the prompt, say what happens next.\n3. Press *Run*.\n\nThe clip takes the shape of your picture. For another one, change *shape*.\n\n**Larger:** the workflow *1280x720, image to video from your photo*, 8 steps.\n\n**Time:** about 2 minutes on an RTX 5090. *Sampler* shows it for your PC.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.9.0 of these nodes or newer."
    ]
   },
   {
    "id": 11,
    "type": "PreviewAny",
    "pos": [
-    2520,
-    700
+    1980,
+    645
    ],
    "size": [
-    520,
-    200
+    380,
+    300
    ],
    "flags": {},
    "order": 10,
@@ -479,7 +481,8 @@
    "properties": {
     "Node name for S&R": "PreviewAny"
    },
-   "widgets_values": []
+   "widgets_values": [],
+   "title": "Report"
   }
  ],
  "links": [
@@ -587,34 +590,34 @@
    "bounding": [
     40,
     20,
-    880,
-    1110
+    500,
+    1130
    ],
    "color": "#3f789e",
    "flags": {}
   },
   {
    "id": 2,
-   "title": "2. Leave these as they are for your first clip",
+   "title": "2. Press Download, then Run. Your video appears here",
    "bounding": [
-    960,
+    580,
     20,
-    1500,
-    1110
+    560,
+    1130
    ],
-   "color": "#444444",
+   "color": "#3f789e",
    "flags": {}
   },
   {
    "id": 3,
-   "title": "3. Press Run. Your video appears here",
+   "title": "Settings: leave these as they are for your first clip",
    "bounding": [
-    2500,
+    1180,
     20,
-    560,
-    1110
+    1200,
+    1130
    ],
-   "color": "#3f789e",
+   "color": "#444444",
    "flags": {}
   }
  ],
@@ -652,6 +655,10 @@
     [
      6,
      "steps"
+    ],
+    [
+     6,
+     "magi2_advisor"
     ]
    ],
    "outputs": [

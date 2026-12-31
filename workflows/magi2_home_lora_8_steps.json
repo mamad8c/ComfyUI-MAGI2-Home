@@ -7,10 +7,10 @@
    "type": "MAGI2HomeLoadModel",
    "pos": [
     600,
-    530
+    110
    ],
    "size": [
-    400,
+    520,
     114
    ],
    "flags": {},
@@ -54,7 +54,7 @@
    ],
    "size": [
     460,
-    260
+    560
    ],
    "flags": {},
    "order": 1,
@@ -88,11 +88,11 @@
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
     60,
-    440
+    740
    ],
    "size": [
     460,
-    240
+    290
    ],
    "flags": {},
    "order": 2,
@@ -139,8 +139,8 @@
    "id": 4,
    "type": "VAELoader",
    "pos": [
-    1960,
-    530
+    1200,
+    760
    ],
    "size": [
     300,
@@ -170,12 +170,12 @@
    "id": 5,
    "type": "MAGI2HomeLoadLoRA",
    "pos": [
-    1060,
+    1200,
     530
    ],
    "size": [
     420,
-    120
+    160
    ],
    "flags": {},
    "order": 4,
@@ -210,12 +210,12 @@
    "id": 6,
    "type": "MAGI2HomeKSampler",
    "pos": [
-    1540,
+    1680,
     110
    ],
    "size": [
     360,
-    264
+    320
    ],
    "flags": {},
    "order": 5,
@@ -280,12 +280,12 @@
    "id": 7,
    "type": "PreviewAny",
    "pos": [
-    2660,
-    700
+    2100,
+    645
    ],
    "size": [
-    520,
-    200
+    380,
+    300
    ],
    "flags": {},
    "order": 6,
@@ -307,18 +307,19 @@
    "properties": {
     "Node name for S&R": "PreviewAny"
    },
-   "widgets_values": []
+   "widgets_values": [],
+   "title": "Report"
   },
   {
    "id": 8,
    "type": "MAGI2HomeDecode",
    "pos": [
-    1960,
+    2100,
     110
    ],
    "size": [
-    260,
-    100
+    380,
+    175
    ],
    "flags": {},
    "order": 7,
@@ -366,19 +367,21 @@
     true,
     0,
     false,
-    "auto"
+    "auto",
+    true,
+    0
    ]
   },
   {
    "id": 9,
    "type": "CreateVideo",
    "pos": [
-    2320,
-    110
+    2100,
+    355
    ],
    "size": [
-    260,
-    190
+    380,
+    220
    ],
    "flags": {},
    "order": 8,
@@ -427,8 +430,8 @@
    "id": 10,
    "type": "SaveVideo",
    "pos": [
-    2660,
-    110
+    600,
+    560
    ],
    "size": [
     520,
@@ -470,7 +473,7 @@
    ],
    "size": [
     320,
-    550
+    375
    ],
    "flags": {},
    "order": 10,
@@ -480,7 +483,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "8 steps instead of 16, with a LoRA by Alissonerdx. Faster, but below the quality of 16 steps.\n\n*first_step* 5: the first four steps run without the LoRA, so the clip keeps the scene of the 16 steps.\n\n*skip_layers* 0,1 is for this LoRA. For others, empty it and set *steps* back to 16. Several LoRAs: one node behind the other.\n\nFiles are missing? Press *Download* in *Load Model*, also for the LoRA by Alissonerdx.\n\nNeeds version 2.8.9 of these nodes or newer."
+    "**Press *Run*.** A prompt is already there.\n\n5 seconds at 896×512 in 8 steps. 16 steps give the better picture.\n\n*first_step* 5: the first four steps run without the LoRA, so the clip keeps the scene of the 16 steps.\n\n*skip_layers* 0,1 is for this LoRA. For others, empty it and set *steps* back to 16. Several LoRAs: one node behind the other.\n\n**Time:** about 90 seconds on an RTX 5090. *Sampler* shows it for your PC.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.9.0 of these nodes or newer."
    ]
   }
  ],
@@ -582,33 +585,33 @@
     40,
     20,
     500,
-    1000
+    1030
    ],
    "color": "#3f789e",
    "flags": {}
   },
   {
    "id": 2,
-   "title": "2. Leave these as they are for your first clip",
+   "title": "2. Press Download, then Run. Your video appears here",
    "bounding": [
     580,
     20,
-    2020,
-    1000
+    560,
+    1030
    ],
-   "color": "#444444",
+   "color": "#3f789e",
    "flags": {}
   },
   {
    "id": 3,
-   "title": "3. Press Run. Your video appears here",
+   "title": "Settings: leave these as they are for your first clip",
    "bounding": [
-    2640,
+    1180,
     20,
-    560,
-    1000
+    1320,
+    1030
    ],
-   "color": "#3f789e",
+   "color": "#444444",
    "flags": {}
   }
  ],
@@ -642,6 +645,10 @@
     [
      6,
      "steps"
+    ],
+    [
+     6,
+     "magi2_advisor"
     ]
    ],
    "outputs": [

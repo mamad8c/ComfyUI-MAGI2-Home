@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Clips with different settings in one run · MAGI-2 Home</title>
-<meta name="description" content="Every clip has its own prompt, size, length, steps, seed, sampler and LoRAs, and all share the reading from the SSD. If only prompts or seeds differ,...">
+<meta name="description" content="Run Together makes several clips at the same time, each with its own prompt, size, length, steps, seed, sampler and LoRAs. They share the reading from the...">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/different-clips.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Clips with different settings in one run">
-<meta property="og:description" content="Every clip has its own prompt, size, length, steps, seed, sampler and LoRAs, and all share the reading from the SSD. If only prompts or seeds differ,...">
+<meta property="og:description" content="Run Together makes several clips at the same time, each with its own prompt, size, length, steps, seed, sampler and LoRAs. They share the reading from the...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?5a28fb83">
-<script src="../site.js?5a28fb83" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?ff749693">
+<script src="../site.js?ff749693" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.9</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -39,7 +39,7 @@
     <li><a href="../index.html#finder">Find your workflow</a></li>
     <li><a href="main.html">The main workflow</a></li>
     <li><a href="../workflows.html">All workflows</a></li>
-    <li><a href="../your-pc.html">Your PC</a></li>
+    <li><a href="../your-pc.html">Which settings for my PC?</a></li>
     <li><a href="../without-a-card.html">Without a card of your own</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
     <li><a href="../clips.html">Gallery</a></li>
@@ -52,13 +52,18 @@
     <li><a href="../prompts.html">Write a prompt</a></li>
     <li><a href="idea.html">A prompt from one sentence</a></li>
     <li><a href="first-picture.html">Start or end with your picture</a></li>
+    <li><a href="talk.html">Talk</a></li>
+    <li><a href="camera-move.html">Decide how the camera moves</a></li>
     <li><a href="scenes.html">Several scenes</a></li>
+    <li><a href="storyboard.html">Storyboard: the pictures first, then the clips</a></li>
     <li><a href="references.html">Follow a person, object, place or voice</a></li>
     <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
     <li><a href="variations.html">Variations of a clip you like</a></li>
     <li><a href="different-clips.html" aria-current="page">Clips with different settings in one run</a></li>
+    <li><a href="still-pictures.html">Still pictures</a></li>
+    <li><a href="night-list.html">Many clips overnight</a></li>
    </ul>
   </section>
   <section class="edit">
@@ -67,8 +72,11 @@
     <li><a href="continue.html">Continue a clip</a></li>
     <li><a href="change-seconds.html">Change some seconds</a></li>
     <li><a href="improve.html">Improve a clip</a></li>
+    <li><a href="change-shape.html">From 16:9 to 9:16, square or wider</a></li>
     <li><a href="last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="join.html">Join clips into a film</a></li>
+    <li><a href="cut.html">Keep the good seconds, make a loop, slow motion</a></li>
+    <li><a href="mix-sound.html">Music or a voice under a clip</a></li>
     <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="new-sound.html">New sound for a video</a></li>
     <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
@@ -83,6 +91,7 @@
     <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="720p.html">1280×720</a></li>
     <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="small-steps.html">Large clips, faster</a></li>
     <li><a href="attention.html">Cheaper attention</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
    </ul>
@@ -92,6 +101,7 @@
    <ul>
     <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="from-other-nodes.html">Workflows made for other MAGI-2 nodes</a></li>
     <li><a href="make-clip.html">From the command line</a></li>
    </ul>
   </section>
@@ -122,6 +132,7 @@
 <h1 id="clips-with-different-settings-in-one-run">Clips with different settings in one run</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#in-your-own-workflow">In your own workflow</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#the-same-clip-as-alone">The same clip as alone?</a></li>
@@ -129,15 +140,19 @@
 </ul>
 </details><div class="text">
 
-<p>Every clip has its own prompt, size, length, steps, seed, sampler and LoRAs, and all share the reading from the SSD. If only prompts or seeds differ, <a href="several-clips.html">Several clips in one run</a> is simpler.</p>
-<div class="get"><a class="button" href="magi2_home_generations.json" download aria-label="Download workflow magi2_home_generations.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_generations.json</code> In <em>Templates</em>: <em>MAGI-2 Clips with different settings</em></span></div><a class="shot" href="../pictures/magi2_home_generations-large.webp"><img src="../pictures/magi2_home_generations.webp" width="3000" height="1220" alt="magi2_home_generations.json as it looks in ComfyUI"><span>Open large picture</span></a><p>With two clips: 5 seconds at 896×512 and 8 seconds at 640×368.</p>
+<p><em>Run Together</em> makes several clips at the same time, each with its own prompt, size, length, steps, seed, sampler and LoRAs. They share the reading from the SSD. If only prompts or seeds differ, use <a href="several-clips.html">Several clips in one run</a>.</p>
+<div class="get"><a class="button" href="magi2_home_generations.json" download aria-label="Download workflow magi2_home_generations.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_generations.json</code> In <em>Templates</em>: <em>MAGI-2 Clips with different settings</em></span></div><a class="shot" href="../pictures/magi2_home_generations-large.webp"><img src="../pictures/magi2_home_generations.webp" width="3000" height="1220" alt="magi2_home_generations.json as it looks in ComfyUI"><span>Open large picture</span></a><p>5 seconds at 896×512 and 8 seconds at 640×368.</p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>Open the workflow and change what you like.</li>
+<li>Write the two prompts and change what you like.</li>
 <li>To add a clip, copy a <em>Generation</em> with its prompt and latent, paste with Ctrl+Shift+V, which keeps the wires, and connect it to <em>Run Together</em>.</li>
 <li>Press Run. If one clip fails, the others go on, and the report says why.</li>
 </ol>
-<p>To build your own: one <em>MAGI-2 Home Generation</em> per clip, each with its own <em>Empty Latent</em> and <em>Text Encode</em>. All go to <em>MAGI-2 Home Run Together</em>, and its <code>latents</code> to one <em>MAGI-2 Home Decode</em>.</p>
+<h2 id="in-your-own-workflow">In your own workflow<a class="anchor" href="#in-your-own-workflow" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Add one <em>Generation</em> per clip, each with its own <em>Empty Latent</em> and <em>Text Encode</em>.</li>
+<li>Connect all of them to <em>Run Together</em>, and its <code>latents</code> to one <em>Decode</em>.</li>
+</ol>
 <div class="table" tabindex="0" role="region" aria-label="Table: Node, Inputs like"><table role="table">
 <thead>
 <tr role="row">
@@ -162,22 +177,8 @@
 </table></div>
 <p>The memory settings of the first clip's <em>Load Model</em> count for all. Clips with another model file run after the others.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
-<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Node, What to do"><table role="table">
-<thead>
-<tr role="row">
-<th role="columnheader">Setting</th>
-<th role="columnheader">Node</th>
-<th role="columnheader">What to do</th>
-</tr>
-</thead>
-<tbody>
-<tr role="row">
-<td role="cell" data-column="Setting"><code>at_once</code></td>
-<td role="cell" data-column="Node"><em>Run Together</em>, advanced</td>
-<td role="cell" data-column="What to do">0: as many clips at the same time as are fastest and fit on the card. When one is finished, the next one starts</td>
-</tr>
-</tbody>
-</table></div>
+<p><code>at_once</code> in <em>Run Together</em>, advanced. 0: as many clips at the same time as are fastest and fit on the card. When one is finished, the next one starts.</p>
+<p><a href="../reference/settings.html#magi-2-home-run-together">All settings</a></p>
 <h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
 <p>Two clips, 5 seconds at 896×512 and 3 seconds at 640×368, read 28% less from the SSD together than one after the other.</p>
 <h2 id="the-same-clip-as-alone">The same clip as alone?<a class="anchor" href="#the-same-clip-as-alone" aria-label="Link to this section">#</a></h2>
@@ -194,11 +195,12 @@
 
 </div>
 <nav class="turn" aria-label="Previous and next page">
-<a rel="prev" href="variations.html"><small>Previous</small>Variations of a clip you like</a><a rel="next" href="continue.html"><small>Next</small>Continue a clip</a></nav>
+<a rel="prev" href="variations.html"><small>Previous</small>Variations of a clip you like</a><a rel="next" href="still-pictures.html"><small>Next</small>Still pictures</a></nav>
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/different-clips.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#in-your-own-workflow">In your own workflow</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#the-same-clip-as-alone">The same clip as alone?</a></li>

@@ -12,14 +12,14 @@
 <meta property="og:title" content="All workflows">
 <meta property="og:description" content="In ComfyUI, open Templates and search for magi. Or get one here and drop the file into ComfyUI.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?5a28fb83">
-<script src="./site.js?5a28fb83" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?ff749693">
+<script src="./site.js?ff749693" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.9</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -39,7 +39,7 @@
     <li><a href="index.html#finder">Find your workflow</a></li>
     <li><a href="workflows/main.html">The main workflow</a></li>
     <li><a href="workflows.html" aria-current="page">All workflows</a></li>
-    <li><a href="your-pc.html">Your PC</a></li>
+    <li><a href="your-pc.html">Which settings for my PC?</a></li>
     <li><a href="without-a-card.html">Without a card of your own</a></li>
     <li><a href="weights.html">Which weights?</a></li>
     <li><a href="clips.html">Gallery</a></li>
@@ -52,13 +52,18 @@
     <li><a href="prompts.html">Write a prompt</a></li>
     <li><a href="workflows/idea.html">A prompt from one sentence</a></li>
     <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
+    <li><a href="workflows/talk.html">Talk</a></li>
+    <li><a href="workflows/camera-move.html">Decide how the camera moves</a></li>
     <li><a href="workflows/scenes.html">Several scenes</a></li>
+    <li><a href="workflows/storyboard.html">Storyboard: the pictures first, then the clips</a></li>
     <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
     <li><a href="workflows/rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
     <li><a href="workflows/variations.html">Variations of a clip you like</a></li>
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="workflows/still-pictures.html">Still pictures</a></li>
+    <li><a href="workflows/night-list.html">Many clips overnight</a></li>
    </ul>
   </section>
   <section class="edit">
@@ -67,8 +72,11 @@
     <li><a href="workflows/continue.html">Continue a clip</a></li>
     <li><a href="workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="workflows/improve.html">Improve a clip</a></li>
+    <li><a href="workflows/change-shape.html">From 16:9 to 9:16, square or wider</a></li>
     <li><a href="workflows/last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="workflows/join.html">Join clips into a film</a></li>
+    <li><a href="workflows/cut.html">Keep the good seconds, make a loop, slow motion</a></li>
+    <li><a href="workflows/mix-sound.html">Music or a voice under a clip</a></li>
     <li><a href="workflows/bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="workflows/new-sound.html">New sound for a video</a></li>
     <li><a href="workflows/refiner.html">1920×1088 at 25 fps</a></li>
@@ -83,6 +91,7 @@
     <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
    </ul>
@@ -92,6 +101,7 @@
    <ul>
     <li><a href="workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="workflows/from-other-nodes.html">Workflows made for other MAGI-2 nodes</a></li>
     <li><a href="workflows/make-clip.html">From the command line</a></li>
    </ul>
   </section>
@@ -122,7 +132,6 @@
 <h1 id="all-workflows">All workflows</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#just-tell-me-what-to-use">Just tell me what to use</a></li>
-<li class="l2"><a href="#the-main-workflow">The main workflow</a></li>
 <li class="l2"><a href="#from-a-text">From a text</a></li>
 <li class="l2"><a href="#from-your-picture-video-or-sound">From your picture, video or sound</a></li>
 <li class="l2"><a href="#with-references">With references</a></li>
@@ -134,6 +143,8 @@
 </details><div class="text">
 
 <p>In ComfyUI, open <em>Templates</em> and search for <em>magi</em>. Or get one here and drop the file into ComfyUI.</p>
+<p><a href="#from-a-text">Text</a> · <a href="#from-your-picture-video-or-sound">Your picture, video or sound</a> · <a href="#with-references">References</a> · <a href="#several-clips-in-one-run">Several clips</a> · <a href="#edit-and-finish">Edit and finish</a> · <a href="#plan">Plan</a> · <a href="#for-experts">For experts</a></p>
+<p><strong>Something is wrong?</strong> <a href="troubleshooting.html">Troubleshooting</a>. <strong>A question?</strong> <a href="faq.html">FAQ</a></p>
 <h2 id="just-tell-me-what-to-use">Just tell me what to use<a class="anchor" href="#just-tell-me-what-to-use" aria-label="Link to this section">#</a></h2>
 <div class="table list" tabindex="0" role="region" aria-label="Table: I want, Workflow, 5 seconds on an RTX 5090, On a smaller card"><table role="table">
 <thead>
@@ -180,25 +191,6 @@
 <p>¹ RTX 5090 limited to 8 GB. A slower card takes longer. ² Limited to 24 GB. <a href="your-pc.html">Your PC</a> shows what fits.</p>
 <p><strong>Seen a clip you like?</strong> The <a href="clips.html">gallery</a> has the prompt, the settings and the workflow of each.</p>
 <p><strong>On your own PC:</strong> <a href="workflows/text-to-video.html#fast-good-or-best"><em>Choose Quality</em></a> shows how long your clip takes with Fast, Good and Best.</p>
-<h2 id="the-main-workflow">The main workflow<a class="anchor" href="#the-main-workflow" aria-label="Link to this section">#</a></h2>
-<div class="table list" tabindex="0" role="region" aria-label="Table: , Workflow, What it makes, File"><table role="table">
-<thead>
-<tr role="row">
-<th role="columnheader"></th>
-<th role="columnheader">Workflow</th>
-<th role="columnheader">What it makes</th>
-<th role="columnheader">File</th>
-</tr>
-</thead>
-<tbody>
-<tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_main.webp" width="120" alt=""></td>
-<td role="cell" data-column="Workflow"><strong><a href="workflows/main.html">The main workflow</a></strong></td>
-<td role="cell" data-column="What it makes">up to 30 seconds in one go, 8 steps, with up to four pictures of your people</td>
-<td role="cell" data-column="File"><a href="workflows/magi2_home_main.json">Download</a></td>
-</tr>
-</tbody>
-</table></div>
 <h2 id="from-a-text">From a text<a class="anchor" href="#from-a-text" aria-label="Link to this section">#</a></h2>
 <div class="table list" tabindex="0" role="region" aria-label="Table: , Workflow, What it makes, File"><table role="table">
 <thead>
@@ -211,70 +203,88 @@
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_t2v.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_main.webp" width="120" height="120" loading="lazy" alt=""></td>
+<td role="cell" data-column="Workflow"><strong><a href="workflows/main.html">The main workflow</a></strong></td>
+<td role="cell" data-column="What it makes">up to 30 seconds in one go, 8 steps. One press each adds your own people, a voice, a first or last picture, or your sound</td>
+<td role="cell" data-column="File"><a href="workflows/magi2_home_main.json">Download</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column=""><img src="workflows/magi2_home_t2v.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/text-to-video.html">Text to video</a></strong></td>
 <td role="cell" data-column="What it makes">5 seconds at 896×512 in 16 steps: the best quality</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_t2v.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_quality.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_quality.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/text-to-video.html#fast-good-or-best">Fast, Good or Best</a></strong></td>
 <td role="cell" data-column="What it makes">one menu, with the time on your PC</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_quality.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_idea.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_idea.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/idea.html">From one sentence</a></strong></td>
 <td role="cell" data-column="What it makes"><em>Idea</em> writes the long prompt for you, 8 steps. Experimental</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_idea.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_lora_8_steps.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_lora_8_steps.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/lora-8-steps.html">8 steps</a></strong></td>
 <td role="cell" data-column="What it makes">the same in half the steps</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_lora_8_steps.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_small_steps.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_small_steps.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/720p.html#faster">1280×720</a></strong></td>
 <td role="cell" data-column="What it makes">more detail, 8 steps</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_small_steps.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_tall_small_steps.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_tall_small_steps.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/720p.html#faster">Tall, for phones</a></strong></td>
 <td role="cell" data-column="What it makes">720×1280, 8 steps</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_tall_small_steps.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_25_fps.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_25_fps.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="faq.html#125-or-25-frames-per-second">25 fps</a></strong></td>
 <td role="cell" data-column="What it makes">smoother movement, 8 steps</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_25_fps.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_30_seconds.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_30_seconds.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/30-seconds.html">30 seconds</a></strong></td>
 <td role="cell" data-column="What it makes">the main workflow at 1280×720. Experimental</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_30_seconds.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_scenes.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_scenes.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/scenes.html">Several scenes</a></strong></td>
 <td role="cell" data-column="What it makes">one clip, scene by scene; make a bad one again. Experimental</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_scenes.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_film.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_film.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/idea.html#a-film-from-one-sentence">A film from one sentence</a></strong></td>
 <td role="cell" data-column="What it makes"><em>Idea</em> writes all scenes, <em>Scenes</em> makes them. Experimental</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_film.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_still_picture.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_storyboard.webp" width="120" height="120" loading="lazy" alt=""></td>
+<td role="cell" data-column="Workflow"><strong><a href="workflows/storyboard.html">A film, its pictures first</a></strong></td>
+<td role="cell" data-column="What it makes">stills of every scene to choose from, then the clips. Experimental</td>
+<td role="cell" data-column="File"><a href="workflows/magi2_home_storyboard.json">Download</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column=""><img src="workflows/magi2_home_still_picture.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/text-to-video.html">A still picture</a></strong></td>
 <td role="cell" data-column="What it makes">one picture: <code>seconds</code> at 0</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_still_picture.json">Download</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column=""><img src="workflows/magi2_home_choose_picture.webp" width="120" height="120" loading="lazy" alt=""></td>
+<td role="cell" data-column="Workflow"><strong><a href="workflows/still-pictures.html">Pictures first, then a clip</a></strong></td>
+<td role="cell" data-column="What it makes">six pictures from one prompt; the one you click becomes a clip</td>
+<td role="cell" data-column="File"><a href="workflows/magi2_home_choose_picture.json">Download</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -290,34 +300,40 @@
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_first_frame.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_first_frame.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/first-picture.html">Image to video, from your photo</a></strong></td>
 <td role="cell" data-column="What it makes">your picture begins to move, 16 steps</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_first_frame.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_first_frame_small_steps.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_first_frame_small_steps.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/first-picture.html#faster-at-1280720">Image to video from your photo, 1280×720</a></strong></td>
 <td role="cell" data-column="What it makes">the same, larger, 8 steps</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_first_frame_small_steps.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_first_last_frame_lora_8_steps.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_first_last_frame_lora_8_steps.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/first-picture.html#the-last-picture">Start and end with your pictures</a></strong></td>
 <td role="cell" data-column="What it makes">the way from one picture to the other, 8 steps. Experimental</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_first_last_frame_lora_8_steps.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_guide_audio.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_guide_audio.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/your-sound.html">A video for your sound</a></strong></td>
 <td role="cell" data-column="What it makes">your sound stays, the model makes the video</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_guide_audio.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_first_frame_guide_audio.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_first_frame_guide_audio.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/your-sound.html#with-your-picture">Your picture speaks</a></strong></td>
 <td role="cell" data-column="What it makes">the person in your picture speaks or sings your sound, 8 steps</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_first_frame_guide_audio.json">Download</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column=""><img src="workflows/magi2_home_talk.webp" width="120" height="120" loading="lazy" alt=""></td>
+<td role="cell" data-column="Workflow"><strong><a href="workflows/talk.html">Talk</a></strong></td>
+<td role="cell" data-column="What it makes">the person in your picture speaks your recording, or words you type, 8 steps. Experimental</td>
+<td role="cell" data-column="File"><a href="workflows/magi2_home_talk.json">Download</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -334,31 +350,37 @@
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_references.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_references.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/references.html">Follow a movement</a></strong></td>
 <td role="cell" data-column="What it makes">somebody else does what the person in your video does</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_references.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_references_small_steps.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_references_small_steps.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/references.html#a-person-at-1280720-8-steps">A person or object</a></strong></td>
 <td role="cell" data-column="What it makes">from your picture into a new scene, 1280×720, 8 steps</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_references_small_steps.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_voice.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_voice.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/references.html#a-voice">A given voice</a></strong></td>
 <td role="cell" data-column="What it makes">new words with the voice from your sound</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_voice.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_rough_scene.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_rough_scene.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/rough-scene.html">A rough 3D scene becomes a film</a></strong></td>
 <td role="cell" data-column="What it makes">your cuts and camera, your people and place, 8 steps. Experimental</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_rough_scene.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_references_lora_prompts.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_camera_move.webp" width="120" height="120" loading="lazy" alt=""></td>
+<td role="cell" data-column="Workflow"><strong><a href="workflows/camera-move.html">You decide how the camera moves</a></strong></td>
+<td role="cell" data-column="What it makes">a move from a menu, starting from your picture, 8 steps. Experimental</td>
+<td role="cell" data-column="File"><a href="workflows/magi2_home_camera_move.json">Download</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column=""><img src="workflows/magi2_home_references_lora_prompts.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/references.html#several-pictures-several-prompts-8-steps">Several pictures, several clips</a></strong></td>
 <td role="cell" data-column="What it makes">up to 8 pictures, one clip per prompt, 8 steps</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_references_lora_prompts.json">Download</a></td>
@@ -377,31 +399,31 @@
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_several_seeds.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_several_seeds.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/several-clips.html#one-prompt-several-seeds">Four clips to choose from</a></strong></td>
 <td role="cell" data-column="What it makes">one prompt, four seeds, 8 steps</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_several_seeds.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_variations.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_variations.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/variations.html">Variations of a clip you like</a></strong></td>
 <td role="cell" data-column="What it makes">the same scene four times with other details, 8 steps</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_variations.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_several_prompts.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_several_prompts.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/several-clips.html">Several prompts</a></strong></td>
 <td role="cell" data-column="What it makes">one clip per prompt</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_several_prompts.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_try_values.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_try_values.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/try-values.html">What does this setting do?</a></strong></td>
 <td role="cell" data-column="What it makes">one clip per value of a setting, side by side</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_try_values.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_generations.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_generations.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/different-clips.html">Different settings</a></strong></td>
 <td role="cell" data-column="What it makes">each clip with its own size, length and steps</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_generations.json">Download</a></td>
@@ -421,56 +443,74 @@
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_continue_lora_8_steps.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_continue_lora_8_steps.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/continue.html">Continue a clip</a></strong></td>
 <td role="cell" data-column="What it makes">your clip goes on, 8 steps. Experimental</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_continue_lora_8_steps.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_change_seconds.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_change_seconds.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/change-seconds.html">Change some seconds</a></strong></td>
 <td role="cell" data-column="What it makes">a part once more with other words, the rest stays. Experimental</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_change_seconds.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_improve.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_improve.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/improve.html">Improve a clip</a></strong></td>
 <td role="cell" data-column="What it makes">cleaner detail, a larger size, or only a painted area changed. Experimental</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_improve.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_join.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_change_shape.webp" width="120" height="120" loading="lazy" alt=""></td>
+<td role="cell" data-column="Workflow"><strong><a href="workflows/change-shape.html">Another shape</a></strong></td>
+<td role="cell" data-column="What it makes">9:16, square or wider: MAGI-2 paints what is missing around your clip. Experimental</td>
+<td role="cell" data-column="File"><a href="workflows/magi2_home_change_shape.json">Download</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column=""><img src="workflows/magi2_home_join.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/join.html">Join clips into a film</a></strong></td>
 <td role="cell" data-column="What it makes">many clips in a row, with a cut or a dissolve. Needs no card</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_join.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_bridge.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_cut.webp" width="120" height="120" loading="lazy" alt=""></td>
+<td role="cell" data-column="Workflow"><strong><a href="workflows/cut.html">Cut a clip, loop, slow motion</a></strong></td>
+<td role="cell" data-column="What it makes">the good seconds of a clip, as a loop or at another speed. Needs no card</td>
+<td role="cell" data-column="File"><a href="workflows/magi2_home_cut.json">Download</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column=""><img src="workflows/magi2_home_mix_sound.webp" width="120" height="120" loading="lazy" alt=""></td>
+<td role="cell" data-column="Workflow"><strong><a href="workflows/mix-sound.html">Music or a voice under a clip</a></strong></td>
+<td role="cell" data-column="What it makes">quieter by itself while somebody speaks. Needs no card</td>
+<td role="cell" data-column="File"><a href="workflows/magi2_home_mix_sound.json">Download</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column=""><img src="workflows/magi2_home_bridge.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/bridge.html">New seconds between two clips, or a loop</a></strong></td>
 <td role="cell" data-column="What it makes">MAGI-2 makes the movement from one to the other. Experimental</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_bridge.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_refiner.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_refiner.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/refiner.html">The refiner</a></strong></td>
 <td role="cell" data-column="What it makes">1920×1088 at 25 fps, in one more step</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_refiner.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_last_pass_h3.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_last_pass_h3.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/last-pass.html">Skin and detail from MiniMax H3</a></strong></td>
 <td role="cell" data-column="What it makes">your clip once more through another model, 42 GB of further files. Experimental</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_last_pass_h3.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_compare.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_compare.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/compare.html">Compare clips</a></strong></td>
 <td role="cell" data-column="What it makes">several clips in one video, with their names</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_compare.json">Download</a></td>
 </tr>
 </tbody>
 </table></div>
-<p>In every workflow: <a href="workflows/new-sound.html">new sound for a video</a>, and <a href="workflows/save.html">save a clip for Discord or for editing</a>.</p>
+<p>In every workflow: <a href="workflows/small-steps.html">faster with small steps</a>, <a href="workflows/new-sound.html">new sound for a video</a>, and <a href="workflows/save.html">save a clip for Discord or for editing</a>.</p>
 <h2 id="plan">Plan<a class="anchor" href="#plan" aria-label="Link to this section">#</a></h2>
 <div class="table list" tabindex="0" role="region" aria-label="Table: , Workflow, What it makes, File"><table role="table">
 <thead>
@@ -483,7 +523,7 @@
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_time_estimate.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_time_estimate.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/time-estimate.html">Time estimate</a></strong></td>
 <td role="cell" data-column="What it makes">how long your clip will take, before you start</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_time_estimate.json">Download</a></td>
@@ -491,7 +531,8 @@
 </tbody>
 </table></div>
 <h2 id="for-experts">For experts<a class="anchor" href="#for-experts" aria-label="Link to this section">#</a></h2>
-<p>A list of prompts overnight: <a href="workflows/make-clip.html">from the command line</a>.</p>
+<p>Large clips faster, in your own workflow: <a href="workflows/small-steps.html"><em>Small Steps</em></a>. A workflow made for the nodes of Alissonerdx, darkshark or mesmerlord: <a href="workflows/from-other-nodes.html">one button makes it ours</a>.</p>
+<p><strong>Many clips overnight:</strong> <a href="workflows/night-list.html"><em>Night List</em></a>, a node for any workflow: one prompt per line, or a table. Or <a href="workflows/make-clip.html">from the command line</a>.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: , Workflow, What it makes, File"><table role="table">
 <thead>
 <tr role="row">
@@ -503,25 +544,25 @@
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_attention.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_attention.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/attention.html">Cheaper attention</a></strong></td>
 <td role="cell" data-column="What it makes">less computing for large and long clips</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_attention.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_ksampler.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_ksampler.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/comfyui-samplers.html">ComfyUI's <em>KSampler</em></a></strong></td>
 <td role="cell" data-column="What it makes">our model in ComfyUI's sampler</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_ksampler.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_custom_sampler.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_custom_sampler.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/comfyui-samplers.html">ComfyUI's custom sampler</a></strong></td>
 <td role="cell" data-column="What it makes"><em>SamplerCustomAdvanced</em> with your own noise levels</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_custom_sampler.json">Download</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column=""><img src="workflows/magi2_home_with_magi2_comfyui.webp" width="120" alt=""></td>
+<td role="cell" data-column=""><img src="workflows/magi2_home_with_magi2_comfyui.webp" width="120" height="120" loading="lazy" alt=""></td>
 <td role="cell" data-column="Workflow"><strong><a href="workflows/other-packs.html">With MAGI-2-ComfyUI</a></strong></td>
 <td role="cell" data-column="What it makes">our sampler between Alissonerdx's nodes</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_with_magi2_comfyui.json">Download</a></td>
@@ -531,12 +572,11 @@
 
 </div>
 <nav class="turn" aria-label="Previous and next page">
-<a rel="prev" href="workflows/main.html"><small>Previous</small>The main workflow</a><a rel="next" href="your-pc.html"><small>Next</small>Your PC</a></nav>
+<a rel="prev" href="workflows/main.html"><small>Previous</small>The main workflow</a><a rel="next" href="your-pc.html"><small>Next</small>Which settings for my PC?</a></nav>
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#just-tell-me-what-to-use">Just tell me what to use</a></li>
-<li class="l2"><a href="#the-main-workflow">The main workflow</a></li>
 <li class="l2"><a href="#from-a-text">From a text</a></li>
 <li class="l2"><a href="#from-your-picture-video-or-sound">From your picture, video or sound</a></li>
 <li class="l2"><a href="#with-references">With references</a></li>

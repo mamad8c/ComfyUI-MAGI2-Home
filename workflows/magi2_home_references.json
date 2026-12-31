@@ -6,12 +6,12 @@
    "id": 1,
    "type": "LoadImage",
    "pos": [
-    60,
-    470
+    300,
+    110
    ],
    "size": [
-    300,
-    340
+    220,
+    290
    ],
    "flags": {},
    "order": 0,
@@ -36,7 +36,8 @@
    },
    "widgets_values": [
     "example.png"
-   ]
+   ],
+   "title": "ref_2: a picture"
   },
   {
    "id": 2,
@@ -46,8 +47,8 @@
     110
    ],
    "size": [
-    300,
-    300
+    220,
+    290
    ],
    "flags": {},
    "order": 1,
@@ -67,18 +68,19 @@
    },
    "widgets_values": [
     ""
-   ]
+   ],
+   "title": "ref_1: your video"
   },
   {
    "id": 3,
    "type": "MAGI2HomeReferences",
    "pos": [
-    420,
-    110
+    60,
+    470
    ],
    "size": [
-    280,
-    140
+    460,
+    216
    ],
    "flags": {},
    "order": 2,
@@ -133,11 +135,11 @@
    "id": 5,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    1300,
-    530
+    600,
+    110
    ],
    "size": [
-    400,
+    520,
     114
    ],
    "flags": {},
@@ -176,12 +178,12 @@
    "id": 6,
    "type": "MAGI2HomeTextEncode",
    "pos": [
-    760,
-    110
+    60,
+    756
    ],
    "size": [
     460,
-    260
+    300
    ],
    "flags": {},
    "order": 4,
@@ -214,8 +216,8 @@
    "id": 7,
    "type": "VAELoader",
    "pos": [
-    1300,
-    1040
+    1200,
+    530
    ],
    "size": [
     300,
@@ -246,12 +248,12 @@
    "id": 8,
    "type": "MAGI2HomeEncodeReferences",
    "pos": [
-    1300,
-    1160
+    1200,
+    660
    ],
    "size": [
-    460,
-    136
+    420,
+    170
    ],
    "flags": {},
    "order": 6,
@@ -293,12 +295,12 @@
    "id": 9,
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
-    760,
-    440
+    60,
+    1126
    ],
    "size": [
     460,
-    240
+    290
    ],
    "flags": {},
    "order": 7,
@@ -345,12 +347,12 @@
    "id": 11,
    "type": "MAGI2HomeKSampler",
    "pos": [
-    1820,
+    1680,
     110
    ],
    "size": [
     360,
-    264
+    320
    ],
    "flags": {},
    "order": 8,
@@ -415,12 +417,12 @@
    "id": 12,
    "type": "MAGI2HomeDecode",
    "pos": [
-    2240,
+    2100,
     110
    ],
    "size": [
-    260,
-    100
+    380,
+    175
    ],
    "flags": {},
    "order": 9,
@@ -468,19 +470,21 @@
     true,
     0,
     false,
-    "auto"
+    "auto",
+    true,
+    0
    ]
   },
   {
    "id": 13,
    "type": "CreateVideo",
    "pos": [
-    2560,
-    110
+    2100,
+    355
    ],
    "size": [
-    260,
-    190
+    380,
+    220
    ],
    "flags": {},
    "order": 10,
@@ -529,8 +533,8 @@
    "id": 14,
    "type": "SaveVideo",
    "pos": [
-    2900,
-    110
+    600,
+    560
    ],
    "size": [
     520,
@@ -572,7 +576,7 @@
    ],
    "size": [
     320,
-    542
+    426
    ],
    "flags": {},
    "order": 12,
@@ -582,19 +586,19 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "First choose your video in *Load Video*.\n\n**ref_1**: a video, 2 to 30 s, of someone who moves. The prompt says what follows it. The clip takes over the movements, but can lose them after a sudden change of direction.\n\n**ref_2**: a picture of a person, an object, a place or a style. Off: select *Load Image*, purple, and press Ctrl+B. Experimental: the clip can have a hard cut.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
+    "Experimental. Somebody or something new moves like the person in your video: 5 seconds at 640×368 in 16 steps.\n\n1. In *ref_1*, choose a video of someone who moves, 2 to 30 seconds long.\n2. In the prompt, say who or what follows `ref_1`.\n3. Press *Run*.\n\n**With a picture:** select *ref_2*, press Ctrl+B, choose a person, an object, a place or a style, and name `ref_2` in the prompt.\n\nA hard cut in the clip? Try another seed.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.9.0 of these nodes or newer."
    ]
   },
   {
    "id": 16,
    "type": "PreviewAny",
    "pos": [
-    2900,
-    700
+    2100,
+    645
    ],
    "size": [
-    520,
-    200
+    380,
+    300
    ],
    "flags": {},
    "order": 13,
@@ -616,7 +620,8 @@
    "properties": {
     "Node name for S&R": "PreviewAny"
    },
-   "widgets_values": []
+   "widgets_values": [],
+   "title": "Report"
   }
  ],
  "links": [
@@ -756,34 +761,34 @@
    "bounding": [
     40,
     20,
-    1200,
-    1306
+    500,
+    1416
    ],
    "color": "#3f789e",
    "flags": {}
   },
   {
    "id": 2,
-   "title": "2. Leave these as they are for your first clip",
+   "title": "2. Press Download, then Run. Your video appears here",
    "bounding": [
-    1280,
+    580,
     20,
-    1560,
-    1306
+    560,
+    1416
    ],
-   "color": "#444444",
+   "color": "#3f789e",
    "flags": {}
   },
   {
    "id": 3,
-   "title": "3. Press Run. Your video appears here",
+   "title": "Settings: leave these as they are for your first clip",
    "bounding": [
-    2880,
+    1180,
     20,
-    560,
-    1306
+    1320,
+    1416
    ],
-   "color": "#3f789e",
+   "color": "#444444",
    "flags": {}
   }
  ],
@@ -821,6 +826,10 @@
     [
      11,
      "steps"
+    ],
+    [
+     11,
+     "magi2_advisor"
     ]
    ],
    "outputs": [

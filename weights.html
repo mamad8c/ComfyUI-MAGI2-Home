@@ -12,14 +12,14 @@
 <meta property="og:title" content="Which weights?">
 <meta property="og:description" content="Download in Load Model proposes the best weights that fit your SSD. If you already have one of these files, you need no other.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?5a28fb83">
-<script src="./site.js?5a28fb83" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?ff749693">
+<script src="./site.js?ff749693" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.8.9</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -39,7 +39,7 @@
     <li><a href="index.html#finder">Find your workflow</a></li>
     <li><a href="workflows/main.html">The main workflow</a></li>
     <li><a href="workflows.html">All workflows</a></li>
-    <li><a href="your-pc.html">Your PC</a></li>
+    <li><a href="your-pc.html">Which settings for my PC?</a></li>
     <li><a href="without-a-card.html">Without a card of your own</a></li>
     <li><a href="weights.html" aria-current="page">Which weights?</a></li>
     <li><a href="clips.html">Gallery</a></li>
@@ -52,13 +52,18 @@
     <li><a href="prompts.html">Write a prompt</a></li>
     <li><a href="workflows/idea.html">A prompt from one sentence</a></li>
     <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
+    <li><a href="workflows/talk.html">Talk</a></li>
+    <li><a href="workflows/camera-move.html">Decide how the camera moves</a></li>
     <li><a href="workflows/scenes.html">Several scenes</a></li>
+    <li><a href="workflows/storyboard.html">Storyboard: the pictures first, then the clips</a></li>
     <li><a href="workflows/references.html">Follow a person, object, place or voice</a></li>
     <li><a href="workflows/rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="workflows/several-clips.html">Several clips in one run</a></li>
     <li><a href="workflows/variations.html">Variations of a clip you like</a></li>
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="workflows/still-pictures.html">Still pictures</a></li>
+    <li><a href="workflows/night-list.html">Many clips overnight</a></li>
    </ul>
   </section>
   <section class="edit">
@@ -67,8 +72,11 @@
     <li><a href="workflows/continue.html">Continue a clip</a></li>
     <li><a href="workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="workflows/improve.html">Improve a clip</a></li>
+    <li><a href="workflows/change-shape.html">From 16:9 to 9:16, square or wider</a></li>
     <li><a href="workflows/last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="workflows/join.html">Join clips into a film</a></li>
+    <li><a href="workflows/cut.html">Keep the good seconds, make a loop, slow motion</a></li>
+    <li><a href="workflows/mix-sound.html">Music or a voice under a clip</a></li>
     <li><a href="workflows/bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="workflows/new-sound.html">New sound for a video</a></li>
     <li><a href="workflows/refiner.html">1920×1088 at 25 fps</a></li>
@@ -83,6 +91,7 @@
     <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
    </ul>
@@ -92,6 +101,7 @@
    <ul>
     <li><a href="workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="workflows/other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="workflows/from-other-nodes.html">Workflows made for other MAGI-2 nodes</a></li>
     <li><a href="workflows/make-clip.html">From the command line</a></li>
    </ul>
   </section>
@@ -123,7 +133,10 @@
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#download">Download</a></li>
 <li class="l3"><a href="#by-hand">By hand</a></li>
+<li class="l2"><a href="#a-text-encoder-you-already-have">A text encoder you already have</a></li>
 <li class="l2"><a href="#entropack">EntroPack</a></li>
+<li class="l2"><a href="#other-files">Other files</a></li>
+<li class="l2"><a href="#latentflow">LatentFlow</a></li>
 <li class="l2"><a href="#what-is-different">What is different</a></li>
 </ul>
 </details><div class="text">
@@ -170,6 +183,12 @@
 <td role="cell" data-column="Choose it">for 4 bits everywhere, or if you have it. It reads three times as much per step, so it needs a very fast SSD</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="File"><a href="#latentflow">LatentFlow</a>, experimental</td>
+<td role="cell" data-column="Size">123 to 272 GB</td>
+<td role="cell" data-column="From">Alissonerdx</td>
+<td role="cell" data-column="Choose it">if you have it: the folder <code>lf_progressive</code></td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="File"><a href="https://huggingface.co/mesmertech/MAGI-2-INT4-ConvRot">INT4 ConvRot</a>, experimental</td>
 <td role="cell" data-column="Size">245 GB</td>
 <td role="cell" data-column="From">mesmertech</td>
@@ -177,6 +196,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>If you already have one of the <a href="#other-files">other public files</a>, it loads too.</p>
 <p><code>model</code> in <em>Load Model</em> on auto takes our file if it is there, otherwise the smallest one from Alissonerdx. A name you choose always wins. Leave <code>trunk</code> on auto.</p>
 <p>With every file but ours, use 896×512 or larger: at 640×368, small faces break.</p>
 <h2 id="download">Download<a class="anchor" href="#download" aria-label="Link to this section">#</a></h2>
@@ -186,7 +206,7 @@
 </span></code></pre>
 <p><code>--yes</code> doesn't ask, <code>--weights mix</code> chooses, <code>--help</code> shows the rest. If Hugging Face is blocked where you live, set <code>HF_ENDPOINT</code> to a mirror, also for ComfyUI.</p>
 <h3 id="by-hand">By hand<a class="anchor" href="#by-hand" aria-label="Link to this section">#</a></h3>
-<p>Leave out what you already have. The second line can be another file of the table above.</p>
+<p>Files that you have already can <a href="faq.html#i-have-the-files-already-can-they-stay-where-they-are">stay where they are</a>. Leave them out here. The second line can be another file of the table above.</p>
 <pre class="shell"><code><span><i>cd</i> <i>models</i>
 </span><span><i>hf</i> <i>download</i> <i>Mamad8/MAGI-2-experts-1-2-4-bit</i> <i>magi2_1-2-4bit.safetensors</i> <i>--local-dir</i> <i>diffusion_models</i>
 </span><span><i>hf</i> <i>download</i> <i>Alissonerdx/MAGI-2-ComfyUI</i> <i>qwen3.5_27b_w4a8_int.safetensors</i> <i>--local-dir</i> <i>text_encoders</i>
@@ -224,7 +244,70 @@
 </tr>
 </tbody>
 </table></div>
-<p>Optional: the <a href="workflows/lora-8-steps.html">LoRA for 8 steps</a>, the <a href="workflows/refiner.html">refiner</a>, and the <a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">two networks that enlarge small steps</a>, <code>wan2.2_latent_upscaler_v1_mamad8.safetensors</code> (60 MB) and <code>wan2.2_latent_upscaler_v2_mamad8.safetensors</code> (224 MB), for <a href="workflows/30-seconds.html#smaller-first-steps-in-other-clips"><em>Small Steps</em></a>.</p>
+<p>Optional: the <a href="workflows/lora-8-steps.html">LoRA for 8 steps</a>, the <a href="workflows/refiner.html">refiner</a>, and the <a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">two networks that enlarge small steps</a>, <code>wan2.2_latent_upscaler_v1_mamad8.safetensors</code> (60 MB) and <code>wan2.2_latent_upscaler_v2_mamad8.safetensors</code> (224 MB), for <a href="workflows/small-steps.html"><em>Small Steps</em></a>.</p>
+<h2 id="a-text-encoder-you-already-have">A text encoder you already have<a class="anchor" href="#a-text-encoder-you-already-have" aria-label="Link to this section">#</a></h2>
+<p>Qwen3.5-27B works in <em>Text Encode</em> in all these forms. Put it into <code>models/text_encoders</code> or <code>models/magi2</code> and refresh the page.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Form, What to choose, Example, Size"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Form</th>
+<th role="columnheader">What to choose</th>
+<th role="columnheader">Example</th>
+<th role="columnheader">Size</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Form">ComfyUI's W4A8</td>
+<td role="cell" data-column="What to choose">the file</td>
+<td role="cell" data-column="Example"><a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI">Alissonerdx</a></td>
+<td role="cell" data-column="Size">18.3 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Form">GGUF, Q2 to Q8, IQ4, BF16</td>
+<td role="cell" data-column="What to choose">the file</td>
+<td role="cell" data-column="Example"><a href="https://huggingface.co/unsloth/Qwen3.5-27B-GGUF">unsloth</a></td>
+<td role="cell" data-column="Size">16.7 GB as Q4_K_M</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Form">BF16, the original</td>
+<td role="cell" data-column="What to choose">the folder</td>
+<td role="cell" data-column="Example"><a href="https://huggingface.co/Qwen/Qwen3.5-27B">Qwen</a></td>
+<td role="cell" data-column="Size">55.6 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Form">FP8</td>
+<td role="cell" data-column="What to choose">the folder</td>
+<td role="cell" data-column="Example"><a href="https://huggingface.co/Qwen/Qwen3.5-27B-FP8">Qwen</a></td>
+<td role="cell" data-column="Size">30.9 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Form">GPTQ</td>
+<td role="cell" data-column="What to choose">the folder</td>
+<td role="cell" data-column="Example"><a href="https://huggingface.co/Qwen/Qwen3.5-27B-GPTQ-Int4">Qwen</a></td>
+<td role="cell" data-column="Size">30.3 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Form">AWQ</td>
+<td role="cell" data-column="What to choose">the folder</td>
+<td role="cell" data-column="Example"><a href="https://huggingface.co/QuantTrio/Qwen3.5-27B-AWQ">QuantTrio</a></td>
+<td role="cell" data-column="Size">21.9 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Form">compressed-tensors, MLX</td>
+<td role="cell" data-column="What to choose">the folder</td>
+<td role="cell" data-column="Example"></td>
+<td role="cell" data-column="Size"></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>One layer at a time is read and unpacked on the card: about 2 GB there</li>
+<li><strong>GGUF with reference pictures or videos</strong> also needs <code>mmproj-F16.gguf</code> from the same page, in the same folder</li>
+<li>IQ1 to IQ3 need the Python package <code>gguf</code></li>
+<li>The same prompt and seed give another clip with another form</li>
+<li><strong>ComfyUI's own <em>Load CLIP</em></strong>: connect it to <code>clip</code> of <em>Text Encode</em>. ComfyUI then keeps the encoder in RAM</li>
+</ul>
 <h2 id="entropack">EntroPack<a class="anchor" href="#entropack" aria-label="Link to this section">#</a></h2>
 <p>Put one <a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main">EntroPack file</a>, such as <code>entropack_2.3b_unified.safetensors</code>, into <code>models/diffusion_models</code> and choose it in <em>Load Model</em>. No extra Python packages are needed.</p>
 <div class="table many" tabindex="0" role="region" aria-label="Table: Bits, 1.7, 2, 2.3, 3, 3.4"><table role="table">
@@ -250,7 +333,103 @@
 </tbody>
 </table></div>
 <p><strong>In parts:</strong> keep all 41 files and <code>model.safetensors.index.json</code> in one folder under <code>models/diffusion_models</code> and choose the folder.</p>
-<p><strong>To mix sizes:</strong> replace a part with the part of the same number from another size. Keep its file name and the index.</p>
+<p><strong>Any size between 114 and 213 GB</strong> (experimental): add the node <em>MAGI-2 Home EntroPack Mix</em>, enter how many GB the weights may have, press <em>Download</em>, then choose the mix in <em>Load Model</em>. Each layer comes from the largest size that fits, and what is left goes to the first and last layers. <code>layers</code> sets them by hand, such as <code>2-6:3.4, 33-37:3.4</code>. Parts that are on the same drive already are used again and take no space twice.</p>
+<h2 id="other-files">Other files<a class="anchor" href="#other-files" aria-label="Link to this section">#</a></h2>
+<p>Experimental. Keep all parts and <code>model.safetensors.index.json</code> in one folder under <code>models/diffusion_models</code> and choose the folder. A single file goes there as it is. The trunk is in the same files: leave <code>trunk</code> on auto.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Weights, Size, Bits per expert weight"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Weights</th>
+<th role="columnheader">Size</th>
+<th role="columnheader">Bits per expert weight</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Weights"><a href="https://huggingface.co/AtomicChat/MAGI-2-E8P-2bit">QuIP E8P</a></td>
+<td role="cell" data-column="Size">137 GB</td>
+<td role="cell" data-column="Bits per expert weight">2</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Weights"><a href="https://huggingface.co/huangserva/MAGI-2-Q2">Q2</a></td>
+<td role="cell" data-column="Size">135 GB</td>
+<td role="cell" data-column="Bits per expert weight">2</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Weights"><a href="https://huggingface.co/mesmertech/MAGI-2-SN-QTIP-LDLQ-258">SN-QTIP-LDLQ-258</a>, <a href="https://huggingface.co/mesmertech/MAGI-2-SN-QTIP-282">SN-QTIP-282</a></td>
+<td role="cell" data-column="Size">155, 190 GB</td>
+<td role="cell" data-column="Bits per expert weight">2.3, 2.8 on average</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Weights">W3A8 of <a href="https://huggingface.co/AtomicChat/MAGI-2-W3A8">AtomicChat</a>, <a href="https://huggingface.co/hletrd/MAGI-2-W3A8">hletrd</a></td>
+<td role="cell" data-column="Size">215, 225 GB</td>
+<td role="cell" data-column="Bits per expert weight">3</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Weights"><a href="https://huggingface.co/mesmertech/MAGI-2-SN-LM-367">SN-LM-367</a></td>
+<td role="cell" data-column="Size">258 GB</td>
+<td role="cell" data-column="Bits per expert weight">4 on average</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Weights">W4A8 of <a href="https://huggingface.co/AtomicChat/MAGI-2-W4A8">AtomicChat</a>, <a href="https://huggingface.co/mesmertech/MAGI-2-W4A8-ConvRot">mesmertech</a>, <a href="https://huggingface.co/hletrd/MAGI-2-W4A8">hletrd</a></td>
+<td role="cell" data-column="Size">275 to 283 GB</td>
+<td role="cell" data-column="Bits per expert weight">4</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Weights">NVFP4 of <a href="https://huggingface.co/mesmertech/MAGI-2-NVFP4">mesmertech</a>, <a href="https://huggingface.co/DAGroup-PKU/RBA-MAGI-2-NVFP4">DAGroup-PKU</a>, <a href="https://huggingface.co/hletrd/MAGI-2-NVFP4">hletrd</a></td>
+<td role="cell" data-column="Size">272 to 298 GB</td>
+<td role="cell" data-column="Bits per expert weight">4</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Weights"><a href="https://huggingface.co/mesmertech/MAGI-2-SwiGLU-535">SwiGLU-535</a></td>
+<td role="cell" data-column="Size">276 GB</td>
+<td role="cell" data-column="Bits per expert weight">4.3</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Weights"><a href="https://huggingface.co/mesmertech/MAGI-2-INT8-ConvRot">INT8 ConvRot</a></td>
+<td role="cell" data-column="Size">486 GB</td>
+<td role="cell" data-column="Bits per expert weight">8</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Weights"><a href="https://huggingface.co/sand-ai/MAGI-2">The original</a></td>
+<td role="cell" data-column="Size">965 GB</td>
+<td role="cell" data-column="Bits per expert weight">16, rounded to 8 while it is read</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every step reads all experts, except what stays in RAM and on the card, so the time depends above all on the size and your SSD. <em>Time Estimate</em> knows these files too.</p>
+<p>The SN files sort the neurons of their experts, so a LoRA that also changes experts doesn't fit them.</p>
+<p>Files of <strong>MAGI-2-preview</strong> are for an older, smaller network and can't be used here.</p>
+<h2 id="latentflow">LatentFlow<a class="anchor" href="#latentflow" aria-label="Link to this section">#</a></h2>
+<p>Experimental. Choose the folder <code>lf_progressive</code> in <em>Load Model</em> and leave <code>trunk</code> on auto. Keep the names and folders as they are on <a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main/lf_progressive">Hugging Face</a>, under <code>models/diffusion_models</code> or <code>models/magi2</code>.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Folders in lf_progressive, Size with the trunk, Bits per weight on auto"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Folders in <code>lf_progressive</code></th>
+<th role="columnheader">Size with the trunk</th>
+<th role="columnheader">Bits per weight on auto</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Folders in lf_progressive"><code>lf_experts_ternary_sharded</code></td>
+<td role="cell" data-column="Size with the trunk">123 GB</td>
+<td role="cell" data-column="Bits per weight on auto">1.6</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Folders in lf_progressive"><code>lf_experts_2bit_sharded</code></td>
+<td role="cell" data-column="Size with the trunk">146 GB</td>
+<td role="cell" data-column="Bits per weight on auto">2</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Folders in lf_progressive"><code>lf_experts_2bit_sharded</code> and <code>lf_experts_2bit_to_4bit_sharded</code></td>
+<td role="cell" data-column="Size with the trunk">272 GB</td>
+<td role="cell" data-column="Bits per weight on auto">2.25</td>
+</tr>
+</tbody>
+</table></div>
+<p>The trunk is <code>magi2_lf_non_moe_w6a8.safetensors</code> (20 GB, counted above) or <code>magi2_lf_non_moe_bf16.safetensors</code> (37 GB). With both, auto takes BF16.</p>
+<p><strong>Another mix:</strong> write a number from 1.6 to 4 into <code>bits</code> of the sampler. At 2.25, the experts that did the most in the step before get 4 bits, all others 2. The first step has no step before it and takes 2 bits for all. 1.8 needs all three folders and reads more per step than 2.</p>
 <h2 id="what-is-different">What is different<a class="anchor" href="#what-is-different" aria-label="Link to this section">#</a></h2>
 <div class="table list" tabindex="0" role="region" aria-label="Table: , Our file, QTIP, 4-bit file"><table role="table">
 <thead>
@@ -305,7 +484,10 @@
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#download">Download</a></li>
 <li class="l3"><a href="#by-hand">By hand</a></li>
+<li class="l2"><a href="#a-text-encoder-you-already-have">A text encoder you already have</a></li>
 <li class="l2"><a href="#entropack">EntroPack</a></li>
+<li class="l2"><a href="#other-files">Other files</a></li>
+<li class="l2"><a href="#latentflow">LatentFlow</a></li>
 <li class="l2"><a href="#what-is-different">What is different</a></li>
 </ul>
 </aside> </main>

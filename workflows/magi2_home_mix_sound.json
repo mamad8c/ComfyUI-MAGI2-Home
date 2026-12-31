@@ -1,0 +1,241 @@
+{
+ "last_node_id": 5,
+ "last_link_id": 3,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadVideo",
+   "pos": [
+    60,
+    110
+   ],
+   "size": [
+    320,
+    410
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadVideo"
+   },
+   "widgets_values": [
+    "clip.mp4",
+    "image"
+   ],
+   "title": "Your clip"
+  },
+  {
+   "id": 2,
+   "type": "LoadAudio",
+   "pos": [
+    60,
+    590
+   ],
+   "size": [
+    320,
+    140
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadAudio"
+   },
+   "widgets_values": [
+    "sound.wav"
+   ],
+   "title": "Your music, noises or voice"
+  },
+  {
+   "id": 3,
+   "type": "MAGI2HomeMixSound",
+   "pos": [
+    440,
+    110
+   ],
+   "size": [
+    400,
+    330
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO,AUDIO",
+     "link": 1
+    },
+    {
+     "name": "add",
+     "type": "AUDIO",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": [
+      3
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeMixSound"
+   },
+   "widgets_values": [
+    "music",
+    0.0,
+    10.0,
+    0.0,
+    "repeat",
+    0.3,
+    1.5,
+    "all",
+    -14.0
+   ]
+  },
+  {
+   "id": 4,
+   "type": "SaveVideo",
+   "pos": [
+    940,
+    110
+   ],
+   "size": [
+    520,
+    620
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "video/MAGI-2",
+    "mp4",
+    "auto",
+    "auto"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "MarkdownNote",
+   "pos": [
+    -320,
+    100
+   ],
+   "size": [
+    320,
+    330
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Note",
+   "properties": {},
+   "widgets_values": [
+    "Music, noises or a voice under a finished clip, from any program. It needs no card, and the pictures stay as they are.\n\n1. Choose your clip and the sound to add.\n2. In *Mix Sound*, set `added_is` to *music*, *noises* or *voice*.\n3. Press *Run*.\n\nMusic gets quieter by itself while somebody speaks. If it is too short, it goes on without a gap.\n\n**Too loud or too quiet:** change `volume_db`. 3 is a little louder, -3 a little quieter.\n\nNeeds version 2.9.0 of these nodes or newer."
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   3,
+   0,
+   "VIDEO"
+  ],
+  [
+   2,
+   2,
+   0,
+   3,
+   1,
+   "AUDIO"
+  ],
+  [
+   3,
+   3,
+   0,
+   4,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Choose your clip and the sound",
+   "bounding": [
+    40,
+    20,
+    840,
+    760
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Press Run. The clip appears here",
+   "bounding": [
+    920,
+    20,
+    560,
+    760
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {"linearData": {"inputs": [[1, "file"], [2, "audio"], [3, "added_is"], [3, "volume_db"], [3, "lower_under_voice"]], "outputs": [4]}},
+ "version": 0.4
+}

@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Development · MAGI-2 Home</title>
-<meta name="description" content="Run them in the folder of the pack, with ComfyUI&#39;s Python. test_sound.py needs a model file, the sound decoder. Tests that are not listed say in their first...">
+<meta name="description" content="Each file says in its first line what it does. The places:">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/reference/development.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Development">
-<meta property="og:description" content="Run them in the folder of the pack, with ComfyUI&#39;s Python. test_sound.py needs a model file, the sound decoder. Tests that are not listed say in their first...">
+<meta property="og:description" content="Each file says in its first line what it does. The places:">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?5a28fb83">
-<script src="../site.js?5a28fb83" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?ff749693">
+<script src="../site.js?ff749693" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.9</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -39,7 +39,7 @@
     <li><a href="../index.html#finder">Find your workflow</a></li>
     <li><a href="../workflows/main.html">The main workflow</a></li>
     <li><a href="../workflows.html">All workflows</a></li>
-    <li><a href="../your-pc.html">Your PC</a></li>
+    <li><a href="../your-pc.html">Which settings for my PC?</a></li>
     <li><a href="../without-a-card.html">Without a card of your own</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
     <li><a href="../clips.html">Gallery</a></li>
@@ -52,13 +52,18 @@
     <li><a href="../prompts.html">Write a prompt</a></li>
     <li><a href="../workflows/idea.html">A prompt from one sentence</a></li>
     <li><a href="../workflows/first-picture.html">Start or end with your picture</a></li>
+    <li><a href="../workflows/talk.html">Talk</a></li>
+    <li><a href="../workflows/camera-move.html">Decide how the camera moves</a></li>
     <li><a href="../workflows/scenes.html">Several scenes</a></li>
+    <li><a href="../workflows/storyboard.html">Storyboard: the pictures first, then the clips</a></li>
     <li><a href="../workflows/references.html">Follow a person, object, place or voice</a></li>
     <li><a href="../workflows/rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="../workflows/your-sound.html">A video for your sound</a></li>
     <li><a href="../workflows/several-clips.html">Several clips in one run</a></li>
     <li><a href="../workflows/variations.html">Variations of a clip you like</a></li>
     <li><a href="../workflows/different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="../workflows/still-pictures.html">Still pictures</a></li>
+    <li><a href="../workflows/night-list.html">Many clips overnight</a></li>
    </ul>
   </section>
   <section class="edit">
@@ -67,8 +72,11 @@
     <li><a href="../workflows/continue.html">Continue a clip</a></li>
     <li><a href="../workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="../workflows/improve.html">Improve a clip</a></li>
+    <li><a href="../workflows/change-shape.html">From 16:9 to 9:16, square or wider</a></li>
     <li><a href="../workflows/last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="../workflows/join.html">Join clips into a film</a></li>
+    <li><a href="../workflows/cut.html">Keep the good seconds, make a loop, slow motion</a></li>
+    <li><a href="../workflows/mix-sound.html">Music or a voice under a clip</a></li>
     <li><a href="../workflows/bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="../workflows/new-sound.html">New sound for a video</a></li>
     <li><a href="../workflows/refiner.html">1920×1088 at 25 fps</a></li>
@@ -83,6 +91,7 @@
     <li><a href="../workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="../workflows/720p.html">1280×720</a></li>
     <li><a href="../workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="../workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="../workflows/attention.html">Cheaper attention</a></li>
     <li><a href="../workflows/time-estimate.html">Know the time before you start</a></li>
    </ul>
@@ -92,6 +101,7 @@
    <ul>
     <li><a href="../workflows/comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="../workflows/other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="../workflows/from-other-nodes.html">Workflows made for other MAGI-2 nodes</a></li>
     <li><a href="../workflows/make-clip.html">From the command line</a></li>
    </ul>
   </section>
@@ -130,6 +140,7 @@
 </details><div class="text">
 
 <h2 id="files">Files<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
+<p>Each file says in its first line what it does. The places:</p>
 <div class="table" tabindex="0" role="region" aria-label="Table: Place, Content"><table role="table">
 <thead>
 <tr role="row">
@@ -139,415 +150,141 @@
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column="Place"><code>nodes.py</code></td>
-<td role="cell" data-column="Content"><em>Load Model</em>, <em>Load LoRA</em>, <em>Text Encode</em>, <em>Decode</em>, the sampler of version 1</td>
+<td role="cell" data-column="Place"><code>nodes.py</code>, <code>engine/official.py</code>, <code>*_node.py</code></td>
+<td role="cell" data-column="Content">the nodes. A new one is a file <code>NAME_node.py</code>, loaded by itself; what it calculates is in <code>engine/NAME.py</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Place"><code>nodes_estimate.py</code>, <code>web/estimate.js</code>, <code>web/panel.js</code></td>
-<td role="cell" data-column="Content"><em>Time Estimate</em></td>
+<td role="cell" data-column="Place"><code>engine/</code></td>
+<td role="cell" data-column="Content">everything that computes, plans and reads</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Place"><code>engine/official.py</code></td>
-<td role="cell" data-column="Content">the samplers, <em>for KSampler</em>, <em>Empty Latent</em></td>
+<td role="cell" data-column="Place"><code>kernels/</code></td>
+<td role="cell" data-column="Content">the card's programs, their sources and <code>build.sh</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Place"><code>engine/texts.py</code>, <code>engine/kept_texts.py</code></td>
-<td role="cell" data-column="Content">several prompts; encoded prompts kept for the next start</td>
+<td role="cell" data-column="Place"><code>web/</code></td>
+<td role="cell" data-column="Content">what the page shows. <code>web/docs/CLASS.md</code> is the help page of a node</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Place"><code>prompt_node.py</code></td>
-<td role="cell" data-column="Content"><em>Prompt</em></td>
+<td role="cell" data-column="Place"><code>workflows/</code>, <code>subgraphs/</code></td>
+<td role="cell" data-column="Content">the example workflows, and the ready blocks made from them</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Place"><code>engine/inputs.py</code>, <code>engine/references.py</code>, <code>engine/many_references.py</code></td>
-<td role="cell" data-column="Content">first and last picture, own sound, references</td>
+<td role="cell" data-column="Place"><code>locales/</code>, <code>web/words/</code></td>
+<td role="cell" data-column="Content">the translations. A new text in <code>web/</code> goes through <code>say(&quot;Close&quot;)</code>, with a value <code>say`Step ${n}` </code>; <code>python3 locales/words.py</code> lists what has no translation or no <code>say()</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Place"><code>attention_node.py</code>, <code>web/fold.js</code>, <code>engine/sparse.py</code>, <code>engine/mamad.py</code>, <code>engine/mamad_any.py</code>, <code>engine/mamad_check.py</code></td>
-<td role="cell" data-column="Content"><em>Attention</em>: Spark, Sol and Mamad-Attn</td>
+<td role="cell" data-column="Place"><code>installer.py</code>, <code>download.py</code>, <code>make_clip.py</code></td>
+<td role="cell" data-column="Content">installing, downloading and making clips without the page</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Place"><code>engine/continued.py</code></td>
-<td role="cell" data-column="Content"><em>Continue Clip</em>, and <em>Decode</em> for a continued clip</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/scenes.py</code></td>
-<td role="cell" data-column="Content"><em>Scenes</em> and <em>Save Scene</em>: which scene comes next, its files, joining them</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/frames.py</code>, <code>engine/ear_vae.py</code>, <code>engine/rescue.py</code></td>
-<td role="cell" data-column="Content">decoding pictures and sound, saving a clip whose decoding failed</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/shown.py</code></td>
-<td role="cell" data-column="Content"><em>Save Clip</em>: the line below the picture, and the settings in the file</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>join_node.py</code>, <code>engine/join.py</code></td>
-<td role="cell" data-column="Content"><em>Join Clips</em></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>try_node.py</code>, <code>engine/try_values.py</code>, <code>web/try_values.js</code></td>
-<td role="cell" data-column="Content"><em>Try Values</em></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>latent_node.py</code>, <code>engine/latent_file.py</code></td>
-<td role="cell" data-column="Content"><em>Save Latent</em>, and ComfyUI's own <em>Save Latent</em> and <em>Load Latent</em> for clips with sound</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/session.py</code></td>
-<td role="cell" data-column="Content">one run: checks, planning, new tries, what stays in RAM</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/settings.py</code>, <code>engine/plan.py</code></td>
-<td role="cell" data-column="Content">what fits the PC, bits per step</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/parts.py</code></td>
-<td role="cell" data-column="Content">a clip computed in pieces</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/small.py</code></td>
-<td role="cell" data-column="Content">the first steps at a smaller size</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/give_back.py</code></td>
-<td role="cell" data-column="Content">giving the RAM back: ComfyUI's buttons, <code>keep_ram</code></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/resume.py</code></td>
-<td role="cell" data-column="Content">going on after a cancel or a crash</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/loader.py</code>, <code>engine/pieces.py</code></td>
-<td role="cell" data-column="Content">choosing and reading the experts</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/model.py</code>, <code>engine/trunk.py</code>, <code>engine/lora.py</code></td>
-<td role="cell" data-column="Content">the layers, those that wait in RAM, LoRAs</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/kernels.py</code>, <code>engine/experts.py</code>, <code>kernels/</code></td>
-<td role="cell" data-column="Content">the card's programs and their sources</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/estimate.py</code>, <code>engine/measure.py</code></td>
-<td role="cell" data-column="Content">the formula of the time estimate, <em>Measure this PC</em></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/alisson.py</code></td>
-<td role="cell" data-column="Content">wires to the two other MAGI-2 packs</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>refiner_node.py</code>, <code>engine/refiner.py</code></td>
-<td role="cell" data-column="Content"><em>Refiner</em></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>installer.py</code>, <code>install_windows.bat</code></td>
-<td role="cell" data-column="Content">installing the nodes and the weights</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/one_size.py</code>, <code>engine/qtip.py</code></td>
-<td role="cell" data-column="Content">reading Alissonerdx's weights</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/generations.py</code>, <code>engine/together.py</code></td>
-<td role="cell" data-column="Content">clips with different settings in one run</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/selftest.py</code>, <code>engine/report.py</code>, <code>engine/system.py</code></td>
-<td role="cell" data-column="Content">self-test, report, differences between Linux and Windows</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/download.py</code>, <code>web/download.js</code>, <code>download.py</code>, <code>download_windows.bat</code></td>
-<td role="cell" data-column="Content">the list of all files with links and SHA-256, and their download</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>engine/updates.py</code>, <code>web/updates.js</code></td>
-<td role="cell" data-column="Content">says when a new version is out and installs it. <code>MAGI2_HOME_CHANGELOG</code> makes it read another changelog: a file or an address, for a look</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>web/reload.js</code></td>
-<td role="cell" data-column="Content">after an update and a restart: asks to reload the page that stayed open</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>web/messages.js</code>, <code>web/what_now.js</code></td>
-<td role="cell" data-column="Content">messages on the page; the line and buttons under a node that stopped</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>web/finished.js</code>, <code>engine/time_left.py</code></td>
-<td role="cell" data-column="Content">the time left in the browser tab, tone and notification</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>web/discord.js</code></td>
-<td role="cell" data-column="Content"><em>Copy for Discord</em></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>web/continued.js</code>, <code>web/better_join.js</code>, <code>web/faster_decode.js</code></td>
-<td role="cell" data-column="Content"><em>Continue Clip</em>, <em>Scenes</em> and <em>Decode</em> from an older workflow: the values of then, and one press for the better ones</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>web/idea.js</code>, <code>web/scenes.js</code></td>
-<td role="cell" data-column="Content">the written prompt in <em>Idea</em>; a box for each scene in <em>Idea</em> and <em>Scenes</em>, and how far each one is</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>web/shapes.js</code></td>
-<td role="cell" data-column="Content"><code>shape</code> and <code>size</code> in <em>Empty Latent</em></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>web/fold.js</code>, <code>web/templates.js</code>, <code>workflows/*.jpg</code></td>
-<td role="cell" data-column="Content"><em>More settings</em> on every node; the order and the pictures of the example workflows</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>web/docs/</code></td>
-<td role="cell" data-column="Content">the help pages of the nodes</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Place"><code>web/words.js</code>, <code>web/words/</code>, <code>locales/words.py</code></td>
-<td role="cell" data-column="Content">the page's buttons and messages in other languages. A new text in <code>web/</code> goes through <code>say(&quot;Close&quot;)</code>, with a value <code>say`Step ${n}` </code>; <code>python3 locales/words.py</code> lists what has no translation or no <code>say()</code></td>
+<td role="cell" data-column="Place"><code>docs/</code>, <code>samples/</code></td>
+<td role="cell" data-column="Content">the documentation and the gallery</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="tests">Tests<a class="anchor" href="#tests" aria-label="Link to this section">#</a></h2>
-<p>Run them in the folder of the pack, with ComfyUI's Python. <code>test_sound.py</code> needs a model file, the sound decoder. Tests that are not listed say in their first lines what they need.</p>
-<div class="table" tabindex="0" role="region" aria-label="Table: Test, Needs"><table role="table">
+<p>Where to begin reading:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: For, Files"><table role="table">
 <thead>
 <tr role="row">
-<th role="columnheader">Test</th>
-<th role="columnheader">Needs</th>
+<th role="columnheader">For</th>
+<th role="columnheader">Files</th>
 </tr>
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_alisson.py</code></td>
-<td role="cell" data-column="Needs"></td>
+<td role="cell" data-column="For">one run, from the checks to the last step</td>
+<td role="cell" data-column="Files"><code>engine/session.py</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_clips.py</code></td>
-<td role="cell" data-column="Needs"></td>
+<td role="cell" data-column="For">what fits the PC, bits per step</td>
+<td role="cell" data-column="Files"><code>engine/settings.py</code>, <code>engine/plan.py</code>, <code>engine/precision.py</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_estimate.py</code></td>
-<td role="cell" data-column="Needs"></td>
+<td role="cell" data-column="For">choosing and reading the experts</td>
+<td role="cell" data-column="Files"><code>engine/loader.py</code>, <code>engine/pieces.py</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_estimate_node.py</code></td>
-<td role="cell" data-column="Needs"></td>
+<td role="cell" data-column="For">other weights</td>
+<td role="cell" data-column="Files"><code>engine/one_size.py</code>, <code>engine/qtip.py</code>, <code>engine/entropack.py</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_find.py</code></td>
-<td role="cell" data-column="Needs"></td>
+<td role="cell" data-column="For">the layers, those that wait in RAM, LoRAs</td>
+<td role="cell" data-column="Files"><code>engine/model.py</code>, <code>engine/trunk.py</code>, <code>engine/lora.py</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_download.py</code></td>
-<td role="cell" data-column="Needs"></td>
+<td role="cell" data-column="For">the card's programs</td>
+<td role="cell" data-column="Files"><code>engine/kernels.py</code>, <code>engine/experts.py</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_updates.py</code></td>
-<td role="cell" data-column="Needs"></td>
+<td role="cell" data-column="For">a clip in pieces, the first steps at a smaller size</td>
+<td role="cell" data-column="Files"><code>engine/parts.py</code>, <code>engine/small.py</code>, <code>engine/upscale.py</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_qtip_mix.py</code></td>
-<td role="cell" data-column="Needs"></td>
+<td role="cell" data-column="For">cheaper attention</td>
+<td role="cell" data-column="Files"><code>engine/sparse.py</code>, <code>engine/mamad.py</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_workflows.py</code></td>
-<td role="cell" data-column="Needs"></td>
+<td role="cell" data-column="For">first and last picture, own sound, references</td>
+<td role="cell" data-column="Files"><code>engine/inputs.py</code>, <code>engine/references.py</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Test"><code>node tests/test_discord.mjs</code></td>
-<td role="cell" data-column="Needs">Node.js instead of Python</td>
+<td role="cell" data-column="For"><em>Continue Clip</em>, <em>Scenes</em></td>
+<td role="cell" data-column="Files"><code>engine/continued.py</code>, <code>engine/scenes.py</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Test"><code>node tests/test_finished.mjs</code>, <code>node tests/test_shapes.mjs</code></td>
-<td role="cell" data-column="Needs">Node.js instead of Python</td>
+<td role="cell" data-column="For">pictures and sound from the result</td>
+<td role="cell" data-column="Files"><code>engine/frames.py</code>, <code>engine/fast_vae.py</code>, <code>engine/ear_vae.py</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Test"><code>node tests/test_clip_handles.mjs</code></td>
-<td role="cell" data-column="Needs">Node.js instead of Python</td>
+<td role="cell" data-column="For">the time estimate</td>
+<td role="cell" data-column="Files"><code>engine/estimate.py</code>, <code>engine/measure.py</code>, <code>nodes_estimate.py</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Test"><code>node tests/test_panel_height.mjs</code></td>
-<td role="cell" data-column="Needs">Node.js instead of Python</td>
+<td role="cell" data-column="For">the report and the messages</td>
+<td role="cell" data-column="Files"><code>engine/report.py</code>, <code>engine/trouble.py</code>, <code>web/what_now.js</code></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_shown.py</code></td>
-<td role="cell" data-column="Needs">FFmpeg and Node.js</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_join.py COMFYUI</code></td>
-<td role="cell" data-column="Needs">ComfyUI's folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_try_values.py</code>, <code>node tests/test_try_values.mjs</code></td>
-<td role="cell" data-column="Needs">Python and Node.js</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_registry.py</code></td>
-<td role="cell" data-column="Needs">Git</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_time_left.py</code></td>
-<td role="cell" data-column="Needs"></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_workflows.py COMFYUI</code></td>
-<td role="cell" data-column="Needs">ComfyUI's folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_lora.py</code></td>
-<td role="cell" data-column="Needs"></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_attention.py</code></td>
-<td role="cell" data-column="Needs"></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_last.py</code></td>
-<td role="cell" data-column="Needs"></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_plan.py</code></td>
-<td role="cell" data-column="Needs"></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_prompt.py</code></td>
-<td role="cell" data-column="Needs"></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_parts.py</code></td>
-<td role="cell" data-column="Needs"></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_repeat.py</code></td>
-<td role="cell" data-column="Needs"></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_ready.py</code></td>
-<td role="cell" data-column="Needs"></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_shapes.py</code></td>
-<td role="cell" data-column="Needs"></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_when.py</code></td>
-<td role="cell" data-column="Needs"></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_trouble.py</code></td>
-<td role="cell" data-column="Needs"></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_preview.py</code></td>
-<td role="cell" data-column="Needs"></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_pictures.py</code></td>
-<td role="cell" data-column="Needs"></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_frames.py COMFYUI</code></td>
-<td role="cell" data-column="Needs">ComfyUI's folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_continue.py COMFYUI</code></td>
-<td role="cell" data-column="Needs">ComfyUI's folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_scenes.py COMFYUI</code></td>
-<td role="cell" data-column="Needs">ComfyUI's folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_rescue.py COMFYUI</code></td>
-<td role="cell" data-column="Needs">ComfyUI's folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_latent_file.py COMFYUI</code></td>
-<td role="cell" data-column="Needs">ComfyUI's folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_notes.py COMFYUI</code></td>
-<td role="cell" data-column="Needs">ComfyUI's folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_rates.py COMFYUI</code></td>
-<td role="cell" data-column="Needs">ComfyUI's folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_give_back.py COMFYUI</code></td>
-<td role="cell" data-column="Needs">ComfyUI's folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_refiner.py COMFYUI</code></td>
-<td role="cell" data-column="Needs">ComfyUI's folder; also runs without it, then without the node</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_limits.py COMFYUI</code></td>
-<td role="cell" data-column="Needs">ComfyUI's folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_kept_texts.py COMFYUI</code></td>
-<td role="cell" data-column="Needs">ComfyUI's folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_references.py COMFYUI</code></td>
-<td role="cell" data-column="Needs">ComfyUI's folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_alike.py COMFYUI</code></td>
-<td role="cell" data-column="Needs">ComfyUI's folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_sound.py COMFYUI ear_vae.pyt</code></td>
-<td role="cell" data-column="Needs">ComfyUI's folder and the sound decoder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_own_sound.py COMFYUI ear_vae.pyt</code></td>
-<td role="cell" data-column="Needs">the same; also runs without the sound decoder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_files.py FOLDER</code></td>
-<td role="cell" data-column="Needs">an empty folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_trunk.py FOLDER</code></td>
-<td role="cell" data-column="Needs">an empty folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_loader.py FOLDER</code></td>
-<td role="cell" data-column="Needs">an empty folder, for a made-up weights file</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_session.py FOLDER</code></td>
-<td role="cell" data-column="Needs">the folder that <code>test_loader.py</code> filled</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_resume.py FOLDER</code></td>
-<td role="cell" data-column="Needs">the same folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_small.py FOLDER</code></td>
-<td role="cell" data-column="Needs">the same folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_together.py FOLDER</code></td>
-<td role="cell" data-column="Needs">the same folder</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/test_race.py FOLDER</code></td>
-<td role="cell" data-column="Needs">the same folder, and 2 GB of the card</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/card_check.py</code></td>
-<td role="cell" data-column="Needs">the card, for about two minutes</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Test"><code>python tests/windows_check.py</code></td>
-<td role="cell" data-column="Needs">the card. Also runs on Linux</td>
+<td role="cell" data-column="For">other MAGI-2 packs</td>
+<td role="cell" data-column="Files"><code>engine/alisson.py</code></td>
 </tr>
 </tbody>
 </table></div>
+<p><code>MAGI2_HOME_CHANGELOG</code> makes <code>engine/updates.py</code> read another changelog, a file or an address, to see the line about a new version.</p>
+<h2 id="tests">Tests<a class="anchor" href="#tests" aria-label="Link to this section">#</a></h2>
+<p>Each file in <code>tests/</code> says in its first lines what it checks and how to start it. Run it in the folder of the pack, with ComfyUI's Python: <code>python tests/test_plan.py</code>. What stands behind the name:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: In its first lines, Give it"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">In its first lines</th>
+<th role="columnheader">Give it</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="In its first lines">nothing, or &quot;no card&quot;</td>
+<td role="cell" data-column="Give it">nothing</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="In its first lines"><code>COMFYUI</code></td>
+<td role="cell" data-column="Give it">ComfyUI's folder</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="In its first lines"><code>FOLDER</code></td>
+<td role="cell" data-column="Give it">an empty folder. <code>test_loader.py</code> writes a small made-up weights file into it; <code>test_session.py</code>, <code>test_resume.py</code>, <code>test_small.py</code>, <code>test_together.py</code> and <code>test_race.py</code> then read it</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="In its first lines"><code>ear_vae.pyt</code></td>
+<td role="cell" data-column="Give it">the sound decoder from <code>models/magi2</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>node tests/test_….mjs</code> needs Node.js instead of Python, no page and no server.</li>
+<li><code>test_shown.py</code>, <code>test_join.py</code> and <code>test_save.py</code> need FFmpeg.</li>
+<li>On the card: <code>python tests/card_check.py</code> (about two minutes) and <code>python tests/windows_check.py</code> (also runs on Linux).</li>
+<li>After a change in <code>docs/</code>: <code>python tests/test_docs.py</code>.</li>
+</ul>
 <h3 id="a-new-input-or-choice">A new input or choice<a class="anchor" href="#a-new-input-or-choice" aria-label="Link to this section">#</a></h3>
 <p>Run <code>python tests/test_workflows.py COMFYUI 2.7.0</code> with the number of the version that will bring it. This adds it to <code>tests/inputs.json</code> and writes the needed version into the notes of the example workflows. In a note whose number changed, say what is new.</p>
 <h2 id="building-the-kernels">Building the kernels<a class="anchor" href="#building-the-kernels" aria-label="Link to this section">#</a></h2>

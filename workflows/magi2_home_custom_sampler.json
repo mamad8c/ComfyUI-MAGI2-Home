@@ -6,11 +6,11 @@
    "id": 1,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    500,
-    530
+    600,
+    110
    ],
    "size": [
-    400,
+    520,
     114
    ],
    "flags": {},
@@ -49,11 +49,11 @@
    "id": 2,
    "type": "MAGI2HomeForKSampler",
    "pos": [
-    960,
+    1200,
     530
    ],
    "size": [
-    360,
+    420,
     156
    ],
    "flags": {},
@@ -105,7 +105,7 @@
    "id": 4,
    "type": "RandomNoise",
    "pos": [
-    1380,
+    1680,
     110
    ],
    "size": [
@@ -141,8 +141,8 @@
     110
    ],
    "size": [
-    360,
-    260
+    460,
+    560
    ],
    "flags": {},
    "order": 3,
@@ -175,8 +175,8 @@
    "id": 6,
    "type": "BasicGuider",
    "pos": [
-    1380,
-    260
+    1680,
+    270
    ],
    "size": [
     360,
@@ -215,8 +215,8 @@
    "id": 7,
    "type": "KSamplerSelect",
    "pos": [
-    1380,
-    380
+    1680,
+    400
    ],
    "size": [
     360,
@@ -246,8 +246,8 @@
    "id": 8,
    "type": "BasicScheduler",
    "pos": [
-    1380,
-    500
+    1680,
+    530
    ],
    "size": [
     360,
@@ -286,11 +286,11 @@
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
     60,
-    440
+    740
    ],
    "size": [
-    360,
-    240
+    460,
+    290
    ],
    "flags": {},
    "order": 7,
@@ -337,8 +337,8 @@
    "id": 10,
    "type": "VAELoader",
    "pos": [
-    1800,
-    530
+    2100,
+    300
    ],
    "size": [
     280,
@@ -368,7 +368,7 @@
    "id": 11,
    "type": "SamplerCustomAdvanced",
    "pos": [
-    1800,
+    2100,
     110
    ],
    "size": [
@@ -428,12 +428,12 @@
    "id": 12,
    "type": "MAGI2HomeDecode",
    "pos": [
-    2140,
+    2440,
     110
    ],
    "size": [
-    260,
-    100
+    300,
+    175
    ],
    "flags": {},
    "order": 10,
@@ -481,19 +481,21 @@
     true,
     0,
     false,
-    "auto"
+    "auto",
+    true,
+    0
    ]
   },
   {
    "id": 13,
    "type": "CreateVideo",
    "pos": [
-    2460,
-    110
+    2440,
+    355
    ],
    "size": [
-    260,
-    190
+    300,
+    220
    ],
    "flags": {},
    "order": 11,
@@ -542,12 +544,12 @@
    "id": 14,
    "type": "SaveVideo",
    "pos": [
-    2800,
-    110
+    600,
+    560
    ],
    "size": [
     520,
-    460
+    420
    ],
    "flags": {},
    "order": 12,
@@ -585,7 +587,7 @@
    ],
    "size": [
     320,
-    440
+    520
    ],
    "flags": {},
    "order": 13,
@@ -595,7 +597,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "*MAGI-2 Home for KSampler* turns the model into a normal MODEL. Noise, sampler and noise levels are ComfyUI's own nodes: replace any of them.\n\nThe same seed gives another clip than in *MAGI-2 Home Sampler*, because ComfyUI makes the noise.\n\neuler, simple, 16 steps are what MAGI-2 was made for.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.8.9 of these nodes or newer."
+    "5 s at 896×512 in 16 steps, with ComfyUI's own sampler nodes: about 2 minutes on an RTX 5090.\n\n*MAGI-2 Home for KSampler* gives a normal MODEL. Noise, sampler and noise levels are ComfyUI's own nodes: replace any of them.\n\nThe same seed gives another clip than in *MAGI-2 Home Sampler*, because ComfyUI makes the noise.\n\neuler, simple, 16 steps are what MAGI-2 was made for.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.9.0 of these nodes or newer."
    ]
   }
  ],
@@ -728,34 +730,34 @@
    "bounding": [
     40,
     20,
-    400,
-    1000
+    500,
+    1030
    ],
    "color": "#3f789e",
    "flags": {}
   },
   {
    "id": 2,
-   "title": "2. Leave these as they are for your first clip",
+   "title": "2. Press Download, then Run. Your video appears here",
    "bounding": [
-    480,
+    580,
     20,
-    2260,
-    1000
+    560,
+    1030
    ],
-   "color": "#444444",
+   "color": "#3f789e",
    "flags": {}
   },
   {
    "id": 3,
-   "title": "3. Press Run. Your video appears here",
+   "title": "Settings: leave these as they are for your first clip",
    "bounding": [
-    2780,
+    1180,
     20,
-    560,
-    1000
+    1580,
+    1030
    ],
-   "color": "#3f789e",
+   "color": "#444444",
    "flags": {}
   }
  ],

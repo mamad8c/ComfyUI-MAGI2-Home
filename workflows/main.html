@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>The main workflow · MAGI-2 Home</title>
-<meta name="description" content="Up to 30 seconds with sound in one go, 720×512, 8 steps with Alissonerdx&#39;s LoRA.">
+<meta name="description" content="You write what happens, MAGI-2 makes up to 30 seconds of video with sound in one go: 720×512, 8 steps with Alissonerdx&#39;s LoRA.">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/main.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The main workflow">
-<meta property="og:description" content="Up to 30 seconds with sound in one go, 720×512, 8 steps with Alissonerdx&#39;s LoRA.">
+<meta property="og:description" content="You write what happens, MAGI-2 makes up to 30 seconds of video with sound in one go: 720×512, 8 steps with Alissonerdx&#39;s LoRA.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?5a28fb83">
-<script src="../site.js?5a28fb83" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?ff749693">
+<script src="../site.js?ff749693" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.8.9</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.0</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -39,7 +39,7 @@
     <li><a href="../index.html#finder">Find your workflow</a></li>
     <li><a href="main.html" aria-current="page">The main workflow</a></li>
     <li><a href="../workflows.html">All workflows</a></li>
-    <li><a href="../your-pc.html">Your PC</a></li>
+    <li><a href="../your-pc.html">Which settings for my PC?</a></li>
     <li><a href="../without-a-card.html">Without a card of your own</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
     <li><a href="../clips.html">Gallery</a></li>
@@ -52,13 +52,18 @@
     <li><a href="../prompts.html">Write a prompt</a></li>
     <li><a href="idea.html">A prompt from one sentence</a></li>
     <li><a href="first-picture.html">Start or end with your picture</a></li>
+    <li><a href="talk.html">Talk</a></li>
+    <li><a href="camera-move.html">Decide how the camera moves</a></li>
     <li><a href="scenes.html">Several scenes</a></li>
+    <li><a href="storyboard.html">Storyboard: the pictures first, then the clips</a></li>
     <li><a href="references.html">Follow a person, object, place or voice</a></li>
     <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
     <li><a href="your-sound.html">A video for your sound</a></li>
     <li><a href="several-clips.html">Several clips in one run</a></li>
     <li><a href="variations.html">Variations of a clip you like</a></li>
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="still-pictures.html">Still pictures</a></li>
+    <li><a href="night-list.html">Many clips overnight</a></li>
    </ul>
   </section>
   <section class="edit">
@@ -67,8 +72,11 @@
     <li><a href="continue.html">Continue a clip</a></li>
     <li><a href="change-seconds.html">Change some seconds</a></li>
     <li><a href="improve.html">Improve a clip</a></li>
+    <li><a href="change-shape.html">From 16:9 to 9:16, square or wider</a></li>
     <li><a href="last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="join.html">Join clips into a film</a></li>
+    <li><a href="cut.html">Keep the good seconds, make a loop, slow motion</a></li>
+    <li><a href="mix-sound.html">Music or a voice under a clip</a></li>
     <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
     <li><a href="new-sound.html">New sound for a video</a></li>
     <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
@@ -83,6 +91,7 @@
     <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="720p.html">1280×720</a></li>
     <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="small-steps.html">Large clips, faster</a></li>
     <li><a href="attention.html">Cheaper attention</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
    </ul>
@@ -92,6 +101,7 @@
    <ul>
     <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
     <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="from-other-nodes.html">Workflows made for other MAGI-2 nodes</a></li>
     <li><a href="make-clip.html">From the command line</a></li>
    </ul>
   </section>
@@ -122,23 +132,82 @@
 <h1 id="the-main-workflow">The main workflow</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#your-own-prompt">Your own prompt</a></li>
 <li class="l2"><a href="#your-own-people">Your own people</a></li>
+<li class="l2"><a href="#your-own-beginning-end-or-sound">Your own beginning, end or sound</a></li>
 <li class="l2"><a href="#go-on-with-a-finished-clip">Go on with a finished clip</a></li>
-<li class="l2"><a href="#faster-or-more-detail">Faster, or more detail</a></li>
-<li class="l2"><a href="#what-the-workflow-sets">What the workflow sets</a></li>
+<li class="l2"><a href="#i-want-">I want …</a></li>
+<li class="l2"><a href="#what-the-workflow-sets-and-why">What the workflow sets, and why</a></li>
 </ul>
 </details><div class="text">
 
-<p>Up to 30 seconds with sound in one go, 720×512, 8 steps with <a href="lora-8-steps.html">Alissonerdx's LoRA</a>.</p>
-<div class="get"><a class="button" href="magi2_home_main.json" download aria-label="Download workflow magi2_home_main.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_main.json</code> </span></div><a class="shot" href="../pictures/magi2_home_main-large.webp"><img src="../pictures/magi2_home_main.webp" width="3000" height="1456" alt="magi2_home_main.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<p>You write what happens, MAGI-2 makes up to 30 seconds of video with sound in one go: 720×512, 8 steps with <a href="lora-8-steps.html">Alissonerdx's LoRA</a>.</p>
+<video controls loop playsinline preload="none" width="720" height="512" poster="../samples/summer_games-still.webp" aria-label="Four neighbours blow soap bubbles, race on office chairs and catch a rubber duck as big as an armchair" src="../samples/summer_games.mp4"></video>
+<p>Made with this workflow in 5 minutes on an RTX 5090. <a href="../clips.html#neighbours-summer-games-30-seconds">Settings</a></p>
+<div class="get"><a class="button" href="magi2_home_main.json" download aria-label="Download workflow magi2_home_main.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_main.json</code> In <em>Templates</em>: <em>MAGI-2 Main workflow</em></span></div><a class="shot" href="../pictures/magi2_home_main-large.webp"><img src="../pictures/magi2_home_main.webp" width="3000" height="1515" alt="magi2_home_main.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<p><strong>You need</strong> an NVIDIA card with 12 GB or more, 24 GB of RAM and 135 to 340 GB on an SSD. <a href="../weights.html">Which file for which PC</a></p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>In ComfyUI, open <em>Templates</em>, and search for <em>magi</em>: <em>MAGI-2 Main workflow</em>. Or, in ComfyUI's menu, <em>MAGI-2</em>, <em>main workflow</em>.</li>
+<li>In ComfyUI's menu: <em>MAGI-2</em>, <em>main workflow</em>.</li>
 <li>Press <em>Download</em> in <em>Load Model</em>. It fetches all files of the workflow.</li>
 <li>For a first try, press <em>Only shot 1</em> in <em>Empty Latent</em>: the prompt describes 30 seconds, this makes its first 8. <em>Back to 30 s</em> brings the rest back.</li>
-<li>Press Run.</li>
+<li>Press Run. Before that, the line in <em>Sampler (Advanced)</em> says how long it takes on your PC.</li>
 </ol>
+<h2 id="time">Time<a class="anchor" href="#time" aria-label="Link to this section">#</a></h2>
+<p>Estimates of <a href="time-estimate.html"><em>Time Estimate</em></a> for a PC with 64 GB of RAM and an SSD at 7 GB/s, from Run to the MP4:</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Card, 8 seconds, 30 seconds"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Card</th>
+<th role="columnheader">8 seconds</th>
+<th role="columnheader">30 seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="8 seconds">2 min 20 s</td>
+<td role="cell" data-column="30 seconds">4 min 40 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 4090</td>
+<td role="cell" data-column="8 seconds">2 min 45 s</td>
+<td role="cell" data-column="30 seconds">6 min 20 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5080</td>
+<td role="cell" data-column="8 seconds">2 min 45 s</td>
+<td role="cell" data-column="30 seconds">10 min</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5070 Ti</td>
+<td role="cell" data-column="8 seconds">2 min 55 s</td>
+<td role="cell" data-column="30 seconds">11 min</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 4080</td>
+<td role="cell" data-column="8 seconds">3 min 30 s</td>
+<td role="cell" data-column="30 seconds">14 min</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 3090</td>
+<td role="cell" data-column="8 seconds">4 min 5 s</td>
+<td role="cell" data-column="30 seconds">15 min</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 4060 Ti, 16 GB</td>
+<td role="cell" data-column="8 seconds">6 min</td>
+<td role="cell" data-column="30 seconds">29 min</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 3060, 12 GB</td>
+<td role="cell" data-column="8 seconds">11 min</td>
+<td role="cell" data-column="30 seconds">55 min, with nothing else on the card</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../results.html#clips">Measured times</a></p>
 <h2 id="your-own-prompt">Your own prompt<a class="anchor" href="#your-own-prompt" aria-label="Link to this section">#</a></h2>
 <p>Keep the form of the example, change what it says:</p>
 <div class="table" tabindex="0" role="region" aria-label="Table: Part, What to write"><table role="table">
@@ -178,49 +247,100 @@
 <p>About 10 seconds per shot. If <code>seconds</code> and the shots differ, <em>Empty Latent</em> says so and offers to change one of them. <a href="../prompts.html">More on prompts</a></p>
 <h2 id="your-own-people">Your own people<a class="anchor" href="#your-own-people" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>Choose a picture in <em>ref_1</em>, below the prompt. It switches itself on.</li>
-<li>Press <em>Use the picture</em> under the prompt. The description of that person becomes this line:</li>
+<li>Under the prompt, press <em>+ Bruno</em> and choose a picture.</li>
+<li>Press <em>Use the picture</em>. The description of that person becomes this line:</li>
 </ol>
 <pre><code>ref_1 Named [Bruno]: real face and body, consistent throughout.
 </code></pre>
-<p>Do the same in <em>ref_2</em> to <em>ref_4</em> for up to four people. Another name: change it in this line and in the shots. To leave a person out again, select the picture and press Ctrl+B. Every picture makes each step longer.</p>
-<h2 id="go-on-with-a-finished-clip">Go on with a finished clip<a class="anchor" href="#go-on-with-a-finished-clip" aria-label="Link to this section">#</a></h2>
-<p>Under the clip in <em>Save Video</em>, press <em>Continue it</em>, <em>Change some seconds</em> or <em>Improve it</em>. The example for it opens with your clip.</p>
-<h2 id="faster-or-more-detail">Faster, or more detail<a class="anchor" href="#faster-or-more-detail" aria-label="Link to this section">#</a></h2>
-<div class="table list" tabindex="0" role="region" aria-label="Table: You want, Setting, Node"><table role="table">
+<p>Up to four people. Another name: change it in this line and in the shots. To leave a person out again, press <em>✓ Bruno</em>. Every picture makes each step longer.</p>
+<p><strong>A voice:</strong> press <em>+ Voice</em>, choose 2 to 30 seconds of one person who speaks, then press <em>Add a line for it</em>. In the shot, write who speaks: <code>says with the voice from ref_5: &quot;Come in!&quot;</code> The example forbids speech in AUDIO and in NEGATIVE CONSTRAINTS: change both. <a href="references.html#a-voice">More on voices</a></p>
+<h2 id="your-own-beginning-end-or-sound">Your own beginning, end or sound<a class="anchor" href="#your-own-beginning-end-or-sound" aria-label="Link to this section">#</a></h2>
+<p>The buttons are in <em>Empty Latent</em>:</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Button, What it does, In the prompt"><table role="table">
 <thead>
 <tr role="row">
-<th role="columnheader">You want</th>
+<th role="columnheader">Button</th>
+<th role="columnheader">What it does</th>
+<th role="columnheader">In the prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Button"><em>+ First picture</em></td>
+<td role="cell" data-column="What it does">the clip starts with your picture and takes its shape</td>
+<td role="cell" data-column="In the prompt">what happens from there</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Button"><em>+ Last picture</em></td>
+<td role="cell" data-column="What it does">the clip ends with it. Same shape as the first one</td>
+<td role="cell" data-column="In the prompt">how it gets there</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Button"><em>+ Your sound</em></td>
+<td role="cell" data-column="What it does">the clip keeps your sound, and lips follow it. Set <code>seconds</code> to its length</td>
+<td role="cell" data-column="In the prompt">the words that one hears</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Your sound</em> is used as it is. <em>Voice</em> says new words.</p>
+<h2 id="go-on-with-a-finished-clip">Go on with a finished clip<a class="anchor" href="#go-on-with-a-finished-clip" aria-label="Link to this section">#</a></h2>
+<p>Under the clip in <em>Save Video</em>, press <em>Continue it</em>, <em>Change some seconds</em> or <em>Improve it</em>. The example for it opens with your clip.</p>
+<h2 id="i-want-">I want …<a class="anchor" href="#i-want-" aria-label="Link to this section">#</a></h2>
+<div class="table list" tabindex="0" role="region" aria-label="Table: , Setting, Node"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader"></th>
 <th role="columnheader">Setting</th>
 <th role="columnheader">Node</th>
 </tr>
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column="You want">faster</td>
-<td role="cell" data-column="Setting">fewer <code>seconds</code></td>
+<td role="cell" data-column="">a shorter or longer clip</td>
+<td role="cell" data-column="Setting"><code>seconds</code>, and the shots in the prompt</td>
 <td role="cell" data-column="Node"><em>Empty Latent</em></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="You want">faster, less exact</td>
+<td role="cell" data-column="">a video for the phone</td>
+<td role="cell" data-column="Setting"><code>shape</code> 9:16</td>
+<td role="cell" data-column="Node"><em>Empty Latent</em></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="">another clip from the same prompt</td>
+<td role="cell" data-column="Setting">another <code>noise_seed</code></td>
+<td role="cell" data-column="Node"><em>Sampler (Advanced)</em></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="">more speed, less exact</td>
 <td role="cell" data-column="Setting"><code>first_step</code> 2</td>
 <td role="cell" data-column="Node"><em>Attention</em></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="You want">more detail</td>
-<td role="cell" data-column="Setting"><code>width</code> 1280, <code>height</code> 720</td>
+<td role="cell" data-column="">more detail</td>
+<td role="cell" data-column="Setting"><a href="30-seconds.html">30 seconds at 1280×720</a>, about twice the time</td>
+<td role="cell" data-column="Node">its own workflow</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="">smoother movement</td>
+<td role="cell" data-column="Setting"><code>fps</code> 25, about twice the time</td>
 <td role="cell" data-column="Node"><em>Empty Latent</em></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="">less RAM used</td>
+<td role="cell" data-column="Setting"><code>ram_gb</code></td>
+<td role="cell" data-column="Node"><em>Load Model</em></td>
 </tr>
 </tbody>
 </table></div>
-<p><a href="time-estimate.html">Time estimate</a> calculates the time for your PC.</p>
-<h2 id="what-the-workflow-sets">What the workflow sets<a class="anchor" href="#what-the-workflow-sets" aria-label="Link to this section">#</a></h2>
-<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Node, Value"><table role="table">
+<h2 id="what-the-workflow-sets-and-why">What the workflow sets, and why<a class="anchor" href="#what-the-workflow-sets-and-why" aria-label="Link to this section">#</a></h2>
+<p>These nodes stand to the right of the video. <em>More settings</em> in a node shows the rest.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Node, Value, Why"><table role="table">
 <thead>
 <tr role="row">
 <th role="columnheader">Setting</th>
 <th role="columnheader">Node</th>
 <th role="columnheader">Value</th>
+<th role="columnheader">Why</th>
 </tr>
 </thead>
 <tbody>
@@ -228,26 +348,37 @@
 <td role="cell" data-column="Setting"><code>strength_model</code>, <code>skip_layers</code></td>
 <td role="cell" data-column="Node"><em>Load LoRA</em></td>
 <td role="cell" data-column="Value">0.8, <code>0,1,38,39</code></td>
+<td role="cell" data-column="Why">with the LoRA, 8 steps are enough</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>method</code>, <code>first_step</code></td>
 <td role="cell" data-column="Node"><em>Attention</em></td>
-<td role="cell" data-column="Value"><code>mamad</code>, 5: <a href="attention.html#mamad-attn">Mamad-Attn</a> from step 5</td>
+<td role="cell" data-column="Value"><code>mamad</code>, 5</td>
+<td role="cell" data-column="Why">the early steps decide what happens and see everything, <a href="attention.html#mamad-attn">Mamad-Attn</a> from step 5 saves time</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>small_steps</code>, <code>scale</code></td>
 <td role="cell" data-column="Node">the two <em>Small Steps</em></td>
-<td role="cell" data-column="Value">1 and 0.5, then 6 and 0.75: step 1 at half the size, steps 2 to 6 at three quarters</td>
+<td role="cell" data-column="Value">1 and 0.5, then 6 and 0.75</td>
+<td role="cell" data-column="Why">step 1 at half the size, steps 2 to 6 at three quarters: this saves time too</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>upscaler</code></td>
+<td role="cell" data-column="Setting"><code>upscaler</code>, <code>detail</code></td>
 <td role="cell" data-column="Node">the two <em>Small Steps</em></td>
-<td role="cell" data-column="Value">v1 in the first, v2 in the second. <a href="30-seconds.html#the-upscaler">Why</a></td>
+<td role="cell" data-column="Value">v1, then v2 with 0.3</td>
+<td role="cell" data-column="Why">v1 keeps the contrast of the blurred start, v2 the clean lines near the end. <a href="30-seconds.html#the-upscaler">More</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>light</code></td>
+<td role="cell" data-column="Node">the two <em>Small Steps</em></td>
+<td role="cell" data-column="Value">1, then 0.3</td>
+<td role="cell" data-column="Why">gives the clip nearly the light of one made at full size</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>steps</code>, <code>bits</code></td>
 <td role="cell" data-column="Node"><em>Sampler (Advanced)</em></td>
 <td role="cell" data-column="Value">8, <code>2.25*8</code></td>
+<td role="cell" data-column="Why">2.25 bits per weight in every step</td>
 </tr>
 </tbody>
 </table></div>
@@ -259,11 +390,13 @@
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#time">Time</a></li>
 <li class="l2"><a href="#your-own-prompt">Your own prompt</a></li>
 <li class="l2"><a href="#your-own-people">Your own people</a></li>
+<li class="l2"><a href="#your-own-beginning-end-or-sound">Your own beginning, end or sound</a></li>
 <li class="l2"><a href="#go-on-with-a-finished-clip">Go on with a finished clip</a></li>
-<li class="l2"><a href="#faster-or-more-detail">Faster, or more detail</a></li>
-<li class="l2"><a href="#what-the-workflow-sets">What the workflow sets</a></li>
+<li class="l2"><a href="#i-want-">I want …</a></li>
+<li class="l2"><a href="#what-the-workflow-sets-and-why">What the workflow sets, and why</a></li>
 </ul>
 </aside> </main>
 </div>

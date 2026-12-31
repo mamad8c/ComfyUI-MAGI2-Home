@@ -288,7 +288,10 @@
     0,
     12.5,
     "pad",
-    -31.0
+    -31.0,
+    "all",
+    0.5,
+    0.1
    ]
   },
   {
@@ -586,7 +589,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Experimental. Somebody or something new moves like the person in your video: 5 seconds at 640×368 in 16 steps.\n\n1. In *ref_1*, choose a video of someone who moves, 2 to 30 seconds long.\n2. In the prompt, say who or what follows `ref_1`.\n3. Press *Run*.\n\n**With a picture:** select *ref_2*, press Ctrl+B, choose a person, an object, a place or a style, and name `ref_2` in the prompt.\n\nA hard cut in the clip? Try another seed.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.9.0 of these nodes or newer."
+    "Experimental. Somebody or something new moves like the person in your video: 5 seconds at 640×368 in 16 steps.\n\n1. In *ref_1*, choose a video of someone who moves, 2 to 30 seconds long.\n2. In the prompt, say who or what follows `ref_1`.\n3. Press *Run*.\n\n**With a picture:** select *ref_2*, press Ctrl+B, choose a person, an object, a place or a style, and name `ref_2` in the prompt.\n\nA hard cut in the clip? Try another seed.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.9.1 of these nodes or newer."
    ]
   },
   {

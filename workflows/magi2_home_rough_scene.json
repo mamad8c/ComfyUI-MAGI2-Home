@@ -602,7 +602,10 @@
     0,
     12.5,
     "pad",
-    -31.0
+    -31.0,
+    "all",
+    0.5,
+    0.1
    ]
   },
   {
@@ -1044,7 +1047,7 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "Experimental. Your rough 3D scene is meant to become a film with your people: 5 seconds with sound, 896×512, 8 steps. Make several seeds and keep the best.\n\n1. *Rough scene*: your video of grey figures. To try it, use `samples/rough_scene.mp4` from the folder of these nodes.\n2. *Picture 1* to *3*: two people and a place.\n3. In *References*, under *take*, choose what each one gives.\n4. In the prompt, say who is who, then what happens in each shot.\n5. Set *seconds* to the length of your scene. Press *Run*.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\nGive the figures different greys, so that the prompt can name them.\n\nFiles are missing? Press *Download* in *Load Model*, also for the LoRA by Alissonerdx.\n\nNeeds version 2.9.0 of these nodes or newer."
+    "Experimental. Your rough 3D scene is meant to become a film with your people: 5 seconds with sound, 896×512, 8 steps. Make several seeds and keep the best.\n\n1. *Rough scene*: your video of grey figures. To try it, use `samples/rough_scene.mp4` from the folder of these nodes.\n2. *Picture 1* to *3*: two people and a place.\n3. In *References*, under *take*, choose what each one gives.\n4. In the prompt, say who is who, then what happens in each shot.\n5. Set *seconds* to the length of your scene. Press *Run*.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\nGive the figures different greys, so that the prompt can name them.\n\nFiles are missing? Press *Download* in *Load Model*, also for the LoRA by Alissonerdx.\n\nNeeds version 2.9.1 of these nodes or newer."
    ],
    "title": "Note"
   }

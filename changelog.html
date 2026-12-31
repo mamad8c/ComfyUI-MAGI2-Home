@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.0</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.1</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -50,6 +50,7 @@
    <ul>
     <li><a href="workflows/text-to-video.html">Text to video</a></li>
     <li><a href="prompts.html">Write a prompt</a></li>
+    <li><a href="workflows/negative.html">A negative prompt</a></li>
     <li><a href="workflows/idea.html">A prompt from one sentence</a></li>
     <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
     <li><a href="workflows/talk.html">Talk</a></li>
@@ -73,6 +74,7 @@
     <li><a href="workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="workflows/improve.html">Improve a clip</a></li>
     <li><a href="workflows/change-shape.html">From 16:9 to 9:16, square or wider</a></li>
+    <li><a href="workflows/match-look.html">Two clips with the same look</a></li>
     <li><a href="workflows/last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="workflows/join.html">Join clips into a film</a></li>
     <li><a href="workflows/cut.html">Keep the good seconds, make a loop, slow motion</a></li>
@@ -91,6 +93,7 @@
     <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="workflows/long-stories.html">A story of 60 seconds</a></li>
     <li><a href="workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
@@ -131,6 +134,7 @@
 <p class="where reference">Reference</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#291">2.9.1</a></li>
 <li class="l2"><a href="#290">2.9.0</a></li>
 <li class="l2"><a href="#289">2.8.9</a></li>
 <li class="l2"><a href="#288">2.8.8</a></li>
@@ -159,6 +163,41 @@
 </ul>
 </details><div class="text">
 
+<h2 id="291">2.9.1<a class="anchor" href="#291" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li><em>Load Model</em>: <code>max_ram_gb</code> sets how much RAM ComfyUI may use in all. The nodes divide it by themselves</li>
+<li><em>Scenes</em>: <code>ending: yes</code> above the text of your last scene lets its sound die away instead of cutting it off</li>
+</ul>
+<p><strong>Experimental</strong></p>
+<ul>
+<li>PCs with 16 GB of RAM: <code>trunk_from_ssd</code> <em>more</em> reads a part of the model from the SSD in every step. 5 seconds need about half the RAM, take longer and look the same</li>
+<li><code>negative</code> in <em>Text Encode</em>: say what the picture should not show, such as text or logos. It acts after the first quarter of the steps, so the scene stays. It works with the 8-step LoRA too</li>
+<li>Stories of up to 2 minutes in one go: <code>nearby_seconds</code> in <em>Attention</em>, and a new example of 60 seconds</li>
+<li><em>Match Look</em>: a clip gets the colors, the light and the grain of another one, so that both fit into one film</li>
+</ul>
+<p><strong>Faster</strong></p>
+<ul>
+<li>PCs with much RAM: the weights reach the graphics card sooner. On an RTX 5090, a step for 5 seconds at 896×512 takes about 5.3 instead of 6.9 seconds</li>
+<li>Weights on two or three drives: each drive reads as much as its speed allows, so a slow one no longer holds up the others</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>Main workflow: the <em>Download</em> button is no longer hidden behind another node when files are missing</li>
+<li>A clip with references no longer begins with one of your pictures for a moment (<code>pictures_after</code> in <em>Encode References</em>, on in new nodes and all examples)</li>
+<li>If the model changes the shot where a scene begins, the pictures there are clean now, and <em>Save Scene</em> tells you</li>
+<li><em>Talk</em>: the picture jumps to another view less often where the next part begins, and the last word is no longer cut short</li>
+<li>Videos from phones, browsers and screen recorders move at their real speed, in time with their sound, in every node that takes a clip</li>
+<li><code>trunk_layers</code> and <code>card_gb</code> typed by hand no longer fill the graphics card's memory when a smaller choice fits</li>
+<li>Windows: the nodes plan only as much RAM as Windows gives to a graphics card</li>
+<li><em>Load Model</em>: if one of our three weight files is missing, <code>auto</code> takes another complete model, such as the QTIP Mix, and the report says which file is missing</li>
+<li>If a drive fails once while the weights are read, the nodes read that part again instead of stopping the clip</li>
+<li><code>install_windows.bat</code> accepts a whole drive such as D:, user names in any alphabet, and works when you drop ComfyUI's Python folder on it</li>
+</ul>
+<p><strong>Known</strong></p>
+<ul>
+<li><em>Talk</em>: the voice can change a little where the next part begins</li>
+</ul>
 <h2 id="290">2.9.0<a class="anchor" href="#290" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
@@ -658,6 +697,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#291">2.9.1</a></li>
 <li class="l2"><a href="#290">2.9.0</a></li>
 <li class="l2"><a href="#289">2.8.9</a></li>
 <li class="l2"><a href="#288">2.8.8</a></li>

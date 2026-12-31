@@ -444,7 +444,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Experimental. A person speaks your words with the voice from your sound: 5 seconds at 896×512 in 16 steps.\n\n1. *The voice*: 2 to 30 seconds of one person who speaks, without music.\n2. In the prompt, write the new words in quotation marks.\n3. Press *Run*.\n\n**With a picture of the person:** select *The person*, press Ctrl+B, and add to the prompt: `ref_2: the man. Keep the face, the hair and the clothes.`\n\nTo keep your sound as it is, with its own words, take the workflow *Video for your sound*.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.9.0 of these nodes or newer."
+    "Experimental. A person speaks your words with the voice from your sound: 5 seconds at 896×512 in 16 steps.\n\n1. *The voice*: 2 to 30 seconds of one person who speaks, without music.\n2. In the prompt, write the new words in quotation marks.\n3. Press *Run*.\n\n**With a picture of the person:** select *The person*, press Ctrl+B, and add to the prompt: `ref_2: the man. Keep the face, the hair and the clothes.`\n\nTo keep your sound as it is, with its own words, take the workflow *Video for your sound*.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.9.1 of these nodes or newer."
    ]
   },
   {
@@ -620,7 +620,10 @@
     0,
     12.5,
     "pad",
-    -31.0
+    -31.0,
+    "all",
+    0.5,
+    0.1
    ]
   }
  ],

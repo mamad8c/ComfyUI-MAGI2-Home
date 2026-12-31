@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.0</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.1</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -50,6 +50,7 @@
    <ul>
     <li><a href="workflows/text-to-video.html">Text to video</a></li>
     <li><a href="prompts.html">Write a prompt</a></li>
+    <li><a href="workflows/negative.html">A negative prompt</a></li>
     <li><a href="workflows/idea.html">A prompt from one sentence</a></li>
     <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
     <li><a href="workflows/talk.html">Talk</a></li>
@@ -73,6 +74,7 @@
     <li><a href="workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="workflows/improve.html">Improve a clip</a></li>
     <li><a href="workflows/change-shape.html">From 16:9 to 9:16, square or wider</a></li>
+    <li><a href="workflows/match-look.html">Two clips with the same look</a></li>
     <li><a href="workflows/last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="workflows/join.html">Join clips into a film</a></li>
     <li><a href="workflows/cut.html">Keep the good seconds, make a loop, slow motion</a></li>
@@ -91,6 +93,7 @@
     <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="workflows/long-stories.html">A story of 60 seconds</a></li>
     <li><a href="workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
@@ -311,8 +314,72 @@
 <p>24 GB are enough, also at 1280×720. 16 GB were enough for 5 seconds at 640×368. Layers that do not fit in RAM are read from the SSD in every step.</p>
 <ul>
 <li>Close large programs, such as the browser. You can open ComfyUI's page on another device.</li>
-<li>If a message about free RAM names a number, enter it as <code>ram_gb</code> in <em>Load Model</em>.</li>
+<li>To keep RAM for other programs, enter in <code>max_ram_gb</code> of <em>Load Model</em> how much ComfyUI may use in all. The nodes divide it by themselves. 0: all that is free.</li>
 </ul>
+<p>What this means for 5 seconds at 896×512, calculated with 6.5 GB for the system and ComfyUI:</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: RAM, Card, Layers read from the SSD in every step, RAM for weights"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">RAM</th>
+<th role="columnheader">Card</th>
+<th role="columnheader">Layers read from the SSD in every step</th>
+<th role="columnheader">RAM for weights</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="RAM">16 GB</td>
+<td role="cell" data-column="Card">12 GB</td>
+<td role="cell" data-column="Layers read from the SSD in every step">nearly all ²</td>
+<td role="cell" data-column="RAM for weights">5 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="RAM">16 GB</td>
+<td role="cell" data-column="Card">16 GB</td>
+<td role="cell" data-column="Layers read from the SSD in every step">most, about 34 of 40 (QTIP Mix: 24)</td>
+<td role="cell" data-column="RAM for weights">5 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="RAM">16 GB</td>
+<td role="cell" data-column="Card">24 GB</td>
+<td role="cell" data-column="Layers read from the SSD in every step">11 (QTIP Mix: none)</td>
+<td role="cell" data-column="RAM for weights">5 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="RAM">24 GB</td>
+<td role="cell" data-column="Card">12 GB</td>
+<td role="cell" data-column="Layers read from the SSD in every step">25 (QTIP Mix: 15)</td>
+<td role="cell" data-column="RAM for weights">13 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="RAM">24 GB</td>
+<td role="cell" data-column="Card">16 GB</td>
+<td role="cell" data-column="Layers read from the SSD in every step">13 (QTIP Mix: none)</td>
+<td role="cell" data-column="RAM for weights">13 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="RAM">24 GB</td>
+<td role="cell" data-column="Card">24 GB</td>
+<td role="cell" data-column="Layers read from the SSD in every step">none</td>
+<td role="cell" data-column="RAM for weights">10 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="Card">12 GB</td>
+<td role="cell" data-column="Layers read from the SSD in every step">4 (QTIP Mix: none)</td>
+<td role="cell" data-column="RAM for weights">21 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="RAM">32 GB</td>
+<td role="cell" data-column="Card">16 GB or more</td>
+<td role="cell" data-column="Layers read from the SSD in every step">none</td>
+<td role="cell" data-column="RAM for weights">18 GB</td>
+</tr>
+</tbody>
+</table></div>
+<p>² Only with <code>trunk_from_ssd</code> <em>more</em>, see below. So is every number for QTIP Mix above 0.</p>
+<p>By calculation, the text encoder takes about 1 GB of RAM and is gone before the steps begin. The finished pictures need 0.4 GB.</p>
+<p><strong>Experimental, if the RAM is still too short:</strong> choose <code>trunk_from_ssd</code> <em>more</em> in <em>Load Model</em>. It saves up to 2 GB of RAM with our weights. With QTIP Mix, 4-bit and EntroPack, layers can come from the SSD only this way: the nodes then write about 19 GB to ComfyUI's user folder, once, and need 29 GB of free space there.</p>
 <h2 id="a-slow-ssd">A slow SSD<a class="anchor" href="#a-slow-ssd" aria-label="Link to this section">#</a></h2>
 <p>With 32 GB of RAM, every step reads 80 to 90 GB of experts, the parts of the model that it needs. So on a fast card, the SSD sets the pace: the same RTX 5090, limited to 24 GB, took 2 min 11 s with an SSD at 11.4 GB/s and 6 min 56 s at 3.5 GB/s, for 5 seconds at 896×512 in 16 steps.</p>
 <p>What helps:</p>

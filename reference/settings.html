@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.0</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.1</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -50,6 +50,7 @@
    <ul>
     <li><a href="../workflows/text-to-video.html">Text to video</a></li>
     <li><a href="../prompts.html">Write a prompt</a></li>
+    <li><a href="../workflows/negative.html">A negative prompt</a></li>
     <li><a href="../workflows/idea.html">A prompt from one sentence</a></li>
     <li><a href="../workflows/first-picture.html">Start or end with your picture</a></li>
     <li><a href="../workflows/talk.html">Talk</a></li>
@@ -73,6 +74,7 @@
     <li><a href="../workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="../workflows/improve.html">Improve a clip</a></li>
     <li><a href="../workflows/change-shape.html">From 16:9 to 9:16, square or wider</a></li>
+    <li><a href="../workflows/match-look.html">Two clips with the same look</a></li>
     <li><a href="../workflows/last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="../workflows/join.html">Join clips into a film</a></li>
     <li><a href="../workflows/cut.html">Keep the good seconds, make a loop, slow motion</a></li>
@@ -91,6 +93,7 @@
     <li><a href="../workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="../workflows/720p.html">1280×720</a></li>
     <li><a href="../workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="../workflows/long-stories.html">A story of 60 seconds</a></li>
     <li><a href="../workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="../workflows/attention.html">Cheaper attention</a></li>
     <li><a href="../workflows/time-estimate.html">Know the time before you start</a></li>
@@ -160,6 +163,7 @@
 <li class="l2"><a href="#magi-2-home-sampler-advanced">MAGI-2 Home Sampler (Advanced)</a></li>
 <li class="l2"><a href="#magi-2-home-camera-move">MAGI-2 Home Camera Move</a></li>
 <li class="l2"><a href="#magi-2-home-variation">MAGI-2 Home Variation</a></li>
+<li class="l2"><a href="#magi-2-home-match-look">MAGI-2 Home Match Look</a></li>
 <li class="l2"><a href="#magi-2-home-generation">MAGI-2 Home Generation</a></li>
 <li class="l2"><a href="#magi-2-home-generation-advanced">MAGI-2 Home Generation (Advanced)</a></li>
 <li class="l2"><a href="#magi-2-home-generation-custom">MAGI-2 Home Generation (Custom)</a></li>
@@ -222,7 +226,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="For">Decode, save, join, compare</td>
-<td role="cell" data-column="Nodes"><a href="#magi-2-home-decode">Decode</a> · <a href="#magi-2-home-save-clip">Save Clip</a> · <a href="#magi-2-home-join-clips">Join Clips</a> · <a href="#magi-2-home-compare-clips">Compare Clips</a> · <a href="#magi-2-home-try-values">Try Values</a> · <a href="#magi-2-home-save-latent">Save Latent</a> · <a href="#magi-2-home-load-latent">Load Latent</a></td>
+<td role="cell" data-column="Nodes"><a href="#magi-2-home-decode">Decode</a> · <a href="#magi-2-home-save-clip">Save Clip</a> · <a href="#magi-2-home-join-clips">Join Clips</a> · <a href="#magi-2-home-match-look">Match Look</a> · <a href="#magi-2-home-compare-clips">Compare Clips</a> · <a href="#magi-2-home-try-values">Try Values</a> · <a href="#magi-2-home-save-latent">Save Latent</a> · <a href="#magi-2-home-load-latent">Load Latent</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="For">Many clips, different settings</td>
@@ -260,7 +264,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="I want">less RAM used</td>
-<td role="cell" data-column="Setting"><code>ram_gb</code> lower</td>
+<td role="cell" data-column="Setting"><code>max_ram_gb</code> in <em>Load Model</em></td>
 <td role="cell" data-column="Price">slower steps with a slow SSD</td>
 </tr>
 <tr role="row">
@@ -404,8 +408,8 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>trunk_from_ssd</code> ᴬ</td>
 <td role="cell" data-column="Default">auto</td>
-<td role="cell" data-column="Range">auto, off</td>
-<td role="cell" data-column="What it does">auto: layers of the trunk that fit neither on the card nor in RAM are read from the SSD in every step. Slower; the clip stays the same. off: they go into RAM, and if that is full, ComfyUI may close</td>
+<td role="cell" data-column="Range">auto, off, more</td>
+<td role="cell" data-column="What it does">auto: layers of the trunk that fit neither on the card nor in RAM are read from the SSD in every step. Slower; the clip stays the same. off: they go into RAM, and if that is full, ComfyUI may close. more (Experimental): <a href="../your-pc.html#less-than-32-gb-of-ram">with less RAM</a>, also for QTIP Mix, 4-bit and EntroPack</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>keep_ram</code> ᴬ</td>
@@ -418,6 +422,12 @@
 <td role="cell" data-column="Default">on</td>
 <td role="cell" data-column="Range">on, off</td>
 <td role="cell" data-column="What it does">After a cancel, a crash or a restart, the next <em>Run</em> with the same settings and seed goes on after the last finished step. The step is kept in <code>user/magi2_home/resume</code> until the clip is done, at most a week</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>max_ram_gb</code> ᴬ</td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 10000</td>
+<td role="cell" data-column="What it does">GB of RAM that ComfyUI may use in all: weights, clip, finished pictures and ComfyUI itself. The nodes divide it by themselves. 0: all that is free. It is a plan, not a wall: other nodes can take more</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>min_bits</code> ᴬ</td>
@@ -694,6 +704,18 @@
 <td role="cell" data-column="Default">on</td>
 <td role="cell" data-column="Range">on, off</td>
 <td role="cell" data-column="What it does">Keeps the encoded prompt, and the encoded pictures, videos and sounds of the workflow, in <code>magi2_home</code> in ComfyUI's user folder, at most 1.3 GB in all: after a restart they are there at once. Your words are not stored, but a picture can be made again from its file, so pictures, videos and sounds go after 7 days unused. off: nothing of this workflow is kept</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>negative</code></td>
+<td role="cell" data-column="Default">empty</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">Experimental. What the picture should not show, such as <code>text, logo, subtitles</code>. <a href="../workflows/negative.html">How it works</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>negative_strength</code> ᴬ</td>
+<td role="cell" data-column="Default">2.5</td>
+<td role="cell" data-column="Range">0 to 20, steps of 0.1</td>
+<td role="cell" data-column="What it does">How strongly the picture is pushed away from <code>negative</code>. 0: off</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>references</code></td>
@@ -1161,6 +1183,12 @@
 <td role="cell" data-column="Default">0.5</td>
 <td role="cell" data-column="Range">0 to 0.95, steps of 0.05</td>
 <td role="cell" data-column="What it does">The most that <code>detail</code> leaves out, as a share of each picture and video. Where less looks alike, less goes</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>pictures_after</code> ᴬ</td>
+<td role="cell" data-column="Default">0.1</td>
+<td role="cell" data-column="Range">0 to 1, steps of 0.05</td>
+<td role="cell" data-column="What it does">The part of the steps before the model sees the reference pictures. 0.1: it sees them in every step of 8 but the first, so that the clip doesn't begin with one of them for a moment. 0: from the first step on, as in workflows from before 2.9.1</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>references</code>, <code>vae</code></td>
@@ -2512,6 +2540,62 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="magi-2-home-match-look">MAGI-2 Home Match Look<a class="anchor" href="#magi-2-home-match-look" aria-label="Link to this section">#</a></h2>
+<p>Gives a clip the colors and the grain of another one, so that both fit into one film. Experimental. Connect <code>video</code> to <em>Join Clips</em> or <em>Save Video</em>. <a href="../workflows/match-look.html">How to use it</a></p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Default</th>
+<th role="columnheader">Range</th>
+<th role="columnheader">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>clip</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">The clip to change, as a video or as pictures</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>like</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">The clip, or a picture, whose look it gets</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>colors</code></td>
+<td role="cell" data-column="Default">1</td>
+<td role="cell" data-column="Range">0 to 1</td>
+<td role="cell" data-column="What it does">How far its colors and its light move towards the other clip</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>grain</code></td>
+<td role="cell" data-column="Default">1</td>
+<td role="cell" data-column="Range">0 to 2</td>
+<td role="cell" data-column="What it does">1: as much grain as the other clip. Grain that is there is never taken away</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>contrast</code> ᴬ</td>
+<td role="cell" data-column="Default">1</td>
+<td role="cell" data-column="Range">0 to 1</td>
+<td role="cell" data-column="What it does">Lower it if the clips show very different places. 0: only the average color and light move</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>grain_seed</code> ᴬ</td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 2³² − 1</td>
+<td role="cell" data-column="What it does">Another number gives other grain</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>fps</code> ᴬ</td>
+<td role="cell" data-column="Default">12.5</td>
+<td role="cell" data-column="Range">0.1 to 1000</td>
+<td role="cell" data-column="What it does">Only for a clip that comes as pictures</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="magi-2-home-generation">MAGI-2 Home Generation<a class="anchor" href="#magi-2-home-generation" aria-label="Link to this section">#</a></h2>
 <p>One clip for <em>MAGI-2 Home Run Together</em>. It has the inputs of <a href="#magi-2-home-sampler">MAGI-2 Home Sampler</a> and computes nothing by itself.</p>
 <p>Give every generation its own <em>Text Encode</em> and <em>Empty Latent</em>. With several prompts or a <code>batch_size</code> above 1, it counts as several generations.</p>
@@ -2632,7 +2716,7 @@
 </table></div>
 <p><code>audio_vae</code> decodes the sound with ComfyUI's own nodes.</p>
 <h2 id="magi-2-home-attention">MAGI-2 Home Attention<a class="anchor" href="#magi-2-home-attention" aria-label="Link to this section">#</a></h2>
-<p>Makes long or large clips faster. Experimental. MAGI-2 compares every part of a clip (token) with every other, which is called attention; this node leaves out the comparisons that matter least. It changes the picture a little, and can change what happens. Without this node, and with <code>method</code> on full, nothing is left out. Connect it between <em>Load Model</em> or <em>Load LoRA</em> and the sampler.</p><figure class="one"><img src="../pictures/node_attention_advanced.webp" width="468" height="384" loading="lazy" alt="Attention with its advanced inputs, all automatic"></figure>
+<p>Makes long or large clips faster. Experimental. MAGI-2 compares every part of a clip (token) with every other, which is called attention; this node leaves out the comparisons that matter least. It changes the picture a little, and can change what happens. Without this node, and with <code>method</code> on full and <code>nearby_seconds</code> at 0, nothing is left out. Connect it between <em>Load Model</em> or <em>Load LoRA</em> and the sampler.</p><figure class="one"><img src="../pictures/node_attention_advanced.webp" width="468" height="384" loading="lazy" alt="Attention with its advanced inputs, all automatic"></figure>
 <p>Choose <code>method</code>; the node sets the rest, and the report shows what it used. The node shows only the inputs that the method uses. Values that you set stay, also hidden ones and those in saved workflows. If something runs differently from what you chose, the first lines of the report say CHANGED and why.</p>
 <p>It is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. <em>Time Estimate</em> counts it. Sound and text always use full attention.</p>
 <ul>
@@ -2700,6 +2784,12 @@
 <td role="cell" data-column="What it does">Layers from 0 to 39 that always use full attention. Ranges work: <code>0-3, 36-39</code>. Empty: none, except with mamad, where 0, 1, 38 and 39 always do. auto: the method chooses, and the report shows which</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Setting"><code>nearby_seconds</code></td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">-1 to 60, steps of 0.5</td>
+<td role="cell" data-column="What it does">For clips longer than 30 seconds, also with <code>method</code> on full. In the second half of the steps, each moment of the picture sees only so many seconds before and after it, and all sound, text and references. There it takes the place of <code>method</code>. Lower: faster. 0: off. -1: automatic, 4 in clips longer than 30 seconds, off in shorter ones. <a href="../workflows/long-stories.html">Long stories</a></td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
@@ -2754,7 +2844,7 @@
 <td role="cell" data-column="Setting"><code>light</code> ᴬ</td>
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 3, steps of 0.1</td>
-<td role="cell" data-column="What it does">How far light and colour go to what MAGI-2 has at this size. 0: as the upscaler makes them. 1: all the way. Higher: further. Best: 1 after the first step, 0.3 later with v2. With a first or last picture, a clip before or a kept area it does nothing.</td>
+<td role="cell" data-column="What it does">How far light and color go to what MAGI-2 has at this size. 0: as the upscaler makes them. 1: all the way. Higher: further. Best: 1 after the first step, 0.3 later with v2. With a first or last picture, a clip before or a kept area it does nothing.</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>
@@ -3477,6 +3567,7 @@
 <li class="l2"><a href="#magi-2-home-sampler-advanced">MAGI-2 Home Sampler (Advanced)</a></li>
 <li class="l2"><a href="#magi-2-home-camera-move">MAGI-2 Home Camera Move</a></li>
 <li class="l2"><a href="#magi-2-home-variation">MAGI-2 Home Variation</a></li>
+<li class="l2"><a href="#magi-2-home-match-look">MAGI-2 Home Match Look</a></li>
 <li class="l2"><a href="#magi-2-home-generation">MAGI-2 Home Generation</a></li>
 <li class="l2"><a href="#magi-2-home-generation-advanced">MAGI-2 Home Generation (Advanced)</a></li>
 <li class="l2"><a href="#magi-2-home-generation-custom">MAGI-2 Home Generation (Custom)</a></li>

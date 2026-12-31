@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.0</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.1</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -50,6 +50,7 @@
    <ul>
     <li><a href="workflows/text-to-video.html">Text to video</a></li>
     <li><a href="prompts.html">Write a prompt</a></li>
+    <li><a href="workflows/negative.html">A negative prompt</a></li>
     <li><a href="workflows/idea.html">A prompt from one sentence</a></li>
     <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
     <li><a href="workflows/talk.html">Talk</a></li>
@@ -73,6 +74,7 @@
     <li><a href="workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="workflows/improve.html">Improve a clip</a></li>
     <li><a href="workflows/change-shape.html">From 16:9 to 9:16, square or wider</a></li>
+    <li><a href="workflows/match-look.html">Two clips with the same look</a></li>
     <li><a href="workflows/last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="workflows/join.html">Join clips into a film</a></li>
     <li><a href="workflows/cut.html">Keep the good seconds, make a loop, slow motion</a></li>
@@ -91,6 +93,7 @@
     <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="workflows/long-stories.html">A story of 60 seconds</a></li>
     <li><a href="workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
@@ -255,6 +258,12 @@
 <td role="cell" data-column="Workflow"><strong><a href="workflows/30-seconds.html">30 seconds</a></strong></td>
 <td role="cell" data-column="What it makes">the main workflow at 1280×720. Experimental</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_30_seconds.json">Download</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column=""><img src="workflows/magi2_home_60_seconds.webp" width="120" height="120" loading="lazy" alt=""></td>
+<td role="cell" data-column="Workflow"><strong><a href="workflows/long-stories.html">60 seconds</a></strong></td>
+<td role="cell" data-column="What it makes">a story in one go, 720×512. Experimental</td>
+<td role="cell" data-column="File"><a href="workflows/magi2_home_60_seconds.json">Download</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column=""><img src="workflows/magi2_home_scenes.webp" width="120" height="120" loading="lazy" alt=""></td>
@@ -510,7 +519,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>In every workflow: <a href="workflows/small-steps.html">faster with small steps</a>, <a href="workflows/new-sound.html">new sound for a video</a>, and <a href="workflows/save.html">save a clip for Discord or for editing</a>.</p>
+<p>In every workflow: <a href="workflows/small-steps.html">faster with small steps</a>, <a href="workflows/negative.html">what the picture should not show</a>, <a href="workflows/new-sound.html">new sound for a video</a>, <a href="workflows/match-look.html">give two clips the same look</a>, and <a href="workflows/save.html">save a clip for Discord or for editing</a>.</p>
 <h2 id="plan">Plan<a class="anchor" href="#plan" aria-label="Link to this section">#</a></h2>
 <div class="table list" tabindex="0" role="region" aria-label="Table: , Workflow, What it makes, File"><table role="table">
 <thead>

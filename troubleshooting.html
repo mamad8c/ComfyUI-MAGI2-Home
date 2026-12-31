@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.0</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.1</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -50,6 +50,7 @@
    <ul>
     <li><a href="workflows/text-to-video.html">Text to video</a></li>
     <li><a href="prompts.html">Write a prompt</a></li>
+    <li><a href="workflows/negative.html">A negative prompt</a></li>
     <li><a href="workflows/idea.html">A prompt from one sentence</a></li>
     <li><a href="workflows/first-picture.html">Start or end with your picture</a></li>
     <li><a href="workflows/talk.html">Talk</a></li>
@@ -73,6 +74,7 @@
     <li><a href="workflows/change-seconds.html">Change some seconds</a></li>
     <li><a href="workflows/improve.html">Improve a clip</a></li>
     <li><a href="workflows/change-shape.html">From 16:9 to 9:16, square or wider</a></li>
+    <li><a href="workflows/match-look.html">Two clips with the same look</a></li>
     <li><a href="workflows/last-pass.html">Skin and detail from MiniMax H3</a></li>
     <li><a href="workflows/join.html">Join clips into a film</a></li>
     <li><a href="workflows/cut.html">Keep the good seconds, make a loop, slow motion</a></li>
@@ -91,6 +93,7 @@
     <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="workflows/long-stories.html">A story of 60 seconds</a></li>
     <li><a href="workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
@@ -178,7 +181,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="What you see">ComfyUI closes while it loads, or other programs run out of RAM</td>
-<td role="cell" data-column="What to do">Close other programs, or lower <code>ram_gb</code> in <em>Load Model</em></td>
+<td role="cell" data-column="What to do">Close other programs, or set <code>max_ram_gb</code> in <em>Load Model</em></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="What you see">A clip takes much longer than on <a href="your-pc.html#your-card">other PCs</a></td>

@@ -512,7 +512,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Experimental. A person or an object from your picture in a new scene: 5 seconds with sound, 1280×720, 8 steps.\n\n1. Choose your picture in *Person or object*.\n2. In the prompt, say what to keep and what to leave out, then what `ref_1` does.\n3. Press *Run*.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\n**A second picture:** select *Place*, press Ctrl+B, and add to the prompt: `ref_2: the café. Keep the room, the furniture and the light. Leave out any people.`\n\nA hard cut in the clip? Try another seed.\n\nFiles are missing? Press *Download* in *Load Model*, also for the LoRA by Alissonerdx.\n\nNeeds version 2.9.0 of these nodes or newer."
+    "Experimental. A person or an object from your picture in a new scene: 5 seconds with sound, 1280×720, 8 steps.\n\n1. Choose your picture in *Person or object*.\n2. In the prompt, say what to keep and what to leave out, then what `ref_1` does.\n3. Press *Run*.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\n**A second picture:** select *Place*, press Ctrl+B, and add to the prompt: `ref_2: the café. Keep the room, the furniture and the light. Leave out any people.`\n\nA hard cut in the clip? Try another seed.\n\nFiles are missing? Press *Download* in *Load Model*, also for the LoRA by Alissonerdx.\n\nNeeds version 2.9.1 of these nodes or newer."
    ]
   },
   {
@@ -829,7 +829,10 @@
     0,
     12.5,
     "pad",
-    -31.0
+    -31.0,
+    "all",
+    0.5,
+    0.1
    ]
   }
  ],

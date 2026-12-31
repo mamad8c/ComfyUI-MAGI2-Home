@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.5</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.6</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -143,7 +143,7 @@
 </ul>
 </details><div class="text">
 
-<p>Your clip goes on: same people, light and voice, and movements don't stop where the new part begins. You get the old and the new part as one clip. <strong>Experimental:</strong> fine textures come out a little sharper after the join.</p>
+<p>Your clip goes on: same people, light and voice, and movements don't stop where the new part begins. You get the old and the new part as one clip. <strong>Experimental:</strong> fine textures come out a little sharper in the new part.</p>
 <div class="get"><a class="button" href="magi2_home_continue_lora_8_steps.json" download aria-label="Download workflow magi2_home_continue_lora_8_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_continue_lora_8_steps.json</code> In <em>Templates</em>: <em>MAGI-2 Continue a clip</em></span></div><a class="shot" href="../pictures/magi2_home_continue_lora_8_steps-large.webp"><img src="../pictures/magi2_home_continue_lora_8_steps.webp" width="3000" height="932" alt="magi2_home_continue_lora_8_steps.json as it looks in ComfyUI"><span>Open large picture</span></a><p>Or press <em>Continue it</em> under a finished clip in <em>Save Video</em>: the workflow opens with it.</p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
@@ -156,7 +156,7 @@
 <p>To change a part in the middle, use <a href="change-seconds.html"><em>Change Seconds</em></a>. To lead into another clip, use <a href="bridge.html"><em>Bridge</em></a>.</p>
 <h2 id="what-happened-before">What happened before<a class="anchor" href="#what-happened-before" aria-label="Link to this section">#</a></h2>
 <p>Experimental. Set <code>where</code> in <em>Continue Clip</em> to <em>before</em>: the new seconds come in front of your clip and end in its first picture. In the prompt, say what happens until then, and end with what the clip's first picture shows. Your clip and its sound stay as they are.</p>
-<p>The model sees the clip's first 8 frames, and the 5 seconds after them at half size.</p>
+<p>The model sees the clip's first second, and the 5 seconds after it at half size.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Node, What to do"><table role="table">
 <thead>
@@ -175,7 +175,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>strength_model</code></td>
 <td role="cell" data-column="Node"><em>Load LoRA</em></td>
-<td role="cell" data-column="What to do">0.4, not 0.8 as elsewhere: with more, textures get sharper after the join</td>
+<td role="cell" data-column="What to do">0.4, not 0.8 as elsewhere: with more, textures get sharper in the new part</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>steps</code></td>
@@ -188,9 +188,14 @@
 <td role="cell" data-column="What to do">Leave both at 0: the clip keeps its size, up to 1280×720 in area. At a smaller size, the old part looks sharper than the new one</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>memory_seconds</code></td>
+<td role="cell" data-column="Setting"><code>seen_seconds</code></td>
 <td role="cell" data-column="Node"><em>Continue Clip</em>, advanced</td>
-<td role="cell" data-column="What to do">5: the model sees the last 5 seconds at half size, picture and sound. With 0, movements start anew</td>
+<td role="cell" data-column="What to do">1: the model sees the last second at full size, so that movements go on. With 0, it sees only the last picture</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>memory_scale</code></td>
+<td role="cell" data-column="Node"><em>Continue Clip</em>, advanced</td>
+<td role="cell" data-column="What to do">0.5: the model sees the 5 seconds before that at half size, so that people keep their look when they come back. 0.05: it only hears them</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>match_colors</code></td>

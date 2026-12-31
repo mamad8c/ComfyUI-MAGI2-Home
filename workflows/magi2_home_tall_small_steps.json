@@ -511,7 +511,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "An upright clip for phones: 5 seconds at 720×1280 in 8 steps.\n\nSay in the prompt what fills the height: a person from the knees up, a tower, a tree.\n\n**Faster:** 512×896.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\nFiles are missing? Press *Download* in *Load Model*, also for the LoRA by Alissonerdx.\n\nNeeds version 2.9.2 of these nodes or newer."
+    "An upright clip for phones: 5 seconds at 720×1280 in 8 steps.\n\nSay in the prompt what fills the height: a person from the knees up, a tower, a tree.\n\n**Faster:** 512×896.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\nFiles are missing? Press *Download* in *Load Model*, also for the LoRA by Alissonerdx.\n\nNeeds version 2.9.6 of these nodes or newer."
    ]
   },
   {
@@ -599,7 +599,7 @@
    "widgets_values": [
     1,
     0.5,
-    "wan2.2_latent_upscaler_v1_mamad8.safetensors",
+    "wan2.2_latent_upscaler_v4_mamad8.safetensors",
     0.0,
     1.0
    ]
@@ -645,8 +645,8 @@
    "widgets_values": [
     6,
     0.75,
-    "wan2.2_latent_upscaler_v3_mamad8.safetensors",
-    0.3,
+    "wan2.2_latent_upscaler_v4_mamad8.safetensors",
+    0.0,
     0.3
    ]
   }

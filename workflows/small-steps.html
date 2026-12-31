@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.5</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.6</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -174,13 +174,8 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>upscaler</code></td>
-<td role="cell" data-column="First node">wan2.2_latent_upscaler_v1_mamad8</td>
-<td role="cell" data-column="Second node">wan2.2_latent_upscaler_v3_mamad8</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Setting"><code>detail</code></td>
-<td role="cell" data-column="First node">–</td>
-<td role="cell" data-column="Second node">0.3</td>
+<td role="cell" data-column="First node">wan2.2_latent_upscaler_v4_mamad8</td>
+<td role="cell" data-column="Second node">wan2.2_latent_upscaler_v4_mamad8</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>light</code></td>
@@ -194,66 +189,50 @@
 <li><strong><code>small_steps</code></strong> counts from the start of the clip: the second node makes steps 2 to 6. More: faster, and a little softer.</li>
 <li><strong><code>scale</code></strong> 0.5 damages fine details if it is used for more than the first step. The node with more <code>small_steps</code> needs the larger <code>scale</code>.</li>
 <li><strong>With <em>Continue Clip</em></strong>, set <code>scale</code> to 0.75: at 0.5 the place can change where the new seconds begin.</li>
-<li><strong><code>light</code></strong> 1 after the first step: the clip has nearly the light of one made at full size. After most of the steps, with v3, 0.3 is enough. With a first or last picture, a clip before or a kept area it does nothing.</li>
+<li><strong><code>light</code></strong> 1 after the first step: the clip has nearly the light of one made at full size. After most of the steps, 0.3 is enough. With a first or last picture, a clip before or a kept area it does nothing.</li>
 </ul>
 <p><a href="../reference/settings.html#magi-2-home-small-steps">All settings</a></p>
 <h2 id="which-upscaler">Which upscaler?<a class="anchor" href="#which-upscaler" aria-label="Link to this section">#</a></h2>
-<ul>
-<li><strong>v1 after the first step:</strong> the picture is still a blur, and v1 keeps its contrast.</li>
-<li><strong>v3 for the last enlargement,</strong> when more than half of the steps are done: the picture is nearly finished, and v3 keeps its lines clean and its fine detail, such as fur. v2 is the one before it, a little softer.</li>
-</ul>
-<p><a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">All three are ours</a> and stay in latent space: no decoding, no encoding. <em>Choose Quality</em> uses v1 and v3 the same way. The table compares the enlarging alone:</p>
-<div class="table list" tabindex="0" role="region" aria-label="Table: upscaler, In latent space, Near to the real video ¹, Time ²"><table role="table">
+<p><code>wan2.2_latent_upscaler_v4_mamad8</code> for every enlargement. <em>Download</em> in the node fetches it (234 MB). <a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">It is ours</a> and stays in latent space: no decoding, no encoding.</p>
+<p>It enlarges the clip between two steps, and the steps after it draw the detail. For a finished clip, take <a href="improve.html"><em>Improve Clip</em></a> or the <a href="refiner.html"><em>Refiner</em></a>.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: upscaler, In latent space, Near to the real video ¹, Sharpness ², Time ³"><table role="table">
 <thead>
 <tr role="row">
 <th role="columnheader"><code>upscaler</code></th>
 <th role="columnheader">In latent space</th>
 <th role="columnheader">Near to the real video ¹</th>
-<th role="columnheader">Time ²</th>
+<th role="columnheader">Sharpness ²</th>
+<th role="columnheader">Time ³</th>
 </tr>
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column="upscaler">wan2.2_latent_upscaler_v1_mamad8</td>
-<td role="cell" data-column="In latent space">yes</td>
-<td role="cell" data-column="Near to the real video ¹">29.4 dB</td>
-<td role="cell" data-column="Time ²">0.2 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="upscaler">wan2.2_latent_upscaler_v3_mamad8</td>
-<td role="cell" data-column="In latent space">yes</td>
-<td role="cell" data-column="Near to the real video ¹">33.2 dB</td>
-<td role="cell" data-column="Time ²">1.9 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="upscaler">wan2.2_latent_upscaler_v2_mamad8</td>
+<td role="cell" data-column="upscaler">wan2.2_latent_upscaler_v4_mamad8</td>
 <td role="cell" data-column="In latent space">yes</td>
 <td role="cell" data-column="Near to the real video ¹">32.8 dB</td>
-<td role="cell" data-column="Time ²">1.2 s</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="upscaler">wan2.2_latent_resizer_fp16, by LBH</td>
-<td role="cell" data-column="In latent space">yes</td>
-<td role="cell" data-column="Near to the real video ¹">25.4 dB</td>
-<td role="cell" data-column="Time ²">—</td>
+<td role="cell" data-column="Sharpness ²">0.98 to 1.00</td>
+<td role="cell" data-column="Time ³">2.4 s</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="upscaler">picture upscaler (mamad8)</td>
 <td role="cell" data-column="In latent space">no</td>
 <td role="cell" data-column="Near to the real video ¹">34.3 dB</td>
-<td role="cell" data-column="Time ²">—</td>
+<td role="cell" data-column="Sharpness ²">—</td>
+<td role="cell" data-column="Time ³">—</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="upscaler">pixels</td>
 <td role="cell" data-column="In latent space">no</td>
 <td role="cell" data-column="Near to the real video ¹">34.0 dB</td>
-<td role="cell" data-column="Time ²">5.4 s</td>
+<td role="cell" data-column="Sharpness ²">0.84</td>
+<td role="cell" data-column="Time ³">5.4 s</td>
 </tr>
 </tbody>
 </table></div>
-<p>¹ Eight clips with fast movement, 1.33 times larger. More is better; the VAE alone reaches 36.2 dB. ² 5 seconds to 1280×720 on an RTX 5090. With <code>detail</code>, v1 runs too: 0.5 s more.</p>
-<p><em>pixels</em> comes closest to a clip made at full size, but takes longer and needs 9.9 GB of the card, v2 2.7 GB.</p>
-<p>v2 and v3 need ComfyUI's own <em>Load VAE</em> with <code>wan2.2_vae.safetensors</code>. With another VAE, <em>Small Steps</em> takes pixels and says so in the report.</p>
+<p>¹ Eight clips with fast movement, 1.33 times larger. More is better; the VAE alone reaches 36.2 dB. ² 1: as sharp as the real video. ³ 5 seconds to 1280×720 on an RTX 5090.</p>
+<p><em>picture upscaler (mamad8)</em> and <em>pixels</em> need no file, but they decode the clip and encode it again. <em>pixels</em> needs 9.9 GB of the card for it.</p>
+<p>v4 needs ComfyUI's own <em>Load VAE</em> with <code>wan2.2_vae.safetensors</code>. With another VAE, <em>Small Steps</em> takes pixels and says so in the report.</p>
+<p><strong>A saved workflow with v1, v2 or v3</strong> makes the same clip as before. If you don't have its file, v4 takes its place.</p>
 
 </div>
 <nav class="turn" aria-label="Previous and next page">

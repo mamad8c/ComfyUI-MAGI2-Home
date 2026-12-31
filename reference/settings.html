@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.5</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.6</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -439,7 +439,7 @@
 <td role="cell" data-column="Setting"><code>experts</code> ᴬ (<code>keep_experts</code>)</td>
 <td role="cell" data-column="Default">all</td>
 <td role="cell" data-column="Range">all, auto, 75%, 50%</td>
-<td role="cell" data-column="What it does">Experimental. How many of the model's experts are used. With fewer, less is read from the SSD, but the clip comes out differently and details may suffer. For single shots. In stories with several shots, cuts can blur. auto: the first step uses all, every other one the half that the step before asked for most. 75%, 50%: those that other clips needed most. Not with EntroPack. <a href="../workflows/fewer-experts.html">Fewer experts</a></td>
+<td role="cell" data-column="What it does">Experimental. How many of the model's experts are used. With fewer, less is read from the SSD, but the clip comes out differently and details may suffer. For single shots. In stories with several shots, cuts can blur. Clips that go on from another one can get light dots with 75% or 50%: use all or auto there. auto: the first step uses all, every other one the half that the step before asked for most. 75%, 50%: those that other clips needed most. Not with EntroPack. <a href="../workflows/fewer-experts.html">Fewer experts</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>experts_per_token</code> ᴬ (<code>top_k</code>)</td>
@@ -473,7 +473,7 @@
 <td role="cell" data-column="Setting"><code>lora_name</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">installed files</td>
-<td role="cell" data-column="What it does">A file from <code>models/loras</code> or <code>models/magi2/loras</code>. It costs less than 0.5 s per step</td>
+<td role="cell" data-column="What it does">A file from <code>models/loras</code> or <code>models/magi2/loras</code>. It costs less than 0.5 s per step. If a LoRA names its own strengths, such as our <a href="../workflows/lora-8-steps.html#a-lora-for-the-sound">LoRA for the sound</a>, they are filled in when you choose it. What you typed stays</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>strength_model</code></td>
@@ -1342,9 +1342,9 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>seen_seconds</code> ᴬ</td>
-<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Default">1</td>
 <td role="cell" data-column="Range">0 to 3600, steps of 0.1</td>
-<td role="cell" data-column="What it does">How much of the clip's end the model sees at full size. 0: only the last picture; with <code>where</code> at <em>before</em>, its first 8 frames. More takes longer and lets contrast rise in the new part</td>
+<td role="cell" data-column="What it does">How many seconds of the clip the model sees at full size beside the new part. 1: movement goes on at the same speed. 0: only the last picture; with <code>where</code> at <em>before</em>, its first 8 frames. More takes longer</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>width</code>, <code>height</code> ᴬ</td>
@@ -1380,13 +1380,13 @@
 <td role="cell" data-column="Setting"><code>memory_seconds</code> ᴬ</td>
 <td role="cell" data-column="Default">5</td>
 <td role="cell" data-column="Range">0 to 3600, steps of 0.5</td>
-<td role="cell" data-column="What it does">How many seconds of the old clip the model sees and hears, at a smaller size, so that movement, voice and light go on. More takes longer</td>
+<td role="cell" data-column="What it does">How many more seconds of the clip the model hears, so that a voice changes less. <code>memory_scale</code> says whether it also sees them. 0: none. More takes longer</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>memory_scale</code> ᴬ</td>
 <td role="cell" data-column="Default">0.5</td>
 <td role="cell" data-column="Range">0.05 to 1, steps of 0.05</td>
-<td role="cell" data-column="What it does">That smaller size. 0.5: half the width and height</td>
+<td role="cell" data-column="What it does">How large it sees those seconds. 0.05: it only hears them. 0.5: half the width and height, for people or things that come back after a while</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>audio</code></td>
@@ -1402,9 +1402,9 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>memory_noise</code> ᴬ</td>
-<td role="cell" data-column="Default">0.08</td>
+<td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 1, steps of 0.01</td>
-<td role="cell" data-column="What it does">A little noise on what the model sees of the old clip, so that brightness and contrast don't climb in the new part. 0: none. Needs <code>memory_seconds</code></td>
+<td role="cell" data-column="What it does">A little noise on the smaller pictures of <code>memory_seconds</code>, and on a single given picture. 0: none</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>memory_until</code> ᴬ</td>
@@ -1766,7 +1766,7 @@
 <td role="cell" data-column="Setting"><code>memory_noise</code> ᴬ</td>
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 1</td>
-<td role="cell" data-column="What it does">A little noise on what the model sees of both clips</td>
+<td role="cell" data-column="What it does">A little noise on the smaller pictures of <code>memory_seconds</code>, and on a single given picture. 0: none</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>match_colors</code> ᴬ</td>
@@ -2058,6 +2058,18 @@
 <td role="cell" data-column="What it does">The Wan 2.2 VAE</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Setting"><code>every_scene</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">Stands before the prompt of every scene</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>people</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">text</td>
+<td role="cell" data-column="What it does">Who and what comes back, one line each: <code>woman: about sixty, short grey hair</code>. Each scene gets only the lines of those that it names. Two names for one: <code>woman, nurse: about sixty</code></td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Setting"><code>first_frame</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
@@ -2080,12 +2092,6 @@
 <td role="cell" data-column="Default">off</td>
 <td role="cell" data-column="Range">on, off</td>
 <td role="cell" data-column="What it does">Experimental. The first Run makes still pictures of every scene, to choose from. Every scene then begins with its still: <a href="../workflows/storyboard.html">Storyboard</a></td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Setting"><code>every_scene</code> ᴬ</td>
-<td role="cell" data-column="Default">—</td>
-<td role="cell" data-column="Range">text</td>
-<td role="cell" data-column="What it does">Stands before the prompt of every scene, for example how the people look</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>stills_each</code> ᴬ</td>
@@ -2113,7 +2119,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>memory_seconds</code>, <code>memory_scale</code>, <code>seen_seconds</code>, <code>memory_noise</code>, <code>memory_until</code>, <code>match_detail</code> ᴬ</td>
-<td role="cell" data-column="Default">5, 0.05, 1, 0.08, 0.5, 1</td>
+<td role="cell" data-column="Default">5, 0.05, 1, 0, 0.5, 1</td>
 <td role="cell" data-column="Range"></td>
 <td role="cell" data-column="What it does">As in <a href="#magi-2-home-continue-clip"><em>Continue Clip</em></a></td>
 </tr>
@@ -2872,21 +2878,21 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>upscaler</code></td>
-<td role="cell" data-column="Default">wan2.2_latent_upscaler_v1_mamad8.safetensors</td>
+<td role="cell" data-column="Default">wan2.2_latent_upscaler_v4_mamad8.safetensors</td>
 <td role="cell" data-column="Range">files in <code>models/latent_upscale_models</code>, picture upscaler (mamad8), pixels</td>
-<td role="cell" data-column="What it does">What enlarges the clip. The files need no decoding: <a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">wan2.2_latent_upscaler_v1_mamad8.safetensors</a> (60 MB, 0.2 s) gives the crisper picture. v3 (234 MB, 1.9 s) is meant for the last enlargement: it keeps straight lines straight, such as window bars, and fine detail such as fur. v2 (224 MB, 1.2 s) is the one before it, a little softer. Both need ComfyUI's own <em>Load VAE</em> with <code>wan2.2_vae.safetensors</code>. All three are ours, <a href="https://huggingface.co/LBH-123-AI/Wan-latent-Resizer">wan2.2_latent_resizer_fp16.safetensors</a> (102 MB) is LBH's. Choose one, then press <em>Download</em>. pixels and <em>picture upscaler (mamad8)</em> decode the clip, enlarge it and encode it again: 5.4 s. All times are for 5 s of video at 1280×720 on an RTX 5090</td>
+<td role="cell" data-column="What it does">What enlarges the clip. <a href="https://huggingface.co/Mamad8/Wan2.2-Latent-Upscaler">wan2.2_latent_upscaler_v4_mamad8.safetensors</a> is ours and needs no decoding: 2.4 s. It needs ComfyUI's own <em>Load VAE</em> with <code>wan2.2_vae.safetensors</code>. If it is missing, press <em>Download</em> (234 MB). pixels and <em>picture upscaler (mamad8)</em> need no file, but decode the clip and encode it again: 5.4 s. Both times are for 5 s of video at 1280×720 on an RTX 5090. Older files that are on your PC stand at the end of the list</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>detail</code></td>
+<td role="cell" data-column="Setting"><code>detail</code> ᴬ</td>
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 1, steps of 0.05</td>
-<td role="cell" data-column="What it does">How crisp the enlarged clip is, with v2 and v3. 0: as they make it. 1: as crisp as v1. 0.3 looks closest to a clip made at full size. Needs the file of v1 too, 0.4 s more</td>
+<td role="cell" data-column="What it does">For older workflows with v2 or v3: how much of v1, our first upscaler, is mixed in. It is crisper, but lines get less clean. 0: nothing. v4 does not need it. Needs the file of v1 too</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>light</code> ᴬ</td>
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 3, steps of 0.1</td>
-<td role="cell" data-column="What it does">How far light and color go to what MAGI-2 has at this size. 0: as the upscaler makes them. 1: all the way. Higher: further. Best: 1 after the first step, 0.3 later with v2 or v3. With a first or last picture, a clip before or a kept area it does nothing.</td>
+<td role="cell" data-column="What it does">How far light and color go to what MAGI-2 has at this size. 0: as the upscaler makes them. 1: all the way. Higher: further. Best: 1 after the first step, 0.3 later. With a first or last picture, a clip before or a kept area it does nothing.</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>

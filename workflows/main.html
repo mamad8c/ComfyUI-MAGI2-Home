@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.5</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.6</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -367,10 +367,10 @@
 <td role="cell" data-column="Why">step 1 at half the size, steps 2 to 6 at three quarters: this saves time too</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>upscaler</code>, <code>detail</code></td>
+<td role="cell" data-column="Setting"><code>upscaler</code></td>
 <td role="cell" data-column="Node">the two <em>Small Steps</em></td>
-<td role="cell" data-column="Value">v1, then v3 with 0.3</td>
-<td role="cell" data-column="Why">v1 keeps the contrast of the blurred start, v3 the clean lines and fine detail near the end. <a href="30-seconds.html#the-upscaler">More</a></td>
+<td role="cell" data-column="Value">v4</td>
+<td role="cell" data-column="Why">enlarges the clip in latent space, without decoding it. <a href="small-steps.html#which-upscaler">Compared</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>light</code></td>

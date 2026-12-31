@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.5</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.6</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -151,7 +151,7 @@
 <div class="get"><a class="button" href="magi2_home_scenes.json" download aria-label="Download workflow magi2_home_scenes.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_scenes.json</code> In <em>Templates</em>: <em>MAGI-2 Several scenes in a row</em></span></div><a class="shot" href="../pictures/magi2_home_scenes-large.webp"><img src="../pictures/magi2_home_scenes.webp" width="3000" height="1086" alt="magi2_home_scenes.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>In <em>Scenes</em>, write what happens, one box for each scene. Name the people as they look, in every scene. Or let <em>Idea</em> write <a href="idea.html#a-film-from-one-sentence">all scenes from one sentence</a>.</li>
+<li>In <em>Scenes</em>, write what happens, one box for each scene. How the people look goes into <code>people</code>, and what is the same in every scene into <code>every_scene</code>. Or let <em>Idea</em> write <a href="idea.html#a-film-from-one-sentence">all scenes from one sentence</a>.</li>
 <li>Give the clip a <code>name</code>.</li>
 <li>Press Run. <em>Save Scene</em> shows the clip so far.</li>
 <li>Good: press Run for the next scene. Bad: set <code>run</code> to <em>scene again</em> and press Run. It gets another seed, and <code>run</code> goes back to <em>next scene</em>. Scenes made in one Run are made again together. A take that you ended with <em>Take it now</em> is made in full by <em>scene again</em>, with the same seed.</li>
@@ -182,8 +182,12 @@
 <td role="cell" data-column="What to do">The length of a scene that has none of its own</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting"><code>every_scene</code>, advanced</td>
-<td role="cell" data-column="What to do">Stands before every scene, for example how the people look</td>
+<td role="cell" data-column="Setting"><code>every_scene</code></td>
+<td role="cell" data-column="What to do">Stands before every scene: the place, the light, the style</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>people</code></td>
+<td role="cell" data-column="What to do">Who and what comes back, one line each: <code>woman: about sixty, short grey hair</code>. Each scene gets only the lines of those that it names, so that nobody appears where they don't belong. So write <em>the woman</em>, not <em>she</em>. Two names for one: <code>woman, nurse: about sixty</code></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>first_frame</code></td>

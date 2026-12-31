@@ -511,7 +511,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "5 seconds with sound at 1280×720, in 8 steps. The first 6 are smaller: faster, and a little softer.\n\n**Time:** about 2 minutes on an RTX 5090. *Sampler* shows it for your PC.\n\nFor the finest detail, bypass both *Small Steps*.\n\nFiles are missing? Press *Download* in *Load Model*, also for the LoRA by Alissonerdx.\n\nNeeds version 2.9.2 of these nodes or newer."
+    "5 seconds with sound at 1280×720, in 8 steps. The first 6 are smaller: faster, and a little softer.\n\n**Time:** about 2 minutes on an RTX 5090. *Sampler* shows it for your PC.\n\nFor the finest detail, bypass both *Small Steps*.\n\nFiles are missing? Press *Download* in *Load Model*, also for the LoRA by Alissonerdx.\n\nNeeds version 2.9.6 of these nodes or newer."
    ]
   },
   {
@@ -599,7 +599,7 @@
    "widgets_values": [
     1,
     0.5,
-    "wan2.2_latent_upscaler_v1_mamad8.safetensors",
+    "wan2.2_latent_upscaler_v4_mamad8.safetensors",
     0.0,
     1.0
    ]
@@ -645,8 +645,8 @@
    "widgets_values": [
     6,
     0.75,
-    "wan2.2_latent_upscaler_v3_mamad8.safetensors",
-    0.3,
+    "wan2.2_latent_upscaler_v4_mamad8.safetensors",
+    0.0,
     0.3
    ]
   }

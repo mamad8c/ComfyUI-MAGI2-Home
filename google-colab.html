@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.5</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.6</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -184,7 +184,7 @@
 <p>These nodes don't run on a T4 or a TPU.</p>
 <h2 id="why-75-of-the-experts">Why 75% of the experts<a class="anchor" href="#why-75-of-the-experts" aria-label="Link to this section">#</a></h2>
 <p>Colab's drive is slow. What fits neither in RAM nor on the card is read again in every step. On an A100, 75% of the experts fit: the first step takes 4 min 35 s, every other one 17 s. With all of them, about 100 seconds of waiting would come on top of every step, by calculation.</p>
-<p>The notebook chooses this by itself. The clip comes out differently than with all experts, and <a href="workflows/fewer-experts.html">details may suffer</a>. In stories with several shots, cuts can blur. For all of them, choose <em>mix</em> in the second cell.</p>
+<p>The notebook chooses this by itself. The clip comes out differently than with all experts, and <a href="workflows/fewer-experts.html">details may suffer</a>. In stories with several shots, cuts can blur, and clips that go on from another one (<em>Continue Clip</em>, <em>Scenes</em>) can get light dots. For all of them, choose <em>mix</em> in the second cell.</p>
 <p><strong>Did you download all of them already?</strong> Set <code>experts</code> in <em>Load Model</em> &gt; <em>More settings</em> to 75%.</p>
 <h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section">#</a></h2>
 <ul>

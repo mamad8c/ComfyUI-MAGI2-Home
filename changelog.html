@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.5</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.6</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -135,6 +135,7 @@
 <p class="where reference">Reference</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#296">2.9.6</a></li>
 <li class="l2"><a href="#295">2.9.5</a></li>
 <li class="l2"><a href="#294">2.9.4</a></li>
 <li class="l2"><a href="#293">2.9.3</a></li>
@@ -168,6 +169,40 @@
 </ul>
 </details><div class="text">
 
+<h2 id="296">2.9.6<a class="anchor" href="#296" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li><em>Small Steps</em>: a new upscaler, v4 (234 MB). One file for every enlargement in place of two, and a sharper picture. It stays in latent space: no decoding, no encoding. <a href="workflows/small-steps.html#which-upscaler">Compared</a></li>
+<li><em>Scenes</em>: <code>people</code>. Write once how each person or thing looks, one line each. Each scene gets only the lines of those that it names, so that nobody appears where they don't belong</li>
+<li><a href="workflows/lora-8-steps.html#a-lora-for-the-sound">A LoRA for the sound</a>, experimental v1: clearer voices, fuller footsteps. Choose it in a second <em>Load LoRA</em>, and the right strengths are filled in</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li><em>Small Steps</em> with clips that don't fit on the card as a whole, such as 30 seconds at 1280×720: the last steps are faster and need less RAM, because less of the clip goes back and forth between RAM and card</li>
+<li><em>Sampler (Advanced)</em> with your own <code>sigmas</code>: the first clip starts sooner, because the weights are read while the prompt is encoded</li>
+<li><em>Idea</em>, and the text for your own AI assistant: every shot now says exactly how many people there are and where each one stands. Otherwise the same person can appear twice</li>
+<li><em>Talk</em>: the last word of a scene is no longer cut off. Finished scenes are made again</li>
+<li><em>Improve Clip</em>, <em>Change Shape</em>, <em>Change Seconds</em>, <em>Continue Clip</em> and <em>Bridge</em>: before you press Run, the line in the sampler gives the time for the clip that you loaded. Before, it gave the time for 5 seconds at 896×512</li>
+<li>If a Run can't start, ComfyUI's red message now says why, for example that a file is missing. Before, it said that <em>Load Model</em> &quot;rejected the value for experts&quot;</li>
+<li>If files are missing, the line in the sampler and <em>Load Model</em> no longer give two different numbers</li>
+<li><em>Time Estimate</em> knows the A100 of Google Colab</li>
+<li>The second Run of a session: the sampler's time before the first step is right. Before, it counted as if every expert had to be read from the SSD again</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li><em>Scenes</em>, and <em>Continue Clip</em> with <code>seen_seconds</code>: no more coloured patches in the first half second of the new part, at larger sizes such as 896×512. With the same seed, new scenes and clips come out differently than in 2.9.5, also in your saved workflows. Finished scenes stay</li>
+</ul>
+<p><strong>Changed</strong></p>
+<ul>
+<li><em>Continue Clip</em>: new nodes and the example now see the last second of your clip at full size, so that movements go on at the same speed. Before, it was only the last picture. Your saved workflows keep their values</li>
+<li>Our workflows with <em>Small Steps</em>, and <em>Fast</em> in <em>Choose Quality</em>, use v4. The same seed gives a slightly different clip. Your saved workflows with v1, v2 or v3 make the same clip as before; if you don't have the file, v4 takes its place</li>
+<li><em>Small Steps</em>: <code>detail</code> stands under <em>More settings</em>. With v4 it is not needed</li>
+<li>Long clips, from about 30 seconds at 960×544: Mamad-Attn looks at more of the clip while there is still much noise. The same seed gives a slightly different clip</li>
+</ul>
+<p><strong>Known</strong></p>
+<ul>
+<li>With <code>experts</code> at 75% or 50%, clips that go on from another one (<em>Continue Clip</em>, <em>Scenes</em>) can get light dots. Use <em>all</em> or <em>auto</em> there. The sampler's report says so, too</li>
+</ul>
 <h2 id="295">2.9.5<a class="anchor" href="#295" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
@@ -413,7 +448,7 @@
 <li><a href="workflows/scenes.html">Several short scenes made as one clip</a>: in <em>Scenes</em>, set <code>together</code> to 10. Scenes of up to 10 seconds in all are then made at once, as far as it fits your PC</li>
 <li><em>Compare Clips</em>: choose how many clips stand in one row</li>
 <li><a href="your-pc.html#what-to-take">What to take for your PC</a>, from 8 to 32 GB of graphics memory, and <a href="faq.html">answers to common questions</a></li>
-<li><a href="workflows/30-seconds.html#the-upscaler">A second upscaler to choose</a> in <em>Small Steps</em>, v2: cleaner edges, a softer picture. v1 stays the default</li>
+<li><a href="workflows/small-steps.html#which-upscaler">A second upscaler to choose</a> in <em>Small Steps</em>, v2: cleaner edges, a softer picture. v1 stays the default</li>
 </ul>
 <p><strong>Better</strong></p>
 <ul>
@@ -784,6 +819,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#296">2.9.6</a></li>
 <li class="l2"><a href="#295">2.9.5</a></li>
 <li class="l2"><a href="#294">2.9.4</a></li>
 <li class="l2"><a href="#293">2.9.3</a></li>

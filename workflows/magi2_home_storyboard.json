@@ -100,7 +100,7 @@
    ],
    "size": [
     460,
-    1300
+    1480
    ],
    "flags": {},
    "order": 2,
@@ -158,19 +158,20 @@
     896,
     512,
     5.0,
-    "Realistic film, soft morning light. The woman is about sixty, with short grey hair and a yellow raincoat. Her dog is small and brown, with a red collar. No music, no captions.",
+    "Realistic film, soft morning light. No music, no captions.",
     42,
     12.5,
     5.0,
     0.05,
     1.0,
-    0.08,
+    0.0,
     0.5,
     0.0,
     1.0,
     true,
     2,
-    "One still picture: how this scene begins."
+    "One still picture: how this scene begins.",
+    "woman: about sixty, with short grey hair and a yellow raincoat\ndog: a small brown terrier with a red collar\nboat: a small blue rowing boat\nkitten: tiny, grey and white"
    ],
    "showAdvanced": false
   },
@@ -427,7 +428,7 @@
    ],
    "size": [
     620,
-    520
+    700
    ],
    "flags": {},
    "order": 9,
@@ -485,7 +486,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "A film in six scenes. You see its stills first, then you decide.\n\n1. Press *Run*: two stills for every scene, all together. *Save Scene* shows them side by side. *Scenes* says beforehand how long they take.\n2. In *Scenes*, below each scene: click the still that begins it. *Make more stills* makes at least four more, *Use my picture…* takes one of yours.\n3. Press *Run* for the first clip, which begins with its still. Again for the next one, or set `run` to *all scenes*.\n\n`every_scene` (advanced) stands before every scene: say there how people look, so that they look alike.\n\nAnother film? Change `name`.\n\n8 steps with the LoRA by Alissonerdx.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.9.0 of these nodes or newer. *Scenes* and the stills are still experimental."
+    "A film in six scenes. You see its stills first, then you decide.\n\n1. Press *Run*: two stills for every scene, all together. *Save Scene* shows them side by side. *Scenes* says beforehand how long they take.\n2. In *Scenes*, below each scene: click the still that begins it. *Make more stills* makes at least four more, *Use my picture…* takes one of yours.\n3. Press *Run* for the first clip, which begins with its still. Again for the next one, or set `run` to *all scenes*.\n\n`people` says how everybody looks, one line each. A scene gets the lines of those that it names, so write *the woman*, not *she*.\n\nAnother film? Change `name`.\n\n8 steps with the LoRA by Alissonerdx.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.9.6 of these nodes or newer. *Scenes* and the stills are still experimental."
    ]
   }
  ],
@@ -611,7 +612,7 @@
     40,
     20,
     500,
-    1410
+    1590
    ],
    "color": "#3f789e",
    "flags": {}
@@ -623,7 +624,7 @@
     580,
     20,
     660,
-    1410
+    1590
    ],
    "color": "#3f789e",
    "flags": {}
@@ -635,7 +636,7 @@
     1280,
     20,
     1320,
-    1410
+    1590
    ],
    "color": "#444444",
    "flags": {}

@@ -513,7 +513,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Your picture begins to move: 5 seconds with sound at 1280×720, 8 steps, the first 6 smaller.\n\n1. Choose your picture in *Load Image*.\n2. In the prompt, say what happens next.\n3. Press *Run*.\n\nThe clip takes the shape of your picture. For another one, change *shape*.\n\n**Finer detail, but slower:** select both *Small Steps* and press Ctrl+B.\n\n**Time:** about 2 minutes on an RTX 5090. *Sampler* shows it for your PC.\n\nFiles are missing? Press *Download* in *Load Model*, also for the LoRA by Alissonerdx.\n\nNeeds version 2.9.2 of these nodes or newer."
+    "Your picture begins to move: 5 seconds with sound at 1280×720, 8 steps, the first 6 smaller.\n\n1. Choose your picture in *Load Image*.\n2. In the prompt, say what happens next.\n3. Press *Run*.\n\nThe clip takes the shape of your picture. For another one, change *shape*.\n\n**Finer detail, but slower:** select both *Small Steps* and press Ctrl+B.\n\n**Time:** about 2 minutes on an RTX 5090. *Sampler* shows it for your PC.\n\nFiles are missing? Press *Download* in *Load Model*, also for the LoRA by Alissonerdx.\n\nNeeds version 2.9.6 of these nodes or newer."
    ]
   },
   {
@@ -601,7 +601,7 @@
    "widgets_values": [
     1,
     0.5,
-    "wan2.2_latent_upscaler_v1_mamad8.safetensors",
+    "wan2.2_latent_upscaler_v4_mamad8.safetensors",
     0.0,
     0.0
    ]
@@ -647,8 +647,8 @@
    "widgets_values": [
     6,
     0.75,
-    "wan2.2_latent_upscaler_v3_mamad8.safetensors",
-    0.3,
+    "wan2.2_latent_upscaler_v4_mamad8.safetensors",
+    0.0,
     0.0
    ]
   },

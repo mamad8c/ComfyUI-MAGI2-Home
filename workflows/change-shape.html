@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>From 16:9 to 9:16, square or wider · MAGI-2 Home</title>
-<meta name="description" content="Experimental. Gives a finished clip, also from another model, another shape. MAGI-2 paints what is missing around it. What happens in the clip stays, and so...">
+<meta name="description" content="Gives a finished clip, also from another model, another shape. MAGI-2 paints what is missing around it. What happens in the clip stays, and so does its...">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/change-shape.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="From 16:9 to 9:16, square or wider">
-<meta property="og:description" content="Experimental. Gives a finished clip, also from another model, another shape. MAGI-2 paints what is missing around it. What happens in the clip stays, and so...">
+<meta property="og:description" content="Gives a finished clip, also from another model, another shape. MAGI-2 paints what is missing around it. What happens in the clip stays, and so does its...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css?46f12dab">
 <script src="../site.js?46f12dab" data-root="../"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.4</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.5</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -141,7 +141,9 @@
 </ul>
 </details><div class="text">
 
-<p>Experimental. Gives a finished clip, also from another model, another shape. MAGI-2 paints what is missing around it. What happens in the clip stays, and so does its sound.</p>
+<p>Gives a finished clip, also from another model, another shape. MAGI-2 paints what is missing around it. What happens in the clip stays, and so does its sound. <strong>Experimental.</strong></p>
+<video controls loop playsinline preload="none" width="1312" height="1008" poster="../samples/station_tall-still.webp" aria-label="A railway hall in 16:9. Beside it the same clip in 9:16, now with a glass roof, a tiled floor and the people's legs" src="../samples/station_tall.mp4"></video>
+<p><em>From 896×512 to 512×896. The roof, the floor and the legs are new. Click for the clip.</em> 5 seconds took 2 min 12 s on an RTX 5090 with 75% of the <a href="fewer-experts.html">experts</a>.</p>
 <div class="get"><a class="button" href="magi2_home_change_shape.json" download aria-label="Download workflow magi2_home_change_shape.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_change_shape.json</code> In <em>Templates</em>: <em>MAGI-2 Make a clip tall, square or wide</em></span></div>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
@@ -182,7 +184,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>strength</code>, advanced</td>
-<td role="cell" data-column="What to do">0.9. Lower: closer to the clip's blurred edges, from which it begins. 1: from the prompt and the clip alone</td>
+<td role="cell" data-column="What to do">1: the new part is painted from the prompt and the clip alone. Lower: the clip's blurred edges show through in it</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>soft_edge</code>, advanced</td>
@@ -193,6 +195,7 @@
 <p><a href="../reference/settings.html#magi-2-home-change-shape">All settings</a></p>
 <h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
 <ul>
+<li><strong>Above and below the clip is only a blur.</strong> Your workflow is from before 2.9.5: set <code>strength</code> in <em>Change Shape</em> to 1.</li>
 <li><strong>One can see where the clip ends.</strong> Raise <code>soft_edge</code>, and name the light and the place in the prompt.</li>
 <li><strong>Something else is painted than you want.</strong> Describe the outside in more detail, or use another <code>seed</code>. <code>batch_size</code> makes several versions.</li>
 <li><strong>&quot;Nothing is missing&quot;.</strong> The clip has that shape already, or <code>zoom</code> cuts so much off that it fills the picture.</li>

@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.4</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.5</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -148,43 +148,33 @@
 
 <p>Leave the settings as they are: the nodes adapt to your card, RAM and SSD. You choose the workflow and the size, by your card.</p>
 <h2 id="what-to-take">What to take<a class="anchor" href="#what-to-take" aria-label="Link to this section">#</a></h2>
-<div class="table list" tabindex="0" role="region" aria-label="Table: Card memory, Workflow, Longest clip, with 32 GB of RAM ¹"><table role="table">
+<div class="table list" tabindex="0" role="region" aria-label="Table: Card memory, Workflow, Longest clip in one go, with 32 GB of RAM ¹"><table role="table">
 <thead>
 <tr role="row">
 <th role="columnheader">Card memory</th>
 <th role="columnheader">Workflow</th>
-<th role="columnheader">Longest clip, with 32 GB of RAM ¹</th>
+<th role="columnheader">Longest clip in one go, with 32 GB of RAM ¹</th>
 </tr>
 </thead>
 <tbody>
 <tr role="row">
 <td role="cell" data-column="Card memory">8 GB</td>
 <td role="cell" data-column="Workflow"><a href="workflows/lora-8-steps.html">8 steps</a>, with <code>size</code> <em>small</em> in <em>Empty Latent</em></td>
-<td role="cell" data-column="Longest clip, with 32 GB of RAM ¹">12 seconds</td>
+<td role="cell" data-column="Longest clip in one go, with 32 GB of RAM ¹">12 seconds</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card memory">12 GB</td>
 <td role="cell" data-column="Workflow"><a href="workflows/main.html">The main workflow</a>, or <a href="workflows/720p.html">1280×720</a></td>
-<td role="cell" data-column="Longest clip, with 32 GB of RAM ¹">44 seconds at 896×512, 21 at 1280×720</td>
+<td role="cell" data-column="Longest clip in one go, with 32 GB of RAM ¹">30 seconds at 896×512, 21 at 1280×720</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Card memory">16 GB</td>
+<td role="cell" data-column="Card memory">16 GB or more</td>
 <td role="cell" data-column="Workflow">the same</td>
-<td role="cell" data-column="Longest clip, with 32 GB of RAM ¹">60 seconds at 896×512, 32 at 1280×720</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card memory">24 GB</td>
-<td role="cell" data-column="Workflow">the same</td>
-<td role="cell" data-column="Longest clip, with 32 GB of RAM ¹">60 seconds at 896×512, 43 at 1280×720</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card memory">32 GB</td>
-<td role="cell" data-column="Workflow">the same</td>
-<td role="cell" data-column="Longest clip, with 32 GB of RAM ¹">60 seconds at 896×512, 53 at 1280×720</td>
+<td role="cell" data-column="Longest clip in one go, with 32 GB of RAM ¹">30 seconds at 1280×720</td>
 </tr>
 </tbody>
 </table></div>
-<p>¹ What fits, calculated at 12.5 frames per second, if other programs use little of the card and the RAM. Over 30 seconds in one go, clips show coloured stains: <a href="workflows/scenes.html"><em>Scenes</em></a> makes clean longer films. <a href="#the-longest-clip">More RAM and sizes</a></p>
+<p>¹ What fits, calculated at 12.5 frames per second, if other programs use little of the card and the RAM. At most 30 seconds: longer clips in one go show coloured stains. <a href="workflows/scenes.html"><em>Scenes</em></a> makes longer films. <a href="#the-longest-clip">More RAM and sizes</a></p>
 <p>The rest of your PC:</p>
 <div class="table" tabindex="0" role="region" aria-label="Table: You have, What to do"><table role="table">
 <thead>
@@ -331,7 +321,7 @@
 <tr role="row">
 <td role="cell" data-column="RAM">16 GB</td>
 <td role="cell" data-column="Card">12 GB</td>
-<td role="cell" data-column="Layers read from the SSD in every step">nearly all ²</td>
+<td role="cell" data-column="Layers read from the SSD in every step">nearly all</td>
 <td role="cell" data-column="RAM for weights">5 GB</td>
 </tr>
 <tr role="row">
@@ -378,9 +368,9 @@
 </tr>
 </tbody>
 </table></div>
-<p>² Only with <code>trunk_from_ssd</code> <em>more</em>, see below. So is every number for QTIP Mix above 0.</p>
 <p>By calculation, the text encoder takes about 1 GB of RAM and is gone before the steps begin. The finished pictures need 0.4 GB.</p>
-<p><strong>Experimental, if the RAM is still too short:</strong> choose <code>trunk_from_ssd</code> <em>more</em> in <em>Load Model</em>. It saves up to 2 GB of RAM with our weights. With QTIP Mix, 4-bit and EntroPack, layers can come from the SSD only this way: the nodes then write about 19 GB to ComfyUI's user folder, once, and need 29 GB of free space there.</p>
+<p>With QTIP Mix, 4-bit and EntroPack, the nodes write about 19 GB to ComfyUI's user folder for this, once, and need 29 GB of free space there.</p>
+<p><strong>Experimental, if the RAM is still too short:</strong> choose <code>trunk_from_ssd</code> <em>more</em> in <em>Load Model</em>. It saves up to 2 GB of RAM.</p>
 <h2 id="a-slow-ssd">A slow SSD<a class="anchor" href="#a-slow-ssd" aria-label="Link to this section">#</a></h2>
 <p>With 32 GB of RAM, every step reads 80 to 90 GB of experts, the parts of the model that it needs. So on a fast card, the SSD sets the pace: the same RTX 5090, limited to 24 GB, took 2 min 11 s with an SSD at 11.4 GB/s and 6 min 56 s at 3.5 GB/s, for 5 seconds at 896×512 in 16 steps.</p>
 <p>What helps:</p>
@@ -394,7 +384,7 @@
 <p><strong>If the GB/s in the log fall during a clip,</strong> the SSD is too hot. A heat sink helps. So does a copy of the weights on a second SSD: the nodes then read from both. Switch it on once, with ComfyUI's Python in the folder of these nodes: <code>python engine/replicas.py FILE COPY</code>.</p>
 <p>A smaller picture hardly helps, because the same experts are read.</p>
 <h2 id="the-longest-clip">The longest clip<a class="anchor" href="#the-longest-clip" aria-label="Link to this section">#</a></h2>
-<p>What fits, calculated: seconds at 12.5 frames per second, if other programs use 0.5 GB of the card and 4 GB of RAM. At 25 frames per second, expect about half. Over 30 seconds in one go, clips show coloured stains: <a href="workflows/scenes.html"><em>Scenes</em></a> makes clean longer films.</p>
+<p>What fits, calculated: seconds at 12.5 frames per second, if other programs use 0.5 GB of the card and 4 GB of RAM. At 25 frames per second, expect about half. At most 30 seconds: longer clips in one go show coloured stains. <a href="workflows/scenes.html"><em>Scenes</em></a> makes longer films.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Card, RAM, 1280×720, 896×512, 640×368"><table role="table">
 <thead>
 <tr role="row">
@@ -431,75 +421,46 @@
 <td role="cell" data-column="Card">12 GB</td>
 <td role="cell" data-column="RAM">32 GB</td>
 <td role="cell" data-column="1280×720">21</td>
-<td role="cell" data-column="896×512">44</td>
-<td role="cell" data-column="640×368">60 ¹</td>
+<td role="cell" data-column="896×512">30</td>
+<td role="cell" data-column="640×368">30</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">16 GB</td>
 <td role="cell" data-column="RAM">16 GB</td>
 <td role="cell" data-column="1280×720">11</td>
 <td role="cell" data-column="896×512">23</td>
-<td role="cell" data-column="640×368">46</td>
+<td role="cell" data-column="640×368">30</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">16 GB</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="1280×720">32</td>
-<td role="cell" data-column="896×512">60 ¹</td>
-<td role="cell" data-column="640×368">60 ¹</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">16 GB</td>
-<td role="cell" data-column="RAM">64 GB</td>
-<td role="cell" data-column="1280×720">41</td>
-<td role="cell" data-column="896×512">60 ¹</td>
-<td role="cell" data-column="640×368">60 ¹</td>
+<td role="cell" data-column="RAM">32 GB or more</td>
+<td role="cell" data-column="1280×720">30</td>
+<td role="cell" data-column="896×512">30</td>
+<td role="cell" data-column="640×368">30</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">24 GB</td>
 <td role="cell" data-column="RAM">16 GB</td>
 <td role="cell" data-column="1280×720">22</td>
-<td role="cell" data-column="896×512">44</td>
-<td role="cell" data-column="640×368">60 ¹</td>
+<td role="cell" data-column="896×512">30</td>
+<td role="cell" data-column="640×368">30</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">24 GB</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="1280×720">43</td>
-<td role="cell" data-column="896×512">60 ¹</td>
-<td role="cell" data-column="640×368">60 ¹</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">24 GB</td>
-<td role="cell" data-column="RAM">64 GB</td>
-<td role="cell" data-column="1280×720">60 ¹</td>
-<td role="cell" data-column="896×512">60 ¹</td>
-<td role="cell" data-column="640×368">60 ¹</td>
+<td role="cell" data-column="RAM">32 GB or more</td>
+<td role="cell" data-column="1280×720">30</td>
+<td role="cell" data-column="896×512">30</td>
+<td role="cell" data-column="640×368">30</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">32 GB</td>
-<td role="cell" data-column="RAM">16 GB</td>
-<td role="cell" data-column="1280×720">32</td>
-<td role="cell" data-column="896×512">60 ¹</td>
-<td role="cell" data-column="640×368">60 ¹</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">32 GB</td>
-<td role="cell" data-column="RAM">32 GB</td>
-<td role="cell" data-column="1280×720">53</td>
-<td role="cell" data-column="896×512">60 ¹</td>
-<td role="cell" data-column="640×368">60 ¹</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="Card">32 GB</td>
-<td role="cell" data-column="RAM">64 GB</td>
-<td role="cell" data-column="1280×720">60 ¹</td>
-<td role="cell" data-column="896×512">60 ¹</td>
-<td role="cell" data-column="640×368">60 ¹</td>
+<td role="cell" data-column="RAM">16 GB or more</td>
+<td role="cell" data-column="1280×720">30</td>
+<td role="cell" data-column="896×512">30</td>
+<td role="cell" data-column="640×368">30</td>
 </tr>
 </tbody>
 </table></div>
-<p>¹ Or more.</p>
 <p><strong>A clip that fits can still take more than an hour.</strong> 16 steps of 30 seconds at 1280×720 take about 83 minutes on an RTX 5090, by calculation. <a href="workflows/30-seconds.html">The workflow for 30 seconds</a> took 10 min 39 s.</p>
 <h2 id="how-the-nodes-use-your-memory">How the nodes use your memory<a class="anchor" href="#how-the-nodes-use-your-memory" aria-label="Link to this section">#</a></h2>
 <p>Before each clip, the nodes choose the fastest way that fits:</p>

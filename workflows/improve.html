@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.4</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.5</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -158,7 +158,7 @@
 <ol>
 <li>Stop the clip in <em>Load Video</em> at a frame that shows the area well.</li>
 <li>Click <em>Paint the area</em> in <em>Improve Clip</em>, paint it in the mask editor, and save.</li>
-<li>Set <code>strength</code> to 0.7 or more, and say in the prompt what should be there.</li>
+<li>Set <code>strength</code> to 0.8, and say in the prompt what should be there.</li>
 </ol>
 <p>One mask counts for the whole clip. If the thing moves, connect one mask for each frame, from any node that follows objects.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
@@ -172,7 +172,7 @@
 <tbody>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>strength</code></td>
-<td role="cell" data-column="What to do">Start with 0.35. Less stays closer to the clip. For something new, 0.7 to 1. The sampler makes this share of its steps, at least 4</td>
+<td role="cell" data-column="What to do">Start with 0.35. Less stays closer to the clip. For something new in an area, 0.7 to 0.9. The sampler makes this share of its steps, at least 4</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>size</code></td>
@@ -193,6 +193,7 @@
 <h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Faces change.</strong> Lower <code>strength</code>.</li>
+<li><strong>A face no longer fits together.</strong> Your area ends in the middle of it, and <code>strength</code> is near 1. Paint the whole face or nothing of it, or lower <code>strength</code>.</li>
 <li><strong>Tiny details disappear,</strong> such as snow crystals on a hat. A lower <code>strength</code> keeps more: at 0.2 they stayed, at 0.35 they were gone.</li>
 <li><strong>Nothing changes.</strong> Raise <code>strength</code>, and name the change in the prompt.</li>
 </ul>

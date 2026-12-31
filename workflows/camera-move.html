@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Decide how the camera moves · MAGI-2 Home</title>
-<meta name="description" content="Choose a picture and a move, such as push in, orbit or crane. Camera Move makes a rough video of it, and the clip follows its camera. Experimental: make...">
+<meta name="description" content="Choose a picture and a move, such as push in, orbit or crane. The clip starts with your picture, and its camera makes this move. Experimental.">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/camera-move.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Decide how the camera moves">
-<meta property="og:description" content="Choose a picture and a move, such as push in, orbit or crane. Camera Move makes a rough video of it, and the clip follows its camera. Experimental: make...">
+<meta property="og:description" content="Choose a picture and a move, such as push in, orbit or crane. The clip starts with your picture, and its camera makes this move. Experimental.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css?46f12dab">
 <script src="../site.js?46f12dab" data-root="../"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.4</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.5</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -139,14 +139,15 @@
 <li class="l2"><a href="#the-moves">The moves</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#with-a-depth-picture">With a depth picture</a></li>
+<li class="l2"><a href="#another-camera-for-a-finished-clip">Another camera for a finished clip</a></li>
 <li class="l2"><a href="#in-your-own-workflow">In your own workflow</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
 </ul>
 </details><div class="text">
 
-<p>Choose a picture and a move, such as push in, orbit or crane. <em>Camera Move</em> makes a rough video of it, and the clip follows its camera. <strong>Experimental:</strong> make several seeds and keep the best.</p>
-<p><img src="../samples/camera_move.webp" alt="One picture of a woman on a pier, moved four ways: push in, pull back, slide right, crane up" /></p>
-<p><em>Four rough videos from one picture. The clip is meant to take their camera, not their look.</em></p>
+<p>Choose a picture and a move, such as push in, orbit or crane. The clip starts with your picture, and its camera makes this move. <strong>Experimental.</strong></p>
+<video controls loop playsinline preload="none" width="640" height="368" poster="../samples/camera_move-still.webp" aria-label="The camera comes closer to a woman in a yellow raincoat, who walks her dog on a harbour wall and looks around" src="../samples/camera_move.mp4"></video>
+<p><em>One picture and the move “push in”. 640×368, 5 s, 8 steps. Click for the clip with sound.</em></p>
 <div class="get"><a class="button" href="magi2_home_camera_move.json" download aria-label="Download workflow magi2_home_camera_move.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_camera_move.json</code> In <em>Templates</em>: <em>MAGI-2 Decide how the camera moves</em></span></div>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
@@ -213,8 +214,12 @@
 <td role="cell" data-column="What to do"><em>soft start and end</em>, or <em>steady</em> for the same speed from the first to the last frame</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="Setting">The node <em>Seconds</em></td>
-<td role="cell" data-column="What to do">The length of the clip and of the rough video</td>
+<td role="cell" data-column="Setting"><code>seconds</code></td>
+<td role="cell" data-column="What to do">The length of the clip</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>strength</code>, advanced</td>
+<td role="cell" data-column="What to do">0.85 is the default. 0.8: follows the camera more exactly. 0.9: more life, less camera</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>move_seconds</code>, advanced</td>
@@ -226,7 +231,11 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>picture_is</code>, advanced</td>
-<td role="cell" data-column="What to do"><em>at the end</em>: the camera arrives at your picture. Connect the picture to <code>last_frame</code> of <em>Empty Latent</em> instead of <code>first_frame</code></td>
+<td role="cell" data-column="What to do"><em>at the end</em>: the camera arrives at your picture</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>width</code>, <code>height</code>, advanced</td>
+<td role="cell" data-column="What to do">Your own size. At 0, the clip has the shape of your picture and at most as many pixels as 896×512</td>
 </tr>
 </tbody>
 </table></div>
@@ -253,20 +262,23 @@
 <td role="cell" data-column="With depth">every move</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="">Can't do</td>
+<td role="cell" data-column="">What to expect</td>
 <td role="cell" data-column="Without depth">People and trees do not come off their background. In a wide <em>orbit</em> or <em>slide</em>, they lean</td>
-<td role="cell" data-column="With depth">See behind things: what was hidden is filled softly</td>
+<td role="cell" data-column="With depth">MAGI-2 paints what was hidden behind things</td>
 </tr>
 </tbody>
 </table></div>
 <p>If near and far are swapped, set <code>depth_colors</code> to <em>black is near</em>.</p>
+<h2 id="another-camera-for-a-finished-clip">Another camera for a finished clip<a class="anchor" href="#another-camera-for-a-finished-clip" aria-label="Link to this section">#</a></h2>
+<p>Connect <em>Load Video</em> to <code>picture</code>, set <code>strength</code> to 0.75 and describe the clip in the prompt. It keeps its length and its sound.</p>
 <h2 id="in-your-own-workflow">In your own workflow<a class="anchor" href="#in-your-own-workflow" aria-label="Link to this section">#</a></h2>
-<p>Connect <code>rough_video</code> to <code>ref_1</code> of <a href="references.html"><em>References</em></a>, choose <em>camera and cuts</em> under <code>take</code>, and connect <code>prompt</code> to <em>Text Encode</em>. People, places and voices follow as <code>ref_2</code>, <code>ref_3</code> and so on.</p>
+<p><em>Camera Move</em> takes the place of <em>Empty Latent</em>: connect <em>Load VAE</em> to <code>vae</code>, <code>latent</code> to the sampler and <code>prompt</code> to <em>Text Encode</em>. Leave <code>denoise</code> in the sampler at 1.</p>
 <p>For a camera with cuts, or people who move in it, use <a href="rough-scene.html">a rough 3D scene</a>.</p>
 <h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><strong>The edges of the clip are blurred.</strong> The camera went far out of the picture. Lower <code>distance</code>.</li>
+<li><strong>The camera hardly moves.</strong> Set <code>strength</code> to 0.8, or raise <code>distance</code>.</li>
 <li><strong>Nobody moves.</strong> Say in the prompt what each person does.</li>
+<li><strong>People stand still as in a photo.</strong> Your workflow is from before 2.9.5. Open the example from <em>Templates</em> again.</li>
 </ul>
 
 </div>
@@ -279,6 +291,7 @@
 <li class="l2"><a href="#the-moves">The moves</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#with-a-depth-picture">With a depth picture</a></li>
+<li class="l2"><a href="#another-camera-for-a-finished-clip">Another camera for a finished clip</a></li>
 <li class="l2"><a href="#in-your-own-workflow">In your own workflow</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
 </ul>

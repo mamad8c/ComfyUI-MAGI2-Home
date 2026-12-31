@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.4</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.5</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -274,7 +274,7 @@
 <td role="cell" data-column="Price">slower steps with a slow SSD</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="I want">the RAM back after a clip</td>
+<td role="cell" data-column="I want">the RAM and the card back after a clip</td>
 <td role="cell" data-column="Setting">ComfyUI's <em>Unload Models</em>, or <code>keep_ram</code> off</td>
 <td role="cell" data-column="Price">the next clip starts later</td>
 </tr>
@@ -415,13 +415,13 @@
 <td role="cell" data-column="Setting"><code>trunk_from_ssd</code> ᴬ</td>
 <td role="cell" data-column="Default">auto</td>
 <td role="cell" data-column="Range">auto, off, more</td>
-<td role="cell" data-column="What it does">auto: layers of the trunk that fit neither on the card nor in RAM are read from the SSD in every step. Slower; the clip stays the same. off: they go into RAM, and if that is full, ComfyUI may close. more (Experimental): <a href="../your-pc.html#less-than-32-gb-of-ram">with less RAM</a>, also for QTIP Mix, 4-bit and EntroPack</td>
+<td role="cell" data-column="What it does">auto: layers of the trunk that fit neither on the card nor in RAM are read from the SSD in every step. Slower; the clip stays the same. For QTIP Mix, 4-bit and EntroPack, this writes about 19 GB to ComfyUI's user folder once. off: they go into RAM, and if that is full, ComfyUI may close. more (Experimental): <a href="../your-pc.html#less-than-32-gb-of-ram">with less RAM</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>keep_ram</code> ᴬ</td>
 <td role="cell" data-column="Default">on</td>
 <td role="cell" data-column="Range">on, off</td>
-<td role="cell" data-column="What it does">Keeps the RAM for the next clip, which then starts sooner. Off: other programs get it back after every clip. It also goes back with ComfyUI's <em>Unload Models</em>, and when a workflow without MAGI-2 needs it for its models</td>
+<td role="cell" data-column="What it does">Keeps the weights in RAM and on the card for the next clip, which then starts sooner. Off: other programs get both back after every clip. Both also go back with ComfyUI's <em>Unload Models</em>, and when other models need the room</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>resume</code> ᴬ</td>
@@ -440,6 +440,12 @@
 <td role="cell" data-column="Default">all</td>
 <td role="cell" data-column="Range">all, auto, 75%, 50%</td>
 <td role="cell" data-column="What it does">Experimental. How many of the model's experts are used. With fewer, less is read from the SSD, but the clip comes out differently and details may suffer. For single shots. In stories with several shots, cuts can blur. auto: the first step uses all, every other one the half that the step before asked for most. 75%, 50%: those that other clips needed most. Not with EntroPack. <a href="../workflows/fewer-experts.html">Fewer experts</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>experts_per_token</code> ᴬ (<code>top_k</code>)</td>
+<td role="cell" data-column="Default">8</td>
+<td role="cell" data-column="Range">8, 7, 6</td>
+<td role="cell" data-column="What it does">Experimental. How many experts compute each part of the clip. 8: as the model was trained. With 7 or 6, the card has less to do in every step, but the clip changes and details can suffer. It helps where the card sets the pace, not the SSD: 145 instead of 154 s for 5 seconds at 896×512 with 6, on an RTX 5090</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>min_bits</code> ᴬ</td>
@@ -1250,7 +1256,7 @@
 <td role="cell" data-column="Setting"><code>seconds</code></td>
 <td role="cell" data-column="Default">5</td>
 <td role="cell" data-column="Range">0 to 3600, steps of 0.1</td>
-<td role="cell" data-column="What it does">The length, rounded up to the next one possible. 0: one still picture, without sound</td>
+<td role="cell" data-column="What it does">The length, rounded up to the next one possible. 0: one still picture, without sound. Over 30, clips show coloured stains: longer films are made with <a href="../workflows/scenes.html">Scenes</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>frames</code> ᴬ</td>
@@ -1528,7 +1534,7 @@
 <td role="cell" data-column="Setting"><code>strength</code></td>
 <td role="cell" data-column="Default">0.35</td>
 <td role="cell" data-column="Range">0.01 to 1, steps of 0.05</td>
-<td role="cell" data-column="What it does">How much is made again. Less stays closer to the clip, more repairs more. For something new in an area: 0.7 to 1</td>
+<td role="cell" data-column="What it does">How much is made again. Less stays closer to the clip, more repairs more. For something new in an area: 0.7 to 0.9</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>size</code></td>
@@ -1636,9 +1642,9 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>strength</code> ᴬ</td>
-<td role="cell" data-column="Default">0.9</td>
+<td role="cell" data-column="Default">1</td>
 <td role="cell" data-column="Range">0.01 to 1, steps of 0.05</td>
-<td role="cell" data-column="What it does">How freely the new part is painted. Lower: closer to the clip's blurred edges, from which it begins. 1: from the prompt and the clip alone</td>
+<td role="cell" data-column="What it does">1: the new part is painted from the prompt and the clip alone. Lower: the clip's blurred edges show through in it</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>sound</code> ᴬ</td>
@@ -2107,7 +2113,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>memory_seconds</code>, <code>memory_scale</code>, <code>seen_seconds</code>, <code>memory_noise</code>, <code>memory_until</code>, <code>match_detail</code> ᴬ</td>
-<td role="cell" data-column="Default">0, 0.5, 1, 0.08, 0.5, 1</td>
+<td role="cell" data-column="Default">5, 0.05, 1, 0.08, 0.5, 1</td>
 <td role="cell" data-column="Range"></td>
 <td role="cell" data-column="What it does">As in <a href="#magi-2-home-continue-clip"><em>Continue Clip</em></a></td>
 </tr>
@@ -2405,7 +2411,7 @@
 </table></div>
 <p>The sound has its own noise level and is as far as the picture in every step.</p>
 <h2 id="magi-2-home-camera-move">MAGI-2 Home Camera Move<a class="anchor" href="#magi-2-home-camera-move" aria-label="Link to this section">#</a></h2>
-<p>A picture and a move become a rough video, and the clip follows its camera. Experimental. Example: <code>magi2_home_camera_move.json</code>. <a href="../workflows/camera-move.html">How to use it</a></p>
+<p>The camera makes the move that you choose, through a picture or a finished clip. Experimental. Example: <code>magi2_home_camera_move.json</code>. <a href="../workflows/camera-move.html">How to use it</a></p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">
@@ -2420,7 +2426,13 @@
 <td role="cell" data-column="Setting"><code>picture</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
-<td role="cell" data-column="What it does">The first moment of the clip</td>
+<td role="cell" data-column="What it does">The first moment of the clip. Or a finished clip from <em>Load Video</em>, which then gets another camera</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>vae</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">The Wan 2.2 VAE. The output <code>latent</code> needs it</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>depth</code></td>
@@ -2444,7 +2456,7 @@
 <td role="cell" data-column="Setting"><code>seconds</code></td>
 <td role="cell" data-column="Default">5</td>
 <td role="cell" data-column="Range">0.1 to 3600</td>
-<td role="cell" data-column="What it does">The length of the clip</td>
+<td role="cell" data-column="What it does">The length of the clip. A finished clip that is longer ends there</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>easing</code></td>
@@ -2483,10 +2495,22 @@
 <td role="cell" data-column="What it does">Another number gives other small movements</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Setting"><code>strength</code> ᴬ</td>
+<td role="cell" data-column="Default">0.85</td>
+<td role="cell" data-column="Range">0.01 to 1</td>
+<td role="cell" data-column="What it does">How much is made new. 0.8: follows the camera more exactly. 0.9: more life, less camera. For a finished clip: 0.75</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>sound</code> ᴬ</td>
+<td role="cell" data-column="Default">keep</td>
+<td role="cell" data-column="Range">keep, new</td>
+<td role="cell" data-column="What it does">For a finished clip. keep: its own sound. new: made from the prompt</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Setting"><code>picture_is</code> ᴬ</td>
 <td role="cell" data-column="Default">at the start</td>
 <td role="cell" data-column="Range">at the start, at the end</td>
-<td role="cell" data-column="What it does">When the clip shows your picture</td>
+<td role="cell" data-column="What it does">When the clip shows your picture as it is</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>parallax</code> ᴬ</td>
@@ -2510,13 +2534,13 @@
 <td role="cell" data-column="Setting"><code>width</code>, <code>height</code> ᴬ</td>
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 16384</td>
-<td role="cell" data-column="What it does">Only for a clip of another shape than the picture</td>
+<td role="cell" data-column="What it does">The size of the clip. 0: the shape of your picture, with at most as many pixels as 896×512. A finished clip keeps its size</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>fps</code> ᴬ</td>
 <td role="cell" data-column="Default">12.5</td>
 <td role="cell" data-column="Range">0.01 to 1000</td>
-<td role="cell" data-column="What it does">Frames per second of the rough video</td>
+<td role="cell" data-column="What it does">Frames per second of the clip</td>
 </tr>
 </tbody>
 </table></div>

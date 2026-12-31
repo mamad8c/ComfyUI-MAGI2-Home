@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.4</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.5</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -135,6 +135,7 @@
 <p class="where reference">Reference</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#295">2.9.5</a></li>
 <li class="l2"><a href="#294">2.9.4</a></li>
 <li class="l2"><a href="#293">2.9.3</a></li>
 <li class="l2"><a href="#292">2.9.2</a></li>
@@ -167,6 +168,22 @@
 </ul>
 </details><div class="text">
 
+<h2 id="295">2.9.5<a class="anchor" href="#295" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li><em>Load Model</em>: <code>experts_per_token</code>. With 7 or 6 instead of 8, the card has a little less to do: 145 instead of 154 s for 5 seconds at 896×512 with 6 (RTX 5090). The clip comes out differently, and details can suffer. Experimental</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li><em>Change Shape</em>: a clip in 16:9 becomes 9:16 with a sharp picture all the way to the top and bottom. Before, the new parts stayed blurred. For your saved workflows: set <code>strength</code> to 1</li>
+<li><em>Camera Move</em>: the camera makes the move that you choose, and people walk, breathe and look around meanwhile. Open the example again: <code>latent</code> now goes straight into the sampler. Your saved workflows stay as they were. A finished clip gets another camera with <code>strength</code> 0.75. Experimental</li>
+<li><em>Decode</em>: <code>clean_cuts</code> now also finds double pictures where the shots move, and the movement goes on up to the cut instead of standing still</li>
+<li><em>Load Model</em>: 30 seconds at 1280×720 with 32 GB of RAM. If the RAM is too short, part of the model stays on the SSD by itself (the first time it writes 19 GB there)</li>
+<li>Still pictures (<code>seconds</code> at 0) no longer have a pattern of fine dots. They look different than before, also with the same seed</li>
+<li><em>Scenes</em>: voices change less from one scene to the next, because the next scene hears the last 5 seconds</li>
+<li>The next Run of the same workflow starts about 7 seconds sooner, if it has only our nodes and ComfyUI's own: the part of the model that every step needs stays on the card. <em>Unload Models</em> gives the card back, and other models get their room by themselves</li>
+<li><em>Empty Latent</em> says when <code>seconds</code> is over 30: clips that long in one go still show coloured stains. <em>Scenes</em> and <em>Continue Clip</em> make longer films</li>
+</ul>
 <h2 id="294">2.9.4<a class="anchor" href="#294" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
@@ -767,6 +784,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#295">2.9.5</a></li>
 <li class="l2"><a href="#294">2.9.4</a></li>
 <li class="l2"><a href="#293">2.9.3</a></li>
 <li class="l2"><a href="#292">2.9.2</a></li>

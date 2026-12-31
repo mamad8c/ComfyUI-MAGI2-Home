@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.4</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.5</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -136,6 +136,8 @@
 <h1 id="gallery">Gallery</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#neighbours-summer-games-30-seconds">Neighbours&#39; Summer Games, 30 seconds</a></li>
+<li class="l2"><a href="#station-from-169-to-916">Station, from 16:9 to 9:16</a></li>
+<li class="l2"><a href="#the-camera-comes-closer">The camera comes closer</a></li>
 <li class="l2"><a href="#moose-at-1280720">Moose at 1280×720</a></li>
 <li class="l2"><a href="#station-at-1280720">Station at 1280×720</a></li>
 <li class="l2"><a href="#knight">Knight</a></li>
@@ -159,6 +161,20 @@
 <video controls loop playsinline preload="none" width="720" height="512" poster="samples/summer_games-still.webp" aria-label="Four neighbours blow soap bubbles, race on office chairs and catch a rubber duck as big as an armchair" src="samples/summer_games.mp4"></video>
 <p>720×512, 30 s in one go, 8 steps with <a href="workflows/lora-8-steps.html">Alissonerdx's LoRA</a>, seed 42, weights <code>magi2_qtip_15_mix</code>. RTX 5090, 31 GB of RAM: <strong>5 min</strong></p>
 <p><strong>Workflow:</strong> <a href="workflows/main.html">the main workflow</a>. It opens with this prompt</p>
+<h2 id="station-from-169-to-916">Station, from 16:9 to 9:16<a class="anchor" href="#station-from-169-to-916" aria-label="Link to this section">#</a></h2>
+<video controls loop playsinline preload="none" width="1312" height="1008" poster="samples/station_tall-still.webp" aria-label="A railway hall in 16:9. Beside it the same clip in 9:16, now with a glass roof, a tiled floor and the people's legs" src="samples/station_tall.mp4"></video>
+<p><a href="samples/station.mp4">A finished clip</a> becomes tall: MAGI-2 paints the roof, the floor and the missing legs. 512×896, 5 s, 8 steps with <a href="workflows/lora-8-steps.html">Alissonerdx's LoRA</a>, 75% of the experts, seed 42. RTX 5090, 31 GB of RAM: <strong>2 min 12 s</strong></p>
+<p><strong>Workflow:</strong> <a href="workflows/change-shape.html">another shape</a>. It opens with this prompt</p>
+<blockquote>
+<p>A woman in a green coat and a man in a grey suit stand in a large, busy station hall and smile at each other. Travellers with suitcases walk past behind them. High above them the arched glass roof of the hall, bright with daylight. Below them their legs and shoes on the shiny stone floor, with soft reflections. The camera stays still. Audio: rolling suitcases, footsteps, an echoing announcement. No music, no captions.</p>
+</blockquote>
+<h2 id="the-camera-comes-closer">The camera comes closer<a class="anchor" href="#the-camera-comes-closer" aria-label="Link to this section">#</a></h2>
+<video controls loop playsinline preload="none" width="640" height="368" poster="samples/camera_move-still.webp" aria-label="A woman in a yellow raincoat walks her dog on a harbour wall and looks around while the camera comes closer" src="samples/camera_move.mp4"></video>
+<p>One picture and the move <em>push in</em>. 640×368, 5 s, 8 steps with <a href="workflows/lora-8-steps.html">Alissonerdx's LoRA</a>, seed 42. RTX 5090, 31 GB of RAM: <strong>2 min 8 s</strong></p>
+<p><strong>Workflow:</strong> <a href="workflows/camera-move.html">you decide how the camera moves</a>. It opens with this prompt</p>
+<blockquote>
+<p>The scene of the first picture begins to move: people breathe, look around and go on with what they do, cloth and hair move in the wind. Realistic film, natural skin and cloth. Audio: the sounds of the place, no music.</p>
+</blockquote>
 <h2 id="moose-at-1280720">Moose at 1280×720<a class="anchor" href="#moose-at-1280720" aria-label="Link to this section">#</a></h2>
 <video controls loop playsinline preload="none" width="1280" height="720" poster="samples/moose_720p-still.webp" aria-label="A woman whispers to the camera while a moose walks past behind her" src="samples/moose_720p.mp4"></video>
 <p>1280×720, 5 s, 16 steps, seed 42. RTX 4090, 61 GB of RAM: <strong>7 min 43 s</strong></p>
@@ -258,6 +274,8 @@ The woman stands up, and she and the dog run towards the camera, laughing and ba
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#neighbours-summer-games-30-seconds">Neighbours&#39; Summer Games, 30 seconds</a></li>
+<li class="l2"><a href="#station-from-169-to-916">Station, from 16:9 to 9:16</a></li>
+<li class="l2"><a href="#the-camera-comes-closer">The camera comes closer</a></li>
 <li class="l2"><a href="#moose-at-1280720">Moose at 1280×720</a></li>
 <li class="l2"><a href="#station-at-1280720">Station at 1280×720</a></li>
 <li class="l2"><a href="#knight">Knight</a></li>

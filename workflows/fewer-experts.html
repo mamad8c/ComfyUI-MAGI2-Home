@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Less to read with fewer experts · MAGI-2 Home</title>
+<meta name="description" content="Experimental. MAGI-2 has 147,456 experts, and every step reads them from the SSD. With experts in Load Model, a clip uses only a part of them. That saves...">
+<link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/fewer-experts.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Less to read with fewer experts">
+<meta property="og:description" content="Experimental. MAGI-2 has 147,456 experts, and every step reads them from the SSD. With experts in Load Model, a clip uses only a part of them. That saves...">
+<meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?ff749693">
+<script src="../site.js?ff749693" data-root="../"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+ <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.3</small></a>
+ <button class="find" type="button" data-search aria-label="Search">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+  <span>Search, or paste an error</span><kbd>/</kbd>
+ </button>
+ <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ <button class="icon theme" type="button" aria-label="Switch between light and dark">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path class="half" d="M8 2.5a5.5 5.5 0 0 1 0 11z"/></svg>
+ </button>
+</header>
+<div class="frame">
+ <nav id="nav" aria-label="Pages">
+  <section class="start">
+   <h2>Start</h2>
+   <ul>
+    <li><a href="../index.html">Overview</a></li>
+    <li><a href="../index.html#your-first-clip">Your first clip</a></li>
+    <li><a href="../index.html#finder">Find your workflow</a></li>
+    <li><a href="main.html">The main workflow</a></li>
+    <li><a href="../workflows.html">All workflows</a></li>
+    <li><a href="../your-pc.html">Which settings for my PC?</a></li>
+    <li><a href="../without-a-card.html">Without a card of your own</a></li>
+    <li><a href="../weights.html">Which weights?</a></li>
+    <li><a href="../clips.html">Gallery</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>Make a clip</h2>
+   <ul>
+    <li><a href="text-to-video.html">Text to video</a></li>
+    <li><a href="../prompts.html">Write a prompt</a></li>
+    <li><a href="negative.html">A negative prompt</a></li>
+    <li><a href="idea.html">A prompt from one sentence</a></li>
+    <li><a href="first-picture.html">Start or end with your picture</a></li>
+    <li><a href="talk.html">Talk</a></li>
+    <li><a href="camera-move.html">Decide how the camera moves</a></li>
+    <li><a href="scenes.html">Several scenes</a></li>
+    <li><a href="storyboard.html">Storyboard: the pictures first, then the clips</a></li>
+    <li><a href="references.html">Follow a person, object, place or voice</a></li>
+    <li><a href="rough-scene.html">A rough 3D scene becomes a film</a></li>
+    <li><a href="your-sound.html">A video for your sound</a></li>
+    <li><a href="several-clips.html">Several clips in one run</a></li>
+    <li><a href="variations.html">Variations of a clip you like</a></li>
+    <li><a href="different-clips.html">Clips with different settings in one run</a></li>
+    <li><a href="still-pictures.html">Still pictures</a></li>
+    <li><a href="night-list.html">Many clips overnight</a></li>
+    <li><a href="fewer-experts.html" aria-current="page">Less to read with fewer experts</a></li>
+   </ul>
+  </section>
+  <section class="edit">
+   <h2>Edit and finish</h2>
+   <ul>
+    <li><a href="continue.html">Continue a clip</a></li>
+    <li><a href="change-seconds.html">Change some seconds</a></li>
+    <li><a href="improve.html">Improve a clip</a></li>
+    <li><a href="change-shape.html">From 16:9 to 9:16, square or wider</a></li>
+    <li><a href="match-look.html">Two clips with the same look</a></li>
+    <li><a href="last-pass.html">Skin and detail from MiniMax H3</a></li>
+    <li><a href="join.html">Join clips into a film</a></li>
+    <li><a href="cut.html">Keep the good seconds, make a loop, slow motion</a></li>
+    <li><a href="mix-sound.html">Music or a voice under a clip</a></li>
+    <li><a href="bridge.html">New seconds between two clips, or a loop</a></li>
+    <li><a href="new-sound.html">New sound for a video</a></li>
+    <li><a href="refiner.html">1920×1088 at 25 fps</a></li>
+    <li><a href="try-values.html">What does this setting do?</a></li>
+    <li><a href="compare.html">Compare clips</a></li>
+    <li><a href="save.html">Save a clip for Discord or for editing</a></li>
+   </ul>
+  </section>
+  <section class="pc">
+   <h2>Faster, larger, longer</h2>
+   <ul>
+    <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
+    <li><a href="720p.html">1280×720</a></li>
+    <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
+    <li><a href="small-steps.html">Large clips, faster</a></li>
+    <li><a href="attention.html">Cheaper attention</a></li>
+    <li><a href="time-estimate.html">Know the time before you start</a></li>
+   </ul>
+  </section>
+  <section class="workflows">
+   <h2>With other programs</h2>
+   <ul>
+    <li><a href="comfyui-samplers.html">ComfyUI&#39;s own samplers</a></li>
+    <li><a href="other-packs.html">With other MAGI-2 nodes</a></li>
+    <li><a href="from-other-nodes.html">Workflows made for other MAGI-2 nodes</a></li>
+    <li><a href="make-clip.html">From the command line</a></li>
+   </ul>
+  </section>
+  <section class="help">
+   <h2>Help</h2>
+   <ul>
+    <li><a href="../troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="../faq.html">FAQ</a></li>
+   </ul>
+  </section>
+  <section class="reference">
+   <h2>Reference</h2>
+   <ul>
+    <li><a href="../reference/settings.html">Every setting</a></li>
+    <li><a href="../reference/report.html">The report</a></li>
+    <li><a href="../results.html">Results</a></li>
+    <li><a href="../reference/how-it-works.html">How it works</a></li>
+    <li><a href="../reference/development.html">Development</a></li>
+    <li><a href="../changelog.html">Changelog</a></li>
+    <li><a href="../roadmap.html">Roadmap</a></li>
+   </ul>
+  </section>
+  <a class="github" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad">GitHub</a>
+ </nav>
+ <main id="content" tabindex="-1">
+<article>
+<p class="where workflows">Make a clip</p>
+<h1 id="less-to-read-with-fewer-experts">Less to read with fewer experts</h1>
+<details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#settings">Settings</a></li>
+<li class="l2"><a href="#measured">Measured</a></li>
+<li class="l2"><a href="#a-smaller-download">A smaller download</a></li>
+<li class="l2"><a href="#it-is-made-for">It is made for</a></li>
+</ul>
+</details><div class="text">
+
+<p>Experimental. MAGI-2 has 147,456 experts, and every step reads them from the SSD. With <code>experts</code> in <em>Load Model</em>, a clip uses only a part of them. That saves time on every PC that waits for its SSD. For single shots. In stories with several shots, cuts can blur.</p>
+<ol>
+<li>In <em>Load Model</em>, open <em>More settings</em> and set <code>experts</code> to auto.</li>
+<li>Press Run.</li>
+</ol>
+<p>The clip comes out differently than with all experts, and details may suffer. If faces or hands do, go back to <em>all</em>.</p>
+<h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: experts, What it does"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader"><code>experts</code></th>
+<th role="columnheader">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="experts">all</td>
+<td role="cell" data-column="What it does">every expert, as before</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="experts">auto</td>
+<td role="cell" data-column="What it does">the first step uses all. Every other one uses half: those that the step before asked for most, chosen for picture, sound and text apart. What is still needed stays in RAM, so only new ones are read</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="experts">75%, 50%</td>
+<td role="cell" data-column="What it does">from the first step on, only those that 20 other clips needed most</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="measured">Measured<a class="anchor" href="#measured" aria-label="Link to this section">#</a></h2>
+<p>One clip, the same seed: 5 seconds at 896×512, 8 steps with the LoRA, QTIP Mix, RTX 5090, 31 GB of RAM.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: experts, From Run to the video, Read in a step"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader"><code>experts</code></th>
+<th style="text-align:right">From Run to the video</th>
+<th style="text-align:right">Read in a step</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="experts">all</td>
+<td role="cell" data-column="From Run to the video" style="text-align:right">154 s</td>
+<td role="cell" data-column="Read in a step" style="text-align:right">85 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="experts">75%</td>
+<td role="cell" data-column="From Run to the video" style="text-align:right">129 s</td>
+<td role="cell" data-column="Read in a step" style="text-align:right">64 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="experts">auto</td>
+<td role="cell" data-column="From Run to the video" style="text-align:right">118 s</td>
+<td role="cell" data-column="Read in a step" style="text-align:right">41 GB</td>
+</tr>
+</tbody>
+</table></div>
+<p>A film of 30 seconds with several shots at 720×512, with <em>Small Steps</em>, took 258 instead of 298 seconds with auto. But one hard cut became a dissolve, a fast movement blurred, and a second ribbon crossed the picture. For such films, stay with <em>all</em>.</p>
+<p>If the card sets the pace on your PC, or all weights fit in RAM, fewer experts save little. The report says how long the card waited for the SSD.</p>
+<p>With more RAM, <em>auto</em> reads less, because what is still needed stays there. Calculated, not measured: with 57 GB of RAM for experts, a step reads 10 to 13 GB from the third step on.</p>
+<h2 id="a-smaller-download">A smaller download<a class="anchor" href="#a-smaller-download" aria-label="Link to this section">#</a></h2>
+<p><em>Download weights</em> in the right-click menu of <em>Load Model</em> also offers QTIP Mix with 75% or 50% of the experts: 88 or 62 GB instead of 113. <code>experts</code> is then 75% or 50%. The rest can be added there later, and nothing is loaded twice. <em>auto</em> and <em>all</em> need all of it.</p>
+<h2 id="it-is-made-for">It is made for<a class="anchor" href="#it-is-made-for" aria-label="Link to this section">#</a></h2>
+<p>QTIP Mix, our 1-2-4-bit weights, 4 bits and ConvRot, and with references, several prompts, <em>Small Steps</em> and <em>Scenes</em>. In <em>Run Together</em>, auto becomes 75%, because the clips share what is read. EntroPack packs many experts together, so there all are used.</p>
+
+</div>
+<nav class="turn" aria-label="Previous and next page">
+<a rel="prev" href="night-list.html"><small>Previous</small>Many clips overnight</a><a rel="next" href="continue.html"><small>Next</small>Continue a clip</a></nav>
+<p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/fewer-experts.md">This page on GitHub</a></p>
+</article>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#settings">Settings</a></li>
+<li class="l2"><a href="#measured">Measured</a></li>
+<li class="l2"><a href="#a-smaller-download">A smaller download</a></li>
+<li class="l2"><a href="#it-is-made-for">It is made for</a></li>
+</ul>
+</aside> </main>
+</div>
+<dialog class="search" aria-label="Search">
+ <form method="dialog">
+  <input type="search" placeholder="Search, or paste an error message" aria-label="Search all pages" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits">
+  <button class="quiet">Close</button>
+ </form>
+ <p class="state" role="status"></p>
+ <ul id="hits" role="listbox" aria-label="Results"></ul>
+</dialog>
+</body>
+</html>

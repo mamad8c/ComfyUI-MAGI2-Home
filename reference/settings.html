@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.2</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.3</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -65,6 +65,7 @@
     <li><a href="../workflows/different-clips.html">Clips with different settings in one run</a></li>
     <li><a href="../workflows/still-pictures.html">Still pictures</a></li>
     <li><a href="../workflows/night-list.html">Many clips overnight</a></li>
+    <li><a href="../workflows/fewer-experts.html">Less to read with fewer experts</a></li>
    </ul>
   </section>
   <section class="edit">
@@ -262,6 +263,11 @@
 <td role="cell" data-column="Price">RAM</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="I want">less read from a slow SSD</td>
+<td role="cell" data-column="Setting"><code>experts</code> in <em>Load Model</em></td>
+<td role="cell" data-column="Price">another clip, details may suffer</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="I want">less RAM used</td>
 <td role="cell" data-column="Setting"><code>max_ram_gb</code> in <em>Load Model</em></td>
 <td role="cell" data-column="Price">slower steps with a slow SSD</td>
@@ -427,6 +433,12 @@
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 10000</td>
 <td role="cell" data-column="What it does">GB of RAM that ComfyUI may use in all: weights, clip, finished pictures and ComfyUI itself. The nodes divide it by themselves. 0: all that is free. It is a plan, not a wall: other nodes can take more</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>experts</code> ᴬ (<code>keep_experts</code>)</td>
+<td role="cell" data-column="Default">all</td>
+<td role="cell" data-column="Range">all, auto, 75%, 50%</td>
+<td role="cell" data-column="What it does">Experimental. How many of the model's experts are used. With fewer, less is read from the SSD, but the clip comes out differently and details may suffer. For single shots. In stories with several shots, cuts can blur. auto: the first step uses all, every other one the half that the step before asked for most. 75%, 50%: those that other clips needed most. Not with EntroPack. <a href="../workflows/fewer-experts.html">Fewer experts</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>min_bits</code> ᴬ</td>
@@ -1255,7 +1267,7 @@
 <td role="cell" data-column="Setting"><code>batch_size</code> ᴬ</td>
 <td role="cell" data-column="Default">1</td>
 <td role="cell" data-column="Range">1 to 4096</td>
-<td role="cell" data-column="What it does">Several clips: one prompt with <code>seed</code>, <code>seed</code> + 1 and so on, or one prompt per clip. With euler and cfg 1 they share the reading from the SSD; with other samplers or cfg above 1 they are computed one after the other. Each further clip takes 2.84 GB of the card's memory at 896×512. What doesn't fit runs in the next round. All clips get the same picture and sound</td>
+<td role="cell" data-column="What it does">Several clips: one prompt with <code>seed</code>, <code>seed</code> + 1 and so on, or one prompt per clip. With <code>cfg</code> 1 and the samplers euler, uni_pc, res_multistep or dpmpp_2m they share the reading from the SSD; with others they are computed one after the other. Each further clip takes 2.84 GB of the card's memory at 896×512. What doesn't fit runs in the next round. All clips get the same picture and sound</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>first_frame</code></td>
@@ -2261,7 +2273,7 @@
 <td role="cell" data-column="Setting"><code>sampler_name</code> ᴬ</td>
 <td role="cell" data-column="Default">euler</td>
 <td role="cell" data-column="Range">ComfyUI's list</td>
-<td role="cell" data-column="What it does">euler is the model's own. heun and others compute the model twice per step</td>
+<td role="cell" data-column="What it does">euler is the model's own. uni_pc, res_multistep and dpmpp_2m also use the steps before, in the same time. heun and others compute the model twice per step</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>scheduler</code> ᴬ</td>

@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.2</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.3</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -65,6 +65,7 @@
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
     <li><a href="workflows/still-pictures.html">Still pictures</a></li>
     <li><a href="workflows/night-list.html">Many clips overnight</a></li>
+    <li><a href="workflows/fewer-experts.html">Less to read with fewer experts</a></li>
    </ul>
   </section>
   <section class="edit">
@@ -133,6 +134,7 @@
 <p class="where reference">Reference</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#293">2.9.3</a></li>
 <li class="l2"><a href="#292">2.9.2</a></li>
 <li class="l2"><a href="#291">2.9.1</a></li>
 <li class="l2"><a href="#290">2.9.0</a></li>
@@ -163,6 +165,25 @@
 </ul>
 </details><div class="text">
 
+<h2 id="293">2.9.3<a class="anchor" href="#293" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li><em>Sampler</em>: <code>uni_pc</code>, <code>res_multistep</code> and <code>dpmpp_2m</code> now do what so far only <code>euler</code> could: <em>Small Steps</em> with several small sizes, several clips at once, and going on after a stop. Without a LoRA, 8 steps of <code>uni_pc</code> come out cleaner than 8 of <code>euler</code>, but people who walk fast can dissolve</li>
+</ul>
+<p><strong>Experimental</strong></p>
+<ul>
+<li><em>Load Model</em>: with <code>experts</code> on <em>auto</em>, each step reads only the half of the model's experts that it needs most. On a PC that waits for its SSD, clips are done sooner: 5 seconds at 896×512 took 118 instead of 154 seconds on an RTX 5090 with 31 GB of RAM. The clip comes out differently, and details may suffer. For single shots. In stories with several shots, cuts can blur. <a href="workflows/fewer-experts.html">How it works</a></li>
+<li><em>Download weights</em> also offers QTIP Mix with 75% or 50% of the experts: 88 or 62 GB instead of 113 GB. The rest can be added later</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>On some PCs a clip stopped with &quot;The system did not let the card use … GB of RAM directly&quot;, and ComfyUI advised a new driver. The clip now goes on with less RAM, also if you typed <code>ram_gb</code></li>
+<li>The block for a report in the console showed the text of <code>negative</code>. It now only counts its words, as with your other texts</li>
+</ul>
+<p><strong>Changed</strong></p>
+<ul>
+<li><code>uni_pc</code> in our own <em>Sampler</em> nodes now uses MAGI-2's own noise levels. A clip made with it before comes out differently</li>
+</ul>
 <h2 id="292">2.9.2<a class="anchor" href="#292" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
@@ -716,6 +737,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#293">2.9.3</a></li>
 <li class="l2"><a href="#292">2.9.2</a></li>
 <li class="l2"><a href="#291">2.9.1</a></li>
 <li class="l2"><a href="#290">2.9.0</a></li>

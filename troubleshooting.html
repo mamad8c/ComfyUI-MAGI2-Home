@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.2</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.3</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -65,6 +65,7 @@
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
     <li><a href="workflows/still-pictures.html">Still pictures</a></li>
     <li><a href="workflows/night-list.html">Many clips overnight</a></li>
+    <li><a href="workflows/fewer-experts.html">Less to read with fewer experts</a></li>
    </ul>
   </section>
   <section class="edit">
@@ -334,8 +335,12 @@
 <p>Or compare the size of the file with <a href="weights.html#by-hand">this table</a>; if it is smaller, download it again.</p>
 <h3 id="the-weights-file-changed-while-it-was-read-press-comfyuis-unload-models-then-run">The weights file changed while it was read. Press ComfyUI's 'Unload Models', then Run.<a class="anchor" href="#the-weights-file-changed-while-it-was-read-press-comfyuis-unload-models-then-run" aria-label="Link to this section">#</a></h3>
 <p>Another program wrote to the file, for example a download. Wait until it has finished.</p>
-<h3 id="windows-did-not-give--gb-of-ram--linux-did-not-give--gb-of-ram--the-system-did-not-let-the-card-use--gb-of-ram-directly">Windows did not give … GB of RAM. / Linux did not give … GB of RAM. / The system did not let the card use … GB of RAM directly<a class="anchor" href="#windows-did-not-give--gb-of-ram--linux-did-not-give--gb-of-ram--the-system-did-not-let-the-card-use--gb-of-ram-directly" aria-label="Link to this section">#</a></h3>
+<h3 id="windows-did-not-give--gb-of-ram--linux-did-not-give--gb-of-ram">Windows did not give … GB of RAM. / Linux did not give … GB of RAM.<a class="anchor" href="#windows-did-not-give--gb-of-ram--linux-did-not-give--gb-of-ram" aria-label="Link to this section">#</a></h3>
 <p>Close other programs, or lower <code>ram_gb</code> in <em>Load Model</em>. On Windows, a larger page file helps too.</p>
+<h3 id="windows-lets-the-card-use-only-about-half-of-the-ram-directly-and-refused--gb-more--the-system-did-not-let-the-card-use--gb-of-ram-directly">Windows lets the card use only about half of the RAM directly, and refused … GB more. / The system did not let the card use … GB of RAM directly<a class="anchor" href="#windows-lets-the-card-use-only-about-half-of-the-ram-directly-and-refused--gb-more--the-system-did-not-let-the-card-use--gb-of-ram-directly" aria-label="Link to this section">#</a></h3>
+<p>Your driver is fine. Lower <code>ram_gb</code> in <em>Load Model</em>, for example to 16. If it stays, restart ComfyUI: its other models hold RAM in the same way.</p>
+<h3 id="changed-this-pc-did-not-let-the-card-use--gb-of-ram-directly-the-clip-goes-on-with--gb-and-reads-more-from-the-ssd-it-stays-the-same-clip">CHANGED: This PC did not let the card use … GB of RAM directly. The clip goes on with … GB and reads more from the SSD. It stays the same clip.<a class="anchor" href="#changed-this-pc-did-not-let-the-card-use--gb-of-ram-directly-the-clip-goes-on-with--gb-and-reads-more-from-the-ssd-it-stays-the-same-clip" aria-label="Link to this section">#</a></h3>
+<p>Nothing to do. A lower <code>ram_gb</code> in <em>Load Model</em> saves the first try.</p>
 <h2 id="size-and-length">Size and length<a class="anchor" href="#size-and-length" aria-label="Link to this section">#</a></h2>
 <h3 id="a-picture-in-first_frame-or-last_frame-needs-a-vae-add-load-vae-choose-wan22_vaesafetensors-and-connect-it-to-vae">A picture in first_frame or last_frame needs a VAE: add 'Load VAE', choose wan2.2_vae.safetensors and connect it to vae.<a class="anchor" href="#a-picture-in-first_frame-or-last_frame-needs-a-vae-add-load-vae-choose-wan22_vaesafetensors-and-connect-it-to-vae" aria-label="Link to this section">#</a></h3>
 <p>The VAE turns the picture into what the model reads.</p>
@@ -412,7 +417,7 @@
 <h3 id="changed-small-steps-pixels-instead-of-the-picture-upscaler-mamad8-because-its-file-in-these-nodes-is-">CHANGED: Small steps: pixels instead of the picture upscaler (mamad8), because its file in these nodes is ….<a class="anchor" href="#changed-small-steps-pixels-instead-of-the-picture-upscaler-mamad8-because-its-file-in-these-nodes-is-" aria-label="Link to this section">#</a></h3>
 <p>Install the nodes again. <a href="faq.html#how-do-i-update">How to update</a></p>
 <h2 id="prompts-and-samplers">Prompts and samplers<a class="anchor" href="#prompts-and-samplers" aria-label="Link to this section">#</a></h2>
-<h3 id="the--clips-are-computed-one-after-the-other-side-by-side-needs-euler-cfg-1-all-steps-and-the-same-given-pictures-and-sound-magi-2-home-run-together-does-it-with-any-settings">The … clips are computed one after the other. Side by side needs euler, cfg 1, all steps, and the same given pictures and sound; 'MAGI-2 Home Run Together' does it with any settings.<a class="anchor" href="#the--clips-are-computed-one-after-the-other-side-by-side-needs-euler-cfg-1-all-steps-and-the-same-given-pictures-and-sound-magi-2-home-run-together-does-it-with-any-settings" aria-label="Link to this section">#</a></h3>
+<h3 id="the--clips-are-computed-one-after-the-other-side-by-side-needs-cfg-1-all-steps-the-same-given-pictures-and-sound-and-the-sampler-euler-uni_pc-res_multistep-or-dpmpp_2m-magi-2-home-run-together-does-it-with-any-settings">The … clips are computed one after the other. Side by side needs cfg 1, all steps, the same given pictures and sound, and the sampler euler, uni_pc, res_multistep or dpmpp_2m; 'MAGI-2 Home Run Together' does it with any settings.<a class="anchor" href="#the--clips-are-computed-one-after-the-other-side-by-side-needs-cfg-1-all-steps-the-same-given-pictures-and-sound-and-the-sampler-euler-uni_pc-res_multistep-or-dpmpp_2m-magi-2-home-run-together-does-it-with-any-settings" aria-label="Link to this section">#</a></h3>
 <p>The clips come out as they would alone, but take longer. To share the reading from the SSD, use <a href="workflows/different-clips.html">Clips with different settings</a>.</p>
 <h3 id="changed---for-all-as-in-generation--because-the-generations-share-the-memory">CHANGED: …: … for all, as in generation …, because the generations share the memory.<a class="anchor" href="#changed---for-all-as-in-generation--because-the-generations-share-the-memory" aria-label="Link to this section">#</a></h3>
 <p>To choose the memory settings yourself, set them in the <em>Load Model</em> of the first <em>Generation</em>.</p>

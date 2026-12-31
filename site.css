@@ -319,3 +319,5 @@ mark { background: var(--mark); color: var(--ink); border-radius: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 1ms !important; } }
 @media print { .top, #nav, .toc, .toc-small, .turn, .copy, .anchor { display: none !important; } .frame, main { display: block; } }
+
+.first .say ol { padding-left: 1.4em; }

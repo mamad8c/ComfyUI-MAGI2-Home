@@ -12,14 +12,14 @@
 <meta property="og:title" content="Troubleshooting">
 <meta property="og:description" content="A message on the screen? Search this page for its words (Ctrl+F). &#34;…&#34; stands for the part that changes. No message? See the table below.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?ff749693">
-<script src="./site.js?ff749693" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?46f12dab">
+<script src="./site.js?46f12dab" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.3</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.4</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -41,6 +41,7 @@
     <li><a href="workflows.html">All workflows</a></li>
     <li><a href="your-pc.html">Which settings for my PC?</a></li>
     <li><a href="without-a-card.html">Without a card of your own</a></li>
+    <li><a href="google-colab.html">On Google Colab</a></li>
     <li><a href="weights.html">Which weights?</a></li>
     <li><a href="clips.html">Gallery</a></li>
    </ul>
@@ -180,7 +181,7 @@
 <td role="cell" data-column="What to do"><code>pip install -U huggingface_hub</code>, then the same command again</td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="What you see">ComfyUI closes while it loads, or other programs run out of RAM</td>
+<td role="cell" data-column="What you see">ComfyUI closes while it loads, the mouse jumps, or other programs run out of RAM</td>
 <td role="cell" data-column="What to do">Close other programs, or set <code>max_ram_gb</code> in <em>Load Model</em></td>
 </tr>
 <tr role="row">
@@ -306,15 +307,15 @@
 <h2 id="the-card">The card<a class="anchor" href="#the-card" aria-label="Link to this section">#</a></h2>
 <h3 id="this-sampler-needs-an-nvidia-card-comfyui-is-running-without-one">This sampler needs an NVIDIA card. ComfyUI is running without one.<a class="anchor" href="#this-sampler-needs-an-nvidia-card-comfyui-is-running-without-one" aria-label="Link to this section">#</a></h3>
 <p>ComfyUI was started with <code>--cpu</code>, or PyTorch does not see the card. <code>nvidia-smi</code> in a terminal shows whether the driver does.</p>
-<h3 id="the-kernels-are-made-for-rtx-30-40-and-50-cards-and--is-not-one-trying-anyway">The kernels are made for RTX 30, 40 and 50 cards, and … is not one. Trying anyway.<a class="anchor" href="#the-kernels-are-made-for-rtx-30-40-and-50-cards-and--is-not-one-trying-anyway" aria-label="Link to this section">#</a></h3>
-<p>The kernels are compiled for these three generations. On another card they most likely do not load, and the next message follows.</p>
-<h3 id="the-kernels-of-this-version-did-not-load-on--they-are-made-for-rtx-30-40-and-50-cards">The kernels of this version did not load on …. They are made for RTX 30, 40 and 50 cards.<a class="anchor" href="#the-kernels-of-this-version-did-not-load-on--they-are-made-for-rtx-30-40-and-50-cards" aria-label="Link to this section">#</a></h3>
+<h3 id="the-kernels-are-made-for-rtx-30-40-and-50-cards-and-for-the-a100-and--is-not-one-trying-anyway">The kernels are made for RTX 30, 40 and 50 cards and for the A100, and … is not one. Trying anyway.<a class="anchor" href="#the-kernels-are-made-for-rtx-30-40-and-50-cards-and-for-the-a100-and--is-not-one-trying-anyway" aria-label="Link to this section">#</a></h3>
+<p>They are compiled for these cards. On another one they most likely do not load, and the next message follows.</p>
+<h3 id="the-kernels-of-this-version-did-not-load-on--they-are-made-for-rtx-30-40-and-50-cards-and-for-the-a100">The kernels of this version did not load on …. They are made for RTX 30, 40 and 50 cards and for the A100.<a class="anchor" href="#the-kernels-of-this-version-did-not-load-on--they-are-made-for-rtx-30-40-and-50-cards-and-for-the-a100" aria-label="Link to this section">#</a></h3>
 <p>This version does not run on your card. <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">Tell us which card you have</a>.</p>
 <h3 id="this-pytorch-does-not-know-rtx-50-cards-trying-anyway-if-it-fails-install-pytorch-for-cuda-128-or-newer-in-comfyuis-python">This PyTorch does not know RTX 50 cards. Trying anyway. If it fails, install PyTorch for CUDA 12.8 or newer in ComfyUI's Python.<a class="anchor" href="#this-pytorch-does-not-know-rtx-50-cards-trying-anyway-if-it-fails-install-pytorch-for-cuda-128-or-newer-in-comfyuis-python" aria-label="Link to this section">#</a></h3>
 <p>Install it in the same Python environment that starts ComfyUI.</p>
-<h3 id="cuda-driver-error--while-loading--nvidia-driver-580-or-newer-is-needed">CUDA driver error … while loading …. NVIDIA driver 580 or newer is needed.<a class="anchor" href="#cuda-driver-error--while-loading--nvidia-driver-580-or-newer-is-needed" aria-label="Link to this section">#</a></h3>
-<p>Update the driver and restart the PC.</p>
-<h3 id="cuda-driver-error--in--restart-comfyui-if-it-happens-again-install-the-newest-nvidia-driver">CUDA driver error … in …. Restart ComfyUI. If it happens again, install the newest NVIDIA driver.<a class="anchor" href="#cuda-driver-error--in--restart-comfyui-if-it-happens-again-install-the-newest-nvidia-driver" aria-label="Link to this section">#</a></h3>
+<h3 id="nvidia-driver-580-or-newer-is-needed-install-the-newest-one-and-restart-the-pc">NVIDIA driver 580 or newer is needed. Install the newest one and restart the PC.<a class="anchor" href="#nvidia-driver-580-or-newer-is-needed-install-the-newest-one-and-restart-the-pc" aria-label="Link to this section">#</a></h3>
+<p><a href="https://www.nvidia.com/drivers">Drivers by NVIDIA</a></p>
+<h3 id="the-nvidia-driver-stopped--code--restart-comfyui-if-it-happens-again-install-the-newest-nvidia-driver">The NVIDIA driver stopped … (code …). Restart ComfyUI. If it happens again, install the newest NVIDIA driver.<a class="anchor" href="#the-nvidia-driver-stopped--code--restart-comfyui-if-it-happens-again-install-the-newest-nvidia-driver" aria-label="Link to this section">#</a></h3>
 <p>Undo any overclocking too. If it stays, <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">open an issue</a>.</p>
 <h3 id="pass--gave-values-that-are-not-numbers--step--gave-values-that-are-not-numbers">Pass … gave values that are not numbers. / Step … gave values that are not numbers.<a class="anchor" href="#pass--gave-values-that-are-not-numbers--step--gave-values-that-are-not-numbers" aria-label="Link to this section">#</a></h3>
 <p>A LoRA is too strong, the card computes wrong, or a weights file is damaged. In this order: lower <code>strength_model</code> of the LoRA; undo any overclocking and restart ComfyUI; delete the weights file and download it again.</p>
@@ -360,21 +361,23 @@
 <h3 id="changed-the-clip-is--x--not--x--width-and-height-must-be-multiples-of-16">CHANGED: The clip is … x …, not … x …: width and height must be multiples of 16.<a class="anchor" href="#changed-the-clip-is--x--not--x--width-and-height-must-be-multiples-of-16" aria-label="Link to this section">#</a></h3>
 <p>Type multiples of 16, such as 896 and 512.</p>
 <h2 id="saving">Saving<a class="anchor" href="#saving" aria-label="Link to this section">#</a></h2>
-<h3 id="save-clip-needs-ffmpeg-and-this-pc-has-none">Save Clip needs FFmpeg, and this PC has none.<a class="anchor" href="#save-clip-needs-ffmpeg-and-this-pc-has-none" aria-label="Link to this section">#</a></h3>
-<p>ComfyUI's <em>Save Video</em> needs none. To use <em>Save Clip</em>, run this and restart ComfyUI:</p>
+<h3 id="--written-without-ffmpeg-which-this-pc-lacks-or-which-failed">… · written without FFmpeg, which this PC lacks or which failed<a class="anchor" href="#--written-without-ffmpeg-which-this-pc-lacks-or-which-failed" aria-label="Link to this section">#</a></h3>
+<p>The clip is saved as H.264. For H.265 and ProRes, run this and restart ComfyUI:</p>
 <ul>
 <li>ComfyUI portable, in its folder: <code>python_embeded\python.exe -m pip install imageio-ffmpeg</code></li>
 <li>Any other, with the Python that starts ComfyUI: <code>python -m pip install imageio-ffmpeg</code></li>
 </ul>
-<h3 id="ffmpeg-could-not-write-the-clip-set-codec-to-h264-and-ten_bit-off-or-use-comfyuis-save-video">FFmpeg could not write the clip. Set codec to H.264 and ten_bit off, or use ComfyUI's 'Save Video'.<a class="anchor" href="#ffmpeg-could-not-write-the-clip-set-codec-to-h264-and-ten_bit-off-or-use-comfyuis-save-video" aria-label="Link to this section">#</a></h3>
-<p>The rest of the message comes from FFmpeg. For example, the disk is full, or this FFmpeg has no H.265.</p>
+<h3 id="---did-not-work-here">… · … did not work here<a class="anchor" href="#---did-not-work-here" aria-label="Link to this section">#</a></h3>
+<p>This FFmpeg can't write the <code>codec</code> you chose, so the clip is saved as H.264.</p>
+<h3 id="ffmpeg-could-not-write-the-clip-use-comfyuis-save-video">FFmpeg could not write the clip. Use ComfyUI's 'Save Video'.<a class="anchor" href="#ffmpeg-could-not-write-the-clip-use-comfyuis-save-video" aria-label="Link to this section">#</a></h3>
+<p>The rest of the message comes from FFmpeg.</p>
 <h3 id="--too-long-or-too-large-for-discords-10-mb">… · too long or too large for Discord's 10 MB<a class="anchor" href="#--too-long-or-too-large-for-discords-10-mb" aria-label="Link to this section">#</a></h3>
 <p>The clip is saved in the <code>quality</code> you chose. For Discord, make it shorter or smaller.</p>
 <h3 id="-is-not-in--refresh-the-page-and-choose-another-clip">… is not in …. Refresh the page and choose another clip.<a class="anchor" href="#-is-not-in--refresh-the-page-and-choose-another-clip" aria-label="Link to this section">#</a></h3>
 <p>The file for <em>Load Latent</em> was moved or deleted.</p>
 <h2 id="cheaper-attention">Cheaper attention<a class="anchor" href="#cheaper-attention" aria-label="Link to this section">#</a></h2>
 <h3 id="changed-attention-full-instead-of--because-this-clip-is-computed-in-pieces">CHANGED: Attention: full instead of …, because this clip is computed in pieces.<a class="anchor" href="#changed-attention-full-instead-of--because-this-clip-is-computed-in-pieces" aria-label="Link to this section">#</a></h3>
-<p>The clip does not fit on the card at once. In pieces, only full attention and Mamad-Attn work, and Mamad-Attn needs an RTX 30, 40 or 50 card. A smaller or shorter clip may fit without pieces.</p>
+<p>The clip does not fit on the card at once. In pieces, only full attention and Mamad-Attn work, and Mamad-Attn needs an RTX 30, 40 or 50 card or an A100. A smaller or shorter clip may fit without pieces.</p>
 <h3 id="changed-attention-full-in-the-whole-clip--was-to-start-in-step--and-the-clip-has--lower-first_step">CHANGED: Attention: full in the whole clip. … was to start in step …, and the clip has …. Lower first_step.<a class="anchor" href="#changed-attention-full-in-the-whole-clip--was-to-start-in-step--and-the-clip-has--lower-first_step" aria-label="Link to this section">#</a></h3>
 <p>Set <code>first_step</code> in <em>Attention</em> to 0: the node then chooses the step.</p>
 <h3 id="changed-attention-full-in-the-whole-clip-because-last_step--comes-before-step-">CHANGED: Attention: full in the whole clip, because last_step … comes before step ….<a class="anchor" href="#changed-attention-full-in-the-whole-clip-because-last_step--comes-before-step-" aria-label="Link to this section">#</a></h3>

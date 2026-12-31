@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>MAGI-2 Home: MAGI-2 in ComfyUI, on small and large PCs</title>
-<meta name="description" content="Needs an NVIDIA card. Non-commercial use only. Does it run on my PC? What do I take for 8, 12, 16, 24 or 32 GB?">
+<meta name="description" content="Write what happens, and get a video with sound: up to 30 seconds in one go, with your own people and voices. These ComfyUI nodes run MAGI-2 on your PC,...">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MAGI-2 Home">
-<meta property="og:description" content="Needs an NVIDIA card. Non-commercial use only. Does it run on my PC? What do I take for 8, 12, 16, 24 or 32 GB?">
+<meta property="og:description" content="Write what happens, and get a video with sound: up to 30 seconds in one go, with your own people and voices. These ComfyUI nodes run MAGI-2 on your PC,...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?ff749693">
-<script src="./site.js?ff749693" data-root="./"></script>
+<link rel="stylesheet" href="./site.css?46f12dab">
+<script src="./site.js?46f12dab" data-root="./"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.3</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.4</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -41,6 +41,7 @@
     <li><a href="workflows.html">All workflows</a></li>
     <li><a href="your-pc.html">Which settings for my PC?</a></li>
     <li><a href="without-a-card.html">Without a card of your own</a></li>
+    <li><a href="google-colab.html">On Google Colab</a></li>
     <li><a href="weights.html">Which weights?</a></li>
     <li><a href="clips.html">Gallery</a></li>
    </ul>
@@ -133,10 +134,15 @@
 <article class="wide">
 <section class="first">
  <div class="say">
-  <h1 id="comfyui-magi2-mamad">MAGI-2 in ComfyUI,<br>on small and large PCs</h1>
+  <h1 id="comfyui-magi2-mamad">From text to film,<br>on your own PC</h1>
   
 
-<p><a href="https://huggingface.co/sand-ai/MAGI-2">MAGI-2</a> turns a text into a video with sound. These ComfyUI nodes run the whole model on your PC, optimized for small and large setups: from 8 GB cards to workstations.</p>
+<p>Write what happens, and get a video with sound: up to 30 seconds in one go, with your own people and voices. These ComfyUI nodes run <a href="https://huggingface.co/sand-ai/MAGI-2">MAGI-2</a> on your PC, optimized for small and large setups: from 8 GB cards to workstations.</p>
+<ol>
+<li><a href="#your-first-clip">Install the nodes</a></li>
+<li>Open the main workflow and press <em>Download</em></li>
+<li>Press <em>Run</em></li>
+</ol>
 <p><strong>Needs an NVIDIA card. Non-commercial use only.</strong> <a href="faq.html#does-it-run-on-my-card">Does it run on my PC?</a> <a href="your-pc.html#what-to-take">What do I take for 8, 12, 16, 24 or 32 GB?</a></p>
 
 
@@ -150,10 +156,10 @@
 
 
 <section class="needs" id="what-you-need"><h2>What you need</h2><ul>
-<li>An RTX 30, 40 or 50, or a workstation card of these generations, <a href="your-pc.html">with 8 GB or more</a>, and NVIDIA driver 580 or newer. Or <a href="without-a-card.html">a rented card</a></li>
+<li>An RTX 30, 40 or 50, or a workstation card of these generations, <a href="your-pc.html">with 8 GB or more</a>, and <a href="https://www.nvidia.com/drivers">NVIDIA driver</a> 580 or newer. Or <a href="without-a-card.html">a rented card</a>, also <a href="google-colab.html">on Google Colab</a></li>
 <li>32 GB of RAM, <a href="your-pc.html#less-than-32-gb-of-ram">or less</a></li>
 <li>An NVMe SSD with 140 GB free. For <a href="weights.html">our larger weights</a>: 340 GB</li>
-<li><a href="https://www.comfy.org/download">ComfyUI</a> 0.50 or newer, with PyTorch for CUDA 12.8 or newer. On Linux, our installer can install it too</li>
+<li><a href="https://www.comfy.org/download">ComfyUI</a> 0.50 or newer: install it and start it once. On Linux, our installer can do that. An old one may lack PyTorch for CUDA 12.8 or newer</li>
 </ul>
 </section>
 
@@ -199,7 +205,7 @@
 <p>Or by hand, in the ComfyUI folder:</p>
 <pre class="shell"><code><span><i>git</i> <i>clone</i> <i>https://github.com/mamad8c/ComfyUI-MAGI2-Mamad</i> <i>custom_nodes/ComfyUI-MAGI2-Mamad</i>
 </span></code></pre>
-<p><strong>2. Open the main workflow.</strong> Restart ComfyUI. <em>MAGI-2 is ready</em> appears: press <em>Open it</em>. At any time: in ComfyUI's menu, <em>MAGI-2</em>, <em>main workflow</em>. It already holds a prompt.</p>
+<p><strong>2. Open the main workflow.</strong> Restart ComfyUI. <em>MAGI-2 is ready</em> appears: press <em>Open it</em>. ComfyUI's <em>issues found</em> belong to its own example, not to MAGI-2. At any time: in ComfyUI's menu, <em>MAGI-2</em>, <em>main workflow</em>. It already holds a prompt.</p>
 <p>With 8 GB on the card: in <em>Templates</em>, open <em>MAGI-2 Faster, 8 steps</em> instead, and set <code>size</code> to <em>small</em> in <em>Empty Latent</em>.</p>
 <p><strong>3. Press <em>Download</em></strong> in <em>Load Model</em>. It fetches what is still missing and puts it in place. You can stop it or close the page: <em>Continue</em> goes on from there.</p>
 <p><strong>4. Press <em>Only shot 1 (8 s)</em></strong> in <em>Empty Latent</em> for a short first try. Then press Run.</p>
@@ -233,7 +239,7 @@
 <li><strong><a href="reference/how-it-works.html#one-step">1, 2 or 4 bits per expert</a>,</strong> chosen in every step. The experts that matter most for your clip get more.</li>
 <li><strong><a href="your-pc.html#how-the-nodes-use-your-memory">Memory planned for you</a>.</strong> The nodes choose the fastest way for your card, RAM, size and length. A clip too large for the card is computed in pieces.</li>
 <li><strong><a href="workflows/several-clips.html">Shared reading</a>.</strong> With a slow SSD, four clips in one run took 2 min 11 s each instead of 6 min 56 s.</li>
-<li><strong><a href="reference/how-it-works.html#the-kernels">Kernels for RTX 30, 40 and 50</a>,</strong> ready compiled.</li>
+<li><strong><a href="reference/how-it-works.html#the-kernels">Kernels for RTX 30, 40 and 50 and the A100</a>,</strong> ready compiled.</li>
 </ul>
 
 </section>

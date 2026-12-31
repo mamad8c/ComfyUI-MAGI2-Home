@@ -12,14 +12,14 @@
 <meta property="og:title" content="Every setting">
 <meta property="og:description" content="The defaults work as they are. ComfyUI shows the same texts beside each node: select it and press i. Times are for 5 seconds at 896×512, unless noted. ᴬ...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?ff749693">
-<script src="../site.js?ff749693" data-root="../"></script>
+<link rel="stylesheet" href="../site.css?46f12dab">
+<script src="../site.js?46f12dab" data-root="../"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.3</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.4</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -41,6 +41,7 @@
     <li><a href="../workflows.html">All workflows</a></li>
     <li><a href="../your-pc.html">Which settings for my PC?</a></li>
     <li><a href="../without-a-card.html">Without a card of your own</a></li>
+    <li><a href="../google-colab.html">On Google Colab</a></li>
     <li><a href="../weights.html">Which weights?</a></li>
     <li><a href="../clips.html">Gallery</a></li>
    </ul>
@@ -496,7 +497,7 @@
 <td role="cell" data-column="Setting"><code>sound_strength</code> ᴬ</td>
 <td role="cell" data-column="Default">same</td>
 <td role="cell" data-column="Range">same, or -100 to 100</td>
-<td role="cell" data-column="What it does">How strongly the LoRA changes the sound: voices, noises, music. same: as <code>strength_model</code>. Sound good, picture too harsh: lower <code>strength_model</code> and write the old number here. With <code>strength_model</code> 0, only the sound changes. Experts always use <code>strength_model</code></td>
+<td role="cell" data-column="What it does">How strongly the LoRA changes the sound: voices, noises, music. same: as <code>strength_model</code>. Sound good, picture too harsh: lower <code>strength_model</code> and write the old number here. With <code>strength_model</code> 0, it works on the sound alone. The picture can still change a little, because the model makes both together. Experts always use <code>strength_model</code></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>start_percent</code> ᴬ</td>
@@ -2106,7 +2107,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>memory_seconds</code>, <code>memory_scale</code>, <code>seen_seconds</code>, <code>memory_noise</code>, <code>memory_until</code>, <code>match_detail</code> ᴬ</td>
-<td role="cell" data-column="Default">5, 0.5, 0, 0.08, 0.5, 1</td>
+<td role="cell" data-column="Default">0, 0.5, 1, 0.08, 0.5, 1</td>
 <td role="cell" data-column="Range"></td>
 <td role="cell" data-column="What it does">As in <a href="#magi-2-home-continue-clip"><em>Continue Clip</em></a></td>
 </tr>
@@ -2804,7 +2805,7 @@
 <td role="cell" data-column="Setting"><code>nearby_seconds</code></td>
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">-1 to 60, steps of 0.5</td>
-<td role="cell" data-column="What it does">For clips of 10 to 30 seconds, also with <code>method</code> on full. In the second half of the steps, each moment of the picture sees only so many seconds before and after it, and all sound, text and references. There it takes the place of <code>method</code>. Lower: faster. 0 and -1: off. Experimental</td>
+<td role="cell" data-column="What it does">For clips of 10 to 30 seconds, also with <code>method</code> on full. In the second half of the steps, each moment of the picture sees only so many seconds before and after it, and all sound, text and references. There it takes the place of <code>method</code>. Lower: faster. Try 4. 0: off. Experimental</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>
@@ -2931,7 +2932,7 @@
 <td role="cell" data-column="Setting"><code>refiner</code></td>
 <td role="cell" data-column="Default">auto</td>
 <td role="cell" data-column="Range">auto, installed files</td>
-<td role="cell" data-column="What it does">A file from <code>models/diffusion_models/magi2_refiner</code>. auto: BF16 if it is there, otherwise INT8</td>
+<td role="cell" data-column="What it does">A file from <code>models/diffusion_models/magi2_refiner</code>. auto: BF16 (13.5 GB) if it is there, otherwise INT8 (7 GB)</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>size</code></td>
@@ -3065,7 +3066,7 @@
 </table></div>
 <p>If decoding fails, the clip is saved in <code>output/latents</code>; <em>Load Latent</em> reads it.</p>
 <h2 id="magi-2-home-save-clip">MAGI-2 Home Save Clip<a class="anchor" href="#magi-2-home-save-clip" aria-label="Link to this section">#</a></h2>
-<p>Saves a clip as H.264, H.265 or ProRes in ComfyUI's folder <code>output</code>, with a number behind its name. Takes the place of <em>Create Video</em> and <em>Save Video</em>. Needs FFmpeg.</p>
+<p>Saves a clip as H.264, H.265 or ProRes in ComfyUI's folder <code>output</code>, with a number behind its name. Takes the place of <em>Create Video</em> and <em>Save Video</em>. H.265 and ProRes need FFmpeg; without it, the clip becomes H.264.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">

@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.6</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.7</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -97,6 +97,7 @@
     <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
     <li><a href="small-steps.html">Large clips, faster</a></li>
     <li><a href="attention.html">Cheaper attention</a></li>
+    <li><a href="shortcuts.html">Shortcuts: speed before quality</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
    </ul>
   </section>
@@ -136,6 +137,7 @@
 <h1 id="several-scenes">Several scenes</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#in-your-own-workflow">In your own workflow</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#for-one-scene">For one scene</a></li>
 <li class="l2"><a href="#time">Time</a></li>
@@ -157,8 +159,10 @@
 <li>Good: press Run for the next scene. Bad: set <code>run</code> to <em>scene again</em> and press Run. It gets another seed, and <code>run</code> goes back to <em>next scene</em>. Scenes made in one Run are made again together. A take that you ended with <em>Take it now</em> is made in full by <em>scene again</em>, with the same seed.</li>
 <li>To make the rest without stopping, set <code>run</code> to <em>all scenes</em>.</li>
 </ol>
-<p>Beside each scene stands how far it is: finished, running, next, or will be made again.</p>
+<p>Above the scenes stands what the next Run makes. Beside each scene stands how far it is, finished, running, next or will be made again, and whose look it gets from <code>people</code>.</p>
 <p>After a restart it goes on where it was. If you change the text of a scene, that scene, those made in one Run with it and the ones after it are made again.</p>
+<h2 id="in-your-own-workflow">In your own workflow<a class="anchor" href="#in-your-own-workflow" aria-label="Link to this section">#</a></h2>
+<p>Add <em>Scenes</em> and press <em>Connect</em> in the node. It connects the prompt, the sampler and <em>Save Scene</em>, and your prompt so far becomes the first scene.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
 <p>All in <em>Scenes</em>.</p>
 <div class="table" tabindex="0" role="region" aria-label="Table: Setting, What to do"><table role="table">
@@ -187,7 +191,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>people</code></td>
-<td role="cell" data-column="What to do">Who and what comes back, one line each: <code>woman: about sixty, short grey hair</code>. Each scene gets only the lines of those that it names, so that nobody appears where they don't belong. So write <em>the woman</em>, not <em>she</em>. Two names for one: <code>woman, nurse: about sixty</code></td>
+<td role="cell" data-column="What to do">Who and what comes back, one line each: <code>woman: about sixty, short grey hair</code>. Each scene gets only the lines of those that it names, so that nobody appears where they don't belong. So write <em>the woman</em>, not <em>she</em>. Two names for one: <code>woman, nurse: about sixty</code>. For your own pictures from <a href="references.html">References</a>: <code>ref_1 named [Anna]: her face and hair</code>, and the scenes say <em>Anna</em></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>first_frame</code></td>
@@ -203,12 +207,12 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>together</code></td>
-<td role="cell" data-column="What to do">0: every scene by itself. 10: scenes of up to 10 seconds in all are made in one Run, without a join, as far as it fits your PC. Another number is used as you type it. Finished scenes stay as they are</td>
+<td role="cell" data-column="What to do">How many seconds of the film one Run makes. 0: one scene. 10: as many scenes as fit into 10 seconds, if your PC has room for that; the others come with the next Run. There is no join between them, and the weights are read only once for all, which helps with a slow SSD. Another number is used as you type it. Finished scenes stay as they are</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="for-one-scene">For one scene<a class="anchor" href="#for-one-scene" aria-label="Link to this section">#</a></h2>
-<p>Set its seconds above its box. The other settings go into the box, above the text, each on its own line. <em>As one text</em> shows all scenes in one box, with a line <code>---</code> between two, for example to paste them.</p>
+<p>Set its seconds above its box. Switch <em>New shot</em> on for every scene that begins with another view, place or time: it gets no pictures from the scene before, so its colours stay clean. People come from <code>people</code> or your reference pictures. The other settings go into the box, above the text, each on its own line. <em>As one text</em> shows all scenes in one box, with a line <code>---</code> between two, for example to paste them.</p>
 <div class="table" tabindex="0" role="region" aria-label="Table: Line, What it does"><table role="table">
 <thead>
 <tr role="row">
@@ -231,7 +235,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="Line"><code>cut: yes</code></td>
-<td role="cell" data-column="What it does">A new place: nothing goes on from the scene before. With <code>together</code>: a new shot in the same clip</td>
+<td role="cell" data-column="What it does">The same as <em>New shot</em>: nothing goes on from the scene before. With <code>together</code>: a new shot in the same clip</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Line"><code>still: beach.png</code></td>
@@ -284,6 +288,8 @@
 <h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>A new LoRA or other steps change nothing.</strong> Finished scenes stay. Use <em>scene again</em>, or another <code>name</code>.</li>
+<li><strong>Coloured specks or too strong colours in a scene.</strong> It begins with another view than the one before ended with. Switch <em>New shot</em> on, then <em>scene again</em>.</li>
+<li><strong>Two views lie over each other.</strong> Give every camera view a scene or a <code>SHOT</code> line of its own.</li>
 <li><strong>A scene begins with another shot.</strong> <em>Save Scene</em> says so. <em>scene again</em> makes it with another seed.</li>
 <li><strong>The person does the same thing again.</strong> Write only what comes next.</li>
 </ul>
@@ -295,6 +301,7 @@
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#in-your-own-workflow">In your own workflow</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#for-one-scene">For one scene</a></li>
 <li class="l2"><a href="#time">Time</a></li>

@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>New sound for a video · MAGI-2 Home</title>
-<meta name="description" content="MAGI-2 Home New Sound makes speech and noises for any video, also a silent one. The pictures stay as they are. The old sound is not used.">
+<meta name="description" content="MAGI-2 Home New Sound makes speech and noises for any video, also a silent one. The pictures stay as they are.">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/new-sound.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="New sound for a video">
-<meta property="og:description" content="MAGI-2 Home New Sound makes speech and noises for any video, also a silent one. The pictures stay as they are. The old sound is not used.">
+<meta property="og:description" content="MAGI-2 Home New Sound makes speech and noises for any video, also a silent one. The pictures stay as they are.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css?46f12dab">
 <script src="../site.js?46f12dab" data-root="../"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.6</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.7</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -97,6 +97,7 @@
     <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
     <li><a href="small-steps.html">Large clips, faster</a></li>
     <li><a href="attention.html">Cheaper attention</a></li>
+    <li><a href="shortcuts.html">Shortcuts: speed before quality</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
    </ul>
   </section>
@@ -136,12 +137,13 @@
 <h1 id="new-sound-for-a-video">New sound for a video</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#keep-the-words-change-how-they-sound">Keep the words, change how they sound</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
 </ul>
 </details><div class="text">
 
-<p><em>MAGI-2 Home New Sound</em> makes speech and noises for any video, also a silent one. The pictures stay as they are. The old sound is not used.</p>
+<p><em>MAGI-2 Home New Sound</em> makes speech and noises for any video, also a silent one. The pictures stay as they are.</p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
 <li>
@@ -165,6 +167,14 @@
 </ol>
 <p><strong>Straight after a MAGI-2 clip:</strong> connect <code>images</code> and <code>fps</code> of <em>Decode</em> instead of a video.</p>
 <p><strong>A voice of your choice:</strong> connect a <a href="references.html#a-voice">reference</a> to <em>Text Encode</em> and <em>Encode References</em>, and its <code>ref_latents</code> to <em>New Sound</em>.</p>
+<h2 id="keep-the-words-change-how-they-sound">Keep the words, change how they sound<a class="anchor" href="#keep-the-words-change-how-they-sound" aria-label="Link to this section">#</a></h2>
+<p>Set <code>strength</code> to 0.6. The new sound then begins from the old one instead of from nothing, so that words and noises stay near their moment. A lower number keeps more of it.</p>
+<ul>
+<li><strong>A video from a file:</strong> its own sound is used.</li>
+<li><strong>A MAGI-2 clip:</strong> connect <code>samples</code> of the sampler to <code>old_sound</code>.</li>
+<li><strong>Pictures with a separate sound:</strong> connect the sound to <code>old_sound</code>.</li>
+</ul>
+<p>With a <a href="lora-8-steps.html#a-lora-for-the-sound">LoRA for the sound</a> in front of <code>model</code>, a finished clip gets that LoRA's sound and keeps its pictures. Make the clip itself without this LoRA.</p>
 <h2 id="settings-that-matter">Settings that matter<a class="anchor" href="#settings-that-matter" aria-label="Link to this section">#</a></h2>
 <div class="table" tabindex="0" role="region" aria-label="Table: Setting, What to do"><table role="table">
 <thead>
@@ -177,6 +187,10 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>steps</code></td>
 <td role="cell" data-column="What to do">16</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>strength</code></td>
+<td role="cell" data-column="What to do">1 for an all new sound, 0.6 to keep the words</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>seed</code></td>
@@ -206,6 +220,7 @@
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
 <li class="l2"><a href="#steps">Steps</a></li>
+<li class="l2"><a href="#keep-the-words-change-how-they-sound">Keep the words, change how they sound</a></li>
 <li class="l2"><a href="#settings-that-matter">Settings that matter</a></li>
 <li class="l2"><a href="#problems">Problems</a></li>
 </ul>

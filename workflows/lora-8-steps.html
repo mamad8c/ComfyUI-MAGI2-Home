@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>8 steps with Alissonerdx&#39;s LoRA · MAGI-2 Home</title>
-<meta name="description" content="Half the steps: 5 seconds at 896×512 take 1 min 24 s instead of 2 min 4 s on an RTX 5090. 16 steps without the LoRA give the better picture.">
+<meta name="description" content="Half the steps: 5 seconds at 896×512 take 1 min 24 s instead of 2 min 4 s on an RTX 5090. But the LoRA makes skin, cloth and feathers smoother. 16 steps...">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/lora-8-steps.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="8 steps with Alissonerdx&#39;s LoRA">
-<meta property="og:description" content="Half the steps: 5 seconds at 896×512 take 1 min 24 s instead of 2 min 4 s on an RTX 5090. 16 steps without the LoRA give the better picture.">
+<meta property="og:description" content="Half the steps: 5 seconds at 896×512 take 1 min 24 s instead of 2 min 4 s on an RTX 5090. But the LoRA makes skin, cloth and feathers smoother. 16 steps...">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css?46f12dab">
 <script src="../site.js?46f12dab" data-root="../"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.6</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.7</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -97,6 +97,7 @@
     <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
     <li><a href="small-steps.html">Large clips, faster</a></li>
     <li><a href="attention.html">Cheaper attention</a></li>
+    <li><a href="shortcuts.html">Shortcuts: speed before quality</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
    </ul>
   </section>
@@ -146,7 +147,7 @@
 </ul>
 </details><div class="text">
 
-<p>Half the steps: 5 seconds at 896×512 take 1 min 24 s instead of 2 min 4 s on an RTX 5090. 16 steps without the LoRA give the better picture.</p>
+<p>Half the steps: 5 seconds at 896×512 take 1 min 24 s instead of 2 min 4 s on an RTX 5090. But the LoRA makes skin, cloth and feathers smoother. 16 steps without it look more natural.</p>
 <div class="get"><a class="button" href="magi2_home_lora_8_steps.json" download aria-label="Download workflow magi2_home_lora_8_steps.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_lora_8_steps.json</code> In <em>Templates</em>: <em>MAGI-2 Faster, 8 steps</em></span></div><a class="shot" href="../pictures/magi2_home_lora_8_steps-large.webp"><img src="../pictures/magi2_home_lora_8_steps.webp" width="3000" height="922" alt="magi2_home_lora_8_steps.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
@@ -212,12 +213,14 @@
 <li>Add a second <em>Load LoRA</em> behind the first and choose the file. <code>strength_model</code> goes to 0 and <code>sound_strength</code> to 1 by themselves.</li>
 </ol>
 <p>The picture changes a little too, because MAGI-2 makes picture and sound together. The loudness can change by up to 5 dB.</p>
+<p><strong>To keep the picture exactly as it is,</strong> open the advanced settings of this <em>Load LoRA</em> and set <code>sound_when</code> to <em>after the picture</em> (experimental). The clip is made without the LoRA, then four more steps make only the sound anew with the same file. 5 s at 896×512 took 30 s longer (RTX 5090). Quiet noises, such as paper or the room, can get quieter.</p>
 <h2 id="other-loras">Other LoRAs<a class="anchor" href="#other-loras" aria-label="Link to this section">#</a></h2>
 <p><em>Load LoRA</em> takes every LoRA made for MAGI-2, without converting it. Put several nodes in a row to combine them. For ComfyUI's <em>KSampler</em>, use <em>MAGI-2 Home Load LoRA (KSampler)</em>.</p>
 <p>Alissonerdx's newer v4, <code>magi2_dmd2_v4_4-6step_WIP_g0120</code>, makes darker clips than v3. The <a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main/loras">current v3</a>, 113 MB, has the same name as ours and lacks layers 0, 1, 38 and 39.</p>
 <p>If you make LoRAs: write <code>&quot;use&quot;: &quot;strength_model 0.8, first_step 5&quot;</code> into the header of the file (<code>__metadata__</code>), and <em>Load LoRA</em> fills these values in when somebody chooses it.</p>
 <h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
 <ul>
+<li><strong>Skin looks like plastic.</strong> That's the LoRA. Press Ctrl+B on <em>Load LoRA</em> and set <code>steps</code> to 16. If that takes too long, keep 8 steps and try <code>strength_model</code> 0.4.</li>
 <li><strong>A person appears twice in a crowd, or a fast turn breaks.</strong> Try another seed, or 16 steps without the LoRA.</li>
 <li><strong>&quot;… is not a LoRA for MAGI-2&quot;</strong> The file was made for another model.</li>
 </ul>

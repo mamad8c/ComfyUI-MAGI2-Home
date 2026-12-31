@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.6</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.7</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -97,6 +97,7 @@
     <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
     <li><a href="small-steps.html">Large clips, faster</a></li>
     <li><a href="attention.html">Cheaper attention</a></li>
+    <li><a href="shortcuts.html">Shortcuts: speed before quality</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
    </ul>
   </section>
@@ -248,7 +249,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>About 10 seconds per shot. If <code>seconds</code> and the shots differ, <em>Empty Latent</em> says so and offers to change one of them. <a href="../prompts.html">More on prompts</a></p>
+<p>If two views lie over each other in your clip, give every view a SHOT of its own. If <code>seconds</code> and the shots differ, <em>Empty Latent</em> says so and offers to change one of them. <a href="../prompts.html">More on prompts</a></p>
 <h2 id="your-own-people">Your own people<a class="anchor" href="#your-own-people" aria-label="Link to this section">#</a></h2>
 <ol>
 <li>Under the prompt, press <em>+ Bruno</em> and choose a picture.</li>
@@ -325,6 +326,11 @@
 <td role="cell" data-column="Node">its own workflow</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="">more natural skin</td>
+<td role="cell" data-column="Setting"><code>steps</code> 16, and <em>Load LoRA</em> switched off with Ctrl+B: about twice the time</td>
+<td role="cell" data-column="Node"><em>Sampler (Advanced)</em></td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="">smoother movement</td>
 <td role="cell" data-column="Setting"><code>fps</code> 25, about twice the time</td>
 <td role="cell" data-column="Node"><em>Empty Latent</em></td>
@@ -357,7 +363,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>method</code>, <code>first_step</code></td>
 <td role="cell" data-column="Node"><em>Attention</em></td>
-<td role="cell" data-column="Value"><code>mamad</code>, 5</td>
+<td role="cell" data-column="Value"><code>mamad 0.5</code>, 5</td>
 <td role="cell" data-column="Why">the early steps decide what happens and see everything, <a href="attention.html#mamad-attn">Mamad-Attn</a> from step 5 saves time</td>
 </tr>
 <tr role="row">

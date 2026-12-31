@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.6</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.7</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -97,6 +97,7 @@
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
     <li><a href="workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
+    <li><a href="workflows/shortcuts.html">Shortcuts: speed before quality</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
    </ul>
   </section>
@@ -204,6 +205,10 @@
 </thead>
 <tbody>
 <tr role="row">
+<td role="cell" data-column="What you see">Skin looks like plastic</td>
+<td role="cell" data-column="What to do">Press Ctrl+B on <em>Load LoRA</em> and set <code>steps</code> to 16. It takes longer. <a href="workflows/lora-8-steps.html#problems">More</a></td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="What you see">Small faces break</td>
 <td role="cell" data-column="What to do">Use 896×512 instead of 640×368, and bring people closer to the camera. In a crowd at 1280×720: <a href="workflows/720p.html#problems">Problems</a></td>
 </tr>
@@ -288,6 +293,8 @@
 <p>The workflow names a VAE that is not on your PC. Choose <code>wan2.2_vae.safetensors</code> in <em>Load VAE</em>.</p>
 <h3 id="-is-incomplete--of--gb-download-it-again">… is incomplete: … of … GB. Download it again.<a class="anchor" href="#-is-incomplete--of--gb-download-it-again" aria-label="Link to this section">#</a></h3>
 <p>The download stopped early. Press <em>Download</em> in <em>Load Model</em>, or run the same command again: it goes on where it stopped.</p>
+<h3 id="this-entropack-gives-every-expert-its-own-precision-and-these-nodes-cant-read-that-kind-yet-choose-another-model-in-load-model-">This EntroPack gives every expert its own precision, and these nodes can't read that kind yet. Choose another model in 'Load Model', ….<a class="anchor" href="#this-entropack-gives-every-expert-its-own-precision-and-these-nodes-cant-read-that-kind-yet-choose-another-model-in-load-model-" aria-label="Link to this section">#</a></h3>
+<p>Your download is fine. Take an EntroPack without <code>perexpert</code> in its name for now. <a href="weights.html">Which weights?</a></p>
 <h3 id="-cannot-be-read-as-a-safetensors-file--delete-it-and-download-it-again">… cannot be read as a safetensors file: …. Delete it and download it again.<a class="anchor" href="#-cannot-be-read-as-a-safetensors-file--delete-it-and-download-it-again" aria-label="Link to this section">#</a></h3>
 <p>The file is damaged, or it is a web page saved under this name.</p>
 <h3 id="choose--in--first">Choose … in '…' first.<a class="anchor" href="#choose--in--first" aria-label="Link to this section">#</a></h3>
@@ -307,12 +314,14 @@
 <h2 id="the-card">The card<a class="anchor" href="#the-card" aria-label="Link to this section">#</a></h2>
 <h3 id="this-sampler-needs-an-nvidia-card-comfyui-is-running-without-one">This sampler needs an NVIDIA card. ComfyUI is running without one.<a class="anchor" href="#this-sampler-needs-an-nvidia-card-comfyui-is-running-without-one" aria-label="Link to this section">#</a></h3>
 <p>ComfyUI was started with <code>--cpu</code>, or PyTorch does not see the card. <code>nvidia-smi</code> in a terminal shows whether the driver does.</p>
-<h3 id="the-kernels-are-made-for-rtx-30-40-and-50-cards-and-for-the-a100-and--is-not-one-trying-anyway">The kernels are made for RTX 30, 40 and 50 cards and for the A100, and … is not one. Trying anyway.<a class="anchor" href="#the-kernels-are-made-for-rtx-30-40-and-50-cards-and-for-the-a100-and--is-not-one-trying-anyway" aria-label="Link to this section">#</a></h3>
+<h3 id="the-kernels-are-made-for-rtx-30-40-and-50-cards-and-for-the-a100-h100-and-h200-and--is-not-one-trying-anyway">The kernels are made for RTX 30, 40 and 50 cards and for the A100, H100 and H200, and … is not one. Trying anyway.<a class="anchor" href="#the-kernels-are-made-for-rtx-30-40-and-50-cards-and-for-the-a100-h100-and-h200-and--is-not-one-trying-anyway" aria-label="Link to this section">#</a></h3>
 <p>They are compiled for these cards. On another one they most likely do not load, and the next message follows.</p>
-<h3 id="the-kernels-of-this-version-did-not-load-on--they-are-made-for-rtx-30-40-and-50-cards-and-for-the-a100">The kernels of this version did not load on …. They are made for RTX 30, 40 and 50 cards and for the A100.<a class="anchor" href="#the-kernels-of-this-version-did-not-load-on--they-are-made-for-rtx-30-40-and-50-cards-and-for-the-a100" aria-label="Link to this section">#</a></h3>
+<h3 id="the-kernels-of-this-version-did-not-load-on--they-are-made-for-rtx-30-40-and-50-cards-and-for-the-a100-h100-and-h200">The kernels of this version did not load on …. They are made for RTX 30, 40 and 50 cards and for the A100, H100 and H200.<a class="anchor" href="#the-kernels-of-this-version-did-not-load-on--they-are-made-for-rtx-30-40-and-50-cards-and-for-the-a100-h100-and-h200" aria-label="Link to this section">#</a></h3>
 <p>This version does not run on your card. <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">Tell us which card you have</a>.</p>
 <h3 id="this-pytorch-does-not-know-rtx-50-cards-trying-anyway-if-it-fails-install-pytorch-for-cuda-128-or-newer-in-comfyuis-python">This PyTorch does not know RTX 50 cards. Trying anyway. If it fails, install PyTorch for CUDA 12.8 or newer in ComfyUI's Python.<a class="anchor" href="#this-pytorch-does-not-know-rtx-50-cards-trying-anyway-if-it-fails-install-pytorch-for-cuda-128-or-newer-in-comfyuis-python" aria-label="Link to this section">#</a></h3>
 <p>Install it in the same Python environment that starts ComfyUI.</p>
+<h3 id="the-kernels-for-h100-and-h200-did-not-load-with-this-nvidia-driver-install-version-595-or-newer-and-restart">The kernels for H100 and H200 did not load with this NVIDIA driver. Install version 595 or newer and restart.<a class="anchor" href="#the-kernels-for-h100-and-h200-did-not-load-with-this-nvidia-driver-install-version-595-or-newer-and-restart" aria-label="Link to this section">#</a></h3>
+<p>On a rented machine you can't change the driver: take another one, and look at the driver's version before you rent.</p>
 <h3 id="nvidia-driver-580-or-newer-is-needed-install-the-newest-one-and-restart-the-pc">NVIDIA driver 580 or newer is needed. Install the newest one and restart the PC.<a class="anchor" href="#nvidia-driver-580-or-newer-is-needed-install-the-newest-one-and-restart-the-pc" aria-label="Link to this section">#</a></h3>
 <p><a href="https://www.nvidia.com/drivers">Drivers by NVIDIA</a></p>
 <h3 id="the-nvidia-driver-stopped--code--restart-comfyui-if-it-happens-again-install-the-newest-nvidia-driver">The NVIDIA driver stopped … (code …). Restart ComfyUI. If it happens again, install the newest NVIDIA driver.<a class="anchor" href="#the-nvidia-driver-stopped--code--restart-comfyui-if-it-happens-again-install-the-newest-nvidia-driver" aria-label="Link to this section">#</a></h3>
@@ -378,7 +387,7 @@
 <p>The file for <em>Load Latent</em> was moved or deleted.</p>
 <h2 id="cheaper-attention">Cheaper attention<a class="anchor" href="#cheaper-attention" aria-label="Link to this section">#</a></h2>
 <h3 id="changed-attention-full-instead-of--because-this-clip-is-computed-in-pieces">CHANGED: Attention: full instead of …, because this clip is computed in pieces.<a class="anchor" href="#changed-attention-full-instead-of--because-this-clip-is-computed-in-pieces" aria-label="Link to this section">#</a></h3>
-<p>The clip does not fit on the card at once. In pieces, only full attention and Mamad-Attn work, and Mamad-Attn needs an RTX 30, 40 or 50 card or an A100. A smaller or shorter clip may fit without pieces.</p>
+<p>The clip does not fit on the card at once. In pieces, only full attention and Mamad-Attn work, and Mamad-Attn needs an RTX 30, 40 or 50 card or an A100, H100 or H200. A smaller or shorter clip may fit without pieces.</p>
 <h3 id="changed-attention-full-in-the-whole-clip--was-to-start-in-step--and-the-clip-has--lower-first_step">CHANGED: Attention: full in the whole clip. … was to start in step …, and the clip has …. Lower first_step.<a class="anchor" href="#changed-attention-full-in-the-whole-clip--was-to-start-in-step--and-the-clip-has--lower-first_step" aria-label="Link to this section">#</a></h3>
 <p>Set <code>first_step</code> in <em>Attention</em> to 0: the node then chooses the step.</p>
 <h3 id="changed-attention-full-in-the-whole-clip-because-last_step--comes-before-step-">CHANGED: Attention: full in the whole clip, because last_step … comes before step ….<a class="anchor" href="#changed-attention-full-in-the-whole-clip-because-last_step--comes-before-step-" aria-label="Link to this section">#</a></h3>
@@ -392,7 +401,7 @@
 <h3 id="mamad-attn--failed-in-step--layer--the-rest-of-the-clip-gets-full-attention-please-report-this-">Mamad-Attn … failed in step …, layer …. The rest of the clip gets full attention. Please report this: …<a class="anchor" href="#mamad-attn--failed-in-step--layer--the-rest-of-the-clip-gets-full-attention-please-report-this-" aria-label="Link to this section">#</a></h3>
 <p><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">Open an issue</a> with this line.</p>
 <h3 id="changed-attention-full-instead-of--this-version-of-comfy_kitchen-has-no-sol-attn-and-spark-attn-for-this-card-update-comfyui">CHANGED: Attention: full instead of …. This version of comfy_kitchen has no Sol-Attn and Spark-Attn for this card. Update ComfyUI.<a class="anchor" href="#changed-attention-full-instead-of--this-version-of-comfy_kitchen-has-no-sol-attn-and-spark-attn-for-this-card-update-comfyui" aria-label="Link to this section">#</a></h3>
-<p>The clip is made, but takes longer. If the message stays after the update, choose <code>mamad</code> or <code>full</code> in <em>Attention</em>.</p>
+<p>The clip is made, but takes longer. If the message stays after the update, choose <code>mamad 0.5</code> or <code>full</code> in <em>Attention</em>.</p>
 <h3 id="changed-attention-full-instead-of--which-does-not-work-on-this-pc-reason-">CHANGED: Attention: full instead of …, which does not work on this PC. Reason: …<a class="anchor" href="#changed-attention-full-instead-of--which-does-not-work-on-this-pc-reason-" aria-label="Link to this section">#</a></h3>
 <p>The clip is made, but takes longer. <a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/issues">Open an issue</a> with the reason.</p>
 <h2 id="small-steps">Small steps<a class="anchor" href="#small-steps" aria-label="Link to this section">#</a></h2>

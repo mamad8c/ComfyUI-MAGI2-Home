@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.6</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.7</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -97,6 +97,7 @@
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
     <li><a href="workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
+    <li><a href="workflows/shortcuts.html">Shortcuts: speed before quality</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
    </ul>
   </section>
@@ -135,6 +136,7 @@
 <p class="where reference">Reference</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#297">2.9.7</a></li>
 <li class="l2"><a href="#296">2.9.6</a></li>
 <li class="l2"><a href="#295">2.9.5</a></li>
 <li class="l2"><a href="#294">2.9.4</a></li>
@@ -169,6 +171,36 @@
 </ul>
 </details><div class="text">
 
+<h2 id="297">2.9.7<a class="anchor" href="#297" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li><em>Scenes</em>: if you add the node yourself, <em>Connect</em> links it to your workflow with one click. Each scene has a <em>New shot</em> switch, for a cut to another place. A line says which scenes the next Run makes and which come later</li>
+<li><em>Scenes</em>, <code>people</code>: also for your own pictures from <em>References</em>, such as <code>ref_1 named [Anna]: her face and hair</code>. Each scene shows whose look it gets</li>
+<li>A node that you add yourself says what isn't connected yet, and <em>Open the example</em> shows it in a finished workflow</li>
+<li><em>New Sound</em>: <code>strength</code>. Below 1, the words and their timing stay, and only the way they sound is made anew. <a href="workflows/new-sound.html#keep-the-words-change-how-they-sound">How</a>. Experimental</li>
+<li><em>Load LoRA</em>: <code>sound_when</code>. With <em>after the picture</em>, the picture stays exactly the same, and four more steps make only the sound anew with <a href="workflows/lora-8-steps.html#a-lora-for-the-sound">our LoRA for the sound</a>. 5 s at 896×512 took 30 s longer (RTX 5090). Experimental</li>
+<li>Runs on H100 and H200, for example on a rented machine. On an H200, 5 s at 720×512 with EntroPack 3.4 took 92 s</li>
+<li><a href="workflows/shortcuts.html"><em>Shortcuts</em></a>: some steps take results of an earlier step instead of computing them again. Faster, with less fine detail. Experimental, off by default</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li><em>Load Model</em>, <code>experts</code> auto: the first two steps use all experts, and after that every 2 seconds of the picture count by themselves. So a short shot in a long clip keeps the experts that only it needs. The same seed gives a slightly different clip</li>
+<li>Clips with several shots and <em>Small Steps</em>: at a cut, the shot before no longer shines through. Until now it could do so for up to half a second, and a person could look doubled. Where the camera itself moves fast, a few pictures can still show both shots</li>
+<li><em>Scenes</em>, <em>Continue Clip</em>: if the new part cuts to another shot, that shot stays as sharp as the model made it. Until now it could turn soft and pale, because it was matched to the shot before</li>
+<li>30 seconds at 720×512 on a 32 GB card: the last step no longer fills the card, so nothing is computed twice</li>
+<li>Change something after the sampler, such as <code>treble_db</code> or the file's name, and press Run again: it takes seconds. On Linux with little free RAM, ComfyUI forgot the finished clip, and all of it was computed again</li>
+<li>Main workflow: the preview no longer covers the finished video. The video has its own place beside the sampler</li>
+<li><em>Attention</em>: the list shows both versions of our own method, <code>mamad 0.7</code> and <code>mamad 0.5</code> (until now only <code>mamad</code>)</li>
+<li><code>experts</code> at 75% or 50%: a new choice of the experts that stay. With 75%, clips that go on from another one (<em>Continue Clip</em>, <em>Scenes</em>) no longer get light dots on people who move. <a href="workflows/fewer-experts.html">Fewer experts</a></li>
+<li>Decoding could stop with an error at a cut whose next shot shone through faintly for more than half a second</li>
+<li><code>mamad 0.7</code>: a clip that went on after a full graphics card or a restart could stop with an error</li>
+<li>A read speed that was measured far too low, for example during a download, no longer stays until you restart ComfyUI: the first step corrects it for the next clip</li>
+<li><em>Download weights</em>: QTIP Mix with 75% or 50% of the experts holds the new choice. Earlier downloads go on working. To use the new choice with them, add the other experts there: 25 GB if you have 88, 51 GB if you have 62</li>
+</ul>
+<p><strong>Changed</strong></p>
+<ul>
+<li><code>experts</code> at 75% or 50%: the same seed gives another clip, also in your saved workflows. With an earlier download, 75% stays as it was</li>
+</ul>
 <h2 id="296">2.9.6<a class="anchor" href="#296" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
@@ -819,6 +851,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#297">2.9.7</a></li>
 <li class="l2"><a href="#296">2.9.6</a></li>
 <li class="l2"><a href="#295">2.9.5</a></li>
 <li class="l2"><a href="#294">2.9.4</a></li>

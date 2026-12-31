@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.6</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.7</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -97,6 +97,7 @@
     <li><a href="../workflows/30-seconds.html">30 seconds at 1280×720</a></li>
     <li><a href="../workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="../workflows/attention.html">Cheaper attention</a></li>
+    <li><a href="../workflows/shortcuts.html">Shortcuts: speed before quality</a></li>
     <li><a href="../workflows/time-estimate.html">Know the time before you start</a></li>
    </ul>
   </section>
@@ -171,6 +172,7 @@
 <li class="l2"><a href="#magi-2-home-run-together">MAGI-2 Home Run Together</a></li>
 <li class="l2"><a href="#magi-2-home-for-ksampler">MAGI-2 Home for KSampler</a></li>
 <li class="l2"><a href="#magi-2-home-attention">MAGI-2 Home Attention</a></li>
+<li class="l2"><a href="#magi-2-home-shortcuts">MAGI-2 Home Shortcuts</a></li>
 <li class="l2"><a href="#magi-2-home-small-steps">MAGI-2 Home Small Steps</a></li>
 <li class="l2"><a href="#magi-2-home-encode-clip">MAGI-2 Home Encode Clip</a></li>
 <li class="l2"><a href="#magi-2-home-refiner">MAGI-2 Home Refiner</a></li>
@@ -199,7 +201,7 @@
 <tbody>
 <tr role="row">
 <td role="cell" data-column="For">Model and memory</td>
-<td role="cell" data-column="Nodes"><a href="#magi-2-home-load-model">Load Model</a> · <a href="#magi-2-home-load-lora">Load LoRA</a> · <a href="#magi-2-home-choose-quality">Choose Quality</a> · <a href="#magi-2-home-attention">Attention</a> · <a href="#magi-2-home-small-steps">Small Steps</a></td>
+<td role="cell" data-column="Nodes"><a href="#magi-2-home-load-model">Load Model</a> · <a href="#magi-2-home-load-lora">Load LoRA</a> · <a href="#magi-2-home-choose-quality">Choose Quality</a> · <a href="#magi-2-home-attention">Attention</a> · <a href="#magi-2-home-shortcuts">Shortcuts</a> · <a href="#magi-2-home-small-steps">Small Steps</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="For">Prompt</td>
@@ -439,7 +441,7 @@
 <td role="cell" data-column="Setting"><code>experts</code> ᴬ (<code>keep_experts</code>)</td>
 <td role="cell" data-column="Default">all</td>
 <td role="cell" data-column="Range">all, auto, 75%, 50%</td>
-<td role="cell" data-column="What it does">Experimental. How many of the model's experts are used. With fewer, less is read from the SSD, but the clip comes out differently and details may suffer. For single shots. In stories with several shots, cuts can blur. Clips that go on from another one can get light dots with 75% or 50%: use all or auto there. auto: the first step uses all, every other one the half that the step before asked for most. 75%, 50%: those that other clips needed most. Not with EntroPack. <a href="../workflows/fewer-experts.html">Fewer experts</a></td>
+<td role="cell" data-column="What it does">Experimental. How many of the model's experts are used. With fewer, less is read from the SSD, but the clip comes out differently and details may suffer. For single shots. In stories with several shots, cuts can blur. Clips that go on from another one can get light dots with 50%: take 75% or more there. auto: the first two steps use all, every other one the half that the step before asked for most. 75%, 50%: those that other clips needed most. Not with EntroPack. <a href="../workflows/fewer-experts.html">Fewer experts</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>experts_per_token</code> ᴬ (<code>top_k</code>)</td>
@@ -516,6 +518,12 @@
 <td role="cell" data-column="Default">1</td>
 <td role="cell" data-column="Range">0 to 1</td>
 <td role="cell" data-column="What it does">Where in the steps it ends. 1: after the last one</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>sound_when</code> ᴬ</td>
+<td role="cell" data-column="Default">with the picture</td>
+<td role="cell" data-column="Range">with the picture, after the picture</td>
+<td role="cell" data-column="What it does">When the LoRA changes the sound. <em>after the picture</em>: after the last step, four more steps make only the sound anew, and the picture stays exactly the same. 5 s at 896×512 took 30 s longer (RTX 5090). Experimental</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>
@@ -1849,7 +1857,7 @@
 </tbody>
 </table></div>
 <h2 id="magi-2-home-new-sound">MAGI-2 Home New Sound<a class="anchor" href="#magi-2-home-new-sound" aria-label="Link to this section">#</a></h2>
-<p>Makes new speech and noises for a finished video. The model sees a small copy of the pictures; the old sound is not used. Connect <code>audio</code> to <em>Create Video</em>, with the video's own pictures and frame rate, or to <em>Preview Audio</em>.</p>
+<p>Makes new speech and noises for a finished video. The model sees a small copy of the pictures. With strength below 1 it begins from the old sound. Connect <code>audio</code> to <em>Create Video</em>, with the video's own pictures and frame rate, or to <em>Preview Audio</em>.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
 <tr role="row">
@@ -1897,6 +1905,12 @@
 <td role="cell" data-column="What it does">As in <em>Sampler</em></td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="Setting"><code>strength</code></td>
+<td role="cell" data-column="Default">1</td>
+<td role="cell" data-column="Range">0.05 to 1</td>
+<td role="cell" data-column="What it does">How much of the sound is made again. 1: everything, without the old sound. To keep the words and their timing, try 0.6. All <code>steps</code> are made, whatever it says</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
@@ -1925,6 +1939,12 @@
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
 <td role="cell" data-column="What it does">From <em>Encode References</em>, for a voice of your choice</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>old_sound</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">For <code>strength</code> below 1: the sound to begin from. <code>samples</code> of the sampler, or an audio. Not needed if the video has its sound inside</td>
 </tr>
 </tbody>
 </table></div>
@@ -2067,7 +2087,7 @@
 <td role="cell" data-column="Setting"><code>people</code></td>
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">text</td>
-<td role="cell" data-column="What it does">Who and what comes back, one line each: <code>woman: about sixty, short grey hair</code>. Each scene gets only the lines of those that it names. Two names for one: <code>woman, nurse: about sixty</code></td>
+<td role="cell" data-column="What it does">Who and what comes back, one line each: <code>woman: about sixty, short grey hair</code>. Each scene gets only the lines of those that it names. Two names for one: <code>woman, nurse: about sixty</code>. For a picture from <em>References</em>: <code>ref_1 named [woman]: her face and hair</code></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>first_frame</code></td>
@@ -2085,7 +2105,7 @@
 <td role="cell" data-column="Setting"><code>together</code></td>
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 3600</td>
-<td role="cell" data-column="What it does">10: scenes of up to 10 s in all are made in one Run, without a join, as far as it fits your PC. Another number is used as you type it. <em>scene again</em> makes all of them again. Finished scenes stay as they are. 0: every scene by itself</td>
+<td role="cell" data-column="What it does">How many seconds of the film one Run makes. 0: one scene. 10: as many scenes as fit into 10 s, if your PC has room for that; the others come with the next Run. There is no join between them, and the weights are read only once for all. Another number is used as you type it. <em>scene again</em> makes all of them again. Finished scenes stay as they are</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>stills_first</code></td>
@@ -2769,7 +2789,7 @@
 <p>It is faster only when the card, not the SSD, sets the pace: long or large clips, or experts in RAM. <em>Time Estimate</em> counts it. Sound and text always use full attention.</p>
 <ul>
 <li><strong>mamad 0.7</strong>, our own, for RTX 50: compares about 1 in 5 pairs exactly, chosen token by token in every step; the rest counts through averages. Sound, text and references are always exact, and the first frame gets more pairs than the rest. Clips of more than 5 seconds at 12.5 fps, larger than 1280×720, with many references or computed in pieces use version 0.5 instead. Version 0.6 runs on RTX 30 and 40, in very small clips, and when the card has no room for 0.7. The report says so. On older cards it is much slower than full attention. If you see specks or dark spots, use full. <a href="../workflows/attention.html#mamad-attn">Mamad-Attn</a></li>
-<li><strong>mamad</strong>: version 0.5, for RTX 30, 40 and 50. Saved workflows keep it and give the same clip.</li>
+<li><strong>mamad 0.5</strong>: for RTX 30, 40 and 50. Saved workflows keep it and give the same clip. In API files it is written <code>mamad</code>.</li>
 <li><strong>sol</strong>, <strong>spark</strong> and <strong>spark adaptive</strong> need a current ComfyUI. Parts of references can be left out. A clip that is computed in pieces gets full attention, and a clip that has begun cannot change to pieces when the card gets full: after the <code>retries</code> of <em>Load Model</em>, it stops with an error.</li>
 <li><strong>flash (exact)</strong>, <strong>sageattention 2 (8-bit)</strong>, <strong>sageattention 3 (4-bit)</strong> and <strong>kitchen (8-bit)</strong> leave nothing out: another package computes full attention, in all steps and layers. If the package is missing, the clip gets our own full attention, and the report gives the command to install it. In pieces, too, our own computes. <a href="../workflows/attention.html#full-attention-from-other-packages">Compared</a></li>
 </ul>
@@ -2786,7 +2806,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>method</code></td>
 <td role="cell" data-column="Default">full</td>
-<td role="cell" data-column="Range">full, mamad 0.7, mamad, sol, spark, spark adaptive, flash (exact), sageattention 2 (8-bit), sageattention 3 (4-bit), kitchen (8-bit)</td>
+<td role="cell" data-column="Range">full, mamad 0.7, mamad 0.5, sol, spark, spark adaptive, flash (exact), sageattention 2 (8-bit), sageattention 3 (4-bit), kitchen (8-bit)</td>
 <td role="cell" data-column="What it does">mamad 0.7 chooses single tokens to compare exactly. sol does so with the blocks of 64 tokens that score high. spark groups similar tokens first and keeps a fixed share of the blocks. spark adaptive groups them and chooses by <code>tau</code>.</td>
 </tr>
 <tr role="row">
@@ -2829,7 +2849,7 @@
 <td role="cell" data-column="Setting"><code>full_layers</code> ᴬ</td>
 <td role="cell" data-column="Default">auto</td>
 <td role="cell" data-column="Range">text</td>
-<td role="cell" data-column="What it does">Layers from 0 to 39 that always use full attention. Ranges work: <code>0-3, 36-39</code>. Empty: none, except with mamad, where 0, 1, 38 and 39 always do. auto: the method chooses, and the report shows which</td>
+<td role="cell" data-column="What it does">Layers from 0 to 39 that always use full attention. Ranges work: <code>0-3, 36-39</code>. Empty: none, except with mamad 0.5, where 0, 1, 38 and 39 always do. auto: the method chooses, and the report shows which</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>nearby_seconds</code></td>
@@ -2842,6 +2862,56 @@
 <td role="cell" data-column="Default">—</td>
 <td role="cell" data-column="Range">wire</td>
 <td role="cell" data-column="What it does">From <em>Load Model</em> or <em>Load LoRA</em>. The output goes to the sampler</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="magi-2-home-shortcuts">MAGI-2 Home Shortcuts<a class="anchor" href="#magi-2-home-shortcuts" aria-label="Link to this section">#</a></h2>
+<p>Experimental. Speed before quality: some steps take results of an earlier step instead of computing them again. It goes between <em>Load Model</em>, or <em>Load LoRA</em>, and the sampler. <a href="../workflows/shortcuts.html">Which one to choose</a></p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Setting</th>
+<th role="columnheader">Default</th>
+<th role="columnheader">Range</th>
+<th role="columnheader">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>shortcut</code></td>
+<td role="cell" data-column="Default">off</td>
+<td role="cell" data-column="Range">off, balanced, fast, turbo</td>
+<td role="cell" data-column="What it does"><em>balanced</em>: every second step from step 5 on takes the experts' results of the step before and reads nothing from the SSD. <em>fast</em>, <em>turbo</em>: a step takes nearly everything from the step before, sound included, if the clip has hardly changed</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>first_step</code> ᴬ</td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 10000</td>
+<td role="cell" data-column="What it does">The first step that may take a shortcut. 0: step 5, with turbo step 4</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>last_step</code> ᴬ</td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 10000</td>
+<td role="cell" data-column="What it does">The last step that may take one. 0: with balanced all but the last step, with fast all but the last 3, with turbo all but the last 2</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>in_a_row</code> ᴬ</td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 10000</td>
+<td role="cell" data-column="What it does">How many steps one after the other may take one. 0: 1, with turbo 2</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>change</code> ᴬ</td>
+<td role="cell" data-column="Default">0</td>
+<td role="cell" data-column="Range">0 to 10</td>
+<td role="cell" data-column="What it does">For fast and turbo: how much the clip may have changed. Higher: more shortcuts, less exact. 0: 0.065 with fast, 0.08 with turbo</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>model</code></td>
+<td role="cell" data-column="Default">—</td>
+<td role="cell" data-column="Range">wire</td>
+<td role="cell" data-column="What it does">From <em>Load Model</em> or <em>Load LoRA</em></td>
 </tr>
 </tbody>
 </table></div>
@@ -3622,6 +3692,7 @@
 <li class="l2"><a href="#magi-2-home-run-together">MAGI-2 Home Run Together</a></li>
 <li class="l2"><a href="#magi-2-home-for-ksampler">MAGI-2 Home for KSampler</a></li>
 <li class="l2"><a href="#magi-2-home-attention">MAGI-2 Home Attention</a></li>
+<li class="l2"><a href="#magi-2-home-shortcuts">MAGI-2 Home Shortcuts</a></li>
 <li class="l2"><a href="#magi-2-home-small-steps">MAGI-2 Home Small Steps</a></li>
 <li class="l2"><a href="#magi-2-home-encode-clip">MAGI-2 Home Encode Clip</a></li>
 <li class="l2"><a href="#magi-2-home-refiner">MAGI-2 Home Refiner</a></li>

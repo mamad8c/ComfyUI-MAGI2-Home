@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.6</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.7</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -97,6 +97,7 @@
     <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
     <li><a href="small-steps.html">Large clips, faster</a></li>
     <li><a href="attention.html">Cheaper attention</a></li>
+    <li><a href="shortcuts.html">Shortcuts: speed before quality</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
    </ul>
   </section>
@@ -142,7 +143,7 @@
 </ul>
 </details><div class="text">
 
-<p>Experimental. MAGI-2 has 147,456 experts, and every step reads them from the SSD. With <code>experts</code> in <em>Load Model</em>, a clip uses only a part of them. That saves time on every PC that waits for its SSD. For single shots. In stories with several shots, cuts can blur. Clips that go on from another one (<em>Continue Clip</em>, <em>Scenes</em>) can get light dots with 75% or 50%: use <em>all</em> or <em>auto</em> there.</p>
+<p>Experimental. MAGI-2 has 147,456 experts, and every step reads them from the SSD. With <code>experts</code> in <em>Load Model</em>, a clip uses only a part of them. That saves time on every PC that waits for its SSD. For single shots. In stories with several shots, cuts can blur. Clips that go on from another one (<em>Continue Clip</em>, <em>Scenes</em>) can get light dots with 50%: take 75% or more there.</p>
 <ol>
 <li>In <em>Load Model</em>, open <em>More settings</em> and set <code>experts</code> to auto.</li>
 <li>Press Run.</li>
@@ -163,11 +164,11 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="experts">auto</td>
-<td role="cell" data-column="What it does">the first step uses all. Every other one uses half: those that the step before asked for most, chosen for picture, sound and text apart. What is still needed stays in RAM, so only new ones are read</td>
+<td role="cell" data-column="What it does">the first two steps use all. Every other one uses half: those that the step before asked for most, in any 2 seconds of the picture, in the sound or in the text. What is still needed stays in RAM, so only new ones are read</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="experts">75%, 50%</td>
-<td role="cell" data-column="What it does">from the first step on, only those that 20 other clips needed most</td>
+<td role="cell" data-column="What it does">from the first step on, only those that 25 other clips needed most</td>
 </tr>
 </tbody>
 </table></div>
@@ -209,7 +210,8 @@
 <p>If the card sets the pace on your PC, or all weights fit in RAM, fewer experts save little. The report says how long the card waited for the SSD.</p>
 <p>With more RAM, <em>auto</em> reads less, because what is still needed stays there. Calculated, not measured: with 57 GB of RAM for experts, a step reads 10 to 13 GB from the third step on.</p>
 <h2 id="a-smaller-download">A smaller download<a class="anchor" href="#a-smaller-download" aria-label="Link to this section">#</a></h2>
-<p><em>Download weights</em> in the right-click menu of <em>Load Model</em> also offers QTIP Mix with 75% or 50% of the experts: 88 or 62 GB instead of 113. If your disk has room, take 75%. <code>experts</code> is then 75% or 50%. The rest can be added there later, and nothing is loaded twice. <em>auto</em> and <em>all</em> need all of it.</p>
+<p><em>Download weights</em> in the right-click menu of <em>Load Model</em> also offers QTIP Mix with 75% or 50% of the experts: 88 or 62 GB instead of 113. 75% is the smallest size that we recommend. <code>experts</code> is then 75% or 50%. The rest can be added there later, and nothing is loaded twice. <em>auto</em> and <em>all</em> need all of it.</p>
+<p><strong>Downloaded before 2.9.7?</strong> The choice of experts is new since then: with 75%, clips that go on from another one no longer get light dots. Your files hold the earlier choice and go on working. <em>Download weights</em> adds the other experts, and your files can use the new choice: 25 GB if you have 88, 51 GB if you have 62.</p>
 <h2 id="it-is-made-for">It is made for<a class="anchor" href="#it-is-made-for" aria-label="Link to this section">#</a></h2>
 <p>QTIP Mix, our 1-2-4-bit weights, 4 bits and ConvRot, and with references, several prompts, <em>Small Steps</em> and <em>Scenes</em>. In <em>Run Together</em>, auto becomes 75%, because the clips share what is read. EntroPack packs many experts together, so there all are used.</p>
 

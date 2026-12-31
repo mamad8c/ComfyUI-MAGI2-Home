@@ -6,11 +6,11 @@
    "id": 1,
    "type": "MAGI2HomeLoadModel",
    "pos": [
-    580,
+    540,
     110
    ],
    "size": [
-    520,
+    440,
     114
    ],
    "flags": {},
@@ -49,11 +49,11 @@
    "id": 2,
    "type": "MAGI2HomeTextEncode",
    "pos": [
-    60,
+    40,
     110
    ],
    "size": [
-    460,
+    440,
     480
    ],
    "flags": {},
@@ -88,11 +88,11 @@
    "id": 3,
    "type": "MAGI2HomeEmptyLatent",
    "pos": [
-    60,
+    40,
     640
    ],
    "size": [
-    460,
+    440,
     350
    ],
    "flags": {},
@@ -146,7 +146,7 @@
    "id": 4,
    "type": "VAELoader",
    "pos": [
-    1160,
+    1560,
     640
    ],
    "size": [
@@ -180,7 +180,7 @@
    "id": 5,
    "type": "MAGI2HomeLoadLoRA",
    "pos": [
-    1160,
+    1560,
     110
    ],
    "size": [
@@ -219,12 +219,12 @@
    "id": 6,
    "type": "MAGI2HomeKSamplerAdvanced",
    "pos": [
-    580,
+    540,
     290
    ],
    "size": [
-    520,
-    330
+    440,
+    720
    ],
    "flags": {},
    "order": 5,
@@ -323,7 +323,7 @@
    "id": 7,
    "type": "PreviewAny",
    "pos": [
-    1980,
+    2380,
     580
    ],
    "size": [
@@ -357,7 +357,7 @@
    "id": 8,
    "type": "MAGI2HomeDecode",
    "pos": [
-    1980,
+    2380,
     110
    ],
    "size": [
@@ -419,7 +419,7 @@
    "id": 9,
    "type": "CreateVideo",
    "pos": [
-    1980,
+    2380,
     320
    ],
    "size": [
@@ -473,12 +473,12 @@
    "id": 10,
    "type": "SaveVideo",
    "pos": [
-    580,
-    670
+    1040,
+    110
    ],
    "size": [
-    520,
-    330
+    460,
+    560
    ],
    "flags": {},
    "order": 9,
@@ -526,14 +526,14 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Our best workflow: 30 seconds with sound in one go, 720×512, 8 steps.\n\n**Your first clip**\n\n1. Press *Download* in *Load Model*.\n2. Press *Only shot 1* in *Empty Latent*: 8 of the 30 seconds.\n3. Press *Run*. *Sampler* shows how long it takes on your PC.\n\nThe video appears in *Save Video* and in ComfyUI's folder `output/video`.\n\n**Your own clip:** keep the form of the prompt. Say who is in it, where, what one hears, then each shot with its times.\n\n**Your own people and voice:** press a name under the prompt and choose a picture or a sound. Then press *Use the picture*.\n\n**Your own first picture, last picture or sound:** press it in *Empty Latent*.\n\n**Go on from a clip:** press *Continue it* under the finished clip.\n\n**Faster:** `first_step` 2 in *Attention*, or fewer seconds.\n\n**More detail:** 1280×720.\n\nNeeds version 2.9.6 of these nodes or newer."
+    "Our best workflow: 30 seconds with sound in one go, 720×512, 8 steps.\n\n**Your first clip**\n\n1. Press *Download* in *Load Model*.\n2. Press *Only shot 1* in *Empty Latent*: 8 of the 30 seconds.\n3. Press *Run*. *Sampler* shows how long it takes on your PC.\n\nThe video appears in *Save Video* and in ComfyUI's folder `output/video`.\n\n**Your own clip:** keep the form of the prompt. Say who is in it, where, what one hears, then each shot with its times.\n\n**Your own people and voice:** press a name under the prompt and choose a picture or a sound. Then press *Use the picture*.\n\n**Your own first picture, last picture or sound:** press it in *Empty Latent*.\n\n**Go on from a clip:** press *Continue it* under the finished clip.\n\n**Faster:** `first_step` 2 in *Attention*, or fewer seconds.\n\n**More detail:** 1280×720.\n\n**More natural skin:** press Ctrl+B on *Load LoRA* and set `steps` to 16. It takes about twice as long.\n\nNeeds version 2.9.6 of these nodes or newer."
    ]
   },
   {
    "id": 12,
    "type": "MAGI2HomeAttention",
    "pos": [
-    1160,
+    1560,
     300
    ],
    "size": [
@@ -577,7 +577,7 @@
    "id": 13,
    "type": "MAGI2HomeSmallSteps",
    "pos": [
-    1610,
+    2010,
     110
    ],
    "size": [
@@ -623,7 +623,7 @@
    "id": 14,
    "type": "MAGI2HomeSmallSteps",
    "pos": [
-    1610,
+    2010,
     340
    ],
    "size": [
@@ -1311,9 +1311,9 @@
    "id": 1,
    "title": "1. Write your prompt, choose size and length",
    "bounding": [
-    40,
     20,
-    500,
+    20,
+    480,
     1010
    ],
    "color": "#3f789e",
@@ -1323,7 +1323,7 @@
    "id": 2,
    "title": "Settings: leave these as they are for your first clip",
    "bounding": [
-    1140,
+    1540,
     20,
     1280,
     1010
@@ -1333,11 +1333,23 @@
   },
   {
    "id": 3,
-   "title": "2. Press Download, then Run. Your video appears here",
+   "title": "2. Press Download, then Run",
    "bounding": [
-    560,
+    520,
     20,
-    560,
+    480,
+    1010
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "3. Your video appears here",
+   "bounding": [
+    1020,
+    20,
+    500,
     1010
    ],
    "color": "#3f789e",
@@ -1347,9 +1359,9 @@
    "id": 4,
    "title": "Your own pictures and sounds",
    "bounding": [
-    40,
+    20,
     1060,
-    2520,
+    2540,
     400
    ],
    "color": "#88a",

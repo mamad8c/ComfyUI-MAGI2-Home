@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.1</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -93,7 +93,6 @@
     <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
-    <li><a href="workflows/long-stories.html">A story of 60 seconds</a></li>
     <li><a href="workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
@@ -152,7 +151,7 @@
 <section class="needs" id="what-you-need"><h2>What you need</h2><ul>
 <li>An RTX 30, 40 or 50, or a workstation card of these generations, <a href="your-pc.html">with 8 GB or more</a>, and NVIDIA driver 580 or newer. Or <a href="without-a-card.html">a rented card</a></li>
 <li>32 GB of RAM, <a href="your-pc.html#less-than-32-gb-of-ram">or less</a></li>
-<li>An NVMe SSD with 340 GB free, or 135 GB for <a href="weights.html">the smallest weights</a></li>
+<li>An NVMe SSD with 140 GB free. For <a href="weights.html">our larger weights</a>: 340 GB</li>
 <li><a href="https://www.comfy.org/download">ComfyUI</a> 0.50 or newer, with PyTorch for CUDA 12.8 or newer. On Linux, our installer can install it too</li>
 </ul>
 </section>
@@ -189,18 +188,18 @@
 <h2 id="your-first-clip">Your first clip<a class="anchor" href="#your-first-clip" aria-label="Link to this section">#</a></h2>
 <p><strong>1. Install the nodes.</strong></p>
 <ul>
-<li><strong>Windows:</strong> right-click <a href="https://raw.githubusercontent.com/mamad8c/ComfyUI-MAGI2-Mamad/main/install_windows.bat">install_windows.bat</a>, choose <em>Save link as</em>, and double-click the file.</li>
+<li><strong>Windows:</strong> right-click <a href="https://raw.githubusercontent.com/mamad8c/ComfyUI-MAGI2-Mamad/main/install_windows.bat">install_windows.bat</a>, choose <em>Save link as</em>, and double-click the file. If Windows warns, press <em>More info</em>, then <em>Run anyway</em>.</li>
 <li><strong>Linux:</strong></li>
 </ul>
 <pre class="shell"><code><span><i>curl</i> <i>-fsSLO</i> <i>https://raw.githubusercontent.com/mamad8c/ComfyUI-MAGI2-Mamad/main/installer.py</i>
 </span><span><i>python3</i> <i>installer.py</i>
 </span></code></pre>
-<p>The installer finds ComfyUI, installs the nodes and offers the weights that fit your SSD: 133 to 338 GB with everything else. It asks before it changes anything. Stopped? Start it again, and it goes on.</p>
+<p>The installer finds ComfyUI, installs the nodes and offers the download: 134 GB, about 3 hours at 100 Mbit/s. It asks before it changes anything. Stopped? Start it again, and it goes on.</p>
 <p>Or by hand, in the ComfyUI folder:</p>
 <pre class="shell"><code><span><i>git</i> <i>clone</i> <i>https://github.com/mamad8c/ComfyUI-MAGI2-Mamad</i> <i>custom_nodes/ComfyUI-MAGI2-Mamad</i>
 </span></code></pre>
 <p><strong>2. Open the main workflow.</strong> Restart ComfyUI. <em>MAGI-2 is ready</em> appears: press <em>Open it</em>. At any time: in ComfyUI's menu, <em>MAGI-2</em>, <em>main workflow</em>. It already holds a prompt.</p>
-<p>With 8 GB on the card: in <em>Templates</em>, open <em>MAGI-2 Faster, 8 steps</em> instead, and set <code>width</code> to 640 and <code>height</code> to 368 in <em>Empty Latent</em>.</p>
+<p>With 8 GB on the card: in <em>Templates</em>, open <em>MAGI-2 Faster, 8 steps</em> instead, and set <code>size</code> to <em>small</em> in <em>Empty Latent</em>.</p>
 <p><strong>3. Press <em>Download</em></strong> in <em>Load Model</em>. It fetches what is still missing and puts it in place. You can stop it or close the page: <em>Continue</em> goes on from there.</p>
 <p><strong>4. Press <em>Only shot 1 (8 s)</em></strong> in <em>Empty Latent</em> for a short first try. Then press Run.</p>
 <p><strong>What you should see.</strong> The sampler <a href="workflows/text-to-video.html#the-preview">plays the unfinished clip</a> after every step. The finished video appears in <em>Save Video</em> and in ComfyUI's folder <code>output/video</code>.</p><figure class="recording"><video autoplay muted loop playsinline controls preload="metadata" src="pictures/sampler_preview.mp4" poster="pictures/sampler_preview-still.webp" width="810" height="1342" aria-label="The sampler node plays the clip while it computes"></video><figcaption>The preview with lighttaew2_2.safetensors: steps 8 to 11 of 16 at 640×368, real speed on a card with more than 24 GB.</figcaption></figure>

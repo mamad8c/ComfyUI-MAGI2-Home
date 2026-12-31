@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.1</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -93,7 +93,6 @@
     <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
-    <li><a href="workflows/long-stories.html">A story of 60 seconds</a></li>
     <li><a href="workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
@@ -134,6 +133,7 @@
 <p class="where reference">Reference</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#292">2.9.2</a></li>
 <li class="l2"><a href="#291">2.9.1</a></li>
 <li class="l2"><a href="#290">2.9.0</a></li>
 <li class="l2"><a href="#289">2.8.9</a></li>
@@ -163,6 +163,24 @@
 </ul>
 </details><div class="text">
 
+<h2 id="292">2.9.2<a class="anchor" href="#292" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li><em>Text Encode</em>: <code>negative_from</code> says when <code>negative</code> begins to act. 0: from the first step, if the thing still appears</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li><em>Download</em> in <em>Load Model</em> proposes the smallest complete set: 134 GB instead of 338 GB, about 3 hours at 100 Mbit/s. Our own weights are in the list above the button. Files that you have stay in use</li>
+<li>The examples open without a red message where your picture, sound or clip goes. Run says what to choose, with <em>Choose a file</em>, and <em>Leave it out</em> if the workflow works without it</li>
+<li>From Run to the first step, a line counts the seconds. If the sampler is off the screen, the progress also appears where the clip is saved</li>
+<li><em>Idea</em> says when it wrote fewer scenes than you asked for, with <em>Write again</em></li>
+<li><em>Empty Latent</em> says when <em>Idea</em> writes for another length. One press makes both the same</li>
+<li>Last enlargement in <em>Small Steps</em>: a newly trained network of ours, <code>wan2.2_latent_upscaler_v3_mamad8.safetensors</code> (234 MB). Fine detail such as fur is sharper. The main workflow, the examples and <em>Choose Quality</em> use it. Saved workflows keep the one they have</li>
+</ul>
+<p><strong>Known</strong></p>
+<ul>
+<li>Clips over 30 seconds in one go show coloured stains. Use <em>Scenes</em> or <em>Continue Clip</em> for longer films. The example of 60 seconds is gone until they are clean</li>
+</ul>
 <h2 id="291">2.9.1<a class="anchor" href="#291" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
@@ -196,6 +214,7 @@
 </ul>
 <p><strong>Known</strong></p>
 <ul>
+<li>Clips over 30 seconds in one go show coloured stains. Use <em>Scenes</em> or <em>Continue Clip</em> for longer films</li>
 <li><em>Talk</em>: the voice can change a little where the next part begins</li>
 </ul>
 <h2 id="290">2.9.0<a class="anchor" href="#290" aria-label="Link to this section">#</a></h2>
@@ -697,6 +716,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#292">2.9.2</a></li>
 <li class="l2"><a href="#291">2.9.1</a></li>
 <li class="l2"><a href="#290">2.9.0</a></li>
 <li class="l2"><a href="#289">2.8.9</a></li>

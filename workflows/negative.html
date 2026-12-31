@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.1</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -93,7 +93,6 @@
     <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="720p.html">1280×720</a></li>
     <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
-    <li><a href="long-stories.html">A story of 60 seconds</a></li>
     <li><a href="small-steps.html">Large clips, faster</a></li>
     <li><a href="attention.html">Cheaper attention</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
@@ -154,11 +153,15 @@
 <td role="cell" data-column="Setting"><code>negative_strength</code> ᴬ</td>
 <td role="cell" data-column="What to do">2.5. Higher if the thing still appears, lower if colors or shapes suffer. 0: off</td>
 </tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>negative_from</code> ᴬ</td>
+<td role="cell" data-column="What to do">0.25: it begins after a quarter of the steps. 0: from the first step, if the thing still appears. It can then change the whole scene</td>
+</tr>
 </tbody>
 </table></div>
 <p>ᴬ: under <em>Show advanced inputs</em></p>
 <h2 id="what-it-does">What it does<a class="anchor" href="#what-it-does" aria-label="Link to this section">#</a></h2>
-<p>Only the picture is pushed away from the negative prompt, not the sound. It works in steps 3 to 6 of 8, or 5 to 12 of 16: people, places and movement come from the prompt alone. The negative prompt goes through the model beside the clip, as a few more tokens.</p>
+<p>Only the picture is pushed away from the negative prompt, not the sound. By default it works in steps 3 to 6 of 8, or 5 to 12 of 16: people, places and movement come from the prompt alone. The negative prompt goes through the model beside the clip, as a few more tokens.</p>
 <p>It works with every method of <em>Attention</em>, with references, several prompts and <em>Small Steps</em>. For several prompts, give each its own <em>Text Encode</em> and connect them to <em>Join Texts</em>.</p>
 <p>It is left out, and the report says so:</p>
 <ul>

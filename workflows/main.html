@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.1</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -93,7 +93,6 @@
     <li><a href="lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="720p.html">1280×720</a></li>
     <li><a href="30-seconds.html">30 seconds at 1280×720</a></li>
-    <li><a href="long-stories.html">A story of 60 seconds</a></li>
     <li><a href="small-steps.html">Large clips, faster</a></li>
     <li><a href="attention.html">Cheaper attention</a></li>
     <li><a href="time-estimate.html">Know the time before you start</a></li>
@@ -149,7 +148,7 @@
 <video controls loop playsinline preload="none" width="720" height="512" poster="../samples/summer_games-still.webp" aria-label="Four neighbours blow soap bubbles, race on office chairs and catch a rubber duck as big as an armchair" src="../samples/summer_games.mp4"></video>
 <p>Made with this workflow in 5 minutes on an RTX 5090. <a href="../clips.html#neighbours-summer-games-30-seconds">Settings</a></p>
 <div class="get"><a class="button" href="magi2_home_main.json" download aria-label="Download workflow magi2_home_main.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_main.json</code> In <em>Templates</em>: <em>MAGI-2 Main workflow</em></span></div><a class="shot" href="../pictures/magi2_home_main-large.webp"><img src="../pictures/magi2_home_main.webp" width="3000" height="1515" alt="magi2_home_main.json as it looks in ComfyUI"><span>Open large picture</span></a>
-<p><strong>You need</strong> an NVIDIA card with 12 GB or more, 24 GB of RAM and 135 to 340 GB on an SSD. <a href="../weights.html">Which file for which PC</a></p>
+<p><strong>You need</strong> an NVIDIA card with 12 GB or more, 24 GB of RAM and 140 GB on an SSD. <a href="../weights.html">Other weights</a></p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
 <ol>
 <li>In ComfyUI's menu: <em>MAGI-2</em>, <em>main workflow</em>.</li>
@@ -368,8 +367,8 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>upscaler</code>, <code>detail</code></td>
 <td role="cell" data-column="Node">the two <em>Small Steps</em></td>
-<td role="cell" data-column="Value">v1, then v2 with 0.3</td>
-<td role="cell" data-column="Why">v1 keeps the contrast of the blurred start, v2 the clean lines near the end. <a href="30-seconds.html#the-upscaler">More</a></td>
+<td role="cell" data-column="Value">v1, then v3 with 0.3</td>
+<td role="cell" data-column="Why">v1 keeps the contrast of the blurred start, v3 the clean lines and fine detail near the end. <a href="30-seconds.html#the-upscaler">More</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>light</code></td>

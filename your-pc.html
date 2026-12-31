@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.1</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -93,7 +93,6 @@
     <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
-    <li><a href="workflows/long-stories.html">A story of 60 seconds</a></li>
     <li><a href="workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
@@ -158,7 +157,7 @@
 <tbody>
 <tr role="row">
 <td role="cell" data-column="Card memory">8 GB</td>
-<td role="cell" data-column="Workflow"><a href="workflows/lora-8-steps.html">8 steps</a>, with <code>width</code> 640 and <code>height</code> 368 in <em>Empty Latent</em></td>
+<td role="cell" data-column="Workflow"><a href="workflows/lora-8-steps.html">8 steps</a>, with <code>size</code> <em>small</em> in <em>Empty Latent</em></td>
 <td role="cell" data-column="Longest clip, with 32 GB of RAM ¹">12 seconds</td>
 </tr>
 <tr role="row">
@@ -183,7 +182,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>¹ Calculated, at 12.5 frames per second, if other programs use little of the card and the RAM. <a href="#the-longest-clip">More RAM and sizes</a></p>
+<p>¹ What fits, calculated at 12.5 frames per second, if other programs use little of the card and the RAM. Over 30 seconds in one go, clips show coloured stains: <a href="workflows/scenes.html"><em>Scenes</em></a> makes clean longer films. <a href="#the-longest-clip">More RAM and sizes</a></p>
 <p>The rest of your PC:</p>
 <div class="table" tabindex="0" role="region" aria-label="Table: You have, What to do"><table role="table">
 <thead>
@@ -202,8 +201,8 @@
 <td role="cell" data-column="What to do">Take 8 steps, or make several clips in one run. <a href="#a-slow-ssd">More</a></td>
 </tr>
 <tr role="row">
-<td role="cell" data-column="You have">less than 318 GB free on the SSD</td>
-<td role="cell" data-column="What to do">Press <em>Download</em> in <em>Load Model</em>: it proposes the best weights for which there is room. <a href="weights.html">Which weights?</a></td>
+<td role="cell" data-column="You have">less than 140 GB free on the SSD</td>
+<td role="cell" data-column="What to do">Press <em>Download</em> in <em>Load Model</em>: if another drive has room, it offers that one. <a href="weights.html">Which weights?</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="You have">a card with 8 GB</td>
@@ -393,7 +392,7 @@
 <p><strong>If the GB/s in the log fall during a clip,</strong> the SSD is too hot. A heat sink helps. So does a copy of the weights on a second SSD: the nodes then read from both. Switch it on once, with ComfyUI's Python in the folder of these nodes: <code>python engine/replicas.py FILE COPY</code>.</p>
 <p>A smaller picture hardly helps, because the same experts are read.</p>
 <h2 id="the-longest-clip">The longest clip<a class="anchor" href="#the-longest-clip" aria-label="Link to this section">#</a></h2>
-<p>Calculated: seconds at 12.5 frames per second, if other programs use 0.5 GB of the card and 4 GB of RAM. At 25 frames per second, expect about half.</p>
+<p>What fits, calculated: seconds at 12.5 frames per second, if other programs use 0.5 GB of the card and 4 GB of RAM. At 25 frames per second, expect about half. Over 30 seconds in one go, clips show coloured stains: <a href="workflows/scenes.html"><em>Scenes</em></a> makes clean longer films.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Card, RAM, 1280×720, 896×512, 640×368"><table role="table">
 <thead>
 <tr role="row">
@@ -511,7 +510,7 @@
 <p>The <a href="reference/report.html">report</a> says what was chosen. To choose yourself, use <code>piece_tokens</code>, <code>waiting_tokens</code> and <code>trunk_from_ssd</code> in <a href="reference/settings.html#magi-2-home-load-model">Load Model</a>.</p>
 <h2 id="a-rented-machine-or-a-container">A rented machine or a container<a class="anchor" href="#a-rented-machine-or-a-container" aria-label="Link to this section">#</a></h2>
 <p><a href="without-a-card.html">From an empty machine to the open page</a>: one command. <code>python3 installer.py --check</code> measures card, driver, RAM and drive in 30 seconds and installs nothing.</p>
-<p>Check these before you download 318 GB:</p>
+<p>Check these before you download 134 GB:</p>
 <ul>
 <li><strong>SSD:</strong> ask for a local NVMe SSD.</li>
 <li><strong>RAM:</strong> the limit of the container counts, not the RAM of the machine. The nodes stay below it.</li>

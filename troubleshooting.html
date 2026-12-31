@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.1</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.2</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -93,7 +93,6 @@
     <li><a href="workflows/lora-8-steps.html">8 steps with Alissonerdx&#39;s LoRA</a></li>
     <li><a href="workflows/720p.html">1280×720</a></li>
     <li><a href="workflows/30-seconds.html">30 seconds at 1280×720</a></li>
-    <li><a href="workflows/long-stories.html">A story of 60 seconds</a></li>
     <li><a href="workflows/small-steps.html">Large clips, faster</a></li>
     <li><a href="workflows/attention.html">Cheaper attention</a></li>
     <li><a href="workflows/time-estimate.html">Know the time before you start</a></li>
@@ -398,10 +397,10 @@
 <p>The node with more <code>small_steps</code> needs the larger <code>scale</code>, as in <a href="workflows/30-seconds.html#settings-that-matter">30 seconds at 1280×720</a>.</p>
 <h3 id="changed-small-steps-none-latent_image-already-holds-noise-and-that-cannot-be-made-smaller-set-small_steps-in-front-of-the-first-sampler">CHANGED: Small steps: none. latent_image already holds noise, and that cannot be made smaller. Set small_steps in front of the first sampler.<a class="anchor" href="#changed-small-steps-none-latent_image-already-holds-noise-and-that-cannot-be-made-smaller-set-small_steps-in-front-of-the-first-sampler" aria-label="Link to this section">#</a></h3>
 <p>With two samplers in a row, connect <em>Small Steps</em> to the first one.</p>
-<h3 id="small-steps-detail--changes-nothing-here-it-works-with-v2-of-our-upscaler">Small steps: detail … changes nothing here. It works with v2 of our upscaler.<a class="anchor" href="#small-steps-detail--changes-nothing-here-it-works-with-v2-of-our-upscaler" aria-label="Link to this section">#</a></h3>
-<p>Choose v2 in <code>upscaler</code>, or set <code>detail</code> to 0. v1 is as crisp as it gets.</p>
+<h3 id="small-steps-detail--changes-nothing-here-it-works-with-v2-and-v3-of-our-upscaler">Small steps: detail … changes nothing here. It works with v2 and v3 of our upscaler.<a class="anchor" href="#small-steps-detail--changes-nothing-here-it-works-with-v2-and-v3-of-our-upscaler" aria-label="Link to this section">#</a></h3>
+<p>Choose v3 in <code>upscaler</code>, or set <code>detail</code> to 0. v1 is as crisp as it gets.</p>
 <h3 id="changed-small-steps-detail-0-instead-of--because--is-missing-press-download-in-magi-2-home-small-steps">CHANGED: Small steps: detail 0 instead of …, because … is missing. Press Download in 'MAGI-2 Home Small Steps'.<a class="anchor" href="#changed-small-steps-detail-0-instead-of--because--is-missing-press-download-in-magi-2-home-small-steps" aria-label="Link to this section">#</a></h3>
-<p><code>detail</code> mixes our crisper upscaler v1 into v2, so it needs both files. The clip was made without it.</p>
+<p><code>detail</code> mixes our crisper upscaler v1 into v2 or v3, so it needs both files. The clip was made without it.</p>
 <h3 id="changed-small-steps--instead-of---holds-no-network-that-this-node-knows---is-for-latents-with--channels">CHANGED: Small steps: … instead of …. … holds no network that this node knows. / … is for latents with … channels.<a class="anchor" href="#changed-small-steps--instead-of---holds-no-network-that-this-node-knows---is-for-latents-with--channels" aria-label="Link to this section">#</a></h3>
 <p>The file in <code>upscaler</code> was made for another model. Choose another one in <em>Small Steps</em>.</p>
 <h3 id="changed-small-steps--instead-of--which-only-doubles-the-size-and-here-it-grows--times">CHANGED: Small steps: … instead of …, which only doubles the size, and here it grows … times.<a class="anchor" href="#changed-small-steps--instead-of--which-only-doubles-the-size-and-here-it-grows--times" aria-label="Link to this section">#</a></h3>

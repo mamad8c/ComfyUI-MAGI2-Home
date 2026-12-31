@@ -526,7 +526,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Our best workflow: 30 seconds with sound in one go, 720×512, 8 steps.\n\n**First try:** press *Only shot 1* in *Empty Latent*. That makes 8 seconds.\n\n**Your own clip:** keep the form of the prompt. Say who is in it, where, what one hears, then each shot with its times.\n\n**Your own people and voice:** press a name under the prompt and choose a picture or a sound. Then press *Use the picture*.\n\n**Your own first picture, last picture or sound:** press it in *Empty Latent*.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\n**Go on from a clip:** press *Continue it* under the finished clip.\n\n**Faster:** `first_step` 2 in *Attention*, or fewer seconds.\n\n**More detail:** 1280×720.\n\n**Files are missing?** Press *Download* in *Load Model*: it fetches them all.\n\nNeeds version 2.9.0 of these nodes or newer."
+    "Our best workflow: 30 seconds with sound in one go, 720×512, 8 steps.\n\n**First try:** press *Only shot 1* in *Empty Latent*. That makes 8 seconds.\n\n**Your own clip:** keep the form of the prompt. Say who is in it, where, what one hears, then each shot with its times.\n\n**Your own people and voice:** press a name under the prompt and choose a picture or a sound. Then press *Use the picture*.\n\n**Your own first picture, last picture or sound:** press it in *Empty Latent*.\n\n**Time:** *Sampler* shows it for your PC before you press *Run*.\n\n**Go on from a clip:** press *Continue it* under the finished clip.\n\n**Faster:** `first_step` 2 in *Attention*, or fewer seconds.\n\n**More detail:** 1280×720.\n\n**Files are missing?** Press *Download* in *Load Model*: it fetches them all.\n\nNeeds version 2.9.2 of these nodes or newer."
    ]
   },
   {
@@ -660,7 +660,7 @@
    "widgets_values": [
     6,
     0.75,
-    "wan2.2_latent_upscaler_v2_mamad8.safetensors",
+    "wan2.2_latent_upscaler_v3_mamad8.safetensors",
     0.3,
     0.3
    ]

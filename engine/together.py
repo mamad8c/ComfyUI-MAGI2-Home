@@ -155,7 +155,7 @@ class Worker:
 
 class Seat:
     """What a sampler finds in the place of its Session. run() takes the same settings and gives the same result."""
-    reports, many = (), 1                                            # many: generations of the run
+    reports, many, numbers = (), 1, None                             # many: generations of the run. numbers: no single clip can be stopped here
 
     def __init__(self, worker):
         self.worker, self.bar, self.notes = worker, (0, 1), []
@@ -508,6 +508,7 @@ def _setup(session, requests, exact, at_once, extra, say, check, device):
         c.ram_gb, c.stay = c.ram_gb - less, c.stay - less
     c.file, c.index, c.device, c.disk, c.slow, c.options, c.tokens, c.exact, c.passed = file, index, device, disk, slow, options, tokens, exact, 0
     c.disk_day, c.doubt = None if pc.get("ssd_gb_s") else S.speed_day(index), None
+    c.from_ssd = []                                                  # here every layer that is not on the card waits in RAM
     c.key = str(pc["experts"]), str(pc["trunk"]), c.ram_gb, pc.get("ssd_gb_s"), sessions._device(device), sessions.weights(file, index), c.together, lora.size_gb(loras, True), tuple(c.away)
     session.match(c.key, c.card_gb)
     if session.loader is None:

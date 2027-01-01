@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.9.8
+
+**Better**
+
+- [*Run Together*](workflows/different-clips.md) works again. Since 2.8.3 it computed all steps and then stopped with "'Seat' object has no attribute 'numbers'", and since 2.9.1 on a card that is too small for the whole model with "no attribute 'from_ssd'", before the first step
+
 ## 2.9.7
 
 **New**

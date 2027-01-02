@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.9.9
+
+**New**
+
+- *Load Model* reads Alissonerdx's EntroPacks per expert, those with `perexpert` in their name: 124 to 217 GB, a folder with 41 parts. [Which weights?](weights.md#entropack)
+
 ## 2.9.8
 
 **Better**

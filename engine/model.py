@@ -8,6 +8,7 @@ import torch.nn.functional as F
 from . import alike, experts, fewer, kernels as k, nearby
 from .trunk import Shuttle, layer_keys, layer_sizes
 from .layout import EXPERT_LAYERS, HEADS, LAYERS, ROUTE_SCALE, STREAMS, WIDTH, FPS, lengths, noise, rope, time_features, tokens
+from .order import follow, places
 from .when import forgets, hides, looks
 
 CHUNK = 8192
@@ -29,8 +30,10 @@ def pick(w, kind):
 
 
 class Layer:
-    """lora: what LoRAs add to this layer's matrices, see lora.py."""
-    def __init__(self, file, i, device, lora=None, active=None):
+    """lora: what LoRAs add to this layer's matrices, see lora.py. order: (moved, place), if the experts lie in another order, see order.py."""
+    place = None                                                    # [head][expert] -> where it lies
+
+    def __init__(self, file, i, device, lora=None, active=None, order=None):
         self.lora = lora or {}
         name = f"block.layers.{i}."
         get = lambda key, *shape: file.tensor(f"{name}{key}.weight").to(device).view(-1, *shape).contiguous()
@@ -47,8 +50,15 @@ class Layer:
             self.split, self.merge = dense("mlp.split_linear", 8192), dense("mlp.merge_linear", WIDTH)
             self.ffn = [(dense("mlp.shared_gate_up_proj", 4096), dense("mlp.shared_down_proj", WIDTH)),
                         (dense("mlp.modality_gate_up_proj", 4096), dense("mlp.modality_down_proj", WIDTH))]
-            self.router = get("mlp.moe_mlp.router", 256, 512).bfloat16().contiguous().view(4096, 512)
-            self.bias = fewer.masked(file.tensor(name + "mlp.moe_mlp.router.expert_bias").to(device).contiguous().view(-1), i, active)
+            self.router, bias = get("mlp.moe_mlp.router", 256, 512).bfloat16().contiguous().view(4096, 512), file.tensor(name + "mlp.moe_mlp.router.expert_bias").to(device).contiguous().view(-1)
+            if order:
+                moved, place = order
+                self.place = place[i - EXPERT_LAYERS[0]].tolist()
+                if moved is not None:
+                    self.router, bias = follow(moved[i - EXPERT_LAYERS[0]], self.router, bias)
+                if active is not None:
+                    active = active.gather(-1, place.argsort(-1).to(active.device))
+            self.bias = fewer.masked(bias, i, active)
         else:
             self.ffn = [(dense("mlp.gate_up_proj", 32768), dense("mlp.down_proj", WIDTH))]
 
@@ -201,16 +211,16 @@ class Clip:
 class Model:
     look = staticmethod(lambda layer: None)                         # with several clips: called after each one's part of a layer, before the next one takes memory
 
-    def __init__(self, file, device="cuda", check=lambda: None, trunk=None, loras=None, active=None, top_k=8):
-        """trunk: the layers that wait in RAM, see trunk.py. All others stay on the card. loras: {layer: {part: Lora}}, always on the card. active: [36, 16, 256] bool mask from fewer.py, or None. top_k: experts per token (1..8)."""
-        self.loras, self.active, self.top_k = loras or {}, active, top_k
+    def __init__(self, file, device="cuda", check=lambda: None, trunk=None, loras=None, active=None, top_k=8, order=None):
+        """trunk: the layers that wait in RAM, see trunk.py. All others stay on the card. loras: {layer: {part: Lora}}, always on the card. active: [36, 16, 256] bool mask from fewer.py, or None. top_k: experts per token (1..8). order: see order.py."""
+        self.loras, self.active, self.top_k, self.order = loras or {}, active, top_k, order
         self.device, self.text, self.energy, away = torch.device(device), {}, {}, trunk.away if trunk else []
         keys, rest = layer_keys(file)
         sizes, file = layer_sizes(file), file.load(self.device, check, keys=rest + [key for i in range(LAYERS) if i not in away for key in keys[i]])
         f = lambda key: file.tensor(key).to(device)
         self.embed = {n: (f(f"pre_adapter.{n}_embedder.weight"), f(f"pre_adapter.{n}_embedder.bias")) for n in ("video", "audio", "text")}
         self.final = [f(f"post_adapter.final_linear_{n}.weight") for n in ("video", "audio")]
-        self.layers = {i: Layer(file, i, device, self.loras.get(i), self.active) for i in range(LAYERS) if i not in away}
+        self.layers = {i: Layer(file, i, device, self.loras.get(i), self.active, self.order) for i in range(LAYERS) if i not in away}
         self.shuttle = Shuttle(trunk, sizes, self.device) if away else None
 
     def rest(self):
@@ -257,7 +267,7 @@ class Model:
 
     def back(self, file, check, trunk):
         texts = self.known
-        self.__init__(file, self.device, check, trunk, self.loras, **fewer.given(self), **({"top_k": self.top_k} if self.top_k != 8 else {}))
+        self.__init__(file, self.device, check, trunk, self.loras, **fewer.given(self), **({"top_k": self.top_k} if self.top_k != 8 else {}), **({"order": self.order} if self.order else {}))
         self.project(*texts)
 
     def project(self, *texts):
@@ -271,9 +281,10 @@ class Model:
     short = None                                                    # shortcuts.Shortcuts: steps that take results of an earlier one
     active = None                                                   # the experts that all clips use, see fewer.py. None: all
     top_k = 8                                                       # experts per token per head (8, 7 or 6)
+    order = None                                                    # of experts that lie elsewhere in their head, see order.py
 
     def layer(self, i):
-        return self.layers.get(i) or Layer(self.shuttle.get(i), i, self.device, self.loras.get(i), self.active)
+        return self.layers.get(i) or Layer(self.shuttle.get(i), i, self.device, self.loras.get(i), self.active, self.order)
 
     def layer_done(self, i):
         if i not in self.layers:
@@ -393,7 +404,7 @@ class Model:
                             found[j] = experts.add_head(weights, src, h, tok[h], w[h], counts[h], crew[j].sizes)                      # in place
                         for j, x in before.items():
                             src, tok, w, counts = waiting[j]
-                            changed[j].add(weights, x, h, tok[h], w[h], counts[h], src[:, h])
+                            changed[j].add(weights, x, h, tok[h], w[h], counts[h], src[:, h], *places(layer, h))
                         weights = src = tok = w = counts = before = x = None                    # else .5 GB would stay on the card through the next layer
                     del found[len(clips):]                                    # the plan for the next step follows the clips alone
                     note(layer.i - 2, h, found) if note else self.note(plan, layer.i, h, found)

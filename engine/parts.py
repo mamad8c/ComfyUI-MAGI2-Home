@@ -18,6 +18,7 @@ from . import experts, fewer, kernels as k, nearby, stream_int10 as S10
 from .cu import moved
 from .layout import HEADS, LAYERS, ROUTE_SCALE, STREAMS, WIDTH, time_features, tokens
 from .loader import lock, locked
+from .order import places
 from .when import looks
 
 CHUNK = 8192                                                        # as in model.py: 32-bit products may depend on how many rows they have
@@ -1176,7 +1177,7 @@ def head(layer, weights, p, h):
     x, tok, w, counts = p.inputs[h // 4][h % 4], p.tok[h], p.w[h], p.counts[h]
     experts.apply(weights, x[0], tok, w, counts, _into=out, _ready=x, _most=most, _shares=(k.cuda("shares"), energy))
     if h in p.raw:
-        lora.add(weights, p.raw[h], h, tok, w, counts, out)
+        lora.add(weights, p.raw[h], h, tok, w, counts, out, *places(layer, h))
     if h % 4 == 3:
         four = p.now.flatten(1)
         after = merge and type(merge)([(a[:, h * 512 - 1536:h * 512 + 512], b) for a, b in merge.parts]).down(four, p.sizes)      # a quarter of its input

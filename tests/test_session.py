@@ -252,8 +252,37 @@ def trunk_stays():
     print("The trunk stays on the card between two clips, also after Stop, and goes when another model, another choice of layers or an error needs its place.")
 
 
+def another_order():
+    """The trunk's routers follow the order of the experts. So a trunk that stayed on the card is only right for weights in the same order."""
+    import pathlib, tempfile
+    from tests.test_order import MOVED, PLAIN, known, pack
+
+    class Ordered(Model):
+        def __init__(self, *a, order=None):
+            super().__init__(*a)
+            self.order = order
+    s, how, usual = session.Session(), dict(card_gb=.20, bits=[1.] * 3), torch.arange(256).repeat(36, 16, 1)
+    with tempfile.TemporaryDirectory() as folder, known(), patch.object(session, "Model", Ordered), patch.object(Model, "weighs", 10 ** 9):
+        folder = pathlib.Path(folder)
+        packs = dict(plain=(index, usual), slabs=({**index, "id": "slabs", "file": pack("slabs", PLAIN, folder)}, usual),
+                     one=({**index, "id": "one", "file": pack("one", MOVED, folder)}, MOVED), two=({**index, "id": "two", "file": pack("two", MOVED.flip(0), folder)}, MOVED.flip(0)))
+        last = None
+        for name in ("plain", "one", "one", "plain", "plain", "slabs", "two", "two", "one", "two", "slabs", "plain"):
+            weights, lies = packs[name]
+            before = len(reused)
+            with patch.object(S, "check_experts", lambda f: weights):
+                run(s, **how); clean()
+            moved = s.rests[1].order[0] if s.rests[1].order else usual
+            assert torch.equal(moved, lies), f"{name} after {last}: the routers have another order than the experts"
+            assert (len(reused) > before) is (last is not None and packs[last][1] is lies), f"{name} after {last}: the trunk stays if the order does"
+            last = name
+        s.close(); clean()
+    print("After weights with another order of the experts, the trunk is read anew. With the same order it stays.")
+
+
 resident()
 trunk_stays()
+another_order()
 a = session.Session()
 v, u = run(a); clean()
 assert v.shape == (48, 2, 4, 4) and torch.isfinite(v).all() and not v.is_inference()

@@ -86,10 +86,6 @@ The workflow names a VAE that is not on your PC. Choose `wan2.2_vae.safetensors`
 
 The download stopped early. Press *Download* in *Load Model*, or run the same command again: it goes on where it stopped.
 
-### This EntroPack gives every expert its own precision, and these nodes can't read that kind yet. Choose another model in 'Load Model', ….
-
-Your download is fine. Take an EntroPack without `perexpert` in its name for now. [Which weights?](weights.md)
-
 ### … cannot be read as a safetensors file: …. Delete it and download it again.
 
 The file is damaged, or it is a web page saved under this name.

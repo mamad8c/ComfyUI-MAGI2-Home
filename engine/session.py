@@ -18,7 +18,7 @@ from types import SimpleNamespace
 import torch
 
 from . import estimate, fewer, give_back, kernels, latentflow, lora, plan as whole_plan, precision, references as R, resume, settings as S, shortcuts as Sh, when
-from . import against, cancel as C, early
+from . import against, cancel as C, early, order as places
 from .clips import share_out
 from .layout import EXPERT_LAYERS, FPS, LAYERS, first_step, lengths, token_count
 from .live import Live
@@ -761,7 +761,7 @@ class Session:
                 model = here.again(c.file, check, always, c.top_k)
             else:
                 say("Loading the trunk")
-                model = Model(c.file, c.device, check, self.trunk, always, **fewer.given(c), **({"top_k": c.top_k} if c.top_k != 8 else {}))
+                model = Model(c.file, c.device, check, self.trunk, always, **fewer.given(c), **places.given(c.index, c.file), **({"top_k": c.top_k} if c.top_k != 8 else {}))
         except torch.cuda.OutOfMemoryError:
             self._opened(check)                                         # the next try counts the free RAM
             raise
@@ -1205,8 +1205,8 @@ def _extra_slots(c):
 
 
 def _place(c):
-    """What of the trunk is on the card: the card, the weights, the layers that are not there, and the experts that its layers leave out."""
-    return _device(c.device), stamps(*_parts(c.file)), tuple(getattr(c, "from_ssd", ())), tuple(c.away), None if c.active is None else str(c.options["keep_experts"])
+    """What of the trunk is on the card: the card, the weights, the layers that are not there, the experts that its layers leave out, and the experts whose order its routers follow."""
+    return _device(c.device), stamps(*_parts(c.file)), tuple(getattr(c, "from_ssd", ())), tuple(c.away), None if c.active is None else str(c.options["keep_experts"]), stamps(*(p.path for p in places.moved_files(c.index)))
 
 
 def _named(loras):

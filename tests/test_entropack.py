@@ -120,7 +120,7 @@ class EntroPackTests(TestCase):
             with self.subTest(field=field, value=value), patch.dict(record, {field: value}):
                 with self.assertRaisesRegex(ValueError, "W_gate_up"):
                     _read(files)
-        with patch.dict(desc, dict(chunk_experts=32)), self.assertRaisesRegex(ValueError, "own precision.*Choose another model"):       # a whole file of another kind: another download of it wouldn't help
+        with patch.dict(desc, dict(chunk_experts=32)), self.assertRaisesRegex(ValueError, "or 128 of 32"):      # says 32, but has the slabs of 64
             _read(files)
 
     def test_shares_full_heads_on_card_and_level_reads_in_ram(self):

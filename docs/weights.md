@@ -8,7 +8,7 @@
 | the same with [75% or 50% of the experts](workflows/fewer-experts.md), experimental | 88 or 62 GB | cut out of Alissonerdx's file by *Download* | if your disk has no room for it. The clips differ. With 50%, faces lose detail |
 | `magi2_1-2-4bit.safetensors` | 318 GB | [Mamad8](https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit) | to set the precision yourself, from 1 to 4 bits, for clips smaller than 896×512, or to read less from the SSD per step |
 | `magi2_qtip_2bit.safetensors` | 137 GB | Alissonerdx | for 2 bits everywhere |
-| [EntroPack](#entropack) | 114 to 213 GB | Alissonerdx | if you have it, or to mix sizes |
+| [EntroPack](#entropack) | 114 to 217 GB | Alissonerdx | if you have it, or to mix sizes |
 | `magi2_w4a8_int.safetensors` | 275 GB | Alissonerdx | for 4 bits everywhere, or if you have it. It reads three times as much per step, so it needs a very fast SSD |
 | [LatentFlow](#latentflow), experimental | 123 to 272 GB | Alissonerdx | if you have it: the folder `lf_progressive` |
 | [INT4 ConvRot](https://huggingface.co/mesmertech/MAGI-2-INT4-ConvRot), experimental | 245 GB | mesmertech | if you have it: the folder with its 41 parts and index |
@@ -80,7 +80,19 @@ Put one [EntroPack file](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/
 |---|---|---|---|---|---|
 | Size | 114 GB | 131 GB | 149 GB | 190 GB | 213 GB |
 
-**Not yet:** EntroPacks with `perexpert` in their name.
+**Per expert:** some experts get up to 5 bits, others only 1.2 to 1.6.
+
+| Bits on average | 1.8 | 2.2 | 3 | 3.4 |
+|---|---|---|---|---|
+| Size | 124 GB | 147 GB | 193 GB | 217 GB |
+
+They come in parts, and *Download* doesn't offer them yet. The first one, for example, in ComfyUI's folder `models`:
+
+```bash
+hf download Alissonerdx/MAGI-2-ComfyUI --include "entropack_perexpert_1.8b_sharded/*" --local-dir diffusion_models
+```
+
+Then refresh the page and choose the folder in *Load Model*. *EntroPack Mix* can't mix them.
 
 **In parts:** keep all 41 files and `model.safetensors.index.json` in one folder under `models/diffusion_models` and choose the folder.
 

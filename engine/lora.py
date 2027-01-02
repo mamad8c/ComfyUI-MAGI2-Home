@@ -144,9 +144,10 @@ class ExpertLora:
         return sum(x.nbytes for _, stacks in self.heads.values() for pair in stacks.values() for x in pair)
 
     @torch.inference_mode()
-    def add(self, bank, x, head, tokens, weights, counts, out):
-        """Adds to out [T, 512] what the LoRAs change in this head: D' act(G' x) - D act(G x), for the calls of the experts that have one. x: the head's input."""
+    def add(self, bank, x, head, tokens, weights, counts, out, place=None):
+        """Adds to out [T, 512] what the LoRAs change in this head: D' act(G' x) - D act(G x), for the calls of the experts that have one. x: the head's input. place: where each expert lies in the bank, see order.py."""
         ids, stacks = self.heads[head]
+        ids = [place[e] for e in ids] if place else ids
         counts, d = counts.tolist(), x.device
         starts, places = [0], []
         for n in counts:

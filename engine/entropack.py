@@ -6,7 +6,7 @@ from functools import lru_cache
 
 import torch
 
-from . import one_size as fixed
+from . import one_size as fixed, order
 from .entropack_trunk import rotate_int8
 from .files import check_full
 from .loader import UNIT
@@ -66,13 +66,13 @@ class Files(fixed.Files):
 
 
 def slabs(files, name, rows, width):
+    """[(where, size, info)], in the order of the experts. A slab holds 64 experts, or 32 in the EntroPacks per expert."""
     desc = files.meta.get(name, {})
     chunks = desc.get("chunks", [])
-    if desc.get("chunk_experts") == 32:
-        raise ValueError("This EntroPack gives every expert its own precision, and these nodes can't read that kind yet. Choose another model in 'Load Model', for example an EntroPack without 'perexpert' in its name.")
+    each = desc.get("chunk_experts")
     if (desc.get("kind") != "moe_entropack" or desc.get("orig_shape") != [4096, rows, width]
-            or desc.get("chunk_experts") != 64 or not isinstance(chunks, list) or len(chunks) != 64):
-        raise ValueError(f"{name} needs 64 slabs of 64 experts.")
+            or type(each) is not int or each not in (32, 64) or not isinstance(chunks, list) or len(chunks) != 4096 // each):
+        raise ValueError(f"{name} needs 64 slabs of 64 experts, or 128 of 32.")
     result = []
     for i, info in enumerate(chunks):
         key = f"{name}.ep_slab_{i:03d}"
@@ -80,8 +80,8 @@ def slabs(files, name, rows, width):
         rate = info.get("target_bpp") if isinstance(info, dict) else None
         if (type(rate) not in (int, float) or not 0 < rate <= 16
                 or dtype != "U8" or shape != [size] or size != info.get("bytes") or size < 8
-                or info.get("dtype") != "bfloat16" or info.get("orig_shape") != [64, rows, width]
-                or info.get("shape") != [64 * rows, width] or info.get("experts") != [64 * i, 64 * (i + 1)]):
+                or info.get("dtype") != "bfloat16" or info.get("orig_shape") != [each, rows, width]
+                or info.get("shape") != [each * rows, width] or info.get("experts") != [each * i, each * (i + 1)]):
             raise ValueError(f"{key} is missing or has the wrong size.")
         result.append((at, size, info))
     return result
@@ -91,14 +91,19 @@ def read_index(path):
     files = Files(path)
     for part in files.parts:
         check_full(part.path, {k: v[2:] for k, v in part.at.items() if ".moe_mlp.W_" in k})
+    order.of(dict(file=files))                                      # weights whose order nobody knows are refused here, not in the middle of a clip
     heads, slots, forms, chunks = [], [], [], []
     total = 0
     for layer in fixed.LAYERS_WITH:
         banks = [slabs(files, f"block.layers.{layer}.mlp.moe_mlp.{w}", rows, width) for w, rows, width in fixed.MATRICES]
+        moved = {bool(files.meta.get(f"block.layers.{layer}.mlp.moe_mlp.{w}", {}).get("permuted")) for w in ("W_gate_up", "W_down", "router.weight", "router.expert_bias")}
+        if len(moved) > 1:
+            raise ValueError(f"Layer {layer} in {path} has its experts in another order than its router. Download the weights again, or choose others in Load Model.")
         for h in range(16):
             parts, info, ram, card = [], [], 0, 0
             for bank in banks:
-                for at, size, chunk in bank[4*h:4*h+4]:
+                n = len(bank) // 16
+                for at, size, chunk in bank[n*h:n*h+n]:
                     skip = at % PAGE
                     span = -(-(skip + size) // PAGE) * PAGE
                     parts.append((at - skip, ram, skip, span, card, size))
@@ -109,7 +114,8 @@ def read_index(path):
             slots.append(-(-max(ram, card) // UNIT) * UNIT)
             heads.append(parts)
             chunks.append(info)
-            forms.append([(info[i]["target_bpp"], 0, None) for i in (0, 4)])
+            half = len(banks[0]) // 16
+            forms.append([(sum(x["target_bpp"] for x in some) / len(some), 0, None) for some in (info[:half], info[half:])])
     bits = round(total * 8 / (len(heads) * 256 * sum(r * w for _, r, w in fixed.MATRICES)), 3)
     names = [p.path for p in files.parts]
     return dict(name=str(path), files=names, segments=heads, chunks=chunks, forms=forms, slots=slots, slot=max(slots),
@@ -209,18 +215,20 @@ def decode_head(card, start, segments, chunks):
         from .experts import decode_entropack
         slabs = [card.narrow(0, start + p, n) for *_, p, n in segments]
         specs = [info[_SPEC] for info in chunks]
-        return decode_entropack(slabs[:4], slabs[4:], specs[:4], specs[4:])
+        n = len(slabs) // 2
+        return decode_entropack(slabs[:n], slabs[n:], specs[:n], specs[n:])
     # Reference decoder for comparison with the native kernel.
-    result = []
+    result, n = [], len(segments) // 2
+    each = 256 // n
     for m, (_, rows, width) in enumerate(fixed.MATRICES):
         out = torch.empty((256, rows, width), device=card.device, dtype=torch.int8)
         scales = torch.empty((256, rows), device=card.device, dtype=torch.float32)
-        for j in range(4):
-            i, a = 4 * m + j, 64 * j
-            p, n = segments[i][4:]
-            codes, scale = decode_matrix(card.narrow(0, start + p, n), (64 * rows, width), chunks[i])
-            store_codes(out[a:a+64], codes)
-            scales[a:a+64].copy_(scale.view(64, rows))
+        for j in range(n):
+            i, a = n * m + j, each * j
+            p, size = segments[i][4:]
+            codes, scale = decode_matrix(card.narrow(0, start + p, size), (each * rows, width), chunks[i])
+            store_codes(out[a:a+each], codes)
+            scales[a:a+each].copy_(scale.view(each, rows))
             del codes, scale
         result.extend((out, scales))
     return result

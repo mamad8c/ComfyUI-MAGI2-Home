@@ -16,7 +16,7 @@ from types import SimpleNamespace
 import torch
 
 from . import fewer, lora, nearby, precision, references as R, settings as S, when
-from . import cancel as C
+from . import cancel as C, order as places
 from .layout import LAYERS, lengths, token_count
 from .loader import UNIT, Plan, make_plan
 from .model import HEADS, Clip, Model
@@ -662,7 +662,7 @@ def _run(home, session, crew, jobs, exact, at_once, node_id, check, progress, ex
         if here:
             model, here = here.again(c.file, check, always, c.top_k), None
         else:
-            model = Model(c.file, device, check, session.trunk, always, **fewer.given(c), **({"top_k": c.top_k} if c.top_k != 8 else {}))
+            model = Model(c.file, device, check, session.trunk, always, **fewer.given(c), **places.given(c.index, c.file), **({"top_k": c.top_k} if c.top_k != 8 else {}))
         model.sets = sets
         model.project(*(t for g in requests for t in g.request.texts))
         model.look = spare = S.Spare(device, c.options["keep_free_gb"], max(c.tokens))

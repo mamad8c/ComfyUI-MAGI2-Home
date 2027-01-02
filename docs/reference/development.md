@@ -22,7 +22,7 @@ Where to begin reading:
 | one run, from the checks to the last step | `engine/session.py` |
 | what fits the PC, bits per step | `engine/settings.py`, `engine/plan.py`, `engine/precision.py` |
 | choosing and reading the experts | `engine/loader.py`, `engine/pieces.py` |
-| other weights | `engine/one_size.py`, `engine/qtip.py`, `engine/entropack.py` |
+| other weights | `engine/one_size.py`, `engine/qtip.py`, `engine/entropack.py`, `engine/order.py` |
 | the layers, those that wait in RAM, LoRAs | `engine/model.py`, `engine/trunk.py`, `engine/lora.py` |
 | the card's programs | `engine/kernels.py`, `engine/experts.py` |
 | a clip in pieces, the first steps at a smaller size | `engine/parts.py`, `engine/small.py`, `engine/upscale.py` |

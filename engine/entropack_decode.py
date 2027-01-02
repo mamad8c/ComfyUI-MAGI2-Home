@@ -1221,8 +1221,7 @@ def decode_experts(
 
         can_fuse = (
             int8_stage
-            and 1 <= len(gate_slabs) <= 4
-            and 1 <= len(down_slabs) <= 4
+            and (len(gate_slabs) <= 4 and len(down_slabs) <= 4 or len(gate_slabs) == len(down_slabs))
             and len(set(gate_counts)) == 1
             and len(set(down_counts)) == 1
             and work_scratch.numel() >= SCRATCH_BYTES
@@ -1237,43 +1236,43 @@ def decode_experts(
         if use_fused:
             g_slabs = tuple(_prepare_slab(s, w) for s, w in zip(gate_slabs, gate_whats))
             d_slabs = tuple(_prepare_slab(s, w) for s, w in zip(down_slabs, down_whats))
-            all_slabs = (*g_slabs, *d_slabs)
             batch_buf = work_scratch.narrow(0, BATCH_SCRATCH_OFFSET, BATCH_SCRATCH_BYTES)
             err = work_scratch.narrow(0, ERROR_OFFSET, 4).view(torch.int32)
             _last_errors[_device_index(dev)] = err
             mod = _module(dev)
 
-            # 1) Build all shlut8 tables in one launch (clears err[0] = 0 internally)
-            _launch_build_lut_batch(mod, all_slabs, all_whats, batch_buf, err)
-
             # Single L2-resident boundary buffer (~18.9 MB for 4x64E vs 256 MiB stage_i8)
             gate_brows = max(0, max(w.num_tiles for w in gate_whats) - 1)
             down_brows = max(0, max(w.num_tiles for w in down_whats) - 1)
-            max_bbytes = max(len(g_slabs) * gate_brows * 512, len(d_slabs) * down_brows * 2048)
+            max_bbytes = max(min(4, len(g_slabs)) * gate_brows * 512, min(4, len(d_slabs)) * down_brows * 2048)
             boundary_buf = torch.empty(max_bbytes, dtype=torch.int8, device=dev) if max_bbytes > 0 else None
 
-            # 2-3) All gate slabs fused rANS -> int16 H256 -> gate_bank + boundary rows
-            _launch_decode_pack_fused(
-                mod, False, g_slabs, gate_whats, batch_buf, 0,
-                gate_bank, gate_scales, boundary_buf, gate_brows, gate_counts[0], 0, err,
-            )
-            if gate_brows > 0 and boundary_buf is not None:
-                _launch_pack_boundary(
-                    mod, False, boundary_buf, gate_brows, g_slabs, gate_whats, batch_buf, 0,
-                    gate_bank, gate_scales, gate_counts[0], 0, err,
-                )
+            # The kernels take four slabs per matrix. A file with 32 experts per slab has eight: two rounds
+            for n in range(0, max(len(g_slabs), len(d_slabs)), 4):
+                gs, gw, ds, dw = g_slabs[n:n + 4], gate_whats[n:n + 4], d_slabs[n:n + 4], down_whats[n:n + 4]
+                # The tables' launch sets its error word to 0: a later round has its own, added below
+                word = err if n == 0 else work_scratch.narrow(0, ERROR_OFFSET + 16, 4).view(torch.int32)
 
-            # 4-5) All down slabs fused rANS -> int16 H256 -> down_bank + boundary rows
-            down_slot_offset = len(g_slabs)
-            _launch_decode_pack_fused(
-                mod, True, d_slabs, down_whats, batch_buf, down_slot_offset,
-                down_bank, down_scales, boundary_buf, down_brows, down_counts[0], 0, err,
-            )
-            if down_brows > 0 and boundary_buf is not None:
-                _launch_pack_boundary(
-                    mod, True, boundary_buf, down_brows, d_slabs, down_whats, batch_buf, down_slot_offset,
-                    down_bank, down_scales, down_counts[0], 0, err,
-                )
+                # 1) Build all shlut8 tables in one launch (clears word[0] = 0 internally)
+                _launch_build_lut_batch(mod, (*gs, *ds), (*gw, *dw), batch_buf, word)
+
+                # 2-3) All gate slabs fused rANS -> int16 H256 -> gate_bank + boundary rows
+                # 4-5) All down slabs fused rANS -> int16 H256 -> down_bank + boundary rows
+                for down, some, whats, slot, bank, scales, brows, count in (
+                    (False, gs, gw, 0, gate_bank, gate_scales, gate_brows, gate_counts[0]),
+                    (True, ds, dw, len(gs), down_bank, down_scales, down_brows, down_counts[0]),
+                ):
+                    _launch_decode_pack_fused(
+                        mod, down, some, whats, batch_buf, slot,
+                        bank, scales, boundary_buf, brows, count, n * count, word,
+                    )
+                    if brows > 0 and boundary_buf is not None:
+                        _launch_pack_boundary(
+                            mod, down, boundary_buf, brows, some, whats, batch_buf, slot,
+                            bank, scales, count, n * count, word,
+                        )
+                if n:
+                    err.bitwise_or_(word)
             return [gate_bank, gate_scales, down_bank, down_scales]
 
         can_batch = (

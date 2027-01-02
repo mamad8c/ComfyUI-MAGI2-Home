@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.9</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.10</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -67,6 +67,7 @@
     <li><a href="workflows/still-pictures.html">Still pictures</a></li>
     <li><a href="workflows/night-list.html">Many clips overnight</a></li>
     <li><a href="workflows/fewer-experts.html">Less to read with fewer experts</a></li>
+    <li><a href="workflows/lora-6-steps.html">6 steps with MAGI-2-Ludicrous</a></li>
    </ul>
   </section>
   <section class="edit">
@@ -198,6 +199,7 @@
 <p>No, an update changes only the nodes. If a workflow needs another file, <em>Download</em> in <em>Load Model</em> offers it.</p>
 <h3 id="which-lora-do-i-take-and-with-which-loader">Which LoRA do I take, and with which loader?<a class="anchor" href="#which-lora-do-i-take-and-with-which-loader" aria-label="Link to this section">#</a></h3>
 <p>For 8 steps: <code>magi2_dmd2_v3_4-6step_WIP_g0042.safetensors</code> by Alissonerdx. <em>Download</em> has it. <em>MAGI-2 Home Load LoRA</em> goes between <em>Load Model</em> and the sampler. <a href="workflows/lora-8-steps.html">8 steps with Alissonerdx's LoRA</a></p>
+<p>For 6 steps: <code>magi2_ludicrous_preview_lora_bf16.safetensors</code> by RadixArk. Choose it in <em>Load LoRA</em>, and <em>Download</em> appears there. <a href="workflows/lora-6-steps.html">6 steps with MAGI-2-Ludicrous</a></p>
 <h3 id="does-your-file-work-in-other-nodes">Does your file work in other nodes?<a class="anchor" href="#does-your-file-work-in-other-nodes" aria-label="Link to this section">#</a></h3>
 <p>It is made for ours.</p>
 <h3 id="which-4-bits-are-in-your-file">Which 4 bits are in your file?<a class="anchor" href="#which-4-bits-are-in-your-file" aria-label="Link to this section">#</a></h3>
@@ -210,7 +212,7 @@
 <h3 id="how-long-does-a-clip-take-on-my-card">How long does a clip take on my card?<a class="anchor" href="#how-long-does-a-clip-take-on-my-card" aria-label="Link to this section">#</a></h3>
 <p>5 seconds at 896×512 in 16 steps took 2 min 4 s on an RTX 5090, 3 min 45 s on an RTX 4090 and 9 min 26 s on an RTX 4000 Ada, each with a fast SSD. <a href="your-pc.html#your-card">More cards</a>, <a href="workflows/time-estimate.html">the time for your PC</a></p>
 <h3 id="how-few-steps-can-i-use">How few steps can I use?<a class="anchor" href="#how-few-steps-can-i-use" aria-label="Link to this section">#</a></h3>
-<p>8, with <a href="workflows/lora-8-steps.html">Alissonerdx's LoRA</a>. With fewer, movement and detail suffer. Without a LoRA, keep 16, or set <code>sampler_name</code> to <em>uni_pc</em>: its 8 steps are cleaner than those of <em>euler</em>, but people who walk fast can dissolve.</p>
+<p>6, with <a href="workflows/lora-6-steps.html">MAGI-2-Ludicrous</a> by RadixArk, or 8, with <a href="workflows/lora-8-steps.html">Alissonerdx's LoRA</a>. Without a LoRA, keep 16, or set <code>sampler_name</code> to <em>uni_pc</em>: its 8 steps are cleaner than those of <em>euler</em>, but people who walk fast can dissolve.</p>
 <h3 id="why-does-a-longer-clip-sometimes-take-hardly-longer">Why does a longer clip sometimes take hardly longer?<a class="anchor" href="#why-does-a-longer-clip-sometimes-take-hardly-longer" aria-label="Link to this section">#</a></h3>
 <p>Every step reads the experts from the SSD once, however long the clip is. As long as the card waits for the SSD, more seconds cost little.</p>
 <h3 id="are-fewer-bits-faster">Are fewer bits faster?<a class="anchor" href="#are-fewer-bits-faster" aria-label="Link to this section">#</a></h3>

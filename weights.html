@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.8</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.9</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -183,7 +183,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="File"><a href="#entropack">EntroPack</a></td>
-<td role="cell" data-column="Size">114 to 213 GB</td>
+<td role="cell" data-column="Size">114 to 217 GB</td>
 <td role="cell" data-column="From">Alissonerdx</td>
 <td role="cell" data-column="Choose it">if you have it, or to mix sizes</td>
 </tr>
@@ -343,7 +343,31 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Not yet:</strong> EntroPacks with <code>perexpert</code> in their name.</p>
+<p><strong>Per expert:</strong> some experts get up to 5 bits, others only 1.2 to 1.6.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Bits on average, 1.8, 2.2, 3, 3.4"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Bits on average</th>
+<th role="columnheader">1.8</th>
+<th role="columnheader">2.2</th>
+<th role="columnheader">3</th>
+<th role="columnheader">3.4</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Bits on average">Size</td>
+<td role="cell" data-column="1.8">124 GB</td>
+<td role="cell" data-column="2.2">147 GB</td>
+<td role="cell" data-column="3">193 GB</td>
+<td role="cell" data-column="3.4">217 GB</td>
+</tr>
+</tbody>
+</table></div>
+<p>They come in parts, and <em>Download</em> doesn't offer them yet. The first one, for example, in ComfyUI's folder <code>models</code>:</p>
+<pre class="shell"><code><span><i>hf</i> <i>download</i> <i>Alissonerdx/MAGI-2-ComfyUI</i> <i>--include</i> <i>&quot;entropack_perexpert_1.8b_sharded/*&quot;</i> <i>--local-dir</i> <i>diffusion_models</i>
+</span></code></pre>
+<p>Then refresh the page and choose the folder in <em>Load Model</em>. <em>EntroPack Mix</em> can't mix them.</p>
 <p><strong>In parts:</strong> keep all 41 files and <code>model.safetensors.index.json</code> in one folder under <code>models/diffusion_models</code> and choose the folder.</p>
 <p><strong>Any size between 114 and 213 GB</strong> (experimental): add the node <em>MAGI-2 Home EntroPack Mix</em>, enter how many GB the weights may have, press <em>Download</em>, then choose the mix in <em>Load Model</em>. Each layer comes from the largest size that fits, and what is left goes to the first and last layers. <code>layers</code> sets them by hand, such as <code>2-6:3.4, 33-37:3.4</code>. Parts that are on the same drive already are used again and take no space twice.</p>
 <h2 id="other-files">Other files<a class="anchor" href="#other-files" aria-label="Link to this section">#</a></h2>

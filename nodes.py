@@ -691,7 +691,7 @@ class MAGI2HomeLoadModel:
             "trunk_layers": ("INT", {"display_name": "trunk_layers (-1: auto)", "default": -1, "min": -1, "max": 40, "advanced": True, "tooltip": "How many of the trunk's 40 layers stay on the card; the others wait in RAM. Fewer: room for larger clips, slower steps. -1: as many as fit."}),
         }, "optional": {
             "card_gb": ("FLOAT", {"display_name": "card_gb (-1: auto)", "default": -1.0, "min": -1.0, "max": 10000.0, "step": 0.5, "advanced": True, "tooltip": "GB of the card for weights that stay there. More is faster, too much can stop the clip with an error. -1: what is left beside everything else."}),
-            "ssd_gb_s": ("FLOAT", {"display_name": "ssd_gb_s (0: auto)", "default": 0.0, "min": 0.0, "max": 100.0, "step": 0.1, "advanced": True, "tooltip": "How fast the SSD reads, in GB/s. Only used to plan the clip. 0: measured once, in 1.5 seconds."}),
+            "ssd_gb_s": ("FLOAT", {"display_name": "ssd_gb_s (0: auto)", "default": 0.0, "min": 0.0, "max": 100.0, "step": 0.1, "advanced": True, "tooltip": "How fast the SSD reads, in GB/s. Only used to plan the clip. 0: measured once, in a few seconds."}),
             "read_ahead": (["auto", "on", "off"], {"default": "auto", "advanced": True, "tooltip": "Start reading the weights while the prompt is encoded, so the first step begins sooner. auto: only if the RAM is enough for both. on with little RAM makes the start slower."}),
             "retries": ("INT", {"default": 3, "min": 0, "max": 100, "advanced": True, "tooltip": "If the card's memory runs out, the clip goes on by itself, with 2.5 GB less for weights. This is how many times it may do so. Finished steps are kept."}),
             "unload_models": ("BOOLEAN", {"default": True, "advanced": True, "tooltip": "Moves ComfyUI's other models off the card before the clip, which makes room. Off: they stay and need no reloading."}),
@@ -706,7 +706,7 @@ class MAGI2HomeLoadModel:
             "keep_ram": ("BOOLEAN", {"default": True, "advanced": True, "tooltip": "Keeps the weights in RAM and on the card, so the next clip starts sooner. Off: other programs get both back after every clip. ComfyUI's 'Unload Models' does that too."}),
             "resume": ("BOOLEAN", {"default": True, "advanced": True, "tooltip": "After a cancel, a crash or a restart, the next Run with the same settings and seed goes on after the last finished step. The step is kept in magi2_home/resume in ComfyUI's user folder until the clip is done, at most a week."}),
             "max_ram_gb": ("INT", {"display_name": "max_ram_gb (0: all)", "default": 0, "min": 0, "max": 10000, "advanced": True, "tooltip": "GB of RAM that ComfyUI may use in all: weights, clip and finished pictures. The nodes divide it by themselves. 0: all that is free, which is right for most PCs. Set it if the mouse jumps or other programs get slow."}),
-            "keep_experts": (["all", "auto", "75%", "50%"], {"default": "all", "display_name": "experts", "advanced": True, "tooltip": "Experimental. Fewer experts are faster on a PC that waits for its SSD, but details can suffer. For single shots. In stories with several shots, cuts can blur. Clips that go on from another one can get light dots with 50%: take 75% or more there. auto: each step reads the half that it needs most. 75%, 50%: also with the smaller download."}),
+            "keep_experts": (["all", "half", "auto", "75%", "50%"], {"default": "all", "display_name": "experts", "advanced": True, "tooltip": "Experimental. Fewer experts are faster on a PC that waits for its SSD, but details can suffer. For single shots. In stories with several shots, cuts can blur. Clips that go on from another one can get light dots with 50%: take 75% or more there. half: every step reads the half that it needs most. auto: the same, but the first two steps read all. 75%, 50%: also with the smaller download."}),
             "top_k": (["8", "7", "6"], {"default": "8", "display_name": "experts_per_token", "advanced": True, "tooltip": "Experimental. How many experts compute each part of the clip. 8: as the model was trained. With 7 or 6, the card has less to do in every step, but the clip changes and details can suffer."}),
         }}
 
@@ -1129,7 +1129,7 @@ class MAGI2HomeDecode:
                              "treble_db": ("FLOAT", {"default": 0.0, "min": 0.0, "max": MAX_TREBLE_DB, "step": 0.5, "tooltip": "More treble, in dB. Try 3 for a dull voice. 0: unchanged."}),
                              "even_loudness": ("BOOLEAN", {"default": False, "tooltip": "Gently lifts quiet sounds and lowers loud ones."}),
                              "decoding": (["auto", "fast", "same as before"], {"default": "auto", "advanced": True, "tooltip": "auto: faster on RTX 50, with nearly the same picture. fast: also on RTX 30 and 40. same as before: ComfyUI's own way."}),
-                             "clean_cuts": ("BOOLEAN", {"default": True, "advanced": True, "tooltip": "Where one shot changes to the next, up to 7 pictures can show both over each other. On: where that is clear, the nearest clean picture takes their place. Off keeps short dissolves."}),
+                             "clean_cuts": ("BOOLEAN", {"default": True, "advanced": True, "tooltip": "Where one shot changes to the next, some pictures can show both over each other, or a crossfade of up to a second comes that nobody asked for. On: where that is clear, clean pictures beside them take their place. A crossfade that your prompt asks for stays. Off keeps them all."}),
                              "tile_size": ("INT", {"display_name": "tile_size (0: auto)", "default": 0, "min": 0, "max": 16384, "step": 16, "advanced": True, "tooltip": "The most pixels on each side that are decoded at once. Smaller needs less of the card and takes longer. 0: the whole picture if the card has room, otherwise tiles."})},
                 "hidden": {"graph": "PROMPT", "me": "UNIQUE_ID"}}
 
@@ -1143,7 +1143,8 @@ class MAGI2HomeDecode:
 
     def decode(self, samples, vae, video=("all",), drop_last_frames=(True,), treble_db=(0.0,), even_loudness=(False,), decoding=("same as before",), clean_cuts=(False,), tile_size=(0,), graph=(None,), me=(None,)):
         self._cuts = _say(me[0]) if clean_cuts[0] else None
-        from .engine import film
+        from .engine import cuts, film
+        self._fades = bool(clean_cuts[0]) and not cuts.wanted(graph[0], me[0])
         from .engine.settings import changed
         clip, clips = 0 if video[0] == "all" else int(video[0]), [c for s in samples for c in _samples(s)]
         if clip > len(clips):
@@ -1171,6 +1172,7 @@ class MAGI2HomeDecode:
         return 0
 
     _cuts = None                                                     # says how many cuts were cleaned. None: they stay as they are
+    _fades = False                                                   # crossfades that the prompt doesn't ask for become cuts, too
 
     def _decode(self, samples, vae, drop_last_frames, later=None):
         from .engine.loader import fewer_threads
@@ -1203,7 +1205,7 @@ class MAGI2HomeDecode:
         if later and (picture or drop_last_frames and samples.blended or not frames.fits_here(vae, latent())):
             later = None
 
-        say = self._cuts
+        say, long = self._cuts, cuts.longest(fps) if self._fades else 0
 
         def cleaned(count):
             if count:
@@ -1229,7 +1231,7 @@ class MAGI2HomeDecode:
                     images[-4] = images[-1]
                 images = images[samples.lead:max(samples.lead + 1, len(images) - samples.still)]    # after decoding: with one latent less, the frames before would change too
             if say:
-                cleaned(cuts.clean(images))
+                cleaned(cuts.clean(images, long))
             return images
 
         with Rescue(samples, risky=not later and least > .8 * free_ram_gb()):
@@ -1288,7 +1290,7 @@ class MAGI2HomeDecode:
                 took(spent)
             finally:
                 some.close()
-        return film.Later(shape, whole, (lambda deep: cuts.stream(pieces(deep), cleaned)) if cleaned else pieces)
+        return film.Later(shape, whole, (lambda deep: cuts.stream(pieces(deep), cleaned, cuts.longest(samples[2]) if self._fades else 0)) if cleaned else pieces)
 
 
 from .engine.rescue import MAGI2HomeLoadLatent  # noqa: E402

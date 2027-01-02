@@ -60,7 +60,7 @@ In a workflow of your own:
 1. Put [magi2_sound_lora_v3_mamad8.safetensors](https://huggingface.co/Mamad8/MAGI-2-sound-lora/resolve/cda6aa1d42cb3b7be1a7cf2d529503c9f5cc45b5/magi2_sound_lora_v3_mamad8.safetensors) into `models/loras` and press R.
 2. Add a second *Load LoRA* behind the first and choose the file. It sets itself. ComfyUI's own *Load LoRA* works too.
 
-A step takes 0.3 to 0.4 s longer (5 s at 896×512, RTX 5090).
+8 steps take 1.4 s longer (5 s at 896×512, RTX 5090).
 
 **How it works:** MAGI-2 makes two sounds in the same steps, one without and one with the LoRA. The picture goes with the first, and you get the second.
 

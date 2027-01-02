@@ -58,7 +58,7 @@
 "1. Choose the voice, write your prompt": "1. 목소리를 고르고 프롬프트를 쓰세요"
 },
 "lines": {
-"Our best workflow: 30 seconds with sound in one go, 720×512, 8 steps.": "가장 좋은 워크플로: 소리가 있는 30초를 한 번에, 720×512, 8스텝.",
+"Our best workflow: 30 seconds with sound in one go, 720×512, 6 steps.": "가장 좋은 워크플로: 소리가 있는 30초를 한 번에, 720×512, 6스텝.",
 "**Your first clip**": "**첫 클립**",
 "1. Press *Download* in *Load Model*.": "1. *Load Model*의 *다운로드* 버튼을 누르세요.",
 "2. Press *Only shot 1* in *Empty Latent*: 8 of the 30 seconds.": "2. *Empty Latent*의 *숏 1만* 버튼을 누르세요: 30초 중 8초입니다.",
@@ -70,7 +70,9 @@
 "**Go on from a clip:** press *Continue it* under the finished clip.": "**클립에서 이어 가기:** 완성된 클립 아래의 *이어서 만들기* 버튼을 누르세요.",
 "**Faster:** `first_step` 2 in *Attention*, or fewer seconds.": "**더 빠르게:** *Attention*의 `first_step`을 2로 하거나 초를 줄이세요.",
 "**More detail:** 1280×720.": "**더 세밀하게:** 1280×720.",
-"**More natural skin:** press Ctrl+B on *Load LoRA* and set `steps` to 16. It takes about twice as long.": "**더 자연스러운 피부:** *Load LoRA*를 선택해 Ctrl+B를 누르고 `steps`를 16으로 하세요. 시간은 약 두 배 걸립니다.",
+"**More natural skin:** press Ctrl+B on *Load LoRA* and set `steps` to 16. It takes about three times as long.": "**더 자연스러운 피부:** *Load LoRA*를 선택해 Ctrl+B를 누르고 `steps`를 16으로 하세요. 시간은 약 세 배 걸립니다.",
+"**Slow SSD and our own weights:** set `bits` in *Sampler* to 2.25*6.": "**느린 SSD에서 이 노드용 가중치를 쓸 때:** *Sampler*의 `bits`를 2.25*6으로 하세요.",
+"*Sound LoRA* makes water, footsteps and other noises cleaner. The picture stays exactly the same. To run without it, press Ctrl+B on it.": "*Sound LoRA*는 물소리, 발소리와 다른 소리를 더 깨끗하게 만듭니다. 화면은 완전히 그대로입니다. LoRA 없이 실행하려면 이 노드에서 Ctrl+B를 누르세요.",
 "Needs version {0} of these nodes or newer.": "이 노드의 버전 {0} 이상이 필요합니다.",
 "5 s at 896×512 in 8 steps, with 25 frames per second instead of 12.5: fast movements look smoother.": "896×512, 5초, 8스텝, 초당 12.5프레임 대신 25프레임: 빠른 움직임이 더 부드럽습니다.",
 "**Faster:** set `fps` to 12.5. A step then computes half as much.": "**더 빠르게:** `fps`를 12.5로 하세요. 한 스텝의 계산이 절반이 됩니다.",
@@ -207,7 +209,6 @@
 "**Press *Run*.** A prompt is already there.": "***실행* 버튼을 누르세요.** 프롬프트는 이미 들어 있습니다.",
 "5 seconds at 896×512 in 6 steps, with MAGI-2-Ludicrous by RadixArk. It was made for clips of about 5 seconds at 896×512 or 1280×720.": "RadixArk의 MAGI-2-Ludicrous로 896×512, 5초를 6스텝에 만듭니다. 896×512 또는 1280×720의 약 5초 클립용으로 만들어졌습니다.",
 "*strength_model* 1 and *euler* are right for this LoRA. To run without it, press Ctrl+B on *Load LoRA* and set *steps* to 16.": "이 LoRA에는 *strength_model* 1과 *euler*가 맞습니다. LoRA 없이 실행하려면 *Load LoRA*에서 Ctrl+B를 누르고 *steps*를 16으로 설정하세요.",
-"*Sound LoRA* makes water, footsteps and other noises cleaner. The picture stays exactly the same. To run without it, press Ctrl+B on it.": "*Sound LoRA*는 물소리, 발소리와 다른 소리를 더 깨끗하게 만듭니다. 화면은 완전히 그대로입니다. LoRA 없이 실행하려면 이 노드에서 Ctrl+B를 누르세요.",
 "**Time:** *Sampler* shows it for your PC.": "**시간:** 내 PC에서 걸리는 시간은 *Sampler*에 표시됩니다.",
 "5 seconds at 896×512 in 8 steps. 16 steps give the better picture.": "896×512, 5초, 8스텝. 화면은 16스텝이 더 좋습니다.",
 "*first_step* 5: the first four steps run without the LoRA, so the clip keeps the scene of the 16 steps.": "*first_step* 5: 처음 네 스텝은 LoRA 없이 돌아가므로 클립이 16스텝의 장면을 유지합니다.",

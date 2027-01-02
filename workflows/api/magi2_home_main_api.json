@@ -63,9 +63,10 @@
         "1",
         0
       ],
-      "lora_name": "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
-      "strength_model": 0.8,
-      "skip_layers": "0,1,38,39"
+      "lora_name": "magi2_ludicrous_preview_lora_bf16.safetensors",
+      "strength_model": 1.0,
+      "skip_layers": "",
+      "first_step": 1
     },
     "_meta": {
       "title": "MAGI-2 Home Load LoRA"
@@ -80,7 +81,7 @@
       ],
       "add_noise": "enable",
       "noise_seed": 42,
-      "steps": 8,
+      "steps": 6,
       "cfg": 1.0,
       "sampler_name": "euler",
       "scheduler": "simple",
@@ -96,7 +97,7 @@
       "end_at_step": 10000,
       "return_with_leftover_noise": "disable",
       "quality": "balanced",
-      "bits": "2.25*8",
+      "bits": "4*6",
       "video_shift": 7.0,
       "audio_shift": 3.0
     },
@@ -183,11 +184,11 @@
       "tau_noise": -1.0,
       "keep": 0.0,
       "extra_tokens": "auto",
-      "first_step": 5,
+      "first_step": 4,
       "last_step": 10000,
       "full_layers": "auto",
       "model": [
-        "5",
+        "25",
         0
       ]
     },
@@ -228,7 +229,7 @@
         "4",
         0
       ],
-      "small_steps": 6,
+      "small_steps": 4,
       "scale": 0.75,
       "upscaler": "wan2.2_latent_upscaler_v4_mamad8.safetensors",
       "detail": 0.0,
@@ -236,6 +237,24 @@
     },
     "_meta": {
       "title": "MAGI-2 Home Small Steps"
+    }
+  },
+  "25": {
+    "class_type": "MAGI2HomeLoadLoRA",
+    "inputs": {
+      "model": [
+        "5",
+        0
+      ],
+      "lora_name": "magi2_sound_lora_v3_mamad8.safetensors",
+      "strength_model": 0,
+      "skip_layers": "",
+      "first_step": 1,
+      "sound_strength": "1",
+      "sound_when": "beside the picture"
+    },
+    "_meta": {
+      "title": "Sound LoRA"
     }
   }
 }

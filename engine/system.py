@@ -124,8 +124,9 @@ def promise_left():
 
 # ---- files
 
-def open_direct(path):
-    """(file, True if direct). Direct reads never touch the page cache, so the program's memory use is what it says. Some file systems do not offer them."""
+def open_direct(path, one=False):
+    """(file, True if direct). Direct reads never touch the page cache, so the program's memory use is what it says. Some file systems do not offer them.
+    one: for one read at a time. Windows then does each in the thread that asked."""
     if not WINDOWS:
         if hasattr(os, "O_DIRECT"):
             try:
@@ -135,7 +136,7 @@ def open_direct(path):
         return os.open(path, os.O_RDONLY), False
     overlapped, unbuffered = 0x40000000, 0x20000000                              # overlapped: many reads at once on one file
     for flags in (overlapped | unbuffered, overlapped):
-        file = _k.CreateFileW(long(os.path.abspath(path)), 0x80000000, 1 | 4, None, 3, flags, None)
+        file = _k.CreateFileW(long(os.path.abspath(path)), 0x80000000, 1 | 4, None, 3, flags & ~overlapped if one else flags, None)
         if file not in (None, ctypes.c_void_p(-1).value):
             return file, bool(flags & unbuffered)
     raise ctypes.WinError(ctypes.get_last_error(), f"{path} cannot be opened")

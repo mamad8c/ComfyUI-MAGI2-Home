@@ -4,7 +4,7 @@ import os
 import re
 import time
 
-VERSION = "2.9.12"                                # as in pyproject.toml
+VERSION = "2.9.13"                                # as in pyproject.toml
 parts = dict(text_seconds=None, file=None)       # what the text encoder took since the last clip; where the last clip's timings went, None if keep_timings is off
 
 
@@ -97,7 +97,7 @@ def text(r):
               *([f"Pieces: {r['waiting_gb']:.1f} GB of the clip waited in RAM, and bringing it took {r['copy_seconds']:.1f} s of the last step" + (f". The card's memory ran out {r['repeated']} times, and each time only that part was computed again" if r["repeated"] else "")] if r.get("piece") else []),
               f"Kernels: for {r['kernels']} (chosen by the card; no setting, because each version runs only on its own cards)",
               f"Threads: {r['torch_threads'][0]} for PyTorch on the processor ({'limit of this container' if r['torch_threads'][1] else 'as PyTorch has it'})",
-              f"SSD: {r['disk']:.1f} GB/s ({'set by you' if not r['auto_disk'] else 'measured on ' + str(r['disk_day']) + ' and remembered' if r.get('disk_day') else 'measured now'}; setting: ssd_gb_s), {r['threads']} reads at once (no setting)"
+              f"SSD: {r.get('disk_seen', r['disk']):.1f} GB/s ({'set by you' if not r['auto_disk'] else 'measured on ' + str(r['disk_day']) + ' and remembered' if r.get('disk_day') else 'measured now'}; setting: ssd_gb_s), {r['threads']} reads {f'''of {r['part'] >> 20} MB ''' if r.get('part') else ''}at once{', each with a handle of its own' if r.get('handles') else ''} (the fastest way in the test, no setting)"
               + ("" if r["direct"] else ". They go through the file cache, because this file system offers no direct reads"),
               *(["Reader: Python threads, because the ready-made library does not load here and gcc could not build it. It can be slower"] if r["reader"] == "python" else []),
               *([f"Reference pictures: {r['ref_pictures']}, shown to the text encoder at about 1 megapixel at most (no setting)"] if r.get("ref_pictures") else []),

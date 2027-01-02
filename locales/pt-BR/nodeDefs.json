@@ -475,7 +475,7 @@
   "description": "Transforma em imagens e som o que o sampler criou. Conecte as três saídas a 'Create Video' (Criar Vídeo). Vários clipes viram vários vídeos.",
   "inputs": {
    "clean_cuts": {
-    "tooltip": "Onde uma tomada passa para a seguinte, até 7 imagens podem mostrar as duas sobrepostas. Ligado: onde isso está claro, a imagem limpa mais próxima fica no lugar delas. Desligado mantém as fusões curtas."
+    "tooltip": "Onde uma tomada passa para a seguinte, algumas imagens podem mostrar as duas sobrepostas, ou surge uma fusão de até um segundo que ninguém pediu. Ligado: onde isso está claro, as imagens limpas ao lado ficam no lugar delas. Uma fusão que o seu prompt pede permanece. Desligado mantém todas."
    },
    "decoding": {
     "tooltip": "auto: mais rápido na RTX 50, com imagem quase idêntica. fast: também na RTX 30 e 40. same as before: o método do próprio ComfyUI."
@@ -1486,7 +1486,7 @@
     "tooltip": "Os pesos do MAGI-2. auto: o arquivo feito para estes nós; senão, o menor instalado. Arquivos menores são lidos mais rápido, os maiores são mais precisos. Pesos em vários arquivos: escolha o arquivo 1-bit, ou a pasta de MAGI-2-INT4-ConvRot ou de lf_progressive."
    },
    "keep_experts": {
-    "tooltip": "Experimental. Com menos especialistas, um PC que espera pelo SSD fica mais rápido, mas os detalhes podem piorar. Para planos únicos. Em histórias com vários planos, os cortes podem ficar borrados. Clipes que continuam outro podem mostrar pontos claros com 50%: use 75% ou mais nesses casos. auto: cada passo lê a metade de que mais precisa. 75%, 50%: também com o download menor."
+    "tooltip": "Experimental. Com menos especialistas, um PC que espera pelo SSD fica mais rápido, mas os detalhes podem piorar. Para planos únicos. Em histórias com vários planos, os cortes podem ficar borrados. Clipes que continuam outro podem mostrar pontos claros com 50%: use 75% ou mais nesses casos. half: cada passo lê a metade de que mais precisa. auto: o mesmo, mas os dois primeiros passos leem tudo. 75%, 50%: também com o download menor."
    },
    "keep_free_gb": {
     "tooltip": "GB da placa de vídeo que ficam livres para a tela e outros programas. Aumente se um clipe parar porque a memória da placa acabou. Mais é um pouco mais lento."
@@ -1522,7 +1522,7 @@
     "tooltip": "Verifica uma vez se a placa de vídeo calcula certo, e de novo depois de um novo driver, placa, PyTorch ou versão destes nós. Até 30 s."
    },
    "ssd_gb_s": {
-    "tooltip": "A velocidade de leitura do SSD, em GB/s. Serve só para planejar o clipe. 0: medida uma vez, em 1,5 segundo."
+    "tooltip": "A velocidade de leitura do SSD, em GB/s. Serve só para planejar o clipe. 0: medida uma vez, em alguns segundos."
    },
    "top_k": {
     "tooltip": "Experimental. Quantos especialistas calculam cada parte do clipe. 8: como o modelo foi treinado. Com 7 ou 6, a placa tem menos a fazer em cada passo, mas o clipe muda e os detalhes podem piorar."

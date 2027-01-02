@@ -58,7 +58,7 @@
 "1. Choose the voice, write your prompt": "1. 声を選び、プロンプトを書く"
 },
 "lines": {
-"Our best workflow: 30 seconds with sound in one go, 720×512, 8 steps.": "いちばんおすすめのワークフロー：音声つきの 30 秒を一度に、720×512、8 ステップ。",
+"Our best workflow: 30 seconds with sound in one go, 720×512, 6 steps.": "いちばんおすすめのワークフロー：音声つきの 30 秒を一度に、720×512、6 ステップ。",
 "**Your first clip**": "**最初のクリップ**",
 "1. Press *Download* in *Load Model*.": "1. *Load Model* の *ダウンロード* を押します。",
 "2. Press *Only shot 1* in *Empty Latent*: 8 of the 30 seconds.": "2. *Empty Latent* の *ショット 1 だけ* を押します：30 秒のうち 8 秒です。",
@@ -70,7 +70,9 @@
 "**Go on from a clip:** press *Continue it* under the finished clip.": "**クリップの続き：** 完成したクリップの下の *続きを作る* を押します。",
 "**Faster:** `first_step` 2 in *Attention*, or fewer seconds.": "**もっと速く：** *Attention* の `first_step` を 2 にするか、秒数を減らします。",
 "**More detail:** 1280×720.": "**もっと細かく：** 1280×720。",
-"**More natural skin:** press Ctrl+B on *Load LoRA* and set `steps` to 16. It takes about twice as long.": "**肌をもっと自然に：** *Load LoRA* を選んで Ctrl+B を押し、`steps` を 16 にします。時間は約 2 倍かかります。",
+"**More natural skin:** press Ctrl+B on *Load LoRA* and set `steps` to 16. It takes about three times as long.": "**肌をもっと自然に：** *Load LoRA* を選んで Ctrl+B を押し、`steps` を 16 にします。時間は約 3 倍かかります。",
+"**Slow SSD and our own weights:** set `bits` in *Sampler* to 2.25*6.": "**SSD が遅く、このノード用の重みを使う場合：** *Sampler* の `bits` を 2.25*6 にします。",
+"*Sound LoRA* makes water, footsteps and other noises cleaner. The picture stays exactly the same. To run without it, press Ctrl+B on it.": "*Sound LoRA* は水の音、足音、そのほかの物音をきれいにします。映像はまったく変わりません。使わないときはこのノードで Ctrl+B を押します。",
 "Needs version {0} of these nodes or newer.": "このノードのバージョン {0} 以降が必要です。",
 "5 s at 896×512 in 8 steps, with 25 frames per second instead of 12.5: fast movements look smoother.": "896×512、5 秒、8 ステップ。毎秒 12.5 ではなく 25 フレーム：速い動きがなめらかになります。",
 "**Faster:** set `fps` to 12.5. A step then computes half as much.": "**速く：** `fps` を 12.5 にします。1 ステップの計算が半分になります。",
@@ -207,7 +209,6 @@
 "**Press *Run*.** A prompt is already there.": "***実行する* を押します。** プロンプトはもう入っています。",
 "5 seconds at 896×512 in 6 steps, with MAGI-2-Ludicrous by RadixArk. It was made for clips of about 5 seconds at 896×512 or 1280×720.": "RadixArk の MAGI-2-Ludicrous を使い、896×512 の 5 秒を 6 ステップで作ります。896×512 または 1280×720 の約 5 秒のクリップ向けに作られています。",
 "*strength_model* 1 and *euler* are right for this LoRA. To run without it, press Ctrl+B on *Load LoRA* and set *steps* to 16.": "この LoRA には *strength_model* 1 と *euler* が合います。使わないときは *Load LoRA* で Ctrl+B を押し、*steps* を 16 にします。",
-"*Sound LoRA* makes water, footsteps and other noises cleaner. The picture stays exactly the same. To run without it, press Ctrl+B on it.": "*Sound LoRA* は水の音、足音、そのほかの物音をきれいにします。映像はまったく変わりません。使わないときはこのノードで Ctrl+B を押します。",
 "**Time:** *Sampler* shows it for your PC.": "**時間：**お使いの PC での時間は *Sampler* に表示されます。",
 "5 seconds at 896×512 in 8 steps. 16 steps give the better picture.": "896×512、5 秒、8 ステップ。映像は 16 ステップのほうがきれいです。",
 "*first_step* 5: the first four steps run without the LoRA, so the clip keeps the scene of the 16 steps.": "*first_step* 5：最初の 4 ステップは LoRA なしなので、クリップは 16 ステップのシーンを保ちます。",

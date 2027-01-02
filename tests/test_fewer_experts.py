@@ -14,14 +14,15 @@ from engine.pieces import PAGE
 
 # ---- the choice
 assert fewer.active("all") is None and fewer.part(None) == 1 and fewer.label(.75) == "75%" and fewer.count("50%") == 128
-for wrong in ("1%", "150%", "half"):
+for wrong in ("1%", "150%", "most"):
     try:
         fewer.part(wrong)
         raise SystemExit(f"{wrong} was taken")
     except ValueError:
         pass
-shares = fewer.shares()
-assert shares.shape == (3, 36, 16, 256) and (shares[1:].sum(-1) - 1).abs().max() < .01 and shares[0].sum(-1).min() > .99
+for table in (fewer.FIRST, fewer.TABLE):
+    shares = fewer.shares(table)
+    assert shares.shape == (3, 36, 16, 256) and (shares[1:].sum(-1) - 1).abs().max() < .01 and shares[0].sum(-1).min() > .99
 shares = shares / shares.sum(-1, keepdim=True)
 for choice, n, least in (("75%", 192, (.88, .96, .92)), ("50%", 128, (.66, .9, .8))):
     active = fewer.active(choice)
@@ -40,7 +41,7 @@ assert torch.equal(fewer.active("50%", {"held": 1., "stock": stock}), fewer.acti
 for index in ({"entropack": True}, {"latentflow": 1}):
     assert fewer.fitting("50%", index)[0] == "all" and "all are used" in fewer.fitting("50%", index)[1]
 memory = SimpleNamespace(before=5.)
-assert "with 50% of the experts" in fewer.goes_on("50%", True) and not any((fewer.goes_on("75%", True), fewer.goes_on("all", True), fewer.goes_on("auto", True), fewer.goes_on("50%", False)))
+assert "with 50% of the experts" in fewer.goes_on("50%", True) and not any((fewer.goes_on("75%", True), fewer.goes_on("all", True), fewer.goes_on("auto", True), fewer.goes_on("half", True), fewer.goes_on("50%", False)))
 assert fewer.follows(memory, {}, 17) and fewer.follows(None, {0: 1, 1: 1, 2: 1}, 17) and fewer.follows(None, {15: 1, 16: 1}, 17)          # Continue Clip, also in front of a clip, and Scenes: the memory, or seconds of it
 assert not any(fewer.follows(*x, 17) for x in ((None, {0: 1}), (None, {0: 1, 16: 1}), (SimpleNamespace(videos=[1]), {}), (None, None), (None, dict.fromkeys(range(17)))))              # pictures, a reference, New Sound
 assert fewer.fitting("50%", {"bits": 1.58}) == ("50%", "") and fewer.fitting("all", {"entropack": True}) == ("all", "")
@@ -105,7 +106,7 @@ for active in (fewer.active("75%"), fewer.active("50%")):
 done = SimpleNamespace(synchronize=lambda: None)
 wants = [(torch.rand(36, 2, 16, 3, 256, generator=torch.Generator().manual_seed(i)) ** 8 * 1e6).long() for i in range(4)]            # two clips
 best = [torch.stack([fewer.own(w[i], 128)[0] for i in range(36)]) for w in wants]
-router = torch.zeros(4096)
+router, listed = torch.zeros(4096), fewer.keep(fewer.usual(fewer.FIRST), 128)
 with patch.object(L.torch.cuda, "current_stream", lambda *_: SimpleNamespace(record_event=lambda: done)):
     def steps(plan, first, count, begun=0):
         """The steps `first`.. of the clip; the plan calls them 0, 1, ... begun: how many this plan has done."""
@@ -114,17 +115,18 @@ with patch.object(L.torch.cuda, "current_stream", lambda *_: SimpleNamespace(rec
             for i in range(36):
                 plan.layer(i)                                                                       # the reader
                 b = plan.bias(i, router)                                                            # then the model
-                used = torch.ones(16, 256, dtype=torch.bool) if first + r < fewer.FULL else best[first + r - 1][i]
-                assert torch.equal(plan.active[i], used) and (b is router if first + r == 0 else torch.equal(b.view(16, 256) == 0, used)), (first, r, i)
+                n = first + r
+                used = torch.ones(16, 256, dtype=torch.bool) if n < plan.full else best[n - 1][i] if n else listed[i]
+                assert torch.equal(plan.active[i], used) and (b is router if n == 0 and plan.full else torch.equal(b.view(16, 256) == 0, used)), (first, r, i)
                 plan.want(i, wants[first + r][i])
                 assert torch.equal(plan.active[i], used)                                            # the next choice waits for the next step
                 if plan.learns:
                     plan.saw(i, wants[first + r][i].sum(0) * used[:, None])
             plan.end()
-    kept, full = (list(wants), list(best)), fewer.FULL
-    for fewer.FULL, bits in ((n, b) for n in (1, 2) for b in ([1.58], [1., 2., 4.])):
+    kept = list(wants), list(best)
+    for full, bits in ((n, b) for n in (0, 1, 2) for b in ([1.58], [1., 2., 4.])):                # 0: half. 2: auto. 1: half, with references or given pictures
         wants[:], best[:] = kept
-        new = lambda n: L.Plan(bits, error[:len(bits)], weight, [1.58] * n, own=128)
+        new = lambda n: L.Plan(bits, error[:len(bits)], weight, [1.58] * n, own=128, full=full)
         with patch.object(L.Plan, "learn", lambda self, i: (self.chosen(i), self.coming.pop(i))):
             plan = new(4)
             steps(plan, 0, 2)
@@ -140,7 +142,7 @@ with patch.object(L.torch.cuda, "current_stream", lambda *_: SimpleNamespace(rec
         plan, wants[1], wants[2], best[1], best[2] = new(3), wants[0], wants[0], best[0], best[0]    # and with what the experts did
         steps(plan, 0, 3)
         if plan.learns:
-            assert abs(plan.means[-1] - 1.58) < .05, plan.means
+            assert abs(plan.means[-1] - 1.58) < (.05 if full else .1), (full, plan.means)                 # half: the last layers' experts of the first step, here a list that has nothing to do with these clips, still count in the third
             assert plan.level.shape == (36, 16, 256)
         waiting = new(2)                                                                            # the reader is ahead: it waits for the layer
         waiting.begin(0)
@@ -148,8 +150,11 @@ with patch.object(L.torch.cuda, "current_stream", lambda *_: SimpleNamespace(rec
         t = threading.Thread(target=waiting._wait_own, args=(3,), daemon=True)
         t.start(); t.join(.05); assert t.is_alive()
         waiting.want(3, wants[0][3]); t.join(5); assert not t.is_alive()
-    fewer.FULL = full
 assert fewer.per_step("auto", 4) == [1.] * fewer.FULL + [.5] * (4 - fewer.FULL) and fewer.per_step("auto", 1) == [1.]
+assert fewer.per_step("half", 3) == [.5] * 3 and fewer.per_step("half", 3, 1000) == [1., .5, .5] and fewer.per_step("75%", 2, 1000) == [.75] * 2 and fewer.shared("half") == fewer.shared("auto") == "75%"
+planned = lambda **k: fewer.planned(SimpleNamespace(**k))
+assert planned(keep_experts="half") == dict(own=128, full=0) and planned(keep_experts="half", given=True) == dict(own=128, full=1) and planned(keep_experts="auto", given=True) == dict(own=128, full=2)
+assert planned(keep_experts="all", active=None) == {} and planned(keep_experts="50%", active=5) == dict(active=5) and fewer.active("half") is None and fewer.fitting("half", {"entropack": True})[0] == "all"
 
 # ---- weights of one size: a file as those of Alisson, two layers with small pieces, read as the loader reads
 ROOM = tempfile.TemporaryDirectory()
@@ -275,9 +280,10 @@ assert s[0]["total_s"] > s[1]["total_s"] > s[2]["total_s"]
 auto = lambda ram: [round(x[0], 1) for x in estimate.reads([1.58] * 3, ram, 5., 0., whole=100., parts=[1., .5, .5])]
 print("auto reads, of 100 GB, with 10, 45, 57 GB of RAM and with all:", auto(10.), auto(45.), auto(57.), auto(100.))
 assert auto(10.) == [100., 43.4, 41.8] and all(a > b for x, y in ((10., 45.), (45., 57.), (57., 100.)) for a, b in zip(auto(x)[1:], auto(y)[1:])) and auto(100.)[1:] == [0., 0.]
-own = estimate.estimate({"clip": {**clip, "keep_experts": "auto"}, "pc": here})["total_s"]
-print("auto:", own)
-assert s[2]["total_s"] < own < s[0]["total_s"]
+own, half = (estimate.estimate({"clip": {**clip, "keep_experts": x}, "pc": here})["total_s"] for x in ("auto", "half"))
+print("auto:", own, "half:", half)
+assert s[2]["total_s"] < half < own < s[0]["total_s"]
+assert estimate.reads([8.] * 3, 64., 0., 0., whole=467., parts=[.5] * 3, anew=True)[0] == (233.5, 233.5) and all(160 < gb < 205 for gb, _ in estimate.reads([8.] * 3, 64., 0., 0., whole=467., parts=[.5] * 3, anew=True)[1:])      # measured: 184 and 174
 pc = SimpleNamespace(card="RTX PRO 6000", disk=7., link=25., beside=1.3)                          # the time by calculation: with many experts on the card, less than nothing had to be copied there
 for n in (1., .75, .5):
     p = SimpleNamespace(bits=[1.58] * 3, stay=10., share=70., whole=113., away_gb=0., parts=[1., n, n])

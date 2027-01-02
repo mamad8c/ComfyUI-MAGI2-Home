@@ -35,6 +35,11 @@ for (const file of readdirSync(new URL("workflows", root)).filter(f => f.endsWit
 
 // The way ComfyUI calls it, then what a person does
 const main = json("workflows/magi2_home_main.json"), graph = open(main), english = saved(graph);
+const { read } = globalThis;
+globalThis.read = async () => undefined;                              // the connection was too slow: English this time, and the next workflow asks again
+await extension.afterConfigureGraph([], { graph });
+assert.equal(graph.nodes.find(n => n.type === "MarkdownNote").widgets[0].value, english.nodes[graph.nodes.findIndex(n => n.type === "MarkdownNote")].widgets_values[0]);
+globalThis.read = read;
 await extension.afterConfigureGraph([], { graph });
 const note = graph.nodes.find(n => n.type === "MarkdownNote"), at = graph.nodes.indexOf(note), text = english.nodes[at].widgets_values[0];
 assert.match(note.widgets[0].value, /^Notre meilleur workflow/);

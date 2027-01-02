@@ -31,6 +31,9 @@ UNIT = 393216                                                     # 384 KiB: 1 b
 HOST_SLOTS, CARD_SLOTS = 5, 3                                     # largest heads that fit the smallest ring in RAM, and heads on their way on the card
 FEWEST_SLOTS = 3                                                  # of HOST_SLOTS, where the RAM is too short for more. The ring needs two: a head, and what stays empty at its end
 THREADS = 64                                                      # that read. One drive gave 2.1 GB/s with 16, 2.8 with 32 and 3.6 with 64 (384 KiB pieces)
+CREWS = (1, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128)             # only a few different numbers of threads at once
+WAY = (THREADS, 4 << 20, 0)                                       # how the SSD is read: reads at once, bytes of each, and how many times each file is opened for one read at a time. 0: one handle for all
+ways = {}                                                         # file -> the way in which this PC reads it fastest, see settings.disk_speed()
 RUN = 2 << 20                                                     # neighbours in the file that one drive reads together, where there are copies on others
 AHEAD = 96                                                        # heads that may be read before the card needs them: far enough for its longest
 #                                                                   pause, and short of a whole step
@@ -266,17 +269,45 @@ class Memory:
                 pass
 
 
+def biggest(index):
+    """The file with most of the experts, by its real name: the one that is tested."""
+    file = max(filter(None, index["files"]), key=os.path.getsize)
+    path = os.path.realpath(file)
+    return path if os.path.exists(path) else file                     # a link to a file that lies only in RAM has no real name
+
+
+def way_of(index):
+    """How this file is read, see WAY."""
+    try:
+        return ways.get(biggest(index), WAY)
+    except (OSError, TypeError, ValueError):                          # no file behind it
+        return WAY
+
+
 class Reads:
     """Reads on their way, oldest first. The threads that do them write into our memory, so nothing may be freed before drain()."""
     ending = False                                                 # inside drain(): what fails now is not needed any more
 
-    def __init__(self, lib, fds, threads):
+    def __init__(self, lib, fds, threads, most=None, more=()):
+        """most: bytes on their way at once. Some drives become slower when they get more. more: the same files opened again and again, in the same order, each for one read at a time: the reads take turns."""
+        self.files, self.most = len(fds), most
+        fds = [*fds, *more]
+        self.turns = len(fds) // max(1, self.files) - 1                                # 0: all through the first ones
         self.lib, self.fds, self.threads, self.flying = lib, (ctypes.c_int * len(fds))(*fds), threads, deque()
 
     def _send(self, pieces):
-        n = len(pieces)
-        lists = (ctypes.c_int64 * n)(*[p[0] for p in pieces]), (ctypes.c_int64 * n)(*[p[1] for p in pieces]), (ctypes.c_void_p * n)(*[p[2] for p in pieces])
-        return self.lib.submit(self.fds, ctypes.c_long(n), *lists, self.threads), lists
+        n, turns = len(pieces), self.turns
+        sizes = [p[1] for p in pieces]
+        places = [p[0] + (1 + i % turns) * self.files * FILE for i, p in enumerate(pieces)] if turns > 0 else [p[0] for p in pieces]
+        lists = (ctypes.c_int64 * n)(*places), (ctypes.c_int64 * n)(*sizes), (ctypes.c_void_p * n)(*[p[2] for p in pieces])
+        return self._start(lists, sizes), lists
+
+    def _start(self, lists, sizes):
+        """The threads that read at once: as many as `most` allows for reads of this size."""
+        total = sum(sizes)
+        fit = self.most * len(sizes) / total if self.most and total else self.threads
+        threads = min(self.threads, max((n for n in CREWS if n <= 1.2 * fit), default=1))
+        return self.lib.submit(self.fds, ctypes.c_long(len(sizes)), *lists, threads)
 
     def submit(self, pieces):
         """pieces: (file offset, bytes, address). Returns at once."""
@@ -295,7 +326,7 @@ class Reads:
             return False
         logging.getLogger("MAGI-2 Home").warning("Reading from the SSD failed. Trying once more.")
         time.sleep(1)
-        return not self.lib.wait_for(self.lib.submit(self.fds, ctypes.c_long(len(lists[0])), *lists, self.threads))
+        return not self.lib.wait_for(self._start(lists, list(lists[1])))
 
     def drain(self):
         """Until every job is done. False if one failed."""
@@ -311,12 +342,13 @@ class Reads:
 
 class MultiReads(Reads):
     """Interleave groups within each head. Waiting on the head still covers every byte in it."""
-    def __init__(self, lib, fds, threads, slots, copies):
-        super().__init__(lib, fds, threads)
+    def __init__(self, lib, fds, threads, slots, copies, most=None):
+        super().__init__(lib, fds, threads, most)
         self.slots, self.copies = slots, copies
         self.primaries = {file: copies[options[1]] for file, options in slots.items()}
         self.drive = {**{slot: copy.stamp[0] for slot, copy in copies.items()}, **{file: copy.primary[0] for file, copy in self.primaries.items()}}      # slot -> its drive: several files may lie on one
         self.speeds, self.given = {}, dict.fromkeys(self.drive.values(), 0.)      # by drive: GB/s, and the seconds of reading that it got
+        self.most = most and most * max(1, len(self.given))                         # every drive gets as much as one alone
 
     def submit(self, pieces):
         slots, used, jobs = self.slots, set(), []
@@ -386,7 +418,7 @@ class MultiReads(Reads):
                 raise OSError("The weights file changed while it was read. Press ComfyUI's 'Unload Models', then Run.")
 
 
-def _readers(lib, fds, threads, files):
+def _readers(lib, fds, threads, files, way=WAY):
     """The loader owns the handles, including extra ones, until all pending reads finish."""
     from . import replicas
     opened, slots, copies = {}, {}, {}
@@ -408,10 +440,18 @@ def _readers(lib, fds, threads, files):
                 fds.append(fd)
                 forget(fd)
             slots.setdefault(primary, [primary]).append(opened[key])
+    most = way[0] * way[1]
     if not slots:
-        return Reads(lib, fds, threads)
+        more = []
+        with contextlib.suppress(OSError):
+            for _ in range(way[2]):                                                  # the loader closes them with the others
+                for path in files:
+                    more.append(open_direct(path, True)[0] if path else -1)
+        reads = Reads(lib, fds, threads, most, more)
+        fds += more
+        return reads
     logging.getLogger("MAGI-2 Home").info("Reading expert groups across up to %d drives using verified copies.", max(map(len, slots.values())))
-    return MultiReads(lib, fds, threads, slots, copies)
+    return MultiReads(lib, fds, threads, slots, copies, most)
 
 
 class Ring:
@@ -463,16 +503,16 @@ class Plan:
     budget: the mean number of bits over all 147,456 experts, one number per step.
     least: the fewest bits that an expert may get, one number per step.
     active: [layer, 16, 256], False for experts that are left out, see fewer.py. The mean is then that of the others. None: all are used.
-    own: experts per head that every step after the clip's first one uses, those that the router wanted most in the step before. The first one uses all."""
+    own: experts per head that every step uses, those that the router wanted most in the step before. full: the clip's first steps that use all instead. 0: the first one uses the list of fewer.FIRST."""
 
-    def __init__(self, bits, error, weight, budget, prior=None, least=None, active=None, own=None):
+    def __init__(self, bits, error, weight, budget, prior=None, least=None, active=None, own=None, full=None):
         self.bits, self.budget = torch.tensor(bits, dtype=torch.float64), list(budget)
         self.lows = [min(sum(b < m for b in bits), len(bits) - 1) for m in least or [1] * len(self.budget)]
         self.low = self.lows[0]                                                                     # the first level that this step may use
         self.weight, layers = weight.double(), len(weight)
         self.harm = error.double().square().T.reshape(layers, 16, 1, len(bits))                     # [layer, head, 1, level]
         self.active, self.part = active, 1. if active is None else round(active.double().mean().item(), 4)
-        self.own, self.step, self.past, self.lock = own, 0, 0, threading.Lock()                     # past: steps of the clip before this plan's first one
+        self.own, self.full, self.step, self.past, self.lock = own, fewer.FULL if full is None else full, 0, 0, threading.Lock()    # past: steps of the clip before this plan's first one
         if own:
             self._all()
         self.score = self.weight.sum(1)[:, None, None].expand(layers, 16, 256).clone() / 256
@@ -491,7 +531,8 @@ class Plan:
     def _all(self):
         """Before the first step of a clip that chooses its own experts.
         asked: what the last step's router wanted, for layers that have not chosen with it yet. turn: how often each has chosen. wants: the same of two steps, for again()."""
-        self.active, self.asked, self.wants, self.turn, self.biases = torch.ones(len(self.weight), 16, 256, dtype=torch.bool), {}, {}, [0] * len(self.weight), {}
+        self.active = torch.ones(len(self.weight), 16, 256, dtype=torch.bool) if self.full else fewer.keep(fewer.usual(fewer.FIRST), self.own)
+        self.asked, self.wants, self.turn, self.biases = {}, {}, [0] * len(self.weight), {}
         self.worth, self.looks, self.before = {}, 0, {}
 
     def want(self, layer, weights):
@@ -510,14 +551,14 @@ class Plan:
                 event.synchronize()
                 best, self.worth[layer] = fewer.own(weights, self.own)
                 self.turn[layer] += 1
-                if self.past - self.known + self.turn[layer] >= fewer.FULL:
+                if self.past - self.known + self.turn[layer] >= self.full:
                     self.active[layer] = best
                     self.biases.pop(layer, None)
             return self.turn[layer]
 
     def bias(self, layer, bias):
         """The router's bias for this step."""
-        if not self.own or not self.chosen(layer):
+        if not self.own or not self.chosen(layer) and self.full:
             return bias
         if layer not in self.biases:
             self.biases[layer] = fewer.masked(bias, layer + 2, self.active)
@@ -618,7 +659,7 @@ class Plan:
         first, *others = [part.contiguous().numpy() for part in (self.score[..., None] * self.harm)[..., low:].unbind(-1)]
         cost, least, less = np.empty_like(first), np.empty_like(first), np.empty(first.shape, dtype=bool)           # one place for all 26 rounds
         used = self.active
-        if self.own and self.past + self.step >= fewer.FULL:                                        # the last layers may choose at any moment. Their scores are those of the step before, in every run
+        if self.own and self.past + self.step >= max(1, self.full):                                        # the last layers may choose at any moment. Their scores are those of the step before, in every run
             used = used.clone()
             used[len(used) - self.late:] = fewer.keep(self.score[len(used) - self.late:], self.own)
         used = None if used is None else used.numpy()
@@ -771,7 +812,8 @@ class Loader:
                 self.direct = self.direct and direct
                 if fd >= 0:
                     forget(fd)
-            self.reads = Reads(self.lib, self.fds, threads)
+            self.way = way_of(self.index)
+            self.reads = Reads(self.lib, self.fds, threads, self.way[0] * self.way[1])
             self.side = self._memory(self.N * self.index["side_bytes"]).view(self.N, -1)
             with ThreadPoolExecutor(1) as beside:                                   # the experts' tables take the processor for a while: the rest of the RAM is reserved meanwhile
                 tables = beside.submit(self._tables, getattr(beside_text, "now", False))
@@ -779,7 +821,7 @@ class Loader:
                 size = int(ram_gb * 1e9) // UNIT * UNIT
                 self.arena = self._cache(size, shrink_cache)
             tables.result()
-            self.reads = _readers(self.lib, self.fds, threads, self.index["files"])
+            self.reads = _readers(self.lib, self.fds, threads, self.index["files"], self.way)
             if isinstance(self.reads, MultiReads):
                 self.reads.weigh()
         except BaseException:
@@ -1141,8 +1183,9 @@ class Loader:
                         if job is None:
                             return
                         level, where, reads, copies, region, back = job
-                        self.per_step[-1] += self.reads.submit(reads)
-                        self.pending.put((k, back, level, where, copies, region))
+                        asked, size = time.perf_counter(), self.reads.submit(reads)
+                        self.per_step[-1] += size
+                        self.pending.put((k, back, level, where, copies, region, asked, size))
             except BaseException as e:
                 self.error, self.trust = e, False
                 self.ready.put(None)
@@ -1196,9 +1239,10 @@ class Loader:
                                 break
                     if item is None:
                         return
+                    *item, asked, size = item
                     began = time.perf_counter()
                     self.reads.wait()
-                    self.lane.ssd += time.perf_counter() - began
+                    self.lane.read(size, asked, began, time.perf_counter())
                     drain_ready()
                     while True:
                         if self.stopping:
@@ -1368,7 +1412,7 @@ class Loader:
         self.error = None
 
 
-def make_plan(index, budget, least=None, kind=Plan, active=None, own=None):
+def make_plan(index, budget, least=None, kind=Plan, active=None, own=None, **how):
     """A plan that follows what each expert added for this clip in the step before. budget: mean bits per weight of every step."""
     bits = sorted(float(b) for b in index["levels"])
     typical = {1.: .28, 2.: .115, 4.: .04}                                          # for heads without a measurement
@@ -1378,6 +1422,6 @@ def make_plan(index, budget, least=None, kind=Plan, active=None, own=None):
     square = torch.stack([torch.tensor([[v[0] ** 2, v[1] ** 2] for v in case.values()]) for case in sens.values()]).mean(0)
     weight = torch.cat((square, square.mean(1, keepdim=True) / 4), 1)               # video, sound, text
     prior = os.path.join(index["folder"] or "", "prior.pt")
-    plan = kind(bits, error, weight, budget, torch.load(prior, weights_only=True) if index["folder"] and os.path.exists(prior) else None, least, active=active, own=own)
+    plan = kind(bits, error, weight, budget, torch.load(prior, weights_only=True) if index["folder"] and os.path.exists(prior) else None, least, active=active, own=own, **how)
     plan.learns |= bool(index.get("more"))                                          # LatentFlow: one plane for all experts, finer ones for the busiest
     return plan

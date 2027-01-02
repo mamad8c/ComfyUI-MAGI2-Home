@@ -1,10 +1,10 @@
 # The main workflow
 
-You write what happens, MAGI-2 makes up to 30 seconds of video with sound in one go: 720×512, 8 steps with [Alissonerdx's LoRA](lora-8-steps.md).
+You write what happens, MAGI-2 makes up to 30 seconds of video with sound in one go: 720×512, 6 steps with [MAGI-2-Ludicrous](lora-6-steps.md), and our [LoRA for the sound](lora-8-steps.md#a-lora-for-the-sound).
 
 [![Four neighbours blow soap bubbles, race on office chairs and catch a rubber duck as big as an armchair](../../samples/summer_games.webp)](../../samples/summer_games.mp4)
 
-Made with this workflow in 5 minutes on an RTX 5090. [Settings](../../samples/README.md#neighbours-summer-games-30-seconds)
+Made with this workflow in 4 min 33 s on an RTX 5090. [Settings](../../samples/README.md#neighbours-summer-games-30-seconds)
 
 **In *Templates*:** *MAGI-2 Main workflow*, or the file `magi2_home_main.json`
 
@@ -23,14 +23,14 @@ Estimates of [*Time Estimate*](time-estimate.md) for a PC with 64 GB of RAM and 
 
 | Card | 8 seconds | 30 seconds |
 |---|---|---|
-| RTX 5090 | 2 min 20 s | 4 min 40 s |
-| RTX 4090 | 2 min 45 s | 6 min 20 s |
-| RTX 5080 | 2 min 45 s | 10 min |
-| RTX 5070 Ti | 2 min 55 s | 11 min |
-| RTX 4080 | 3 min 30 s | 14 min |
-| RTX 3090 | 4 min 5 s | 15 min |
-| RTX 4060 Ti, 16 GB | 6 min | 29 min |
-| RTX 3060, 12 GB | 11 min | 55 min, with nothing else on the card |
+| RTX 5090 | 1 min 30 s | 4 min |
+| RTX 4090 | 1 min 55 s | 5 min 20 s |
+| RTX 5080 | 2 min 10 s | 8 min |
+| RTX 5070 Ti | 2 min 30 s | 9 min |
+| RTX 4080 | 2 min 50 s | 11 min |
+| RTX 3090 | 3 min 25 s | 12 min |
+| RTX 4060 Ti, 16 GB | 5 min | 22 min |
+| RTX 3060, 12 GB | 9 min | with nothing else on the card |
 
 [Measured times](../results.md#clips)
 
@@ -87,7 +87,7 @@ Under the clip in *Save Video*, press *Continue it*, *Change some seconds* or *I
 | another clip from the same prompt | another `noise_seed` | *Sampler (Advanced)* |
 | more speed, less exact | `first_step` 2 | *Attention* |
 | more detail | [30 seconds at 1280×720](30-seconds.md), about twice the time | its own workflow |
-| more natural skin | `steps` 16, and *Load LoRA* switched off with Ctrl+B: about twice the time | *Sampler (Advanced)* |
+| more natural skin | `steps` 16, and *Load LoRA* switched off with Ctrl+B: about three times the time | *Sampler (Advanced)* |
 | smoother movement | `fps` 25, about twice the time | *Empty Latent* |
 | less RAM used | `ram_gb` | *Load Model* |
 
@@ -97,9 +97,10 @@ These nodes stand to the right of the video. *More settings* in a node shows the
 
 | Setting | Node | Value | Why |
 |---|---|---|---|
-| `strength_model`, `skip_layers` | *Load LoRA* | 0.8, `0,1,38,39` | with the LoRA, 8 steps are enough |
-| `method`, `first_step` | *Attention* | `mamad 0.5`, 5 | the early steps decide what happens and see everything, [Mamad-Attn](attention.md#mamad-attn) from step 5 saves time |
-| `small_steps`, `scale` | the two *Small Steps* | 1 and 0.5, then 6 and 0.75 | step 1 at half the size, steps 2 to 6 at three quarters: this saves time too |
+| `strength_model`, `skip_layers` | *Load LoRA* | 1, empty | with [MAGI-2-Ludicrous](lora-6-steps.md), 6 steps are enough |
+| `strength_model`, `sound_when` | *Sound LoRA* | 1, *beside the picture* | cleaner water, footsteps and other noises. The picture stays the same |
+| `method`, `first_step` | *Attention* | `mamad 0.5`, 4 | the early steps decide what happens and see everything, [Mamad-Attn](attention.md#mamad-attn) from step 4 saves time |
+| `small_steps`, `scale` | the two *Small Steps* | 1 and 0.5, then 4 and 0.75 | step 1 at half the size, steps 2 to 4 at three quarters: this saves time too |
 | `upscaler` | the two *Small Steps* | v4 | enlarges the clip in latent space, without decoding it. [Compared](small-steps.md#which-upscaler) |
 | `light` | the two *Small Steps* | 1, then 0.3 | gives the clip nearly the light of one made at full size |
-| `steps`, `bits` | *Sampler (Advanced)* | 8, `2.25*8` | 2.25 bits per weight in every step |
+| `steps`, `bits` | *Sampler (Advanced)* | 6, `4*6` | 4 bits per weight in every step, if the file has them. On a slow SSD: `2.25*6` |

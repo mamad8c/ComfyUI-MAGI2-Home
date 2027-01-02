@@ -200,7 +200,7 @@
  "MAGI2HomeDecode": {
   "description": "Turns what the sampler made into pictures and sound. Connect all three outputs to 'Create Video'. Several clips become several videos.",
   "inputs": {
-   "clean_cuts": "Where one shot changes to the next, up to 7 pictures can show both over each other. On: where that is clear, the nearest clean picture takes their place. Off keeps short dissolves.",
+   "clean_cuts": "Where one shot changes to the next, some pictures can show both over each other, or a crossfade of up to a second comes that nobody asked for. On: where that is clear, clean pictures beside them take their place. A crossfade that your prompt asks for stays. Off keeps them all.",
    "decoding": "auto: faster on RTX 50, with nearly the same picture. fast: also on RTX 30 and 40. same as before: ComfyUI's own way.",
    "drop_last_frames": "The model makes a few more frames than you asked for, which nearly stand still. On: they are removed, with their sound. Off: they stay.",
    "even_loudness": "Gently lifts quiet sounds and lowers loud ones.",
@@ -621,7 +621,7 @@
   "inputs": {
    "card_gb": "GB of the card for weights that stay there. More is faster, too much can stop the clip with an error. -1: what is left beside everything else.",
    "experts": "The weights of MAGI-2. auto: the file made for these nodes, otherwise the smallest one installed. Smaller files are read faster, larger ones are more precise. Weights in several files: choose the 1-bit file, or the folder of MAGI-2-INT4-ConvRot or lf_progressive.",
-   "keep_experts": "Experimental. Fewer experts are faster on a PC that waits for its SSD, but details can suffer. For single shots. In stories with several shots, cuts can blur. Clips that go on from another one can get light dots with 50%: take 75% or more there. auto: each step reads the half that it needs most. 75%, 50%: also with the smaller download.",
+   "keep_experts": "Experimental. Fewer experts are faster on a PC that waits for its SSD, but details can suffer. For single shots. In stories with several shots, cuts can blur. Clips that go on from another one can get light dots with 50%: take 75% or more there. half: every step reads the half that it needs most. auto: the same, but the first two steps read all. 75%, 50%: also with the smaller download.",
    "keep_free_gb": "GB of the card that stay free for the screen and other programs. Raise it if a clip stops because the card's memory ran out. More is a little slower.",
    "keep_ram": "Keeps the weights in RAM and on the card, so the next clip starts sooner. Off: other programs get both back after every clip. ComfyUI's 'Unload Models' does that too.",
    "keep_timings": "Remembers size, settings and times of each clip, so the time estimate gets better. No prompt, no file names; it stays on this PC, in user/magi2_home/runs.jsonl.",
@@ -633,7 +633,7 @@
    "resume": "After a cancel, a crash or a restart, the next Run with the same settings and seed goes on after the last finished step. The step is kept in magi2_home/resume in ComfyUI's user folder until the clip is done, at most a week.",
    "retries": "If the card's memory runs out, the clip goes on by itself, with 2.5 GB less for weights. This is how many times it may do so. Finished steps are kept.",
    "self_test": "Checks once that the card computes correctly, and again after a new driver, card, PyTorch or version of these nodes. Up to 30 s.",
-   "ssd_gb_s": "How fast the SSD reads, in GB/s. Only used to plan the clip. 0: measured once, in 1.5 seconds.",
+   "ssd_gb_s": "How fast the SSD reads, in GB/s. Only used to plan the clip. 0: measured once, in a few seconds.",
    "top_k": "Experimental. How many experts compute each part of the clip. 8: as the model was trained. With 7 or 6, the card has less to do in every step, but the clip changes and details can suffer.",
    "trunk": "The 4% of the model that every step uses in full. auto finds it. Only choose a file for weights that come without it.",
    "trunk_from_ssd": "For PCs with little RAM. auto: layers that fit neither on the card nor in RAM are read from the SSD in every step, which is slower; the clip stays the same. For QTIP Mix, 4-bit and EntroPack, this writes about 19 GB to ComfyUI's user folder once. off: they go into RAM, and if that is full, ComfyUI may close. more: Experimental, for PCs with 16 GB of RAM. It needs less RAM.",

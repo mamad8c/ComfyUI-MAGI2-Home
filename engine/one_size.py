@@ -25,7 +25,7 @@ from .pieces import FILE, PAGE
 
 LAYERS_WITH = range(2, 38)
 MATRICES = (("W_gate_up", 4096, 512), ("W_down", 512, 2048))
-PART, TABLE = 4 << 20, 8192                                              # one read: 5.1 GB/s on an NVMe SSD that gave 3.6 with 1 MB; room for a table
+PART, TABLE = 4 << 20, 8192                                              # one read, unless the SSD's test found a better size: 5.1 GB/s on an NVMe SSD that gave 3.6 with 1 MB; room for a table
 # Bytes per weight -> bits, weights per scale, table name and shape.
 FORMS = {(1, 2): (4., 16, "weight_codebook", [16]),
          (1, 4): (2., 64, "weight_codebook_qtip", [1024, 2]),
@@ -553,10 +553,10 @@ class OneSizeLoader(Loader):
 
     def _reads(self, k, a, b, address, pieces=None):
         """Brings the bytes from a to b of head k to `address`. pieces: None: those of _pieces()."""
-        result = []
+        result, part = [], getattr(self, "way", (0, PART))[1]
         for at, ram, _, span, *_ in pieces or self._pieces(k):
             low, high = max(a, ram), min(b, ram + span, ram + self.ends[at // FILE] - at % FILE)
-            result += [(at + p - ram, min(PART, high - p), address + p - a) for p in range(low, high, PART)]
+            result += [(at + p - ram, min(part, high - p), address + p - a) for p in range(low, high, part)]
         return result
 
     def _copies(self, k, a, b, source, start, to=0, pieces=None):

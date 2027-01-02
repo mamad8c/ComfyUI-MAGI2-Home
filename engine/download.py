@@ -118,7 +118,7 @@ finders = {}                                                         # name -> i
 before = {}                                                          # name -> what is done with the same values before its download starts
 # In the page's order: files, what the page says, whether we propose them by ourselves, and one more sentence (translated: HEARD in locales/words.py)
 WEIGHTS = {
-    "mix": (("mix",), "Alissonerdx, 1.5 and 2 bits", True, "The smallest one with all experts. It makes the clip on our start page."),
+    "mix": (("mix",), "Alissonerdx, 1.5 and 2 bits", True, "The smallest one with all experts."),
     "mix_75": (PARTS[:2], "QTIP Mix with 75% of the experts", False, "Experimental. The clip comes out differently than with all. You can add the other experts later."),
     "mix_50": (PARTS[:1], "QTIP Mix with 50% of the experts", False, "Experimental. Skin gets smoother, and eyes and hair lose detail. 75% is the smallest size that we recommend. You can add the other experts later."),
     "mix_100": (PARTS, "the other experts of QTIP Mix", False, ""),

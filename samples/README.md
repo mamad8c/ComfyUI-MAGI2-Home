@@ -10,7 +10,7 @@ Generated with MAGI-2 (AI). Not made or endorsed by Sand.ai.
 
 [![Four neighbours blow soap bubbles, race on office chairs and catch a rubber duck as big as an armchair](summer_games.webp)](summer_games.mp4)
 
-720×512, 30 s in one go, 8 steps with [Alissonerdx's LoRA](../docs/workflows/lora-8-steps.md), seed 42, weights `magi2_qtip_15_mix`. RTX 5090, 31 GB of RAM: **5 min**
+720×512, 30 s in one go, 6 steps with [MAGI-2-Ludicrous](../docs/workflows/lora-6-steps.md) and our [LoRA for the sound](../docs/workflows/lora-8-steps.md#a-lora-for-the-sound), seed 42, 8-bit weights (INT8 ConvRot). RTX 5090, SSD at 14 GB/s: **4 min 33 s**
 
 **Workflow:** [the main workflow](../docs/workflows/main.md). It opens with this prompt
 

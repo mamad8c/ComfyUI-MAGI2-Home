@@ -61,5 +61,6 @@ if (language) app.registerExtension({
     words ??= Promise.all([read(`notes/${language}.json`), read("notes/known.json")]);
     const [texts, known] = await words;
     if (texts && known) show(graph, texts, new Set(known));
+    else words = undefined;                                            // a slow connection: the next workflow asks again
   },
 });

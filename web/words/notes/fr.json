@@ -58,7 +58,7 @@
 "1. Choose the voice, write your prompt": "1. Choisissez la voix, écrivez votre prompt"
 },
 "lines": {
-"Our best workflow: 30 seconds with sound in one go, 720×512, 8 steps.": "Notre meilleur workflow : 30 secondes avec le son en une fois, 720×512, 8 étapes.",
+"Our best workflow: 30 seconds with sound in one go, 720×512, 6 steps.": "Notre meilleur workflow : 30 secondes avec le son en une fois, 720×512, 6 étapes.",
 "**Your first clip**": "**Votre premier clip**",
 "1. Press *Download* in *Load Model*.": "1. Cliquez sur *Télécharger* dans *Load Model*.",
 "2. Press *Only shot 1* in *Empty Latent*: 8 of the 30 seconds.": "2. Cliquez sur *Seulement le plan 1* dans *Empty Latent* : 8 des 30 secondes.",
@@ -70,7 +70,9 @@
 "**Go on from a clip:** press *Continue it* under the finished clip.": "**Continuer un clip :** cliquez sur *Continuer* sous le clip terminé.",
 "**Faster:** `first_step` 2 in *Attention*, or fewer seconds.": "**Plus rapide :** `first_step` à 2 dans *Attention*, ou moins de secondes.",
 "**More detail:** 1280×720.": "**Plus de détails :** 1280×720.",
-"**More natural skin:** press Ctrl+B on *Load LoRA* and set `steps` to 16. It takes about twice as long.": "**Peau plus naturelle :** Ctrl+B sur *Load LoRA*, puis `steps` à 16. Cela prend environ deux fois plus de temps.",
+"**More natural skin:** press Ctrl+B on *Load LoRA* and set `steps` to 16. It takes about three times as long.": "**Peau plus naturelle :** Ctrl+B sur *Load LoRA*, puis `steps` à 16. Cela prend environ trois fois plus de temps.",
+"**Slow SSD and our own weights:** set `bits` in *Sampler* to 2.25*6.": "**SSD lent et nos propres poids :** mettez `bits` dans *Sampler* à 2.25*6.",
+"*Sound LoRA* makes water, footsteps and other noises cleaner. The picture stays exactly the same. To run without it, press Ctrl+B on it.": "*Sound LoRA* rend plus nets l'eau, les pas et les autres bruits. L'image reste exactement la même. Pour vous en passer, appuyez sur Ctrl+B sur ce nœud.",
 "Needs version {0} of these nodes or newer.": "Nécessite la version {0} de ces nœuds ou une plus récente.",
 "5 s at 896×512 in 8 steps, with 25 frames per second instead of 12.5: fast movements look smoother.": "5 s en 896×512 en 8 étapes, avec 25 images par seconde au lieu de 12,5 : les mouvements rapides sont plus fluides.",
 "**Faster:** set `fps` to 12.5. A step then computes half as much.": "**Plus rapide :** mettez `fps` à 12.5. Une étape calcule alors deux fois moins.",
@@ -207,7 +209,6 @@
 "**Press *Run*.** A prompt is already there.": "**Cliquez sur *Exécuter*.** Un prompt est déjà là.",
 "5 seconds at 896×512 in 6 steps, with MAGI-2-Ludicrous by RadixArk. It was made for clips of about 5 seconds at 896×512 or 1280×720.": "5 secondes en 896×512 en 6 étapes, avec MAGI-2-Ludicrous de RadixArk. Il est fait pour des clips d'environ 5 secondes en 896×512 ou 1280×720.",
 "*strength_model* 1 and *euler* are right for this LoRA. To run without it, press Ctrl+B on *Load LoRA* and set *steps* to 16.": "*strength_model* 1 et *euler* conviennent à ce LoRA. Pour vous en passer, appuyez sur Ctrl+B sur *Load LoRA* et mettez *steps* à 16.",
-"*Sound LoRA* makes water, footsteps and other noises cleaner. The picture stays exactly the same. To run without it, press Ctrl+B on it.": "*Sound LoRA* rend plus nets l'eau, les pas et les autres bruits. L'image reste exactement la même. Pour vous en passer, appuyez sur Ctrl+B sur ce nœud.",
 "**Time:** *Sampler* shows it for your PC.": "**Durée :** *Sampler* l'affiche pour votre PC.",
 "5 seconds at 896×512 in 8 steps. 16 steps give the better picture.": "5 secondes en 896×512 en 8 étapes. 16 étapes donnent une meilleure image.",
 "*first_step* 5: the first four steps run without the LoRA, so the clip keeps the scene of the 16 steps.": "*first_step* 5 : les quatre premières étapes se font sans le LoRA, le clip garde donc la scène des 16 étapes.",

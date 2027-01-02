@@ -28,7 +28,7 @@ In ComfyUI, open *Templates* and search for *magi*. Or get one here and drop the
 
 | | Workflow | What it makes | File |
 |---|---|---|---|
-| <img src="../workflows/magi2_home_main.jpg" width="120" alt=""> | **[The main workflow](workflows/main.md)** | up to 30 seconds in one go, 8 steps. One press each adds your own people, a voice, a first or last picture, or your sound | [Download](../workflows/magi2_home_main.json) |
+| <img src="../workflows/magi2_home_main.jpg" width="120" alt=""> | **[The main workflow](workflows/main.md)** | up to 30 seconds in one go, 6 steps. One press each adds your own people, a voice, a first or last picture, or your sound | [Download](../workflows/magi2_home_main.json) |
 | <img src="../workflows/magi2_home_t2v.jpg" width="120" alt=""> | **[Text to video](workflows/text-to-video.md)** | 5 seconds at 896×512 in 16 steps: the best quality | [Download](../workflows/magi2_home_t2v.json) |
 | <img src="../workflows/magi2_home_quality.jpg" width="120" alt=""> | **[Fast, Good or Best](workflows/text-to-video.md#fast-good-or-best)** | one menu, with the time on your PC | [Download](../workflows/magi2_home_quality.json) |
 | <img src="../workflows/magi2_home_idea.jpg" width="120" alt=""> | **[From one sentence](workflows/idea.md)** | *Idea* writes the long prompt for you, 8 steps. Experimental | [Download](../workflows/magi2_home_idea.json) |

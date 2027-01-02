@@ -49,7 +49,7 @@ First 5 seconds at 896×512, then smaller and larger sizes, other lengths, sever
 | RTX 5090 | 32 GB | 60 GB | 9.9 GB/s | 640×368 | 6 s | 8 | Several scenes: 2 | 3 min 37 s | — |
 | RTX 5090 | 32 GB | 31 GB | 6.6 GB/s | 640×368 | 9 s | 8 | Scenes in one pass: [harbour](../samples/README.md#harbour) | 2 min 28 s | — |
 | RTX 5090 | 32 GB | 60 GB | 9.7 GB/s | 640×368 | 9 s | 8 | Several scenes: 3 | 4 min 35 s | — |
-| RTX 5090 | 32 GB | 31 GB | 6.3 GB/s | 720×512 ⁷ | 30 s | 8 | Main workflow: [summer games](../samples/README.md#neighbours-summer-games-30-seconds) | 5 min | — |
+| RTX 5090 | 32 GB | 94 GB | 14.2 GB/s | 720×512 ⁷ | 30 s | 6 | Main workflow: [summer games](../samples/README.md#neighbours-summer-games-30-seconds), 8-bit weights | 4 min 33 s | — |
 | RTX 5090 | 32 GB | 94 GB | 12.2 GB/s | 1280×720 ⁴ | 30 s | 8 | 30 seconds at 1280×720 | 10 min 39 s | — |
 | RTX 5090 | 24 GB ¹ | 32 GB | 3.5 GB/s | 896×512 | 5 s | 16 | Several clips: 4 prompts | 8 min 42 s | — |
 | A40 | 48 GB | 50 GB | 13.1 GB/s | 896×512 | 5 s | 16 | Several clips: 2 clips | 14 min 16 s | 24.7 s |
@@ -61,7 +61,7 @@ First 5 seconds at 896×512, then smaller and larger sizes, other lengths, sever
 | RTX 4090 | 24 GB | — | — | 1344×768 | 5 s | 4 | [MiniMax H3](workflows/last-pass.md), for a finished clip | 2 min 7 s | — |
 | RTX 5090 | 32 GB | 60 GB | 10.0 GB/s | 1920×1088 ⁶ | 5 s | 8 | The refiner | 2 min 42 s | — |
 
-¹ Of 32 GB. ² Of 96 GB. ³ Of 24 GB. ⁴ Step 1 at 640×368, steps 2 to 6 at 960×544. ⁵ `strength` 0.35 makes 4 of them. ⁶ The steps at 896×512. ⁷ Step 1 at half the size, steps 2 to 6 at three quarters.
+¹ Of 32 GB. ² Of 96 GB. ³ Of 24 GB. ⁴ Step 1 at 640×368, steps 2 to 6 at 960×544. ⁵ `strength` 0.35 makes 4 of them. ⁶ The steps at 896×512. ⁷ Step 1 at half the size, steps 2 to 4 at three quarters.
 
 RAM is what the PC or container allowed. For several clips, the time is for all of them.
 

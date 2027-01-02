@@ -17,7 +17,13 @@ PC = dict(card="RTX 5090", card_free_gb=32., ram_free_gb=100., ssd_gb_s=10.)
 
 
 def graph(name):
-    return json.loads((ROOT / "workflows" / "api" / f"magi2_home_{name}_api.json").read_text())
+    """An example, without the LoRA for the sound beside its LoRA for the picture: the numbers here are those of one LoRA"""
+    g = json.loads((ROOT / "workflows" / "api" / f"magi2_home_{name}_api.json").read_text())
+    beside = {k: n["inputs"]["model"] for k, n in g.items() if n["inputs"].get("sound_when") == "beside the picture"}
+    for node in g.values():
+        if node["inputs"].get("model", [None])[0] in beside:
+            node["inputs"]["model"] = beside[node["inputs"]["model"][0]]
+    return g
 
 
 def wish(g):

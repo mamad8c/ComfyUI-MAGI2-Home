@@ -27,7 +27,7 @@ INDEX = {"pieces": [393216, 786432, 786432], "side_bytes": 3616768, "levels": {"
 # Fixed bits per layer (one_size.py), Alisson's MAGI-2-ComfyUI. The headers give GB per step, mean bits, and bytes of the largest head.
 ONE = {name: dict(gb=gb, bits=bits, slot=slot, pieces=[slot], side_bytes=16384, levels={f"{bits:g}": [0]})
        for name, gb, bits, slot in (("qtip", 125.93, 2., 219021312), ("qtip15", 101.77, 1.583, 219021312), ("w4a8", 263.64, 4., 458096640))}
-ONE_SSD = 1.15                                                                # times faster than the SSD test, perhaps because these files are read in larger pieces. One clip: 113.9 GB in 11.2 s, test 8.85 GB/s (C, 640 x 368)
+ONE_SSD = S.ONE_SSD
 LARGE, SMALL = 1265397504, 379987712                                          # bytes of the trunk's layers: the first two and the last two, the others
 SIZES = [LARGE if i in (0, 1, 38, 39) else SMALL for i in range(LAYERS)]
 TRUNK = SimpleNamespace(at={f"block.layers.{i}.x": ("I8", [], 0, n) for i, n in enumerate(SIZES)})
@@ -52,7 +52,7 @@ ALONE = .6, 3.                                                                # 
 START = .8                                                                    # from the queue to the sampler's first line. strict
 SELF_TEST = 1.                                                                # once per PC. RTX 5090: 0.4 s, for LoRAs 0.1 s
 DECODE = {"RTX 5090": 1., "RTX PRO 4500": 1.25, "RTX PRO 4000": 1.7, "RTX 4090": 1.15, "RTX 4000 Ada": 2.5}      # times slower than there: noahead1507, pro4_*, 4090_station1, ada4_station1
-SSD_TEST = 1.8                                                                # settings.disk_speed, once per SSD: its speed is remembered
+SSD_TEST = 3.5                                                                # settings.disk_speed, once per SSD: its speed is remembered
 TEXT_WORK = 6.                                                                # the text encoder beside its reading, first clip of a session, from the sampler's text_seconds. RTX 5090: 1.8 s alone and warm, about 3 s more the first time, 1.4 s more beside the reading ahead
 TEXT_REST = 5.4                                                               # the same where the reader itself was measured, at 3.15 GB/s
 DECODE_5090 = .0057                                                           # seconds of measure.decode_seconds() on the RTX 5090
@@ -698,7 +698,7 @@ def plan(c, pc, together=None, bits=None, pictures=None, others=None, least=None
     early = S.ahead_now(c.read_ahead, ram, index, away_gb, free=pc.ram, text_gb=S.TEXT_OWN)[0] and not c.same_prompt
     budget = bits if c.one or others is not None and bits and bits != "rise" else _raise(c, None if bits == "rise" else bits, lambda: S.choose_bits(c.tokens, pc.disk, stay + share, c.quality, slow, c.levels, bits == "rise", together))
     on_card = sum(SIZES) / 1e9 - away_gb + room_size(SIZES, away) / 1e9 + .53 + CARD_SLOTS * slot_size(index) / 1e9 + (S.work_gb(c.tokens, together) if others is None else S.work_gb(c.tokens) + 93e3 * others / 1e9) + share
-    return SimpleNamespace(card=pc.card, whole=c.one and c.one["gb"], parts=fewer.per_step(_experts(c), len(budget)), index=index, decode=getattr(pc, "decode", None), own=getattr(pc, "own", NEUTRAL), early=early, share=share, away=away, away_gb=away_gb, stay=stay, ring=ring, bits=budget, together=together, need=need, card_gb=on_card + S.fragments_gb(S.together_tokens(c.tokens + 1000, together)) + S.CONTEXT, slow=slow)
+    return SimpleNamespace(card=pc.card, whole=c.one and c.one["gb"], parts=fewer.per_step(_experts(c), len(budget), c.reference_tokens), anew=fewer.chooses(_experts(c)), index=index, decode=getattr(pc, "decode", None), own=getattr(pc, "own", NEUTRAL), early=early, share=share, away=away, away_gb=away_gb, stay=stay, ring=ring, bits=budget, together=together, need=need, card_gb=on_card + S.fragments_gb(S.together_tokens(c.tokens + 1000, together)) + S.CONTEXT, slow=slow)
 
 
 def _experts(c):
@@ -751,7 +751,7 @@ def _whole(c, pc, index, bits, slow, spare, pictures, together):
     budget = usual if bits != "rise" else _raise(c, None, lambda: S.choose_bits(c.tokens, pc.disk, p.stay_gb + p.share_gb, c.quality, slow, c.levels, True, p.together))
     away_gb = size(p.away)
     early = S.ahead_now(c.read_ahead, p.stay_gb + p.ring_gb + away_gb + whole_plan.waiting_gb(p), index, away_gb, free=pc.ram, text_gb=S.TEXT_OWN)[0] and not c.same_prompt
-    return SimpleNamespace(card=pc.card, whole=c.one and c.one["gb"], parts=fewer.per_step(_experts(c), len(budget)), index=index, decode=getattr(pc, "decode", None), own=getattr(pc, "own", NEUTRAL), early=early, share=p.share_gb, away=p.away, away_gb=away_gb, disk_gb=size(p.disk),
+    return SimpleNamespace(card=pc.card, whole=c.one and c.one["gb"], parts=fewer.per_step(_experts(c), len(budget), c.reference_tokens), anew=fewer.chooses(_experts(c)), index=index, decode=getattr(pc, "decode", None), own=getattr(pc, "own", NEUTRAL), early=early, share=p.share_gb, away=p.away, away_gb=away_gb, disk_gb=size(p.disk),
                            stay=p.stay_gb, ring=p.ring_gb, bits=budget, together=p.together, need=p.ram_gb, slow=slow, extra=whole_plan.extra_s(c.tokens, p, pc.link, slow) if p.piece else 0., link=pc.link, chosen=p,
                            card_gb=p.card_gb if p.piece else p.share_gb + size(set(range(LAYERS)) - set(p.away) - set(p.disk)) + room_size(SIZES, [*p.away, *p.disk]) / 1e9 + .53 + p.slots * slot_size(index) / 1e9 + S.work_gb(c.tokens, p.together)
                            + S.fragments_gb(S.together_tokens(c.tokens + 1000, p.together)) + S.CONTEXT)
@@ -772,11 +772,11 @@ def _between(points, x):
     return points[-1][1]
 
 
-def reads(bits, stay, share, ahead, warm=False, whole=None, parts=None):
+def reads(bits, stay, share, ahead, warm=False, whole=None, parts=None, anew=False):
     """(GB read, GB needed) of every step. ahead: GB of the first step that were read while the text was encoded.
-    warm: the last clip's experts are still in RAM. parts: how much of the experts each step reads, see fewer.per_step(). None: all."""
+    warm: the last clip's experts are still in RAM. parts: how much of the experts each step reads, see fewer.per_step(). None: all. anew: every step chooses others."""
     parts = parts or [1.] * len(bits)
-    if len(set(parts)) > 1:                                                                 # auto: the first step reads all. The RAM keeps from the clip before only what that one had chosen, unless everything fits
+    if anew or len(set(parts)) > 1:                                                         # auto: the first step reads all. The RAM keeps from the clip before only what that one had chosen, unless everything fits
         rows = {n: reads(bits, stay, share, ahead, warm and bool(whole) and stay + share >= whole, whole, [n] * len(bits)) for n in set(parts)}
         out = [rows[n][i] for i, n in enumerate(parts)]
         for i in range(1, len(parts) if whole and stay + share < whole else 0):                 # what a step reads, by the RAM there is for its experts: the choice changes, and the small tables are read each time
@@ -978,7 +978,7 @@ def _rounds(pc, p, cards, ahead, warm, short=()):
     """Per step (seconds, reading, card, link, GB read). cards: the card's seconds. All clips on the card share the reading."""
     disk, out = pc.disk * (ONE_SSD if p.whole else 1.) / getattr(pc, "own", NEUTRAL)["ssd"], []
     parts = getattr(p, "parts", None) or [1.] * len(p.bits)
-    for i, ((gb, need), card, part) in enumerate(zip(reads(p.bits, p.stay, p.share, ahead, warm, p.whole, parts), cards, parts)):
+    for i, ((gb, need), card, part) in enumerate(zip(reads(p.bits, p.stay, p.share, ahead, warm, p.whole, parts, getattr(p, "anew", False)), cards, parts)):
         if i in short:                                                                      # Shortcuts: this step computes no experts
             gb = need = 0.
         again = getattr(p, "disk_gb", 0.)                                                  # layers that found no room in RAM
@@ -1136,7 +1136,7 @@ def learned(lines, pc):
     expected = 0.
     one = last.get("asked_bits") == "file"
     whole = next((x["gb"] for x in ONE.values() if x["bits"] == budget[0]), None) if one else None
-    for (gb, _), b in zip(reads(budget, stay, share, (whole or precision.SIZE * budget[0]) - last["rows"][0][1], whole=whole, parts=fewer.per_step(last.get("keep_experts"), len(budget))), budget):
+    for (gb, _), b in zip(reads(budget, stay, share, (whole or precision.SIZE * budget[0]) - last["rows"][0][1], whole=whole, parts=fewer.per_step(last.get("keep_experts"), len(budget)), anew=fewer.chooses(last.get("keep_experts"))), budget):
         work = n / pc.speed * own["card"] * (S.gpu_seconds(last["tokens"]) + lora_seconds(last.get("loras") or 0, last["tokens"]) + bits_work(b, one, size))
         expected += pace(gb / last["disk"] / (ONE_SSD if one else 1.) * own["ssd"], work, hinder(pc.card, own))
     return {"runs": len(lines), "last_estimated_s": round(expected + FIRST, 1), "last_measured_s": round(sum(row[2] for row in last["rows"]), 1)}

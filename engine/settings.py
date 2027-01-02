@@ -1,4 +1,5 @@
 """What fits this PC: checks of the files, memory and SSD, and the choice of bits per weight."""
+import contextlib
 import functools
 import gc
 import json
@@ -534,9 +535,7 @@ speeds_file = None                                 # where they are remembered, 
 
 
 def _experts_file(index):
-    file = max(filter(None, index["files"]), key=os.path.getsize)
-    path = os.path.realpath(file)
-    path = path if os.path.exists(path) else file                    # a link to a file that lies only in RAM has no real name
+    path = L.biggest(index)
     return path, f"{zlib.crc32(path.encode()):08x}"                  # the file with the speeds holds no file names
 
 
@@ -560,8 +559,18 @@ def _remember(speeds):
 
 
 def speed_known(index):
-    path, name = _experts_file(index)
-    return path in _speeds or name in _remembered()
+    """Whether nothing has to be tested for this file."""
+    try:
+        path, name = _experts_file(index)
+    except (OSError, KeyError, TypeError, ValueError):               # no file behind it
+        return True
+    return path in _speeds or _way(_remembered().get(name)) is not None
+
+
+def _way(known):
+    """The way to read that was found with a remembered speed. None: it is from a version that didn't look for one, so the SSD is tested again."""
+    way = (known or {}).get("way")
+    return tuple(way) if isinstance(way, list) and len(way) == 3 and all(isinstance(x, int) and x >= (i < 2) for i, x in enumerate(way)) else None
 
 
 def speed_day(index):
@@ -574,6 +583,7 @@ def forget_speed(index):
     path, name = _experts_file(index)
     _speeds.pop(path, None)
     _days.pop(path, None)
+    L.ways.pop(path, None)
     known = _remembered()
     if known.pop(name, None):
         _remember(known)
@@ -586,16 +596,17 @@ def doubt_speed(index, used, seconds, waited, read, asked):
     if seconds <= 0 or used not in _speeds.values():
         return None
     path, name = _experts_file(index)
-    least, most, day = read / seconds / 1e9, asked / seconds / 1e9, speed_day(index)
+    whole = ONE_SSD if "gb" in index else 1.
+    least, most, day = read / seconds / 1e9 / whole, asked / seconds / 1e9 / whole, speed_day(index)
     if least > 1.15 * used:
         _speeds[path] = least
         _days.pop(path, None)
-        _remember({**_remembered(), name: {"gb_s": round(least, 3), "day": time.strftime("%Y-%m-%d")}})
-        return f"The SSD is faster than measured: it gave {least:.1f} GB/s in the first step, not {used:.1f}. So the time announced for this clip is too long. The next clip is planned with the new speed."
+        _remember({**_remembered(), name: {"gb_s": round(least, 3), "day": time.strftime("%Y-%m-%d"), "way": list(L.ways.get(path, L.WAY))}})
+        return f"The SSD is faster than measured: it gave {least * whole:.1f} GB/s in the first step, not {used * whole:.1f}. So the time announced for this clip is too long. The next clip is planned with the new speed."
     if day is None or most >= .85 * used or waited < .25 * seconds:
         return None
     forget_speed(index)
-    return f"In the first step the SSD gave about {most:.1f} GB/s, not the {used:.1f} GB/s measured on {day}. The next clip measures it again."
+    return f"In the first step the SSD gave about {most * whole:.1f} GB/s, not the {used * whole:.1f} GB/s measured on {day}. The next clip measures it again."
 
 
 def half_slot(speed):
@@ -603,35 +614,116 @@ def half_slot(speed):
     return " If it is an NVMe SSD, its slot may run at half speed: look for x4 in the BIOS." if .9 <= speed <= 2.4 else ""
 
 
-def disk_speed(index, seconds=1.5, threads=L.THREADS):
-    """GB/s of direct reads of 768 KB at random places of the experts file, as the loader does them. Measured once, then remembered, see doubt_speed()."""
+ONE_SSD = 1.15                                     # times faster than small pieces at random places: files with the same bits for every expert, which are read in order. One clip: 113.9 GB in 11.2 s, test 8.85 GB/s (C, 640 x 368)
+MB = 1 << 20
+WAYS = [L.WAY, (16, 4 * MB, 0), (64, MB, 0), (16, 2 * MB, 0), (8, MB, 0)]                     # see loader.WAY. Most first: what a server's disks like. With many bytes on their way, some drives become slower
+if system.WINDOWS:
+    WAYS.append((12, 4 * MB, 24))                 # twice as many handles as threads: hardly any read waits for the one before it
+
+
+def _reading(lib, files, memory, way, at, seconds):
+    """(GB/s, where it ended) of reading the file in order from `at`, in this way, with two batches on their way as the loader does."""
+    size, part = os.path.getsize(files[0][0]), way[1]
+    reads, n = L.Reads(lib, [files[0][1]], way[0], more=[fd for _, fd in files[1:1 + way[2]]]), max(way[0], 32 * MB // part)
+    reads.ending = True                                                # a read that fails is not tried again: the way is left out
+
+    def batch():
+        nonlocal at
+        if at + n * part > size:
+            at = 0
+        sent = reads.submit([(at + j * part, part, memory.address + j * part) for j in range(n)])
+        at += sent
+        return sent
+    try:
+        batch(), batch()
+        reads.wait()
+        begin, total = time.perf_counter(), 0
+        while time.perf_counter() - begin < seconds:
+            total += batch()
+            reads.wait()
+        return total / (time.perf_counter() - begin) / 1e9, at
+    finally:
+        reads.drain()
+
+
+def _fastest(lib, files, memory):
+    """(way, {way: GB/s}) for this file. Today's way stays unless another one is more than 5% faster."""
+    found, size = {}, os.path.getsize(files[0][0])
+    with contextlib.suppress(OSError):
+        for _ in range(max(w[2] for w in WAYS)):
+            files.append((files[0][0], L.open_direct(files[0][0], True)[0]))
+    at = random.randrange(size // (4 * MB)) * 4 * MB
+    _, at = _reading(lib, files, memory, L.WAY, at, .1)                # wakes the disk
+    for way in WAYS:
+        try:
+            found[way], at = _reading(lib, files, memory, way, at, .3)
+        except OSError:
+            if way == L.WAY:
+                raise
+            continue
+        if found[L.WAY] < 1.2:                                         # a SATA SSD or a hard disk: all ways are alike
+            break
+    top = max(found, key=found.get)
+    return top if found[top] > 1.05 * found[L.WAY] else L.WAY, found
+
+
+def shown(index, speed, typed=None):
+    """The SSD's speed with this file, as people see it in their system's monitor."""
+    return speed if typed or "gb" not in index else speed * ONE_SSD
+
+
+def find_way(index):
+    """For a speed that the user typed: it stays, and the SSD is still read in its fastest way."""
+    try:
+        disk_speed(index)
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+
+
+def _small_pieces(lib, file, memory, way, seconds):
+    """GB/s of direct reads of 768 KB at random places, as the loader does them with more than one kind of bits."""
+    piece = 2 * L.UNIT
+    places, reads, half, total = os.path.getsize(file[0]) // piece, L.Reads(lib, [file[1]], L.THREADS, way[0] * way[1]), 128, 0
+
+    def batch(i):
+        return reads.submit([(random.randrange(places) * piece, piece, memory.address + (i % 2 * half + j) * piece) for j in range(half)])
+    try:
+        batch(0)                                                       # wakes the disk, and keeps two batches on their way as the loader does
+        batch(1)
+        reads.wait()
+        t, i = time.perf_counter(), 2
+        while time.perf_counter() - t < seconds:
+            batch(i)
+            reads.wait()
+            total += half * piece
+            i += 1
+        return total / (time.perf_counter() - t) / 1e9
+    finally:
+        reads.drain()
+
+
+def disk_speed(index, seconds=1.2):
+    """GB/s of the SSD with the experts. It is read in several ways for a moment, and the loader takes the fastest, see WAYS and loader.ways. Measured once, then remembered, see doubt_speed()."""
     path, name = _experts_file(index)
     known = {} if path in _speeds else _remembered().get(name)
-    if known:
-        _speeds[path], _days[path] = known["gb_s"], known["day"]
+    if _way(known):
+        _speeds[path], _days[path], L.ways[path] = known["gb_s"], known["day"], _way(known)
     if path not in _speeds:
-        lib, (fd, direct), piece = L.library(), L.open_direct(path), 2 * L.UNIT
-        memory, places = L.Memory(256 * piece, "cpu"), os.path.getsize(path) // piece
-        reads, half, total = L.Reads(lib, [fd], threads), 128, 0
+        lib, files, found, best = L.library(), [], {}, L.WAY
+        memory = L.Memory(max(w[0] * w[1] for w in WAYS), "cpu")
         try:
-            def batch(i):
-                return reads.submit([(random.randrange(places) * piece, piece, memory.address + (i % 2 * half + j) * piece) for j in range(half)])
-            batch(0)                                                   # wakes the disk, and keeps two batches on their way as the loader does
-            batch(1)
-            reads.wait()
-            t, i = time.perf_counter(), 2
-            while time.perf_counter() - t < seconds:
-                batch(i)
-                reads.wait()
-                total += half * piece
-                i += 1
-            took = time.perf_counter() - t
-            _speeds[path] = total / took / 1e9
-            _remember({**_remembered(), name: {"gb_s": round(_speeds[path], 3), "day": time.strftime("%Y-%m-%d")}})
+            files.append((path, L.open_direct(path)[0]))
+            if os.path.getsize(path) >= 1e9:
+                best, found = _fastest(lib, files, memory)
+                logging.getLogger("MAGI-2 Home").info("SSD test, reads at once x size: %s. The nodes use the fastest way: %d x %d MB.",
+                                                      ", ".join(f"{n} x {part // MB} MB{' (own handles)' if handles else ''} {v:.1f} GB/s" for (n, part, handles), v in found.items()), best[0], best[1] // MB)
+            _speeds[path] = found[best] / ONE_SSD if "gb" in index and found else _small_pieces(lib, files[0], memory, best, seconds)
+            L.ways[path] = best
+            _remember({**_remembered(), name: {"gb_s": round(_speeds[path], 3), "day": time.strftime("%Y-%m-%d"), "way": list(best)}})
         finally:
-            reads.drain()
             memory.close()
-            L.close_file(fd)
+            for _, fd in files:
+                L.close_file(fd)
     return _speeds[path]
 
 

@@ -277,14 +277,14 @@ class Loader(entropack.Loader):
 
     def _finer(self, k, ids, at):
         """Reads into the ring from `at` on, and the copies to the slot, which lie in the same order there."""
-        first, reads, late = self.index["slots"][k], [], []
+        first, reads, late, part = self.index["slots"][k], [], [], self.way[1]
         address = self.ring.data.data_ptr() + at - first
         for (_, n, places), tensors in zip(self.index["more"], self.index["tensors"]):
             for (f, start, one), (rows, size, step, place) in zip(places[k // 16], tensors):
                 for i, e in enumerate(ids[:n] if size == one else [0]):
                     begin = start + (k % 16 * 256 + e) * one
                     a, b, to = begin // PAGE * PAGE, -(-(begin + size) // PAGE) * PAGE, place + i * step
-                    reads += [(f * FILE + p, min(fixed.PART, min(b, self.ends[f]) - p), address + to + p - a) for p in range(a, min(b, self.ends[f]), fixed.PART)]
+                    reads += [(f * FILE + p, min(part, min(b, self.ends[f]) - p), address + to + p - a) for p in range(a, min(b, self.ends[f]), part)]
                     if begin + size > self.ends[f]:
                         room, where, there = self.last[f]
                         late.append((room, where, min(there, begin + size - self.ends[f]), to + self.ends[f] - a))

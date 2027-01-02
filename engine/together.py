@@ -18,6 +18,7 @@ import torch
 from . import fewer, lora, nearby, precision, references as R, second_sound, settings as S, when
 from . import cancel as C, order as places
 from .layout import LAYERS, lengths, token_count
+from .live import Pace
 from .loader import UNIT, Plan, make_plan
 from .model import HEADS, Clip, Model
 from .preview import Place
@@ -439,8 +440,10 @@ def _setup(session, requests, exact, at_once, extra, say, check, device):
     pictures, keep = (sum(pixels) + max(pixels)) / 2, list(session.key[-1]) if session.key else None
     room = session.card_room(device)
     held = ((session.loader.host_bytes if session.loader else 0) + (session.trunk.size if session.trunk else 0)) / 1e9
-    if pc.get("ssd_gb_s") is None and not S.speed_known(index):
+    if not S.speed_known(index):
         say("Testing the SSD")
+    if pc.get("ssd_gb_s"):
+        S.find_way(index)
     disk = pc.get("ssd_gb_s") or S.disk_speed(index)
     free = S.free_ram_gb()
     if pc.get("ram_gb") is None and not (held and free > S.leave_gb(pictures) - 2):
@@ -512,7 +515,8 @@ def _setup(session, requests, exact, at_once, extra, say, check, device):
         S.changed(sessions._less(c.ram_gb, c.ram_gb - less))
         c.ram_gb, c.stay = c.ram_gb - less, c.stay - less
     c.file, c.index, c.device, c.disk, c.slow, c.options, c.tokens, c.exact, c.passed = file, index, device, disk, slow, options, tokens, exact, 0
-    c.disk_day, c.doubt = None if pc.get("ssd_gb_s") else S.speed_day(index), None
+    c.disk_typed = bool(pc.get("ssd_gb_s"))
+    c.disk_seen, c.disk_day, c.doubt = S.shown(index, disk, c.disk_typed), None if c.disk_typed else S.speed_day(index), None
     c.from_ssd = []                                                  # here every layer that is not on the card waits in RAM
     c.key = str(pc["experts"]), str(pc["trunk"]), c.ram_gb, pc.get("ssd_gb_s"), sessions._device(device), sessions.weights(file, index), c.together, lora.size_gb(loras, True), tuple(c.away)
     session.match(c.key, c.card_gb)
@@ -747,6 +751,7 @@ def _run(home, session, crew, jobs, exact, at_once, node_id, check, progress, ex
                 plan = Shared(table, exact, loader.slot_bytes // UNIT)
                 n, resized = 0, False
                 loader.start(plan, len(table), c.card_gb)
+                pace = Pace(loader, c.disk_seen, c.disk_typed)
                 for r, some in enumerate(table):
                     changed = False
                     for g in some:
@@ -782,7 +787,7 @@ def _run(home, session, crew, jobs, exact, at_once, node_id, check, progress, ex
                     del out
                     if cancel and cancel.requested:
                         changed |= C.drop_jobs(cancel, requests, crew, t0, say)
-                    say(f"Round {c.passed} of {c.passed + len(table) - n}, generations {', '.join(str(g.number) for g in some)}. {clock[-1] / c.passed:.1f} s per round, SSD {c.disk:.1f} GB/s, {plan.means[r]:.3g} bits read")
+                    say(f"Round {c.passed} of {c.passed + len(table) - n}, generations {', '.join(str(g.number) for g in some)}. {clock[-1] / c.passed:.1f} s per round. {pace.step()}, {plan.means[r]:.3g} bits read")
                     if changed or resized:
                         break
                 collect()
@@ -825,7 +830,7 @@ def _report(c, requests, order, ready, clock, read, bits, waited, bumped, spare)
                  "Every clip got the bits that it would get alone." if not bumped else
                  f"Every clip got the bits that it would get alone, but {bumped} times an expert got 2 bits instead of 1 because the pieces for all clips did not fit. Clips can differ a little from those alone. Fewer at_once avoids it.")
     lines += ["", bits_note] + [f"Generation {g.number} asked for more steps than planned: it differs a little from the clip alone." for g in requests if g.longer]
-    lines += [f"The card waited {waited:.0f} s for the SSD ({c.disk:.1f} GB/s{f', measured on {c.disk_day} and remembered' if c.disk_day else ''}).",
+    lines += [f"The card waited {waited:.0f} s for the SSD ({c.disk_seen:.1f} GB/s{f', measured on {c.disk_day} and remembered' if c.disk_day else ''}).",
               f"Card: at least {spare.least / 1e9:.1f} GB stayed free, {len(c.away)} of {LAYERS} trunk layers waited in RAM, {c.card_gb:g} GB of experts stayed on the card. RAM for this pack: {c.ram_gb:g} GB.",
               *([c.doubt] if c.doubt else []), "", "Round: generations | bits read per weight | GB read | seconds"]
     for r, (b, n) in enumerate(zip(bits, read)):

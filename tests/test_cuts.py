@@ -32,12 +32,12 @@ def shot(seed, count, speed=1.5, start=0):
 eight = lambda p: np.rint(np.clip(p, 0, 1) * 255).astype("u1")
 
 
-def both(clip):
+def both(clip, long=0):
     """In one piece and in groups of 1, 4, 4 … -> the pictures and how many cuts."""
     whole, count, found = clip.copy(), None, []
-    count = C.clean(whole)
+    count = C.clean(whole, long)
     groups = (g for g in np.split(clip, range(1, len(clip), 4)))
-    parts = np.concatenate(list(C.stream(groups, found.append)))
+    parts = np.concatenate(list(C.stream(groups, found.append, long)))
     assert np.array_equal(parts, whole) and found == [count]
     return whole, count
 
@@ -142,6 +142,40 @@ for speed, weights in ((0, (.08,) * 5 + (.3, .45, .7)), (1.5, (.1,) * 8)):
     new, count = both(clip)
     shown = {next(j for j in range(len(clip)) if np.array_equal(p, clip[j])) for p in new}
     assert count == 1 and not shown & set(range(at, at + len(weights))), (speed, count, shown)
+# crossfades that nobody asked for: they go only if the caller says up to which length. At 12.5 and at 25 pictures per second
+assert C.longest(12.5) == 14 and C.longest(25) == 28 and C.longest(1) == 14
+ways = {"even": lambda t: t, "soft": lambda t: t * t * (3 - 2 * t), "in latent frames": lambda t: np.repeat(t.reshape(-1, 4).mean(1), 4), "half and half": lambda t: np.linspace(.38, .5, len(t)),
+        "with a jump": lambda t: np.array((.1, .2, .5, .55, .6, .65, .7, .75, .8, .9))}
+for seed, speed in ((0, 1.5), (1, 1.5), (2, 0)):
+    a, b = shot(seed, 40, speed), shot(seed + 100, 40, speed)
+    for way, n, long in (("even", 8, 14), ("even", 12, 14), ("even", 20, 28), ("soft", 12, 14), ("in latent frames", 8, 14), ("in latent frames", 12, 14), ("half and half", 9, 14), ("with a jump", 10, 14)):
+        weights = ways[way](np.linspace(0, 1, n + 2)[1:-1])
+        clip, at = mixed(a, b, weights)
+        new, count = both(clip, long)
+        shown = [next(j for j in range(len(clip)) if np.array_equal(p, clip[j])) for p in new] if speed else []
+        faint = .15 if n == 20 else .08                       # so faint, the other shot can hardly be seen
+        gone = set(range(len(clip))) - set(shown)
+        assert count == 1 and shown == sorted(shown) and (not speed or {at + i for i, w in enumerate(weights) if faint < w < 1 - faint} <= gone), (seed, way, n, count, shown)
+        if speed:
+            assert max(shown.count(j) for j in shown) <= 2 and len(gone - set(range(at, at + n))) <= 3, (seed, way, n, at, shown)        # nothing stands still, and hardly a clean picture is lost
+    wipe = np.concatenate([a[:30], a[30:]])
+    for t in range(10):
+        wipe[30 + t, :, :32 * (t + 1)] = b[t, :, :32 * (t + 1)]
+    flash = a.copy()
+    flash[20:24] += (1 - flash[20:24]) * np.array([.3, .8, .5, .2])[:, None, None, None]
+    for name, clip in {"a longer one": mixed(a, b, np.linspace(0, 1, 24)[1:-1])[0], "a wipe": eight(np.concatenate([wipe, b[10:]])), "a flash": eight(flash), "a fast shot": eight(shot(seed, 60, 12)), "a very fast one": eight(shot(seed, 60, 40)),
+                       "to black": eight(np.concatenate([a, a[-1:] * np.linspace(1, 0, 12)[:, None, None, None], a * 0])), "less light": eight(a * np.interp(np.arange(40), (12, 20, 26, 32), (1, .25, .25, 1))[:, None, None, None])}.items():
+        new, count = both(clip, 14)
+        assert count == 0 and np.array_equal(new, clip), (seed, name, count)
+# who asks for a crossfade gets it
+for text in ("The shot dissolves into the garden.", "Slow cross-fade to the sea", "No music, a crossfade to the kitchen", "not a cut but a dissolve", "She fades into the crowd", "fundido encadenado al jardín", "un fondu enchaîné vers la mer", "dissolvenza incrociata",
+             "uma fusão lenta", "медленный наплыв", "zincirleme geçiş", "ディゾルブで庭へ", "정원으로 디졸브", "叠化到花园", "疊化到花園"):
+    assert C.asked(text), text
+for text in ("SHOT 2: Olga cuts the cake.", "No dissolves.", "hard cuts, no crossfades", "without dissolves or fades", "sin fundidos", "sans fondu", "senza dissolvenze", "sem fusões", "без наплывов", "ディゾルブなし", "디졸브 없이", "不要叠化", "The light fades.", ""):
+    assert not C.asked(text), text
+graph = {"1": {"class_type": "MAGI2HomeTextEncode", "inputs": {"prompt": "It dissolves into a garden."}}, "2": {"class_type": "S", "inputs": {"positive": ["1", 0], "seed": 1}}, "3": {"class_type": "S", "inputs": {"negative": ["1", 0], "seed": 1}},
+         "4": {"class_type": "D", "inputs": {"samples": ["2", 0]}}, "5": {"class_type": "D", "inputs": {"samples": ["3", 0]}}}
+assert C.wanted(graph, "4") and not C.wanted(graph, 5) and not C.wanted(None, None) and not C.wanted(graph, "9")
 # several cuts, and 16 bits
 a, b, c = shot(1, 12), shot(101, 12), shot(201, 12)
 one, two = mixed(a, b, (.4,))[0], mixed(b, c, (.3, .7))[0]

@@ -475,7 +475,7 @@
   "description": "Sampler'ın yaptığını görüntüye ve sese çevirir. Üç çıkışın hepsini 'Create Video' (Video Oluştur) düğümüne bağlayın. Birkaç klip birkaç video olur.",
   "inputs": {
    "clean_cuts": {
-    "tooltip": "Bir çekimden diğerine geçilen yerde en fazla 7 resim ikisini üst üste gösterebilir. Açık: bunun belli olduğu yerde en yakın temiz resim onların yerine geçer. Kapalı: kısa geçişler kalır."
+    "tooltip": "Bir çekimden diğerine geçilen yerde bazı resimler ikisini üst üste gösterebilir veya kimsenin istemediği, en fazla bir saniyelik bir zincirleme geçiş çıkabilir. Açık: bunun belli olduğu yerde yandaki temiz resimler onların yerine geçer. Prompt'unuzun istediği zincirleme geçiş kalır. Kapalı: hepsi kalır."
    },
    "decoding": {
     "tooltip": "auto: RTX 50'de daha hızlı, görüntü neredeyse aynı. fast: RTX 30 ve 40'ta da. same as before: ComfyUI'nin kendi yöntemi."
@@ -1486,7 +1486,7 @@
     "tooltip": "MAGI-2'nin ağırlıkları. auto: bu düğümler için yapılmış dosya, yoksa kurulu en küçük dosya. Küçük dosyalar daha hızlı okunur, büyükler daha hassastır. Birden çok dosyadaki ağırlıklar: 1-bit dosyasını ya da MAGI-2-INT4-ConvRot veya lf_progressive klasörünü seçin."
    },
    "keep_experts": {
-    "tooltip": "Deneysel. Daha az uzman, SSD'sini bekleyen bir PC'de daha hızlıdır, ama ayrıntılar bozulabilir. Tek çekimler için. Birden çok çekimli hikâyelerde kesmeler bulanıklaşabilir. Başka bir klibin devamı olan kliplerde 50% ile açık renkli noktalar oluşabilir: orada en az 75% kullanın. auto: her adım en çok ihtiyaç duyduğu yarıyı okur. 75%, 50%: daha küçük indirmeyle de olur."
+    "tooltip": "Deneysel. Daha az uzman, SSD'sini bekleyen bir PC'de daha hızlıdır, ama ayrıntılar bozulabilir. Tek çekimler için. Birden çok çekimli hikâyelerde kesmeler bulanıklaşabilir. Başka bir klibin devamı olan kliplerde 50% ile açık renkli noktalar oluşabilir: orada en az 75% kullanın. half: her adım en çok ihtiyaç duyduğu yarıyı okur. auto: aynısı, ama ilk iki adım hepsini okur. 75%, 50%: daha küçük indirmeyle de olur."
    },
    "keep_free_gb": {
     "tooltip": "Ekran kartında ekran ve diğer programlar için boş kalan GB. Kartın belleği bittiği için bir klip durursa artırın. Fazlası biraz daha yavaştır."
@@ -1522,7 +1522,7 @@
     "tooltip": "Ekran kartının doğru hesapladığını bir kez denetler; yeni bir sürücü, kart, PyTorch ya da bu düğümlerin yeni bir sürümünden sonra yeniden denetler. En fazla 30 sn."
    },
    "ssd_gb_s": {
-    "tooltip": "SSD'nin okuma hızı, GB/sn olarak. Yalnızca klibi planlamak için kullanılır. 0: bir kez, 1,5 saniyede ölçülür."
+    "tooltip": "SSD'nin okuma hızı, GB/sn olarak. Yalnızca klibi planlamak için kullanılır. 0: bir kez, birkaç saniyede ölçülür."
    },
    "top_k": {
     "tooltip": "Deneysel. Klibin her parçasını kaç uzmanın hesapladığı. 8: modelin eğitildiği gibi. 7 veya 6 ile kartın her adımda yapacağı iş azalır, ama klip değişir ve ayrıntılar bozulabilir."

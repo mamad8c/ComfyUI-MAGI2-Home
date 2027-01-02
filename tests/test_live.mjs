@@ -55,7 +55,8 @@ message(1, 1, [30, 2, 20], "ssd"); message(2, .05, [0, 0, 2]);
 assert.match(all(), /Step 1, 52 s:/); assert.match(line(), /^Step 2 of 8/);              // a step that has only begun says little
 message(2, .5, [1, 9, 20], "copy"); assert.match(all(), /Step 2, so far:.*faster PCIe slot/); assert.match(line(), /waits for copying$/); assert.equal(lanes()[1].className, "lane slow");
 message(2, .6, [1, 1, 28]); assert.doesNotMatch(all(), /slow part/); assert.doesNotMatch(line(), /waits/);
-assert.equal(ticks, 1);
+assert.equal(ticks, 1); assert.doesNotMatch(all(), /GB\/s/);
+message(2, .7, [1, 1, 28], null, { ssd: 3.84 }); assert.match(all(), /RAM 84 \/ 125 GB · SSD 3\.8 GB\/s/); message(2, .6, [1, 1, 28]);      // what the SSD gives in this step
 
 // copied, in English, without names
 left = 160; box().children.at(-1).children[1].onclick(); await 0;
@@ -63,6 +64,7 @@ assert.equal(copied, ["```", "MAGI-2 Home, step 2 of 8, 2:40 left", "Seconds tha
   "   1    30.0     2.0    20.0", "   2     1.0     1.0    28.0   (so far)", "Card memory used: 28 / 32 GB. RAM used: 84 / 125 GB.", "```"].join("\n"));
 message(2, 1, [1, 1, 30]); message(2, 1, [1, 1, 31]);                 // computed again after the card was full
 box().children.at(-1).children[1].onclick(); await 0; assert.equal(copied.match(/^ {3}2 /gm).length, 1); assert.ok(copied.length < 2000);
+message(3, 1, [9, 1, 20], "ssd", { ssd: 3.84 }); box().children.at(-1).children[1].onclick(); await 0; assert.match(copied, /card    SSD in GB\/s\n[^]*   3     9\.0     1\.0    20\.0     3\.8\n/);
 message(1, .5, [0, 0, 9], null, { clips: "Clip 3" }); assert.match(line(), /^Clip 3 · Step 1 of 8/); box().children.at(-1).children[1].onclick(); await 0; assert.doesNotMatch(copied, /^ {3}2 /m);
 left = null; message(3, .5, [0, 0, 9], null, { passes: true }); assert.equal(line(), "Pass 3 of 8");
 

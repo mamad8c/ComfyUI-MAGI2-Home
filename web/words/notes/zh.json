@@ -58,7 +58,7 @@
 "1. Choose the voice, write your prompt": "1. 选择声音样本，写提示词"
 },
 "lines": {
-"Our best workflow: 30 seconds with sound in one go, 720×512, 8 steps.": "我们最好的工作流：一次生成 30 秒带声音的视频，720×512，8 步。",
+"Our best workflow: 30 seconds with sound in one go, 720×512, 6 steps.": "我们最好的工作流：一次生成 30 秒带声音的视频，720×512，6 步。",
 "**Your first clip**": "**您的第一个片段**",
 "1. Press *Download* in *Load Model*.": "1. 点击 *Load Model* 里的 *下载*。",
 "2. Press *Only shot 1* in *Empty Latent*: 8 of the 30 seconds.": "2. 点击 *Empty Latent* 里的 *只要镜头 1*：30 秒中的 8 秒。",
@@ -70,7 +70,9 @@
 "**Go on from a clip:** press *Continue it* under the finished clip.": "**从一个片段继续：** 点击完成的片段下方的 *继续它*。",
 "**Faster:** `first_step` 2 in *Attention*, or fewer seconds.": "**更快：** 把 *Attention* 里的 `first_step` 设为 2，或减少秒数。",
 "**More detail:** 1280×720.": "**更多细节：** 1280×720。",
-"**More natural skin:** press Ctrl+B on *Load LoRA* and set `steps` to 16. It takes about twice as long.": "**更自然的皮肤：** 选中 *Load LoRA* 按 Ctrl+B，并把 `steps` 设为 16。耗时约为两倍。",
+"**More natural skin:** press Ctrl+B on *Load LoRA* and set `steps` to 16. It takes about three times as long.": "**更自然的皮肤：** 选中 *Load LoRA* 按 Ctrl+B，并把 `steps` 设为 16。耗时约为三倍。",
+"**Slow SSD and our own weights:** set `bits` in *Sampler* to 2.25*6.": "**SSD 较慢且使用我们自己的权重：** 把 *Sampler* 的 `bits` 设为 2.25*6。",
+"*Sound LoRA* makes water, footsteps and other noises cleaner. The picture stays exactly the same. To run without it, press Ctrl+B on it.": "*Sound LoRA* 让水声、脚步声和其他声响更干净。画面完全不变。不用它时，在这个节点上按 Ctrl+B。",
 "Needs version {0} of these nodes or newer.": "需要 {0} 或更新版本的节点。",
 "5 s at 896×512 in 8 steps, with 25 frames per second instead of 12.5: fast movements look smoother.": "896×512，5 秒，8 步，每秒 25 帧而不是 12.5 帧：快速动作更流畅。",
 "**Faster:** set `fps` to 12.5. A step then computes half as much.": "**更快：** 把 `fps` 设为 12.5。每步的计算量减半。",
@@ -207,7 +209,6 @@
 "**Press *Run*.** A prompt is already there.": "**点击 *运行*。** 提示词已经写好了。",
 "5 seconds at 896×512 in 6 steps, with MAGI-2-Ludicrous by RadixArk. It was made for clips of about 5 seconds at 896×512 or 1280×720.": "使用 RadixArk 的 MAGI-2-Ludicrous，6 步生成 896×512 的 5 秒视频。它是为 896×512 或 1280×720、约 5 秒的视频制作的。",
 "*strength_model* 1 and *euler* are right for this LoRA. To run without it, press Ctrl+B on *Load LoRA* and set *steps* to 16.": "这个 LoRA 适合 *strength_model* 1 和 *euler*。不用它时，在 *Load LoRA* 上按 Ctrl+B，并把 *steps* 设为 16。",
-"*Sound LoRA* makes water, footsteps and other noises cleaner. The picture stays exactly the same. To run without it, press Ctrl+B on it.": "*Sound LoRA* 让水声、脚步声和其他声响更干净。画面完全不变。不用它时，在这个节点上按 Ctrl+B。",
 "**Time:** *Sampler* shows it for your PC.": "**时间：***Sampler* 会显示在你电脑上需要多久。",
 "5 seconds at 896×512 in 8 steps. 16 steps give the better picture.": "896×512，5 秒，8 步。16 步的画面更好。",
 "*first_step* 5: the first four steps run without the LoRA, so the clip keeps the scene of the 16 steps.": "*first_step* 5：前四步不用 LoRA，所以片段保留 16 步的场景。",

@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.9.13
+
+**New**
+
+- *Load Model*: with `experts` on *half*, every step reads only the half of the experts that it needs most. 5 seconds at 896×512 took 90 instead of 189 seconds, with INT8 ConvRot and MAGI-2-Ludicrous on an RTX 5090. For single shots: fast faces can break, and cuts can blur. [Fewer experts](workflows/fewer-experts.md)
+
+**Better**
+
+- The main workflow makes 30 seconds in 6 steps instead of 8, with MAGI-2-Ludicrous, and has the LoRA for the sound. It's faster, and water, footsteps and other noises are cleaner. Workflows that you saved stay as they are
+- The SSD is read in the way that is fastest on your PC. The first clip tries several ways, and the console shows their speeds
+- *Decode*: a crossfade between two shots that nobody asked for becomes a clean cut, up to a second long. One that your prompt asks for stays. To keep them all: `clean_cuts` off
+- The line of each step says what the SSD really gave in it, such as *SSD 3.8 GB/s in this step (6.7 measured)*. Until now it was the speed from the test or from `ssd_gb_s`. The line that opens in the sampler shows it too
+- The list of *Download* says in your language what each file does
+- Notes and titles of our workflows are in your language again after a slow start of the page. One slow answer had left them in English until the next reload
+- *8 steps* and *6 steps*: *Load VAE* is no longer hidden while the sound LoRA is missing
+
 ## 2.9.12
 
 **New**

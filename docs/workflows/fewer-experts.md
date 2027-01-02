@@ -12,7 +12,8 @@ The clip comes out differently than with all experts, and details may suffer. If
 | `experts` | What it does |
 |---|---|
 | all | every expert, as before |
-| auto | the first two steps use all. Every other one uses half: those that the step before asked for most, in any 2 seconds of the picture, in the sound or in the text. What is still needed stays in RAM, so only new ones are read |
+| half | every step uses half: those that the step before asked for most, in any 2 seconds of the picture, in the sound or in the text. What is still needed stays in RAM, so only new ones are read. The first step uses those that other clips needed most, or all if there are references or given pictures |
+| auto | the same as half, but the first two steps use all |
 | 75%, 50% | from the first step on, only those that 25 other clips needed most |
 
 ## Measured
@@ -28,7 +29,17 @@ One clip, the same seed: 5 seconds at 896×512, 8 steps with the LoRA, QTIP Mix,
 
 For a single shot, take *auto*: in this clip, nothing was lost to the eye or ear. With 50%, skin gets smoother, and eyes and hair lose detail.
 
-A film of 30 seconds with several shots at 720×512, with *Small Steps*, took 258 instead of 298 seconds with auto. But one hard cut became a dissolve, a fast movement blurred, and a second ribbon crossed the picture. For such films, stay with *all*.
+Another clip with INT8 ConvRot and MAGI-2-Ludicrous in 6 steps: 5 seconds at 896×512, RTX 5090, 94 GB of RAM.
+
+| `experts` | From Run to the video | Read in a step |
+|---|---:|---:|
+| all | 189 s | 407 GB |
+| auto | 133 s | 443 and 409, then 179 GB |
+| half | 90 s | 181 GB |
+
+Of eight clips with *half*, seven were about as good as with all experts, with a little less contrast. In the other one, the face of a running woman broke.
+
+A film of 30 seconds with several shots at 720×512, with *Small Steps*, took 258 instead of 298 seconds with auto. But one hard cut became a dissolve, a fast movement blurred, and a second ribbon crossed the picture. With half, five cuts became dissolves. For such films, stay with *all*.
 
 If the card sets the pace on your PC, or all weights fit in RAM, fewer experts save little. The report says how long the card waited for the SSD.
 

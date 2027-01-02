@@ -13,8 +13,9 @@ from .files import SafeFile
 from .layout import EXPERT_LAYERS
 
 TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fewer_experts.safetensors")
-CHOICES = ("all", "auto", "75%", "50%")
-OWN, FULL = .5, 2                                                    # auto: the part that every step uses after the first FULL ones, which use all: at the very beginning there is only noise to choose by
+FIRST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "first_step_experts.safetensors")      # the same from the first steps of 48 clips: from pure noise every clip asks for nearly the same experts
+CHOICES = ("all", "half", "auto", "75%", "50%")
+OWN, FULL = .5, 2                                                    # half, auto: the part that a step uses, chosen anew by what the step before asked for. half begins with FIRST, auto uses all in its first FULL steps
 LOOK = 8192                                                          # tokens of a kind that wanted() asks: enough to rank 256 experts
 GOES_ON = "A clip that goes on from another one can get light dots with {} of the experts. If it does, set 'experts' to 75%, auto or all in 'Load Model'."
 EARLIER = "The choice of experts for 75% and 50% is new: clips that go on from another one no longer get light dots with 75%. Your download still holds the earlier choice. 'Download weights' in the right-click menu of 'Load Model' adds the others, {} GB, then your files can use the new one."
@@ -25,11 +26,21 @@ CLEAN = 192                                                          # so many o
 GAP = 64 << 10                                                       # bytes between two kept experts that are read along: cheaper than another read
 
 
+def chooses(choice):
+    """Whether the clip chooses its experts anew for every step."""
+    return choice in ("half", "auto")
+
+
+def full(choice, given=False):
+    """How many steps use all before the clip chooses. given: it has references or pictures, which FIRST doesn't know."""
+    return FULL if choice == "auto" else int(bool(given))
+
+
 def part(choice):
-    """'all', '75%', .75 -> the part of the experts that stays. auto: after the first FULL steps."""
+    """'all', '75%', .75 -> the part of the experts that stays. half, auto: once the clip chooses."""
     if choice in (None, "", "all"):
         return 1.
-    if choice == "auto":
+    if chooses(choice):
         return OWN
     text = str(choice).strip()
     try:
@@ -42,7 +53,7 @@ def part(choice):
 
 
 def label(choice):
-    if choice == "auto":
+    if chooses(choice):
         return choice
     n = part(choice)
     return "all" if count(n) == EXPERTS else f"{100 * n:g}%"
@@ -53,14 +64,15 @@ def count(choice):
     return round(EXPERTS * part(choice))
 
 
-@functools.lru_cache(maxsize=1)
-def shares():
-    return SafeFile(TABLE).tensor("share").float()
+@functools.lru_cache(maxsize=2)
+def shares(table=TABLE):
+    return SafeFile(table).tensor("share").float()
 
 
-def per_step(choice, steps):
+def per_step(choice, steps, given=False):
     """The part of the experts that each step reads."""
-    return [1.] * min(FULL, steps) + [OWN] * (steps - FULL) if choice == "auto" else [part(choice)] * steps
+    n = min(full(choice, given), steps) if chooses(choice) else 0
+    return [1.] * n + [part(choice)] * (steps - n)
 
 
 def varied(calculate, choice, steps):
@@ -72,7 +84,7 @@ def varied(calculate, choice, steps):
 
 def shared(choice):
     """For several generations at once: they share what is read, so none can choose for itself."""
-    return "75%" if choice == "auto" else label(choice)
+    return "75%" if chooses(choice) else label(choice)
 
 
 WEIGHT = 1., .5, .5                                                  # picture, sound, text in our list
@@ -83,10 +95,10 @@ def rank(shares):
     return shares.amax(0) + 1e-6 * shares.sum(0)
 
 
-@functools.lru_cache(maxsize=1)
-def usual():
+@functools.lru_cache(maxsize=2)
+def usual(table=TABLE):
     """[36, 16, 256] -> what every expert was worth to other clips."""
-    return rank(shares() * torch.tensor(WEIGHT).view(3, 1, 1, 1))
+    return rank(shares(table) * torch.tensor(WEIGHT).view(3, 1, 1, 1))
 
 
 def keep(score, n):
@@ -116,7 +128,7 @@ def earlier(index):
 def active(choice, index=None):
     """[36, 16, 256], True for the experts that stay. None: all, or the clip chooses. index: of the weights. The files of partial.py can hold others than our list asks for: then the best of those that are there."""
     n = count(choice)
-    if n >= EXPERTS or choice == "auto":
+    if n >= EXPERTS or chooses(choice):
         return None
     here = held(index)
     return keep(usual() if here is None else usual().masked_fill(~here, -1.), n)
@@ -128,8 +140,9 @@ def given(c):
 
 
 def planned(c):
-    """The same for its plans. own: see loader.Plan."""
-    return {"own": count("auto")} if getattr(c, "keep_experts", None) == "auto" else given(c)
+    """The same for its plans. own, full: see loader.Plan."""
+    choice = getattr(c, "keep_experts", None)
+    return {"own": count(choice), "full": full(choice, getattr(c, "given", False))} if chooses(choice) else given(c)
 
 
 def follows(refs, frames, length):
@@ -140,7 +153,7 @@ def follows(refs, frames, length):
 
 def goes_on(choice, other):
     """What to tell somebody whose clip goes on from another one, see follows(). Seen on 31 December 2026: light dots on everybody who walks. With 75% of our new list, auto and all, the same clip was clean."""
-    if other and choice != "auto" and count(choice) < CLEAN:
+    if other and not chooses(choice) and count(choice) < CLEAN:
         return GOES_ON.format(label(choice))
 
 
@@ -197,12 +210,14 @@ def fitting(choice, index):
     if label(choice) != "all" and (index.get("entropack") or index.get("latentflow") or index.get("source") == "NVFP4"):
         return "all", "experts: all are used, because this file packs many of them together and every step reads the whole of it. QTIP Mix, our 1-2-4 bit set, 4 bits and ConvRot can leave some out."
     held = index.get("held", 1.)                                    # the files of partial.py
-    if held < 1 and (choice == "auto" or part(choice) > held):
+    if held < 1 and (chooses(choice) or part(choice) > held):
         return f"{100 * held:g}%", "" if label(choice) == "all" else f"experts: {100 * held:g}%, because this download holds no more. 'Download weights' in the right-click menu of 'Load Model' adds the others."
     return label(choice), ""
 
 
 def line(choice):
+    if choice == "half":
+        return f"experts half: every step uses {count(choice)} of the {EXPERTS} experts per head, those that the step before asked for most, for picture, sound and text apart. The clip comes out differently than with all."
     if choice == "auto":
         return f"experts auto: the first two steps use all, every other one the {count(choice)} of {EXPERTS} per head that the step before asked for most, for picture, sound and text apart. The clip comes out differently than with all."
     return f"experts {label(choice)}: every layer reads {count(choice)} of the {EXPERTS} experts per head, those that other clips needed most, for picture, sound and text apart. The clip comes out differently than with all."

@@ -48,10 +48,10 @@ export const shown = ({ now, last }) => last && now.part < .15 ? last : now;
 
 /** What "Copy" takes: no names, no folders, no prompt. */
 export function plain({ now, steps }, left) {
-  const line = s => [String(s.step).padStart(4), ...s.seconds.map(x => x.toFixed(1).padStart(8))].join("");
+  const line = s => [String(s.step).padStart(4), ...[...s.seconds, ...number(s.ssd) ? [s.ssd] : []].map(x => x.toFixed(1).padStart(8))].join("");
   const rest = now.part < 1 ? [`${line(now)}   (so far)`] : [], why = PLAIN[shown({ now, last: steps.at(-1) }).slow];
   return ["```", `MAGI-2 Home, ${now.passes ? "pass" : "step"} ${now.step} of ${now.steps}${left == null ? "" : `, ${clock(left)} left`}`, "Seconds that the card waited for the SSD, waited for copies, and computed:",
-    "step     SSD copying    card", ...steps.map(line), ...rest, `Card memory used: ${gb(now.card_gb)}. RAM used: ${gb(now.ram_gb)}.`, ...why ? [why] : [], "```"].join("\n");
+    "step     SSD copying    card" + ([...steps, now].some(s => number(s.ssd)) ? "    SSD in GB/s" : ""), ...steps.map(line), ...rest, `Card memory used: ${gb(now.card_gb)}. RAM used: ${gb(now.ram_gb)}.`, ...why ? [why] : [], "```"].join("\n");
 }
 
 async function copy(button) {
@@ -113,7 +113,7 @@ function draw() {
     write(lane.seconds, say`${at.seconds[i] < 9.95 ? at.seconds[i].toFixed(1) : Math.round(at.seconds[i])} s`);
   });
   write(v.why, WHY[at.slow] ?? "");
-  write(v.memory, `${say("Card")} ${gb(now.card_gb)} · RAM ${gb(now.ram_gb)}`);
+  write(v.memory, `${say("Card")} ${gb(now.card_gb)} · RAM ${gb(now.ram_gb)}${number(at.ssd) ? ` · SSD ${at.ssd.toFixed(1)} GB/s` : ""}`);
 }
 
 const BEFORE = [                                                     // nodes that work for a while before they have a step to show

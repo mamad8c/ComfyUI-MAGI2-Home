@@ -475,7 +475,7 @@
   "description": "Transforme en images et en son ce que le sampler a créé. Reliez les trois sorties à 'Create Video' (Créer une vidéo). Plusieurs clips donnent plusieurs vidéos.",
   "inputs": {
    "clean_cuts": {
-    "tooltip": "Au passage d'un plan au suivant, jusqu'à 7 images peuvent montrer les deux superposés. Activé : là où c'est clair, l'image nette la plus proche prend leur place. Désactivé garde les fondus courts."
+    "tooltip": "Au passage d'un plan au suivant, certaines images peuvent montrer les deux superposés, ou un fondu enchaîné d'une seconde au plus arrive sans qu'on l'ait demandé. Activé : là où c'est clair, les images nettes voisines prennent leur place. Un fondu enchaîné que votre prompt demande reste. Désactivé les garde tous."
    },
    "decoding": {
     "tooltip": "auto : plus rapide sur RTX 50, avec une image presque identique. fast : aussi sur RTX 30 et 40. same as before : la méthode de ComfyUI."
@@ -1486,7 +1486,7 @@
     "tooltip": "Les poids de MAGI-2. auto : le fichier fait pour ces nœuds, sinon le plus petit installé. Les petits fichiers sont lus plus vite, les grands sont plus précis. Poids en plusieurs fichiers : choisissez le fichier 1-bit, ou le dossier de MAGI-2-INT4-ConvRot ou de lf_progressive."
    },
    "keep_experts": {
-    "tooltip": "Expérimental. Moins d'experts : plus rapide sur un PC qui attend son SSD, mais les détails peuvent en souffrir. Pour des plans uniques. Dans les histoires à plusieurs plans, les coupes peuvent devenir floues. Les clips qui en prolongent un autre peuvent montrer des points clairs avec 50% : prenez-y au moins 75%. auto : chaque étape lit la moitié dont elle a le plus besoin. 75%, 50% : aussi avec le téléchargement plus petit."
+    "tooltip": "Expérimental. Moins d'experts : plus rapide sur un PC qui attend son SSD, mais les détails peuvent en souffrir. Pour des plans uniques. Dans les histoires à plusieurs plans, les coupes peuvent devenir floues. Les clips qui en prolongent un autre peuvent montrer des points clairs avec 50% : prenez-y au moins 75%. half : chaque étape lit la moitié dont elle a le plus besoin. auto : pareil, mais les deux premières étapes lisent tout. 75%, 50% : aussi avec le téléchargement plus petit."
    },
    "keep_free_gb": {
     "tooltip": "Go de la carte graphique qui restent libres pour l'écran et les autres programmes. Augmentez si un clip s'arrête parce que la mémoire de la carte est pleine. Plus, c'est un peu plus lent."
@@ -1522,7 +1522,7 @@
     "tooltip": "Vérifie une fois que la carte graphique calcule juste, puis de nouveau après un nouveau pilote, une nouvelle carte ou une nouvelle version de PyTorch ou de ces nœuds. 30 s au plus."
    },
    "ssd_gb_s": {
-    "tooltip": "La vitesse de lecture du SSD, en Go/s. Sert seulement à planifier le clip. 0 : mesurée une fois, en 1,5 seconde."
+    "tooltip": "La vitesse de lecture du SSD, en Go/s. Sert seulement à planifier le clip. 0 : mesurée une fois, en quelques secondes."
    },
    "top_k": {
     "tooltip": "Expérimental. Combien d'experts calculent chaque partie du clip. 8 : comme à l'entraînement du modèle. Avec 7 ou 6, la carte a moins à faire à chaque étape, mais le clip change et les détails peuvent en souffrir."

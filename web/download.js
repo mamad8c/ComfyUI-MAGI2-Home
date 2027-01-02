@@ -210,7 +210,7 @@ class Files {
       a.missing && !other && !a.offer && !a.starting ? el("button", { textContent: say("I have these files in another folder"), title: say("Paste their path. They stay where they are."), onclick: () => addFiles([...this.panels.keys()][0]) }) : null,
       files.length ? el("details", { open: this.details, ontoggle: e => { this.details = e.target.open; this.fit(); } }, el("summary", { textContent: simple ? say("Choose other files") : files.length > 1 ? say`${files.length} files` : say`${files.length} file` }),
         ...simple ? [el("div", { style: "display:grid;gap:7px;margin-top:7px" }, ...[...choose, lora].filter(Boolean))] : [],
-        el("table", {}, ...files.map(f => el("tr", { title: f.folder }, el("td", {}, f.name, el("div", { className: "soft", textContent: say`${f.does}, in ${f.folder.split(/[\\/]/).slice(-2).join("/")}` })), el("td", { textContent: gb(f.size) }))))) : null,
+        el("table", {}, ...files.map(f => el("tr", { title: f.folder }, el("td", {}, f.name, el("div", { className: "soft", textContent: say`${say.heard(f.does)}, in ${f.folder.split(/[\\/]/).slice(-2).join("/")}` })), el("td", { textContent: gb(f.size) }))))) : null,
       ...(a.left ?? []).map(f => el("p", { className: "soft", textContent: say`${f.name} in ${f.folder} holds ${gb(f.size)} of another download. Delete it if you don't need it.` })),
       !a.missing || other || a.offer ? el("button", { textContent: say("Close"), onclick: this.close }) : null,
     ];

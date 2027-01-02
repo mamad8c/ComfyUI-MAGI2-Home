@@ -313,6 +313,10 @@ try:
     page = (ROOT / "web/download.js").read_text("utf-8")
     assert f'LORA = "{REAL["lora"].name}"' in page and f'NEWEST = "{D.NEWEST}", CRISP = "{D.CRISP}"' in page and f"LoRA for {REAL['lora'].does.replace(' steps', '', 1)}" in page
     assert all(f'"{name}"' in page for name in D.EXTRAS)
+    bare = lambda text: re.sub(r"\{\d+\}|\d+(?:\.\d+)*", "#", text)
+    said = {bare(t) for t in json.loads((ROOT / "web/words/fr.json").read_text("utf-8"))}
+    unsaid = {f.does for f in (*REAL.values(), *D.REFINER.values(), *D.UPSCALER.values(), *D.WRITER.values(), *D.LORAS.values()) if f.does != "MAGI-2" and bare(f.does) not in said}
+    assert not unsaid, f"no translation, see HEARD in locales/words.py: {unsaid}"
     print("the example workflows leave the files to 'Load Model'")
 finally:
     server.shutdown(); shutil.rmtree(home, ignore_errors=True)

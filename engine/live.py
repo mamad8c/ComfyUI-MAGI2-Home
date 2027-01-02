@@ -1,5 +1,6 @@
 """Tells the page while a clip runs what each step waits for: the SSD, copying from RAM to the card, or the card's own work. web/live.js shows it.
-Only clocks that run anyway and events that the card has passed already: nothing here makes the card wait, and without a page nothing is measured."""
+Only clocks that run anyway and events that the card has passed already: nothing here makes the card wait, and without a page nothing is measured.
+Pace: what the SSD reached in each step, for the line of the step."""
 import logging
 import time
 
@@ -11,7 +12,21 @@ SLOW = .2                                                            # part of a
 class Lane:
     """What the loader's thread does, by its own clock: seconds until reads were done, and copies to the card."""
     def __init__(self):
-        self.ssd, self.bytes, self.free_bytes, self.free_seconds = 0., 0, 0, 0.
+        self.ssd, self.bytes, self.free_bytes, self.free_seconds, self.began = 0., 0, 0, 0., time.perf_counter()
+        self.there, self.last, self.since, self.busy, self.busy_bytes = 0, 0., 0, 0., 0        # bytes read. When the loader last had to wait for some, and the bytes since then. The time in which the SSD had no rest, and its bytes
+
+    def read(self, n, asked, began, done):
+        """n bytes are there. asked: when the SSD got this job. began, done: when the loader began to wait for it, and when it had it.
+        If it had to wait, the SSD was reading until then. And if it got the job before the loader last had to wait, it had no rest in between."""
+        self.ssd += done - began
+        self.there, self.since = self.there + n, self.since + n
+        if n and done - began > .0005 + n / 1e11:                    # shorter: the job was done, and another thread was running
+            if asked <= self.last:
+                self.busy, self.busy_bytes = self.busy + done - self.last, self.busy_bytes + self.since
+            self.last, self.since = done, 0
+
+    def reads(self):
+        return self.there, self.busy, self.busy_bytes
 
     def copied(self, n, seconds, free):
         """free: the place on the card was empty when the copy began. Otherwise the seconds are partly the card's work, and only the bytes count."""
@@ -42,6 +57,37 @@ def slow(parts, more_ram=False, first=False):
     if ssd + copies < SLOW * (ssd + copies + card) or ssd + copies <= 0:
         return None
     return "copy" if copies > ssd else "first" if first else "ram_gb" if more_ram else "ssd"
+
+
+def speed(before, now, seconds):
+    """What the SSD gave in these seconds. before, now: Lane.reads() at their beginning and end -> (GB/s, the share of the time in which it had no rest), or None if nothing was read.
+    Only that time counts. If it nearly always had a rest, the whole time counts: that was enough."""
+    there, busy, some = (b - a for a, b in zip(before, now))
+    if there <= 0 or seconds <= 0:
+        return None
+    return (some / busy if busy > .1 * seconds else there / seconds) / 1e9, busy / seconds
+
+
+class Pace:
+    """For the line of each step: what the SSD really gave, not what it was planned with. planned: GB/s. typed: the user wrote that number."""
+    def __init__(self, loader, planned, typed=False, clock=time.perf_counter):
+        self.loader, self.planned, self.typed, self.clock = loader, planned, typed, clock
+        self._next()
+
+    def _next(self):
+        self.lane, self.start, self.stood = self.loader.lane, self.clock(), self.loader.waited()
+        self.before = self.lane.reads()
+
+    def step(self):
+        lane, now = self.loader.lane, self.clock()
+        before, start, stood = (self.before, self.start, self.stood) if lane is self.lane else ((0, 0., 0), lane.began, 0.)      # between two sizes, the loader begins anew
+        found, hungry = speed(before, lane.reads(), now - start), self.loader.waited() - stood > .1 * (now - start)
+        self._next()
+        if found is None:
+            return "nothing read from the SSD"
+        gave, busy = found
+        more = "then it waited for the card" if busy < .9 and not hungry else f"{self.planned:.1f} {'set' if self.typed else 'measured'}" if busy > .1 and gave < .85 * self.planned else ""
+        return f"SSD {gave:.1f} GB/s in this step" + (f" ({more})" if more else "")
 
 
 def memory(device):
@@ -79,7 +125,7 @@ class Live:
             return
         try:
             self.start = self.said = self.clock()
-            self.before = self.waited(), *self.loader.lane.now()
+            self.before = self.waited(), *self.loader.lane.now(), self.loader.lane.reads()
         except Exception as e:
             self._off(e)
 
@@ -98,11 +144,12 @@ class Live:
             c, lane, self.said = self.c, self.loader.lane, self.clock()
             waited, (ssd, copied) = self.waited(), lane.now()
             parts = share(self.said - self.start, waited - self.before[0], ssd - self.before[1], lane.copying(copied - self.before[2]))
+            gave = speed(self.before[3], lane.reads(), self.said - self.start)
             card, ram = memory(c.device)
             reading = c.reading
             first = i == 0 and len(reading) > 1 and reading[0] > 1.15 * reading[1]
             why = slow(parts, not c.asked["auto_ram"] and ram[1] - ram[0] > 8, first)
             self.server.send_sync("magi2_home_live", dict(node=self.node, step=i + 1, steps=max(self.steps, i + 1), passes=self.passes, clips=self.which().rstrip(": "), part=round(part, 3),
-                                                         seconds=[round(x, 2) for x in parts], slow=why, card_gb=[round(x, 1) for x in card], ram_gb=[round(x, 1) for x in ram]), self.server.client_id)
+                                                         seconds=[round(x, 2) for x in parts], slow=why, ssd=gave and round(gave[0], 1), card_gb=[round(x, 1) for x in card], ram_gb=[round(x, 1) for x in ram]), self.server.client_id)
         except Exception as e:
             self._off(e)

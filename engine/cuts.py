@@ -1,7 +1,9 @@
 """Hard cuts without double pictures. The Wan VAE keeps four pictures in one latent frame. Where a cut falls beside or into such a group, up to seven pictures show both shots over each other.
 They are found on small copies: each is a sum of the last picture before and the first one after, and those two have nothing in common. Beside them, the other shot can still show faintly for a few latent frames and then end at once: those pictures go too.
 The clean pictures beside them take their place: up to the change and after it, the movement runs a third slower instead of standing still.
-Movement, flashes, blur and dissolves longer than that don't fit this, and stay. When in doubt, nothing is changed."""
+A crossfade that nobody asked for goes in the same way, see Cuts._crossfade() and wanted(). Movement, flashes, wipes, blur and longer dissolves don't fit this, and stay. When in doubt, nothing is changed."""
+import re
+
 import numpy as np
 
 MOST = 7                                                          # pictures that show both shots: two latent frames, without the clean one
@@ -9,6 +11,10 @@ EDGE, FAR = 2, 4                                                  # clean pictur
 CLEAR, FAINT = .2, (.5, 1.36)                                                        # so much of the weaker shot must be in one picture at least, and so much of the contrast that a sum loses must be gone there. Blur loses more
 STAYS, CALM = .12, .8                                             # more of the picture stays where it is: no change of the shot. Two pictures of one shot are at least so alike, if it doesn't move too fast
 REST, WEAK = 12, .04                                              # in so many pictures beside a change the other shot is looked for, if at least so much of it goes away at once
+FADE, LONG = 1.1, 14                                              # seconds that a crossfade takes at most, and at least so many pictures are looked at for one
+LIKE, TRACE, STEP = .9, .05, .12                                  # two pictures that are more alike belong to one shot. A clean picture beside a crossfade holds less than TRACE of the other shot; one that holds more than STEP belongs to it
+GROUP = 4                                                         # pictures of a latent frame: in a crossfade, all of them can hold the same share
+BLOCK, NEAR, MANY = 12, 3, 40                                     # pixels of a small copy: a block that is followed from picture to picture, and how far it may move each time. So many blocks, those with the most detail
 SMALL = 144                                                       # pixels: about the longer side of a small copy
 
 
@@ -65,15 +71,77 @@ def stays(a, b, n=12):
     return float(same.sum() / max(1, rich.sum()))
 
 
+def layers(pictures):
+    """pictures: small copies, the first one of one shot, the last one of another -> for each one between them: u and v, how much of each shot is in it, how much of it a sum of both explains, in how many blocks both are, how much u differs among them,
+    and in how many the two shots differ. Both may move: each block is followed through the two clean pictures, from one picture to the next. The second time, what belongs to the other shot is taken away first."""
+    x = [_soft(p, 1) for p in pictures]
+    n, (H, W), far = len(x) - 1, x[0].shape[:2], BLOCK + 2 * NEAR
+    near, squares = np.mgrid[[slice(-NEAR, NEAR + 1)] * 2].reshape(2, -1).T, np.lib.stride_tricks.sliding_window_view
+    at = np.mgrid[:H // BLOCK, :W // BLOCK].reshape(2, -1).T * BLOCK + np.array([H % BLOCK, W % BLOCK]) // 2
+    still = 1 - .002 * np.abs(near).sum(1)                        # nothing to follow: it stays where it is
+    x = [np.pad(p, ((far, far), (far, far), (0, 0)), "edge") for p in x]
+
+    def cut(picture, at, size=BLOCK):
+        """Squares of a picture, one for each place: (place, color, y, x). Beyond its edges, the last pixel goes on"""
+        return squares(picture, (size, size), (0, 1))[tuple((at + far).clip(0, np.array(picture.shape[:2]) - size).T)]
+
+    def plain(block):
+        """Without their mean color, one in each row"""
+        return (block - block.mean((-2, -1), keepdims=True)).reshape(len(block), -1)
+
+    def strength(picture):
+        """How much detail there is in the block at each place"""
+        a = np.pad(np.cumsum(np.cumsum(np.stack([picture, picture * picture]), 1, "f8"), 2), ((0, 0), (1, 0), (1, 0), (0, 0)))
+        a = a[:, BLOCK:, BLOCK:] - a[:, :-BLOCK, BLOCK:] - a[:, BLOCK:, :-BLOCK] + a[:, :-BLOCK, :-BLOCK]
+        return (a[1] - a[0] ** 2 / BLOCK ** 2).sum(-1, keepdims=True)
+
+    def follow(block, clean, strong, at):
+        """Where the clean picture fits best, near the last place -> the place, and what is there"""
+        some = squares(cut(clean, at - NEAR, far), (BLOCK, BLOCK), (2, 3))
+        fit = np.einsum("kcyx,kcstyx->kst", block.reshape(-1, 3, BLOCK, BLOCK), some).reshape(len(at), -1)
+        best = (fit.clip(0) ** 2 / (cut(strong, at - NEAR, 2 * NEAR + 1).reshape(len(at), -1) + 1e-6) * still).argmax(1)
+        return at + near[best], plain(some[row, :, best // (2 * NEAR + 1), best % (2 * NEAR + 1)])
+    rich = np.minimum(*(np.square(plain(cut(x[i], at))).sum(1) for i in (0, n)))
+    at = at[np.argsort(-rich)[:MANY]]
+    row, blocks, strong = np.arange(len(at)), [plain(cut(p, at)) for p in x], {i: strength(x[i]) for i in (0, n)}
+    one, two, weights = {}, {}, {}
+    for again in (False, True):
+        for shot, other, side, clean, order in ((one, two, 1, 0, range(1, n)), (two, one, 0, n, range(n - 1, 0, -1))):
+            place = at
+            for p in order:
+                if again and np.median(weights[p][1 - side]) < CLEAR:         # so faint that the best place would be a chance hit
+                    shot[p] = plain(cut(x[clean], place))
+                else:
+                    place, shot[p] = follow(blocks[p] - (weights[p][side][:, None] * other[p] if again else 0), x[clean], strong[clean], place)
+        out = []
+        for p in range(1, n):
+            a, b, c = one[p], two[p], blocks[p]
+            aa, bb, ab, ac, bc, cc = ((x * y).sum(1) for x, y in ((a, a), (b, b), (a, b), (a, c), (b, c), (c, c)))
+            d = np.maximum(aa * bb - ab * ab, 1e-9)
+            u, v = (ac * bb - bc * ab) / d, (bc * aa - ac * ab) / d            # c = u a + v b as well as possible
+            weights[p] = [np.where(d > .02 * aa * bb, w, .5).clip(0, 1.3) for w in (u, v)]
+            rich = np.minimum(aa, bb) > .1 * np.median(np.maximum(aa, bb))                 # both shots have detail there
+            apart = rich & (np.abs(ab) < .6 * (aa * bb) ** .5)      # and differ
+            if apart.sum() < 8:
+                out.append((0., 0., 0., 0., 1., 0.))
+                continue
+            u, v, share = u[apart], v[apart], ((u * ac + v * bc) / np.maximum(cc, 1e-9))[apart]
+            low, high = np.percentile(u / np.maximum(.2, u + v), [25, 75])
+            out.append((float(np.median(u)), float(np.median(v)), float(np.median(share)), float(((u > .1) & (v > .1) & (share > .5)).mean()), float(high - low), float(apart.sum() / rich.sum())))
+    return out
+
+
 class Cuts:
-    """Takes small copies one after the other. swap: {place: the place of the picture that belongs there}. double: the places where both shots were. shots: the first clean picture of every further shot. Everything before `sure` is decided."""
-    def __init__(self):
+    """Takes small copies one after the other. swap: {place: the place of the picture that belongs there}. double: the places where both shots were. shots: the first clean picture of every further shot. Everything before `sure` is decided.
+    long: crossfades of up to so many pictures go too. 0: they stay."""
+    def __init__(self, long=0):
+        self.long, self.half, self.dots, self.sums, self.tried, self.fade = long, max(MOST, (long + 1) // 2), {}, {}, 0, None
         self.seen, self.detail, self.at, self.count, self.swap, self.double, self.shots, self.found, self.sure, self.free, self.after = {}, {}, 1, 0, {}, set(), [], 0, 0, 0, None
 
     def see(self, copy):
         self.seen[self.count], self.detail[self.count], self.shape = copy.ravel(), detail(copy), copy.shape
         self.count += 1
-        while self.at + MOST + 2 * EDGE + REST + 1 < self.count:
+        while self.at + max(MOST + 2 * EDGE, self.long + 1) + REST + 1 < self.count:
             self._look()
 
     def end(self):
@@ -98,7 +166,7 @@ class Cuts:
             half = self.after[1] + max(1, (first - 1 - self.after[1]) // 2)
             self._after(half)
             self.free = min(self.free, first - 1)
-        start = max(self.free, self.sure, first - 2 * min(len(old), MOST))
+        start = max(self.free, self.sure, first - 2 * min(len(old), self.half))
         for i in range(start, change):
             self.swap[i] = start + (i - start) * (first - start) // (change - start)
         if new:
@@ -106,13 +174,15 @@ class Cuts:
         self.free = last + 1
 
     def _look(self):
-        a, old, new = self.at, [], []
-        for b in range(a + 2, min(a + MOST + 2, self.count - 2)):
+        a = self.at
+        old, new = self._fades(a) if self.long else ([], [])
+        fade = sum(self.fade, []) if self.fade else []
+        for b in range(a + 2, min(a + MOST + 2, self.count - 2)) if not old and not new else ():
             if self._double(a, b):
                 half = a + (b - a - 1) // 2
                 old, new = [*range(a + 1, half + 1)], [*range(half + 1, b)]
                 break
-        if not new:
+        if not old and not new:
             rest, both, best = 1., {}, self.count
             for b in range(a + 2, min(a + MOST + 2 * EDGE + 2, self.count - 1)):
                 more = self._moving(a, b)
@@ -122,6 +192,8 @@ class Cuts:
                     break
             if both and not any(self._double(x, y) for x in range(a + 1, max(both)) for y in range(x + 2, min(x + MOST + 2, self.count - 2))):
                 old, new = [i for i, (u, v) in both.items() if u >= v], [i for i, (u, v) in both.items() if u < v]
+        if fade and min(fade) <= max(old + new, default=a) < max(fade):        # only a piece of the crossfade that comes: its turn is later
+            old, new = [], []
         b = max(old + new, default=a) + 1
         if (old or new or self._alike(a, b) < .5 and self._alike(a - 1, a) > CALM < self._alike(b, b + 1)) and stays(self._fine(a), self._fine(b)) < STAYS:
             early = min(self._rest(b, a, -1), max(0, a - max(self.free, self.sure, self.after[1] + 1 if self.after else 0)))      # one clean picture stays
@@ -136,9 +208,104 @@ class Cuts:
         self.at = max(old + new, default=a) + 1
         if self.after and self.at > self.after[1] + 2 * (self.after[1] + 1 - self.after[0]):
             self._after(self.at)
-        self.sure = max(self.sure, min(self.at - 2 * MOST - REST, self.after[0] if self.after else self.at))
+        self.sure = max(self.sure, min(self.at - 2 * self.half - REST, self.after[0] if self.after else self.at))
         for i in [i for i in self.seen if i < self.at - max(FAR, REST) - 2]:
             del self.seen[i], self.detail[i]
+        self.dots = {k: v for k, v in self.dots.items() if k[0] in self.seen}
+        self.sums = {k: v for k, v in self.sums.items() if k in self.seen}
+
+    def _dot(self, a, b):
+        k = (a, b) if a < b else (b, a)
+        if k not in self.dots:
+            self.dots[k] = float(np.dot(self.seen[a], self.seen[b]))
+        return self.dots[k]
+
+    def _parts(self, p, x, y):
+        """p = u x + v y as well as possible -> u, v, how much of p that explains"""
+        dot = self._dot
+        xx, yy, xy, px, py, pp = dot(x, x), dot(y, y), dot(x, y), dot(p, x), dot(p, y), dot(p, p)
+        d = xx * yy - xy * xy
+        if d <= 1e-6 * xx * yy or pp <= 0:
+            return 0., 0., 0.
+        u, v = (px * yy - py * xy) / d, (py * xx - px * xy) / d
+        return u, v, (u * px + v * py) / pp
+
+    def _sum(self, p):
+        """A quick look: could picture p be a sum of two shots? Of two pictures that lie as far before as behind it and aren't alike. A sum also loses fine detail, unlike a picture with one shot beside the other.
+        -> how much of the weaker shot is in it, or 0, and that distance"""
+        if p not in self.sums:
+            best, dot, fine = (0., 0), self._dot, self.detail
+            for k in (2, 3, 4, 6, 9, 13):
+                a, b = p - k, p + k
+                if k > self.long // 2 + 1 or a not in self.seen or b not in self.seen:
+                    break
+                if self._alike(a, b) > LIKE or min(dot(a, a), dot(b, b)) < 1e-3 * len(self.seen[p]):
+                    continue
+                u, v, share = self._parts(p, a, b)
+                if min(u, v) < .15 or not .65 < u + v < 1.15 or share < .4:
+                    continue
+                u, v = u / (u + v), v / (u + v)
+                x, y = u * fine[a], v * fine[b]
+                if fine[p] < x + y - .5 * (v * x + u * y):        # half of what two pictures without any common detail would lose
+                    best = max(best, (min(u, v), k))
+            if b not in self.seen:                                # asked again when it is there
+                return best
+            self.sums[p] = best
+        return self.sums[p]
+
+    def _fades(self, a):
+        """A crossfade that begins behind picture a -> the places of its pictures that go to the shot before and after, or none."""
+        end = a + MOST + EDGE + self.long // 2 + 1                # so far ahead that the other tests can't take a piece of one
+        while not self.fade:
+            p = max(a, self.tried) + 1
+            while p <= end and not self._sum(p)[0]:
+                p += 1
+            self.tried = p - 1
+            if p > end:
+                return [], []
+            while p in self.seen and self._sum(p)[0]:
+                p += 1
+            self.fade, self.tried = self._crossfade(max(range(self.tried + 1, p), key=self._sum)), p - 1
+        fade, first = self.fade, min(self.fade[0] + self.fade[1])
+        if first > a + 1:                                         # later
+            return [], []
+        self.fade = None
+        return fade if first == a + 1 else ([], [])
+
+    def _crossfade(self, m):
+        """m: a picture that could show two shots over each other -> the places of this crossfade's pictures that go to the shot before and after, or None if it isn't one."""
+        k = self._sum(m)[1]
+        a, b, far = m - k, m + k, 2                               # two pictures that could be clean. It goes further out until they are, but not past another cut
+        calm = lambda x, y: min(self._alike(i, i + 1) for i in range(x, y)) > .5
+
+        def between(a, b):
+            return dict(zip(range(a + 1, b), layers([self.seen[i].reshape(self.shape) for i in range(a, b + 1)])))
+        while far:
+            shares = between(a, b)
+            wide = b - a > self.long + 8
+            left, right = (not wide and max(shares[p][i], shares[p + e][i]) > TRACE and calm(q, q + 2) for p, e, i, q in ((a + 1, 1, 1, a - 2), (b - 1, -1, 0, b)))
+            far = 2
+            if not (left or right or wide):                       # beside others of its latent frame, a picture with both shots looks clean. So a look from one frame further out
+                x, y, far = a - GROUP * calm(a - GROUP, a), b + GROUP * calm(b, b + GROUP), GROUP
+                more = between(x, y) if x < a or y > b else {}
+                left, right = x < a and more[a][1] > STEP, y > b and more[b][0] > STEP
+            a, b, far = a - far * left, b + far * right, left or right
+        sure = [p for p, (u, v, share, both, spread, apart) in shares.items() if min(u, v) > CLEAR and .75 < u + v < 1.15 and share > .65 and both > .65 and spread < .3 and apart > .6]
+        if not sure:
+            return None
+        first = last = max(sure, key=lambda p: min(shares[p][:2]))
+        while shares.get(first - 1, (0, 0))[1] > TRACE:
+            first -= 1
+        while shares.get(last + 1, (0, 0))[0] > TRACE:
+            last += 1
+        first -= shares.get(first - 1, (0, 0))[1] > TRACE / 2      # one more on each side if anything can be seen there
+        last += shares.get(last + 1, (0, 0))[0] > TRACE / 2
+        u, v = ([shares[p][i] for p in range(first, last + 1)] for i in (0, 1))
+        aside = any(min(shares[p][:2]) > CLEAR and shares[p][4] > .45 for p in range(first, last + 1))              # one shot here, the other there: a wipe
+        if last - first >= self.long or min(x + y for x, y in zip(u, v)) < .6 or any(y > x + STEP for x, y in zip(u, u[1:])) or aside:
+            return None
+        change = next((p for p in range(first, last + 1) if shares[p][0] < shares[p][1]), last + 1)
+        return [*range(first, change)], [*range(change, last + 1)]
 
     def _alike(self, a, b):
         if a not in self.seen or b not in self.seen:
@@ -306,9 +473,44 @@ def said(count):
     return f"{count} cut{'' if count == 1 else 's'} cleaned: the pictures that showed both shots at once are gone"
 
 
-def clean(images):
-    """Puts clean pictures into [frames, H, W, 3], in place -> how many cuts had double ones."""
-    cuts = Cuts()
+# a crossfade, in the languages of our pages
+ASKED = re.compile(r"dissol|cross[- ]?fad|\bfad(?:e|es|ed|ing) (?:in)?to\b|\bblend(?:s|ed|ing)? into\b|superimpos|\bfundid|encadenad|disolvenc|\bdisuelv|sobreimpres|\bfondus?\b|surimpress|sovrimpress"
+                   r"|\bfus(?:ão|ões)\b|наплыв|растворен|кроссфейд|zincirleme|çapraz geçiş|\berime|ディゾルブ|クロスフェード|オーバーラップ|디졸브|크로스페이드|오버랩|[叠疊][化画畫]|溶解|溶接|交叉淡|淡入淡出", re.I)
+REFUSED = re.compile(r"\b(?:no|not|never|without|avoid|don['’]t|sin|sans|pas|jamais|senza|non|sem|não|без|не|yok|olmadan|olmasın)\b|なし|ない|없|않|不|无|無|[没沒]有|禁止|避免", re.I)
+CLAUSE = re.compile(r"[,.;:!?\n、。，；：！？]|\b(?:but|sino|pero|mais|ma|mas|но|ama)\b", re.I)
+
+
+def asked(text):
+    """Whether a prompt asks for a crossfade. 'No dissolves' doesn't."""
+    return any(ASKED.search(part) and not REFUSED.search(part) for part in CLAUSE.split(text))
+
+
+def wanted(graph, node):
+    """Whether a text before this node asks for a crossfade. graph: ComfyUI's hidden PROMPT. What is written as negative doesn't count."""
+    graph, todo, seen = graph or {}, [str(node)], set()
+    while todo:
+        name = todo.pop()
+        if name in seen or name not in graph:
+            continue
+        seen.add(name)
+        for key, value in graph[name].get("inputs", {}).items():
+            if "negative" in key:
+                continue
+            if isinstance(value, (list, tuple)) and len(value) == 2 and str(value[0]) in graph:
+                todo.append(str(value[0]))
+            elif isinstance(value, str) and asked(value):
+                return True
+    return False
+
+
+def longest(fps):
+    """Pictures of a crossfade that takes FADE seconds"""
+    return max(LONG, round(FADE * fps))
+
+
+def clean(images, long=0):
+    """Puts clean pictures into [frames, H, W, 3], in place -> how many cuts had double ones. long: as in Cuts."""
+    cuts = Cuts(long)
     for one in images if len(images) > 4 else ():
         cuts.see(small(one))
     cuts.end()
@@ -321,9 +523,9 @@ def clean(images):
     return cuts.found
 
 
-def stream(pieces, done=lambda count: None):
-    """The same for pictures that come in groups, numpy [frames, H, W, 3]. It holds back about 40."""
-    cuts, waits, at = Cuts(), {}, 0
+def stream(pieces, done=lambda count: None, long=0):
+    """The same for pictures that come in groups, numpy [frames, H, W, 3]. It holds back about 40, with crossfades up to 80."""
+    cuts, waits, at = Cuts(long), {}, 0
 
     def ready(end=False):
         nonlocal at

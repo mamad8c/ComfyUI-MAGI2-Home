@@ -475,7 +475,7 @@
   "description": "Trasforma in immagini e suono ciò che il sampler ha creato. Collega tutte e tre le uscite a 'Create Video' (Crea Video). Più clip diventano più video.",
   "inputs": {
    "clean_cuts": {
-    "tooltip": "Dove un'inquadratura passa alla successiva, fino a 7 immagini possono mostrarle entrambe sovrapposte. Attivato: dove è chiaro, l'immagine pulita più vicina ne prende il posto. Disattivato conserva le dissolvenze brevi."
+    "tooltip": "Dove un'inquadratura passa alla successiva, alcune immagini possono mostrarle entrambe sovrapposte, oppure arriva una dissolvenza incrociata fino a un secondo che nessuno ha chiesto. Attivato: dove è chiaro, le immagini pulite vicine ne prendono il posto. Una dissolvenza incrociata chiesta dal tuo prompt resta. Disattivato le conserva tutte."
    },
    "decoding": {
     "tooltip": "auto: più veloce su RTX 50, con un'immagine quasi identica. fast: anche su RTX 30 e 40. same as before: il metodo di ComfyUI."
@@ -1486,7 +1486,7 @@
     "tooltip": "I pesi di MAGI-2. auto: il file fatto per questi nodi, altrimenti il più piccolo installato. I file piccoli si leggono più in fretta, quelli grandi sono più precisi. Pesi in più file: scegli il file 1-bit, oppure la cartella di MAGI-2-INT4-ConvRot o di lf_progressive."
    },
    "keep_experts": {
-    "tooltip": "Sperimentale. Con meno esperti un PC che aspetta l'SSD è più veloce, ma i dettagli possono peggiorare. Per inquadrature singole. Nelle storie con più inquadrature, gli stacchi possono risultare sfocati. Le clip che ne continuano un'altra possono mostrare puntini chiari con 50%: lì usa almeno 75%. auto: ogni passo legge la metà di cui ha più bisogno. 75%, 50%: anche con il download più piccolo."
+    "tooltip": "Sperimentale. Con meno esperti un PC che aspetta l'SSD è più veloce, ma i dettagli possono peggiorare. Per inquadrature singole. Nelle storie con più inquadrature, gli stacchi possono risultare sfocati. Le clip che ne continuano un'altra possono mostrare puntini chiari con 50%: lì usa almeno 75%. half: ogni passo legge la metà di cui ha più bisogno. auto: lo stesso, ma i primi due passi leggono tutto. 75%, 50%: anche con il download più piccolo."
    },
    "keep_free_gb": {
     "tooltip": "GB della scheda video che restano liberi per lo schermo e gli altri programmi. Aumentalo se un clip si ferma perché la memoria della scheda è finita. Di più è un po' più lento."
@@ -1522,7 +1522,7 @@
     "tooltip": "Controlla una volta che la scheda video calcoli bene, e di nuovo dopo un nuovo driver, scheda, PyTorch o versione di questi nodi. Fino a 30 s."
    },
    "ssd_gb_s": {
-    "tooltip": "La velocità di lettura dell'SSD, in GB/s. Serve solo a pianificare il clip. 0: misurata una volta, in 1,5 secondi."
+    "tooltip": "La velocità di lettura dell'SSD, in GB/s. Serve solo a pianificare il clip. 0: misurata una volta, in pochi secondi."
    },
    "top_k": {
     "tooltip": "Sperimentale. Quanti esperti calcolano ogni parte del clip. 8: come il modello è stato addestrato. Con 7 o 6, la scheda ha meno da fare in ogni passo, ma il clip cambia e i dettagli possono risentirne."

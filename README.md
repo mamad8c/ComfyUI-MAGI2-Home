@@ -10,7 +10,7 @@ Write what happens, and get a video with sound: up to 30 seconds in one go, with
 
 **Needs an NVIDIA card. Non-commercial use only.** [Does it run on my PC?](docs/faq.md#does-it-run-on-my-card) [What do I take for 8, 12, 16, 24 or 32 GB?](docs/your-pc.md#what-to-take)
 
-*Click the picture for the sound. The clip was made with MAGI-2 (AI), 30 seconds in one go: 5 minutes on an RTX 5090 with 32 GB of RAM. [Gallery: more clips, each with its workflow](samples/README.md). These pages are also a [website with a search](https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/).*
+*Click the picture for the sound. The clip was made with MAGI-2 (AI), 30 seconds in one go: 4 min 33 s on an RTX 5090. [Gallery: more clips, each with its workflow](samples/README.md). These pages are also a [website with a search](https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/).*
 
 ## What you need
 

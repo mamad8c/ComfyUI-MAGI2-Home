@@ -217,10 +217,10 @@ def split_ram(ram_gb, disk, index, away_gb=0., clips=1):
 
 
 class CardFull(SetupError):
-    """This size does not fit. tokens: about how many would. plan: what choose_card() would return for the least that can be tried, line: what to say then."""
-    def __init__(self, tokens, text, plan=(0., []), line=""):
+    """This size does not fit. tokens: about how many would. plan: what choose_card() would return for the least that can be tried, line: what to say then. lack: GB that are missing."""
+    def __init__(self, tokens, text, plan=(0., []), line="", lack=0.):
         super().__init__(text)
-        self.tokens, self.plan, self.line = tokens, plan, line or text
+        self.tokens, self.plan, self.line, self.lack = tokens, plan, line or text, lack
 
 
 def card_was_full(e):
@@ -503,7 +503,7 @@ def choose_card(asked, tokens, file, index, device, extra=0., layers=None, keep=
         raise CardFull(tokens - (need - free) / 136e-6, f"Not enough free memory on the card: this size needs {need:.1f} GB and {free:.1f} GB is free. Close other programs that use the card, or choose a smaller or shorter clip"
                          + (f", or lower keep_free_gb ({spare:g})" if spare > KEEP else "")
                          + (", or set trunk_layers to -1." if layers is not None else "."),
-                       (float(asked or 0), least[2]), f"By our calculation this needs {need:.1f} GB of the card, and {free:.1f} GB is free. Trying anyway.")
+                       (float(asked or 0), least[2]), f"By our calculation this needs {need:.1f} GB of the card, and {free:.1f} GB is free. Trying anyway.", need - free)
     stay, moving, away = max(fits, key=lambda p: (p[0], -p[1]))
     stay, moving, away = next((p for p in fits if p[2] == keep and p[0] > stay - 3), (stay, moving, away))
     return (max(0., int((room - stay - moving) * 2) / 2) if asked is None else asked), away

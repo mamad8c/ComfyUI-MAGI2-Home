@@ -69,4 +69,8 @@ for (const [file, sampler, seed] of [["magi2_home_t2v", "MAGI2HomeKSampler", "se
   mine.outputs[0].links = []; at(9); assert.equal(line(), undefined); at(16); assert(line()); mine.widgets[0].element.children[0].children.at(-1).onclick(); at(17); mine.inputs[0].link = null; at(18); at(30); assert.equal(line(), undefined);
   mine.mode = 4; at(31); mine.mode = 0; mine.inputs[0].link = null; at(32); at(40); assert(line()); Date.now = clock;                                     // switched off and on again: from the beginning
 }
+{                                                                     // 'References': the group itself has no link, its first picture has
+  const { missing } = await import(connect), it = linked => missing({ inputs: [{ name: "refs", link: null }, { name: "refs.ref_1", link: linked, shape: 7 }, { name: "refs.ref_2", link: null, shape: 7 }], outputs: [{ name: "references", links: [1] }], constructor: { nodeData: {} } });
+  assert.deepEqual(it(3), []); assert.deepEqual(it(null), ["refs"]);
+}
 console.log("ok");

@@ -104,7 +104,7 @@ def breaks(clip):
     The plan for reading the experts must know them before the clip begins."""
     before, out = None, []
     for i, level in enumerate(sorted({round(float(v), 6): float(v) for v in clip.levels[:-1]}.values(), reverse=True)):
-        now = [j for j, (at, _) in enumerate(getattr(clip, "stages", None) or ()) if not j or level <= at][-1:], seen(clip, level)
+        now = [[j for j, (at, _) in enumerate(getattr(c, "stages", None) or ()) if not j or level <= at][-1:] for c in (clip, getattr(clip, "second", None))], seen(clip, level)
         if i and now != before:
             out.append(i)
         before = now
@@ -161,7 +161,7 @@ class Room:
 
 
 class Kept:
-    """What one clip, or its negative prompt, has from its last whole step. layers: those whose experts' results are there. rest: whether what they did to the streams is there. turn: their mixing of the four streams."""
+    """What one clip, its negative prompt or its second sound has from its last whole step. layers: those whose experts' results are there. rest: whether what they did to the streams is there. turn: their mixing of the four streams."""
     room, under = None, None
 
     def __init__(self):
@@ -178,7 +178,7 @@ class Kept:
 
 
 def clear(clips):
-    for c in [x for c in clips for x in (c, getattr(c, "against", None)) if x is not None]:
+    for c in [x for c in clips for x in (c, getattr(c, "against", None), getattr(c, "second", None)) if x is not None]:
         if getattr(c, "kept", None) is not None:
             c.kept.clear()
 
@@ -193,7 +193,7 @@ class Shortcuts:
         self.last, self.used, self.steps = None, [], 0
 
     def begin(self, clips, level, crew=None):
-        """Before every pass of the model. crew: the clips, and behind them the negative prompts that go through the layers in this step. Returns itself."""
+        """Before every pass of the model. crew: the clips, and behind them the negative prompts and second sounds that go through the layers in this step. Returns itself."""
         level, choice = float(level.max()) if torch.is_tensor(level) else float(level), self.choice
         self.i, self.steps = step_of(clips[0].levels, level)
         self.level, self.clips, self.crew, self.skip, self.whole = level, clips, crew or clips, False, True

@@ -1,0 +1,263 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "example.png"
+    },
+    "_meta": {
+      "title": "Your picture"
+    }
+  },
+  "2": {
+    "class_type": "MAGI2HomeTextEncode",
+    "inputs": {
+      "text_encoder": "qwen3.5_27b_w4a8_int.safetensors",
+      "prompt": "ref_1: the photograph. The shot begins with exactly this photograph. At once, only one thing changes: a black cat sits at the front right. Everything else stays exactly as it is: every object, the writing, the light, the colours, the contrast, the camera and the framing.\n\nThe camera stands still and nothing moves, as in a photograph.",
+      "references": [
+        "8",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Text Encode"
+    }
+  },
+  "3": {
+    "class_type": "MAGI2HomeLoadModel",
+    "inputs": {
+      "experts": "auto",
+      "trunk": "auto",
+      "ram_gb": 0,
+      "trunk_layers": -1,
+      "card_gb": -1.0,
+      "ssd_gb_s": 0.0,
+      "read_ahead": "auto",
+      "retries": 3,
+      "unload_models": true,
+      "self_test": true,
+      "keep_timings": true,
+      "keep_free_gb": 1.0,
+      "min_bits": "auto",
+      "piece_tokens": 0,
+      "waiting_tokens": -1,
+      "trunk_from_ssd": "auto"
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Load Model"
+    }
+  },
+  "4": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "MAGI-2",
+      "images": [
+        "15",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "5": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "wan2.2_vae.safetensors"
+    },
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "6": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 1.0,
+      "resolution_steps": 16,
+      "image": [
+        "1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Size of the result, in megapixels"
+    }
+  },
+  "7": {
+    "class_type": "GetImageSize",
+    "inputs": {
+      "image": [
+        "6",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Get Image Size"
+    }
+  },
+  "8": {
+    "class_type": "MAGI2HomeReferences",
+    "inputs": {
+      "video_sound": false,
+      "too_long": "whole",
+      "several_pictures": "one video",
+      "fps": 12.5,
+      "refs.ref_1": [
+        "6",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "MAGI-2 Home References"
+    }
+  },
+  "9": {
+    "class_type": "MAGI2HomeEncodeReferences",
+    "inputs": {
+      "video_scale": 0.5,
+      "image_scale": 1.0,
+      "longest_side": 0,
+      "video_fps": 12.5,
+      "image_fit": "pad",
+      "loudest": -31.0,
+      "detail": "all",
+      "leave_out": 0.5,
+      "pictures_after": 0.0,
+      "references": [
+        "8",
+        0
+      ],
+      "vae": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Encode References"
+    }
+  },
+  "10": {
+    "class_type": "MAGI2HomeEmptyLatent",
+    "inputs": {
+      "width": [
+        "7",
+        0
+      ],
+      "height": [
+        "7",
+        1
+      ],
+      "seconds": 0,
+      "fps": 12.5,
+      "frame_fit": "crop",
+      "batch_size": 1,
+      "frames": 2,
+      "first_frame": [
+        "6",
+        0
+      ],
+      "vae": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Empty Latent"
+    }
+  },
+  "11": {
+    "class_type": "MAGI2HomeKSampler",
+    "inputs": {
+      "seed": 7,
+      "steps": 8,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0,
+      "quality": "balanced",
+      "model": [
+        "14",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "latent_image": [
+        "10",
+        0
+      ],
+      "ref_latents": [
+        "9",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Sampler"
+    }
+  },
+  "12": {
+    "class_type": "MAGI2HomeDecode",
+    "inputs": {
+      "video": "all",
+      "drop_last_frames": false,
+      "treble_db": 0,
+      "even_loudness": false,
+      "decoding": "auto",
+      "clean_cuts": true,
+      "tile_size": 0,
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Decode"
+    }
+  },
+  "13": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "11",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Report"
+    }
+  },
+  "14": {
+    "class_type": "MAGI2HomeLoadLoRA",
+    "inputs": {
+      "lora_name": "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+      "strength_model": 0.4,
+      "skip_layers": "0,1",
+      "first_step": 1,
+      "model": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Load LoRA"
+    }
+  },
+  "15": {
+    "class_type": "ImageFromBatch",
+    "inputs": {
+      "batch_index": 4,
+      "length": 1,
+      "image": [
+        "12",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "The last of the 5 pictures"
+    }
+  }
+}

@@ -135,8 +135,25 @@ def test_custom():
     assert all(r["attention"] == "full" for r in plan(dict(clip, attention=dict(method="spark", first_step=1), piece=8192))["spans"])
 
 
+def test_lora_sets():
+    """A LoRA file with a set that is made for few, long steps: counted where the run uses it, not in 16 steps."""
+    import os
+    import tempfile
+    import torch
+    from safetensors.torch import save_file
+    g, path = graph("lora_8_steps"), os.path.join(tempfile.mkdtemp(), "two.safetensors")
+    save_file({f"{start}block.layers.7.mlp.shared_down_proj.lora_{part}": x for start in ("early.", "") for part, x in (("A", torch.ones(8, 2048)), ("B", torch.ones(6144, 8)))}, path,
+              metadata=dict(lora_sets=json.dumps([{"prefix": "early.", "from": 1, "to": .906, "most_steps": 4}, {"prefix": "", "from": .906, "to": 0}])))
+    g["5"]["inputs"].update(strength_model=0., sound_strength="1", sound_when="beside the picture", skip_layers="", first_step=1)
+    with patch.object(N, "_lora_path", return_value=path):
+        for n, early in ((8, [(0,)] * 4), (16, [()] * 7)):
+            g["6"]["inputs"]["steps"] = n
+            assert E.read_clip(wish(g)).active == early + [(1,)] * (n - len(early)), n
+
+
 if __name__ == "__main__":
     test_lora()
+    test_lora_sets()
     test_sound_only_lora()
     test_advanced()
     test_custom()

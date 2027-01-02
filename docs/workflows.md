@@ -18,6 +18,8 @@ In ComfyUI, open *Templates* and search for *magi*. Or get one here and drop the
 
 ¹ RTX 5090 limited to 8 GB. A slower card takes longer. ² Limited to 24 GB. [Your PC](your-pc.md) shows what fits.
 
+**A picture instead of a clip:** [from text](workflows/still-pictures.md), or [a change in yours](workflows/edit-picture.md).
+
 **Seen a clip you like?** The [gallery](../samples/README.md) has the prompt, the settings and the workflow of each.
 
 **On your own PC:** [*Choose Quality*](workflows/text-to-video.md#fast-good-or-best) shows how long your clip takes with Fast, Good and Best.
@@ -39,7 +41,8 @@ In ComfyUI, open *Templates* and search for *magi*. Or get one here and drop the
 | <img src="../workflows/magi2_home_scenes.jpg" width="120" alt=""> | **[Several scenes](workflows/scenes.md)** | one clip, scene by scene; make a bad one again. Experimental | [Download](../workflows/magi2_home_scenes.json) |
 | <img src="../workflows/magi2_home_film.jpg" width="120" alt=""> | **[A film from one sentence](workflows/idea.md#a-film-from-one-sentence)** | *Idea* writes all scenes, *Scenes* makes them. Experimental | [Download](../workflows/magi2_home_film.json) |
 | <img src="../workflows/magi2_home_storyboard.jpg" width="120" alt=""> | **[A film, its pictures first](workflows/storyboard.md)** | stills of every scene to choose from, then the clips. Experimental | [Download](../workflows/magi2_home_storyboard.json) |
-| <img src="../workflows/magi2_home_still_picture.jpg" width="120" alt=""> | **[A still picture](workflows/text-to-video.md)** | one picture: `seconds` at 0 | [Download](../workflows/magi2_home_still_picture.json) |
+| <img src="../workflows/magi2_home_pictures.jpg" width="120" alt=""> | **[Pictures from text, several at once](workflows/still-pictures.md#several-at-once)** | up to 4096×4096, 8 steps | [Download](../workflows/magi2_home_pictures.json) |
+| <img src="../workflows/magi2_home_still_picture.jpg" width="120" alt=""> | **[A still picture](workflows/still-pictures.md#one-picture)** | one picture in 16 steps | [Download](../workflows/magi2_home_still_picture.json) |
 | <img src="../workflows/magi2_home_choose_picture.jpg" width="120" alt=""> | **[Pictures first, then a clip](workflows/still-pictures.md)** | six pictures from one prompt; the one you click becomes a clip | [Download](../workflows/magi2_home_choose_picture.json) |
 
 ## From your picture, video or sound
@@ -47,6 +50,7 @@ In ComfyUI, open *Templates* and search for *magi*. Or get one here and drop the
 | | Workflow | What it makes | File |
 |---|---|---|---|
 | <img src="../workflows/magi2_home_first_frame.jpg" width="120" alt=""> | **[Image to video, from your photo](workflows/first-picture.md)** | your picture begins to move, 16 steps | [Download](../workflows/magi2_home_first_frame.json) |
+| <img src="../workflows/magi2_home_edit_picture.jpg" width="120" alt=""> | **[Edit a picture](workflows/edit-picture.md)** | write what changes, the rest of your picture stays. 8 steps | [Download](../workflows/magi2_home_edit_picture.json) |
 | <img src="../workflows/magi2_home_first_frame_small_steps.jpg" width="120" alt=""> | **[Image to video from your photo, 1280×720](workflows/first-picture.md#faster-at-1280720)** | the same, larger, 8 steps | [Download](../workflows/magi2_home_first_frame_small_steps.json) |
 | <img src="../workflows/magi2_home_first_last_frame_lora_8_steps.jpg" width="120" alt=""> | **[Start and end with your pictures](workflows/first-picture.md#the-last-picture)** | the way from one picture to the other, 8 steps. Experimental | [Download](../workflows/magi2_home_first_last_frame_lora_8_steps.json) |
 | <img src="../workflows/magi2_home_guide_audio.jpg" width="120" alt=""> | **[A video for your sound](workflows/your-sound.md)** | your sound stays, the model makes the video | [Download](../workflows/magi2_home_guide_audio.json) |

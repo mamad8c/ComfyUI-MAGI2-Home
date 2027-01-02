@@ -1,14 +1,42 @@
 # Still pictures
 
-MAGI-2 makes a picture instead of a clip when `seconds` in *Empty Latent* is 0. Several in one Run share the reading from the SSD: on an RTX 5090, two at 896×512 took 14.6 s per step, one took 14.3 s.
+MAGI-2 also makes pictures from text, up to 4096×4096.
 
-![A woman in a green wool hat smiles at the camera, behind her stands a moose in a snowy forest](../../samples/still_picture.jpg)
+![A florist with short grey hair and round glasses ties a ribbon around yellow tulips](../../samples/pictures.jpg)
 
-*896×512, 16 steps, seed 42. RTX 5090: 4 min 6 s.*
+*Made at 4096×4096 in 8 steps.*
+
+| You want | Workflow |
+|---|---|
+| several pictures, or large ones | [Text to picture, several at once](#several-at-once) |
+| one picture with the small weights, *QTIP Mix* | [One still picture](#one-picture): it takes longer, and wool and hair look cleaner |
+| a picture that becomes a clip | [Pictures first, then a clip](#several-and-the-best-becomes-a-clip) |
+| to change a picture | [Edit a picture](edit-picture.md) |
+
+## Several at once
+
+**In *Templates*:** *MAGI-2 Text to picture, several at once*, or the file `magi2_home_pictures.json`
+
+1. Write your prompt.
+2. Choose the size, and the number in *How many pictures*.
+3. Press Run.
+
+4 pictures of 2048×2048 take 135 s on an RTX 5090 with 94 GB of RAM, with the weights [*EntroPack 3.4*](../weights.md#entropack).
+
+| To get | Change |
+|---|---|
+| Other pictures | `seed` in *Sampler*. The first picture gets this number, the next ones the numbers after it |
+| One of them again | Its seed in *Sampler*, and 1 in *How many pictures* |
+| Clearer small writing in the background | `steps` 16, and `strength_model` 0 in *Load LoRA*: 235 s instead of 135 s |
+| Cleaner wool and hair at full size | *EntroPack 3.4* (213 GB) in *Load Model*, if you have it. *QTIP Mix* (113 GB) makes them look slightly woven |
+
+It needs 8 steps instead of 16 thanks to a [LoRA](lora-8-steps.md), a small file that changes the model, here at a strength of 0.4.
 
 ## One picture
 
 **In *Templates*:** *MAGI-2 One still picture*, or the file `magi2_home_still_picture.json`
+
+16 steps without a LoRA. In any other workflow, `seconds` at 0 in *Empty Latent* makes a picture instead of a clip.
 
 ## Several, and the best becomes a clip
 

@@ -7,8 +7,8 @@ import time
 
 import torch
 
-from ..nodes import HERE, SEED, STILL, MAGI2HomeLoadLoRA, MAGI2HomeSampler, MAGI2HomeTextEncode, _empty_card, _part, _with_lora, TEXTS, _plain, _text_instead, _text_path, _embeddings, conditioning, look_ahead
-from . import cancel as C, continued, early as E, improve, last_clips, long_times, usual_loras
+from ..nodes import HERE, SEED, STILL, MAGI2HomeLoadLoRA, MAGI2HomeSampler, MAGI2HomeTextEncode, BESIDE, WITH, _empty_card, _own_sound, _part, _with_lora, TEXTS, _plain, _text_instead, _text_path, _embeddings, conditioning, look_ahead
+from . import cancel as C, continued, early as E, improve, last_clips, long_times, own_noise, usual_loras
 from .actual import timed
 from .against import KEY as AGAINST, into
 from .alisson import Samples, carried, check_layer, ids, numbers, own_encoder
@@ -237,6 +237,19 @@ def clip_fps(frames, sound, known=None):
     """The frame rate of a clip. known: what its LATENT says. Otherwise the sound's length tells: the first rate that fits exactly, or the nearer one of the model's two."""
     own = _made.get((frames, sound))
     return known or next((fps for fps in (*RATES[:2], *([own] if own else []), *RATES[2:]) if _sound(frames, fps) == sound), None) or min(RATES[:2], key=lambda fps: abs(_sound(frames, fps) - sound))
+
+
+def samples_of(latent):
+    """A LATENT -> a list with the Samples of every clip or picture in it. Without sound, it has 0 tokens."""
+    from comfy.latent_formats import Wan22
+    x = latent["samples"]
+    nested = getattr(x, "is_nested", False)
+    video = x.unbind()[0] if nested else x
+    if video.ndim != 5 or video.shape[1] != 48:
+        raise ValueError("This latent is not from MAGI-2. Connect the latent of a MAGI-2 sampler.")
+    sound = x.unbind()[1] if nested else video.new_zeros(len(video), 64, 0)
+    fps = clip_fps(video.shape[2], sound.shape[2], latent.get(RATE)) if nested else latent.get(RATE) or RATES[0]
+    return [Samples.of(v, s.T.float().contiguous(), fps, **carried(latent)) for v, s in zip(Wan22().process_in(video.float()), sound)]
 
 
 def _sound(frames, fps):
@@ -861,15 +874,21 @@ class MAGI2HomeKSampler:
         x = comfy.sample.fix_empty_latent_channels(patcher, latent["samples"], latent.get("downscale_ratio_spacial"), latent.get("downscale_ratio_temporal"))
         if not add_noise:
             start_noise = comfy.sample.prepare_empty_noise(x)
-        elif noise is not None:
-            seed, start_noise = noise.seed, noise.generate_noise({**latent, "samples": x})
-            patcher.model.one_seed = getattr(noise, "one_seed", False)              # variations of one clip: each has its seed
-        else:                                                        # every clip of a batch has the next seed
-            after = latent.get(continued.AFTER, "")
-            parts = [torch.stack([seeded(tuple(part.shape[1:]), seed + b, "base_video" + after, "cpu") if i == 0 else seeded((part.shape[2], 64), seed + b, "base_audio" + after, "cpu").T.contiguous()
-                                  for b in range(len(part))]) for i, part in enumerate(x.unbind() if x.is_nested else [x])]
+        else:
+            parted = lambda x: list(x.unbind()) if getattr(x, "is_nested", False) else [x]
+
+            def draw(name):
+                after = latent.get(continued.AFTER, "") + name
+                if noise is not None:
+                    return parted(noise.generate_noise({**latent, "samples": x, **({continued.AFTER: after} if after else {})}))
+                return [torch.stack([seeded(tuple(part.shape[1:]), seed + b, "base_video" + after, "cpu") if i == 0 else seeded((part.shape[2], 64), seed + b, "base_audio" + after, "cpu").T.contiguous()
+                                     for b in range(len(part))]) for i, part in enumerate(parted(x))]                # every clip of a batch has the next seed
+
+            parts = own_noise.fresh(draw, refs, own_noise.lying(parted(x), parted(latent["noise_mask"]) if latent.get("noise_mask") is not None else None))
             start_noise = NestedTensor(parts) if x.is_nested else parts[0]
-            if len(parts[0]) > 1:
+            if noise is not None:
+                seed, patcher.model.one_seed = noise.seed, getattr(noise, "one_seed", False)          # variations of one clip: each has its seed
+            elif len(parts[0]) > 1:
                 log.info("Seeds: " + ", ".join(f"clip {b + 1}: {seed + b}" for b in range(len(parts[0]))) + ". To make one of them again, use its seed with batch_size 1.")
 
         # the noise levels, cut as KSampler (Advanced) cuts them
@@ -898,7 +917,7 @@ class MAGI2HomeKSampler:
             if left and out.get("noise_mask") is not None:        # the clips that the user stopped have none
                 out["noise_mask"] = only(out["noise_mask"], left, len(parts[0]))
         if not out["samples"].is_nested:
-            return out, [None], report
+            return out, samples_of(out), report
         video, sound = out["samples"].unbind()[:2]
         raw = raw or [(v, s.T.float().contiguous()) for v, s in zip(Wan22().process_in(video.float()), sound)]
         return out, [Samples.of(v, s, clip_fps(v.shape[1], len(s), latent.get(RATE)), **carried(latent)) for v, s in raw], report
@@ -988,15 +1007,19 @@ class MAGI2HomeLoadLoRAModel:
     @classmethod
     def INPUT_TYPES(cls):
         inputs = MAGI2HomeLoadLoRA.INPUT_TYPES()
-        return {**inputs, "required": {**inputs["required"], "model": ("MODEL",)}, "optional": {k: v for k, v in inputs["optional"].items() if k != "sound_when"}}     # ComfyUI's samplers have no steps for the sound alone
+        when = ([WITH, BESIDE], {"advanced": True, "default": WITH, "tooltip": "For a LoRA of the sound, with strength_model 0. beside the picture: only the sound changes, and the picture stays exactly as it is without the LoRA. Almost no extra time. Needs cfg 1 and the sampler euler, dpmpp_2m, res_multistep or uni_pc. Experimental."})
+        return {**inputs, "required": {**inputs["required"], "model": ("MODEL",)}, "optional": {**inputs["optional"], "sound_when": when}}     # ComfyUI's samplers have no steps for the sound alone
 
     VALIDATE_INPUTS = MAGI2HomeLoadLoRA.VALIDATE_INPUTS
 
-    def load(self, model, lora_name, strength_model, skip_layers="", first_step=1, last_step=10000, sound_strength="same", start_percent=0., end_percent=1.):
+    def load(self, model, lora_name, strength_model, skip_layers="", first_step=1, last_step=10000, sound_strength="same", start_percent=0., end_percent=1., sound_when=WITH):
         if not hasattr(model.model, "home"):
             _refuse("This MODEL is not MAGI-2 Home: connect 'MAGI-2 Home for KSampler'. For other models, use ComfyUI's own 'Load LoRA'.")
         model = model.clone()
-        model.model_options[LORAS] = _with_lora(model.model_options.get(LORAS, ()), lora_name, strength_model, skip_layers, first_step, last_step, sound_strength, start_percent, end_percent)
+        loras = model.model_options.get(LORAS, ())
+        if sound_when == BESIDE:
+            loras, sound_strength = _own_sound(loras, lora_name, strength_model, skip_layers, first_step, last_step, sound_strength, start_percent, end_percent)
+        model.model_options[LORAS] = _with_lora(loras, lora_name, strength_model, skip_layers, first_step, last_step, sound_strength, start_percent, end_percent)
         return (model,)
 
 

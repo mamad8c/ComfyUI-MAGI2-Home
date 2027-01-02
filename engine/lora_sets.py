@@ -4,7 +4,9 @@ In the file's __metadata__, lora_sets is a JSON list with one entry per set:
     [{"prefix": "set1.", "from": 1.0, "to": 0.79}, {"prefix": "set2.", "from": 0.79, "to": 0.0}]
 prefix: what the names of its tensors begin with. "" is allowed for one set: programs that don't know lora_sets then find that one.
 from, to: noise levels of the video, 1 is pure noise, 0 the finished clip. A set works in every step that begins at a level L with from >= L > to, whatever the number of steps and the sampler.
-Also possible: "strength" (times the node's), "alpha" (for tensors without their own), "name" (for the report).
+Also possible: "strength" (times the node's), "alpha" (for tensors without their own), "name" (for the report), "most_steps" (if more steps than that begin between its
+levels, the set isn't used: weights made for the long steps of a clip of 8 can do harm in the short ones of 16), and "on_own_sound" for a LoRA of the sound: with 'beside the
+picture', the set gets this strength instead and works on MAGI-2's own sound, see second_sound.py. There it may have any number of steps.
 
     python engine/lora_sets.py OUT.safetensors ONE.safetensors 1-0.79 TWO.safetensors 0.79-0
 joins finished files. It needs neither PyTorch nor a card and copies the tensors as they are."""
@@ -26,16 +28,19 @@ def header(path):
 
 
 def of(meta, name="The file"):
-    """The sets that a file names, [] for a usual LoRA: [{"prefix", "noise": (from, to), "strength", "alpha", "name"}]"""
+    """The sets that a file names, [] for a usual LoRA: [{"prefix", "noise": (from, to), "strength", "alpha", "name", "most": steps or None, "on_own": strength or None}]"""
     if not meta.get(KEY):
         return []
     try:
         found = [dict(prefix=str(x["prefix"]), noise=(float(x["from"]), float(x["to"])), strength=float(x.get("strength", 1)), alpha=None if x.get("alpha") is None else float(x["alpha"]),
-                      name=str(x.get("name") or f"set {i}")) for i, x in enumerate(json.loads(meta[KEY]), 1)]
+                      name=str(x.get("name") or f"set {i}"), most=None if x.get("most_steps") is None else int(x["most_steps"]),
+                      on_own=None if x.get("on_own_sound") is None else float(x["on_own_sound"])) for i, x in enumerate(json.loads(meta[KEY]), 1)]
         if not all(0 <= x["noise"][1] < x["noise"][0] <= 1 for x in found):
             raise ValueError("from and to must be noise levels, 1 >= from > to >= 0")
         if not found or len({x["prefix"] for x in found}) < len(found):
             raise ValueError("every set needs a prefix of its own")
+        if any(x["on_own"] is not None and not x["strength"] for x in found):
+            raise ValueError("on_own_sound needs a strength that is not 0")
     except (ValueError, KeyError, TypeError, AttributeError) as e:
         raise ValueError(f"{name}: its list of LoRA sets is damaged ({type(e).__name__}: {e}). Download it again, or choose another LoRA.") from None
     return found

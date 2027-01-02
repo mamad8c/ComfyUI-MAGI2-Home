@@ -1424,7 +1424,7 @@
     "tooltip": "LoRA が音声（声、物音、音楽）を変える強さ。same：strength_model と同じ。別の数値も使えます。映像だけを弱めるには、strength_model を下げ、ここに下げる前の数値を書いてください。"
    },
    "sound_when": {
-    "tooltip": "after the picture：さらに4ステップで、この LoRA を使って音声だけを作り直し、話し声をより明瞭にします。映像はまったく変わらず、別のファイルも不要です。896 x 512 の 5 秒で 30 秒長くかかりました（RTX 5090）。実験的。"
+    "tooltip": "音声用の LoRA 向け（strength_model は 0）。beside the picture：音声だけが変わり、映像は LoRA なしの場合とまったく同じままです。余分な時間はほとんどかかりません。after the picture：映像は同じですが、さらに4ステップで音声を作り直します。896 x 512 の 5 秒で 30 秒長くかかりました（RTX 5090）。実験的。"
    },
    "start_percent": {
     "tooltip": "LoRA がどのステップで始まるか。ステップ数は問いません。0：最初のステップ。0.75：4 ステップなら 4、8 ステップなら 7。first_step と違い、各ステップの長さは変わりません。"
@@ -1459,6 +1459,9 @@
    },
    "sound_strength": {
     "tooltip": "LoRA が音声（声、物音、音楽）を変える強さ。same：strength_model と同じ。別の数値も使えます。映像だけを弱めるには、strength_model を下げ、ここに下げる前の数値を書いてください。"
+   },
+   "sound_when": {
+    "tooltip": "音声用の LoRA 向け（strength_model は 0）。beside the picture：音声だけが変わり、映像は LoRA なしの場合とまったく同じままです。余分な時間はほとんどかかりません。cfg 1 と、サンプラー euler、dpmpp_2m、res_multistep、uni_pc のいずれかが必要です。実験的。"
    },
    "start_percent": {
     "tooltip": "LoRA がどのステップで始まるか。ステップ数は問いません。0：最初のステップ。0.75：4 ステップなら 4、8 ステップなら 7。first_step と違い、各ステップの長さは変わりません。"

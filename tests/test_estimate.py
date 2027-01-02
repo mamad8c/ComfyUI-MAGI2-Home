@@ -33,6 +33,8 @@ assert total(ssd_gb_s=7) < total() < total(ssd_gb_s=2)
 assert total(ram_free_gb=60) < total()
 assert total({"seconds": 3}) < total() < total({"width": 1280, "height": 720})
 assert total({"loras": 1}, ssd_gb_s=12) > total(ssd_gb_s=12)
+sound = {"rank": 32, "matrices": 160, "beside": True}                # a LoRA beside the picture: a second sound, of which the clip's tokens see nothing
+assert abs(E.lora_seconds([sound], 15990) - .25) < .02 and abs(E.lora_seconds([sound, {"rank": 32, "matrices": 160}], 15990) - .25 - E.lora_seconds(1, 15990)) < .02
 assert total({"warm": True, "same_prompt": True}) < total({"warm": True}) < total() < total({"sampler": "heun"})
 four = ask({"clips": 4})
 assert four["per_clip_s"] < a["per_clip_s"] / 2 and four["plan"]["clips_at_once"] > 1

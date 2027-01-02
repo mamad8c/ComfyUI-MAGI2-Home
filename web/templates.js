@@ -29,6 +29,8 @@ const NAMES = {                                                     // file name
   variations: say("More clips like the one you like"),
   several_prompts: say("Several prompts in one run"),
   still_picture: say("One still picture"),
+  pictures: say("Text to picture, several at once"),
+  edit_picture: say("Edit a picture by text"),
   choose_picture: say("Pictures first, then a clip"),
   lora_8_steps: say("Faster, 8 steps"),
   lora_6_steps: say("Faster, 6 steps"),

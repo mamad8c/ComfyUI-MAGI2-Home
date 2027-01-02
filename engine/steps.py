@@ -47,11 +47,13 @@ def shares(solver, levels, i, known, again=False):
 
 
 def sample(model, loader, plan, clips, levels, tick=lambda: None, after=lambda step, clean: None, begin=None, keep=lambda step, states: None, cancel=None, solver="euler"):
-    """Clips of one size. Returns the finished video [48, T, H, W] and sound [A, 64] of each. The frames and the sound that a clip was given stay clean,
-    at time 0, in every step; all clips have been given the same. Sound that is NaN was not given. `tick` runs after every layer, `after` after every step with the model's current idea
+    """Clips of one size. Returns the finished video [48, T, H, W] and sound [A, 64] of each, and behind them its second sound if it has one (second_sound.py): that is the one to keep.
+    The frames and the sound that a clip was given stay clean, at time 0, in every step; all clips have been given the same. Sound that is NaN was not given. `tick` runs after every layer, `after` after every step with the model's current idea
     of the clips. After 'Take it now' (early.py) the clean estimates are the result. Clean estimates D = x - t v are kept, not velocities. begin: (step, states) to go on from; keep gets the same before every step but the first.
     solver: one of SOLVERS. Behind video and sound, a state then holds the last clean estimates, the newest first."""
-    x, grid, frames, sound = [[clip.video, clip.audio] for clip in clips], clips[0].grid, clips[0].frames, clips[0].sound
+    m = 3 if getattr(clips[0], "second", None) else 2                # parts of a clip: video, sound, and a second sound that starts from the same noise
+    levels = (*levels[:2], levels[1])[:m]
+    x, grid, frames, sound = [[clip.video, clip.audio, clip.audio.clone()][:m] for clip in clips], clips[0].grid, clips[0].frames, clips[0].sound
     n, soft, loose = 0 if sound is None else len(sound), getattr(clips[0], "soft", 0.), getattr(clips[0], "loose", [])      # loose: the given frames that the model sees with a little noise, see model.Clip
     ctl = C.active_cancel() if cancel is None else cancel
     active, start, offer = None, begin[0] if begin else 0, early.active()
@@ -60,10 +62,10 @@ def sample(model, loader, plan, clips, levels, tick=lambda: None, after=lambda s
     new = getattr(clips[0], "new", None)                             # [T, H, W]: cells that begin from pure noise, although the others begin from a given clip at levels[0][0]. After the first step all are at the same level
 
     def hold(states, given):
-        for (video, audio, *_), frames in zip(states, given):
+        for (video, *sounds), frames in zip(states, given):
             for i, frame in frames.items():
                 video[:, i:i + 1] = frame
-            if n:
+            for audio in sounds[:m - 1] if n else ():
                 audio[:n][heard] = sound[heard]
 
     if begin:
@@ -87,27 +89,27 @@ def sample(model, loader, plan, clips, levels, tick=lambda: None, after=lambda s
             times[1] = torch.full((len(x[0][1]),), t[1], device=x[0][1].device)
             times[1][:n][heard] = 0
         timing = {"schedule_level": levels[0][i]} if own_schedule or late else {}
-        v = model.step(clips, [state[:2] for state in x], *times, plan, loader, tick, **timing)
+        v = model.step(clips, [state[:m] for state in x], *times[:2], plan, loader, tick, **timing)
         clean = [[a - b * c for a, b, c in zip(*pair, t)] for pair in zip(x, v)]
         hold(clean, [frames] * len(clips))                                                  # so they also stay in the update below
-        if not all((torch.isfinite(d[0]).all() & torch.isfinite(d[1]).all()).item() for d in clean):
+        if not all(torch.stack([torch.isfinite(y).all() for y in d]).all().item() for d in clean):
             raise FloatingPointError(f"Step {i + 1} gave values that are not numbers. Lower the strength of the LoRA. Without a LoRA, undo any overclocking and restart ComfyUI. If it happens again, a weights file is damaged: delete it and download it again.")
-        known = len(x[0]) // 2                                                              # ideas, with this one
+        known = len(x[0]) // m                                                              # ideas, with this one
         if known > 1 and solver.startswith("uni_pc"):                                       # the step before, once more
             now, then = shares(solver, levels[0], i - 1, known - 1, True), shares(solver, levels[0], i - 1, known - 1)
             for state, d in zip(x, clean):
                 for j, level in enumerate(levels):
-                    ideas = [*state[2 + j::2][:len(now) - 1], d[j]]
+                    ideas = [*state[m + j::m][:len(now) - 1], d[j]]
                     state[j] = state[j] + (1 - level[i] / level[i - 1]) * sum((a - b) * y for a, b, y in zip(now, [*then, 0., 0.], ideas))
         parts = shares(solver, levels[0], i, known)
         for state, d in zip(x, clean):
             for j, level in enumerate(levels):
-                r, d_ = level[i + 1] / t[j], d[j] if len(parts) == 1 else sum(a * y for a, y in zip(parts, [d[j], *state[2 + j::2]]))
+                r, d_ = level[i + 1] / t[j], d[j] if len(parts) == 1 else sum(a * y for a, y in zip(parts, [d[j], *state[m + j::m]]))
                 state[j] = state[j] * r + d_ * (1 - r)
             if solver != "euler":
-                state[2:] = [*d, *state[2:]][:6 if solver.startswith("uni_pc") else 2]
+                state[m:] = [*d, *state[m:]][:m * (SOLVERS[solver] if solver.startswith("uni_pc") else 1)]
         if offer:
-            offer.heard(i + 1, clean)
+            offer.heard(i + 1, [(d[0], d[-1]) for d in clean])
         after(i, [d[0] for d in clean])
         old = x
         if ctl and ctl.requested:
@@ -120,4 +122,4 @@ def sample(model, loader, plan, clips, levels, tick=lambda: None, after=lambda s
         if offer and offer.wanted and levels[0][i + 1] > 0:
             offer.taken = i + 1
             return [d for state, d in zip(old, clean) if any(state is one for one in x)]
-    return [state[:2] for state in x]
+    return [state[:m] for state in x]

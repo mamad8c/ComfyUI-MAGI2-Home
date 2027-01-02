@@ -102,7 +102,8 @@ export function look(node, row) {
 
 /** The inputs that a node cannot do without and that nothing leads to. If there are none, its outputs, as long as none is used. */
 export function missing({ inputs = [], outputs = [], constructor }) {
-  const names = list => list.map(x => x.localized_name || x.name), needed = inputs.filter(i => i.link == null && !i.widget && i.shape !== 7);          // 7: the ring of an input that may stay open
+  const names = list => list.map(x => x.localized_name || x.name), grown = i => inputs.some(j => j.link != null && j.name.startsWith(i.name + "."));          // "refs" itself is never linked, "refs.ref_1" is
+  const needed = inputs.filter(i => i.link == null && !i.widget && i.shape !== 7 && !grown(i));          // 7: the ring of an input that may stay open
   return needed.length ? names(needed) : constructor.nodeData?.output_node || outputs.some(o => o.links?.length) ? [] : names(outputs);
 }
 

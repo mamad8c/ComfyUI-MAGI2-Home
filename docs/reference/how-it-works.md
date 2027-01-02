@@ -36,7 +36,7 @@ The programs for the card are written in CUDA and Triton and compiled in advance
 
 ## Why the same seed can give another clip
 
-On one kind of card, the same version repeats a clip to the last bit. Other cards round the matrix products of the text encoder differently: the scene stays, but details such as the passers-by change. So does `bits` at `rise`, which depends on the SSD.
+On one kind of card, the same version repeats a clip to the last bit. Only with Mamad-Attn do two runs differ, very slightly: the scene and the movements are the same. Other cards round the matrix products of the text encoder differently: the scene stays, but details such as the passers-by change. So does `bits` at `rise`, which depends on the SSD.
 
 ## Why it is built this way
 

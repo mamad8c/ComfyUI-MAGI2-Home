@@ -1424,7 +1424,7 @@
     "tooltip": "LoRA'nın sesi ne kadar değiştirdiği: konuşmalar, gürültüler, müzik. same: strength_model gibi. Ya da ayrı bir sayı: yalnızca görüntüyü yumuşatmak için strength_model değerini düşürün ve önceki sayısını buraya yazın."
    },
    "sound_when": {
-    "tooltip": "after the picture: dört adım daha, bu LoRA ile yalnızca sesi yeniden yapar; konuşmalar daha net olur. Görüntü tamamen aynı kalır, ikinci bir dosya gerekmez ve 896 x 512 boyutunda 5 s, 30 s daha uzun sürdü (RTX 5090). Deneysel."
+    "tooltip": "Ses için yapılmış bir LoRA için, strength_model 0 iken. beside the picture: yalnızca ses değişir, görüntü LoRA olmadan nasılsa tam olarak öyle kalır. Neredeyse hiç ek süre gerekmez. after the picture: görüntü yine aynıdır, ama dört adım daha sesi yeniden yapar. 896 x 512 boyutunda 5 s, 30 s daha uzun sürdü (RTX 5090). Deneysel."
    },
    "start_percent": {
     "tooltip": "LoRA'nın adımların neresinde başladığı, adım sayısı ne olursa olsun. 0: ilk adımda. 0.75: 4 adımın 4.'sünde ya da 8 adımın 7.'sinde. first_step'ten farklı olarak adımlar uzunluklarını korur."
@@ -1459,6 +1459,9 @@
    },
    "sound_strength": {
     "tooltip": "LoRA'nın sesi ne kadar değiştirdiği: konuşmalar, gürültüler, müzik. same: strength_model gibi. Ya da ayrı bir sayı: yalnızca görüntüyü yumuşatmak için strength_model değerini düşürün ve önceki sayısını buraya yazın."
+   },
+   "sound_when": {
+    "tooltip": "Ses için yapılmış bir LoRA için, strength_model 0 iken. beside the picture: yalnızca ses değişir, görüntü LoRA olmadan nasılsa tam olarak öyle kalır. Neredeyse hiç ek süre gerekmez. cfg 1 ve euler, dpmpp_2m, res_multistep ya da uni_pc örnekleyicisi gerekir. Deneysel."
    },
    "start_percent": {
     "tooltip": "LoRA'nın adımların neresinde başladığı, adım sayısı ne olursa olsun. 0: ilk adımda. 0.75: 4 adımın 4.'sünde ya da 8 adımın 7.'sinde. first_step'ten farklı olarak adımlar uzunluklarını korur."

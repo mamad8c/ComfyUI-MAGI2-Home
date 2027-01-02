@@ -75,6 +75,10 @@ run("d", 100, (graph(1), "3", [clip(seed=[1, 2])]))
 assert line(graph(1)).endswith("2 clips made in 1 min 40 s") and line(graph(1), 10, True).endswith("made in 1 min 40 s · seeds 1, 2")
 run("e", 5000, (graph(lora="Bob's face.safetensors"), "3", [clip(small=[dict(width=640, height=368, steps=6, tokens=9, change_seconds=1., stayed=True)], lora_strengths=[(.4, .2)], attention=None)]))
 assert line(graph(lora="Bob's face.safetensors")) == "896×512 · 5 s · 8 (6 small) steps · LoRA at 0.4 (sound 0.2) · full attention · RTX 5090 · made in 1 h 23 min"
+two = lambda sound, **more: (lambda g: {**g, "6": {"class_type": "MAGI2HomeLoadLoRA", "inputs": {"model": ["2", 0], "lora_name": "magi2_sound_lora_v3_mamad8.safetensors", "strength_model": 0, "sound_strength": sound}},
+                                        "3": {**g["3"], "inputs": {**g["3"]["inputs"], "model": ["6", 0]}}})(graph(**more))
+run("s", 60, (two("1", seed=5), "3", [clip(lora_strengths=[.8, (0., 1.)])]), (two("0.0", seed=6), "3", [clip(lora_strengths=[.8])]))      # a LoRA that only changes the sound has a name too, and doesn't take that of the other
+assert " · LoRA v3 at 0.8 · sound LoRA v3 at 1 · " in line(two("1", seed=5)) and " · LoRA v3 at 0.8 · Mamad-Attn" in line(two("0.0", seed=6)), line(two("1", seed=5))
 run("f", 30, (graph(9), "3", [clip(lora_strengths=[], rows=[(1, 1, 1., 0.)])]))
 assert line(graph(9)) == "896×512 · 5 s · 1 step · Mamad-Attn · RTX 5090 · made in 30 s"
 circle = {"1": {"class_type": "A", "inputs": {"x": ["2", 0]}}, "2": {"class_type": "B", "inputs": {"x": ["1", 0]}}}

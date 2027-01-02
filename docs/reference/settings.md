@@ -81,12 +81,12 @@ For fewer steps than 16, see [8 steps](../workflows/lora-8-steps.md) and [6 step
 | `sound_strength` ᴬ | same | same, or -100 to 100 | How strongly the LoRA changes the sound: voices, noises, music. same: as `strength_model`. Sound good, picture too harsh: lower `strength_model` and write the old number here. With `strength_model` 0, it works on the sound alone. The picture can still change a little, because the model makes both together. Experts always use `strength_model` |
 | `start_percent` ᴬ | 0 | 0 to 1 | Where in the steps the LoRA begins, for any number of steps. 0: at the first. 0.75: at step 4 of 4, or 7 of 8. The steps keep their length |
 | `end_percent` ᴬ | 1 | 0 to 1 | Where in the steps it ends. 1: after the last one |
-| `sound_when` ᴬ | with the picture | with the picture, after the picture | When the LoRA changes the sound. *after the picture*: after the last step, four more steps make only the sound anew, and the picture stays exactly the same. 5 s at 896×512 took 30 s longer (RTX 5090). Experimental |
+| `sound_when` ᴬ | with the picture | with the picture, beside the picture, after the picture | When the LoRA changes the sound. For a LoRA of the sound, with `strength_model` 0. *beside the picture*: in the same steps, but only the sound changes, and the picture stays exactly as it is without the LoRA. Almost no extra time. *after the picture*: the same picture too, but after the last step, four more steps make the sound anew. 5 s at 896×512 took 30 s longer (RTX 5090). Experimental |
 | `model` | — | wire | From *Load Model* or another *Load LoRA* |
 
 ## MAGI-2 Home Load LoRA (KSampler)
 
-The same as [MAGI-2 Home Load LoRA](#magi-2-home-load-lora). This node is for the `MODEL` of *MAGI-2 Home for KSampler*.
+The same as [MAGI-2 Home Load LoRA](#magi-2-home-load-lora). This node is for the `MODEL` of *MAGI-2 Home for KSampler*. `sound_when` has no *after the picture* here, and *beside the picture* needs `cfg` 1 and the sampler *euler*, *dpmpp_2m*, *res_multistep* or *uni_pc*. With others, the LoRA works with the picture, and the report says so.
 
 | Setting | Default | Range | What it does |
 |---|---|---|---|

@@ -15,7 +15,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from . import experts as X, fewer, kernels as k, lora, settings as S, when
+from . import experts as X, fewer, kernels as k, lora, own_noise, settings as S, when
 from .layout import EXPERT_LAYERS, HEADS, LAYERS, ROUTE_SCALE, SOUND_SHIFT, noise, time_features
 from .loader import UNIT, Loader, make_plan
 from .pieces import FILE, PAGE
@@ -822,7 +822,7 @@ def again(c, wish, model, loader, plan, clips, made, cut, slots, say, check):
         times = torch.ones(clip.A, device=device)
         if given is not None:
             times[:len(given)][given] = 0                             # sound that the clip was given stays
-        rough = noise((clip.A, 64), clip.about[2], "sound_again", device)
+        rough = own_noise.fresh(lambda name: [torch.zeros(1, 0), noise((clip.A, 64), clip.about[2], "sound_again" + name, device).T[None]], clip.about[4])[1][0].T.contiguous()
         t = (times * noises[0])[:, None]
         state[j] = sound, times, sound * (1 - t) + rough * t
     loader.stop(keep=True)

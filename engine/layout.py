@@ -16,6 +16,8 @@ SHIFT, SOUND_SHIFT = 7.0, 3.0             # of the noise schedule
 FPS, STEPS = 12.5, 16                     # defaults
 SOUND_FPS, TIME_FPS = 43.066, 5.0
 LONG, KNOWN, WAVE = 30.5, 30., 4              # seconds up to which every clip has the times that the model learned, what a longer one is told, and the first wave of time that it slows down: see rope()
+WIDE, TOLD = 128, 120                     # tokens of 16 pixels on the longer side of a picture: up to which it has the places that the model learned, and how many a larger one is told at most
+SLOWER = (0., 0., 0., .2, 1.25) + (1.,) * 7     # how much of that each of the 12 waves gets, the fastest first: see rope()
 STILL = 2                                 # frames at the end of every clip that nearly stand still
 ALONE = 4                                 # latent frames that one picture is made with. Alone, the model covers it with a fine pattern of dots
 
@@ -210,6 +212,12 @@ def rope(grid, sound, text, device, fps=FPS, refs=None):
     pos = torch.cat([coords[:, :1], (thw - centers) * scales], dim=-1)
     bands = (1.0 / (10000.0 ** (torch.arange(0, 12, dtype=torch.int64).to(torch.float32) / 12))).to(device)  # 4 axes x 12, sine and cosine: 96
     proj = pos.unsqueeze(-1) * bands
+    longest = refs[:, 1:].amax(1)                                    # the longer side of the picture that each token belongs to
+    if longest.max() > WIDE and os.environ.get("MAGI2_WIDE") != "0":
+        # In the first five waves, two places 1,920 pixels apart look nearly the same, and the model never had to tell them apart: a poster of 2,448 pixels had its title twice. So in a larger picture the slow waves run slower, and none of them comes round again.
+        # The three fastest keep their pace, or the picture gets soft. Seen at 3840x2160 and 4096x4096: with only the last eight slower, a sign came again 900 pixels below itself; with every wave a little slower than the one before, a strip of the right half came again at the left.
+        share = torch.where(longest > WIDE, (TOLD - 1) / (longest - 1), 1.)
+        proj[:, 2:] *= share[:, None, None] ** torch.tensor(SLOWER, device=device)
     if length > LONG and os.environ.get("MAGI2_LONG_TIMES") != "0":  # MAGI-2 learned clips of up to 30 s. A longer one is told as if it took 30 s: these waves run slower, so none of them repeats or reaches values that the model never saw. long_times.py does the same with the prompt
         proj[:, 1, WAVE:] = pos[:, 1:2] * bands[WAVE:] * (KNOWN / length)
     return torch.cat([proj.sin(), proj.cos()], dim=1).flatten(1).float()

@@ -278,6 +278,10 @@ def specs_of(path, strength, sound="same", layers="", start=0., end=1., **steps)
             one["kinds"] = tuple(v * x["strength"] for v in spec["kinds"])
         if x["alpha"] is not None:
             one["alpha"] = x["alpha"]
+        if x["most"] is not None:
+            one["most"] = (x["most"], *x["noise"])                   # counted between the levels of the set itself, wherever the user cuts it
+        if x["on_own"] is not None:
+            one["on_own"] = x["on_own"] / x["strength"]              # times the strength that it has otherwise, see second_sound.load()
         out.append(one)
     return [x for x in out if x["noise"][0] > x["noise"][1]] or out
 
@@ -285,6 +289,23 @@ def specs_of(path, strength, sound="same", layers="", start=0., end=1., **steps)
 def strengths(spec):
     """(for picture and text, for the sound)"""
     return spec.get("kinds") or (float(spec["strength"]),) * 2
+
+
+def apart(specs):
+    """(the LoRAs of the clip, those that only a second sound gets, see second_sound.py)"""
+    specs = list(specs or ())
+    return [s for s in specs if not s.get("beside")], [s for s in specs if s.get("beside") and float(s["strength"])]
+
+
+def as_one(spec, specs):
+    """The first set of this spec's file, if all sets of it in `specs` have the same strengths: the report and 'Save Clip' then call them one LoRA. None for all others."""
+    some = [x for x in specs if "set" in x and float(x["strength"]) and all(x.get(k) == spec.get(k) for k in ("path", "prefixes", "beside"))] if "set" in spec else []
+    return some[0] if some and all(strengths(x) == strengths(some[0]) for x in some) else None
+
+
+def said(specs):
+    """The strengths of the LoRAs at work, for the report and for 'Save Clip'."""
+    return [s.get("kinds") or float(s["strength"]) for s in specs if s["strength"] and as_one(s, specs) in (None, s)]
 
 
 def line(spec):
@@ -295,7 +316,8 @@ def line(spec):
     for i, share in spec.get("shares", ()):
         by.setdefault(share, set()).add(i)
     skip = set(spec.get("skip", ()))
-    some = [f"strength {picture:g} for picture and sound" if picture == sound else f"strength {picture:g} for the picture, {sound:g} for the sound"]
+    some = [f"strength {sound:g} for the sound, beside the picture, which stays as it is without it" if spec.get("beside") else
+            f"strength {picture:g} for picture and sound" if picture == sound else f"strength {picture:g} for the picture, {sound:g} for the sound"]
     some += [f"without layers {_ranges(skip)}"] if skip else ["skip_layers auto knows no harmful layers in this file"] if "auto" in spec else []
     some += [f"layers {_ranges(numbers)} at {share:g} times the strength" for share, numbers in sorted(by.items())]
     some += ["taken over from a LoRA node of ComfyUI or another pack"] if "usual" in spec else []
@@ -408,6 +430,9 @@ def check(path):
 
 def size_gb(specs, experts=False):
     """GB on the card for the LoRAs of the trunk, or in RAM for those of the experts, before anything is loaded."""
+    specs, beside = apart(specs)
+    if beside:                                                       # loaded on their own
+        return size_gb(specs, experts) + size_gb([dict(s, beside=False) for s in beside], experts)
     held = {some for _, some in when.sets(specs)}                    # each set of LoRAs that work together holds its own copy
     twice = lambda s, key: 1 + ("kinds" in s and not experts and any(ending in key for ending in ((".lora_A", ".lora_down") if ".linear_qkv." in key else (".lora_B", ".lora_up"))))      # the sound's copy
     return sum(size * twice(s, key) * sum(i in some for some in held) for i, s in enumerate(specs) if s["strength"] for key, (_, _, _, size) in SafeFile(s["path"]).at.items()

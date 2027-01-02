@@ -99,6 +99,13 @@ def test_lora_attention_references():
     f = N.find(g)
     assert f["request"]["loras"] == [("a.safetensors", .8)] and f["request"]["attention"]["method"] == "sol" and f["request"]["reference_tokens"] == 1024
     assert f["files"] == ("magi2_1-2-4bit.safetensors", "auto")
+    g["5"]["inputs"]["sound_when"] = "beside the picture"
+    f = N.find(g)
+    assert [(s["strength"], s["kinds"], s.get("beside")) for s in f["request"]["lora_specs"]] == [(.8, (0., .8), True), (.8, (.8, 0.), None)] and "1 LoRA" in f["also"], f
+    g["5"]["inputs"].update(strength_model=0, sound_strength="1")
+    f = N.find(g)
+    assert f["request"]["loras"] == [("a.safetensors", 1.)] and f["request"]["lora_specs"][0]["beside"], f["request"]
+    g["5"]["inputs"].update(sound_strength="same", sound_when="with the picture")
     g["5"]["inputs"]["strength_model"], g["6"]["inputs"]["method"] = 0, "full"
     f = N.find(g)
     assert "loras" not in f["request"] and "attention" not in f["request"]

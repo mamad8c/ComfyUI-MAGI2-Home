@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .engine import actual, anywhere, download
 from .engine.layout import ALONE, STILL
-from .engine.alisson import SOUND_FILES, TEXT_TYPES, Samples, Text, carried, clips, frame_size, is_theirs, own_encoder, references_wire
+from .engine.alisson import SOUND_FILES, TEXT_TYPES, Samples, Text, clips, frame_size, is_theirs, own_encoder, references_wire
 from .engine.labels import CONVERT, CONVERT_TOOLTIP
 from .engine.partial import NAME as CUT, added
 from .engine.sound_finish import MAX_TREBLE_DB
@@ -652,16 +652,11 @@ def _is_picture(frame):
 
 
 def _samples(samples):
-    """A list with (video [48, T, h, w] normalised, sound [tokens, 64], fps, path of the sound's statistics) of every clip, also from a LATENT with video and sound."""
+    """A list with (video [48, T, h, w] normalised, sound [tokens, 64], fps, path of the sound's statistics) of every clip, also from a LATENT. One without sound, such as a picture made with ComfyUI's own latent, has 0 tokens of it."""
     if not isinstance(samples, dict) or is_theirs(samples):
         return clips(samples)
-    from comfy.latent_formats import Wan22
-    from .engine.official import RATE, clip_fps
-    if not getattr(samples["samples"], "is_nested", False):
-        raise ValueError("This latent has no sound. Use 'VAE Decode', or connect the latent of a MAGI-2 sampler.")
-    video, sound = samples["samples"].unbind()[:2]
-    fps = clip_fps(video.shape[2], sound.shape[2], samples.get(RATE))
-    return [Samples.of(v, s.T.float().contiguous(), fps, **carried(samples)) for v, s in zip(Wan22().process_in(video.float()), sound)]
+    from .engine.official import samples_of
+    return samples_of(samples)
 
 
 SEED = "Another number gives another clip. The same number and settings give the same clip again, with the same card and version of these nodes."
@@ -821,7 +816,14 @@ def _with_lora(loras, lora_name, strength_model, skip_layers="", first_step=1, l
     return [*loras, *specs_of(path, strength_model, sound_strength, skip_layers, float(start_percent), float(end_percent), **steps)]
 
 
-SOUND_WHEN = ["with the picture", "after the picture"]
+WITH, BESIDE, AFTER = SOUND_WHEN = ["with the picture", "beside the picture", "after the picture"]
+
+
+def _own_sound(loras, lora_name, strength_model, skip_layers, first_step, last_step, sound_strength, start_percent, end_percent):
+    """'beside the picture': a second sound gets what the LoRA does to the sound, see engine/second_sound.py. Returns the list with that, and the sound_strength that is left for the first one."""
+    from .engine.lora import sound_number
+    own = sound_number(sound_strength)
+    return [*loras, *(dict(s, beside=True) for s in _with_lora((), lora_name, 0., skip_layers, first_step, last_step, str(strength_model if own is None else own), start_percent, end_percent))], "0"
 
 
 class MAGI2HomeLoadLoRA:
@@ -848,7 +850,7 @@ class MAGI2HomeLoadLoRA:
                                           "Or a number of its own: to soften only the picture, lower strength_model and write here the number it had before."}),
             "start_percent": ("FLOAT", {"advanced": True, "default": 0.0, "min": 0.0, "max": 1.0, "step": 0.001, "tooltip": "Where in the steps the LoRA begins, for any number of steps. 0: at the first step. 0.75: at step 4 of 4, or 7 of 8. The steps keep their length, unlike with first_step."}),
             "end_percent": ("FLOAT", {"advanced": True, "default": 1.0, "min": 0.0, "max": 1.0, "step": 0.001, "tooltip": "Where in the steps the LoRA ends. 1: after the last one. 0.75: after step 3 of 4, or 6 of 8. For two LoRAs in turn, give the second one this number as start_percent."}),
-            "sound_when": (SOUND_WHEN, {"advanced": True, "default": SOUND_WHEN[0], "tooltip": "after the picture: four more steps make only the sound anew with this LoRA, for clearer speech. The picture stays exactly the same, no second file is needed, and 5 s at 896 x 512 took 30 s longer (RTX 5090). Experimental."}),
+            "sound_when": (SOUND_WHEN, {"advanced": True, "default": WITH, "tooltip": "For a LoRA of the sound, with strength_model 0. beside the picture: only the sound changes, and the picture stays exactly as it is without the LoRA. Almost no extra time. after the picture: the same picture too, but four more steps make the sound anew. 5 s at 896 x 512 took 30 s longer (RTX 5090). Experimental."}),
         }}
 
     @classmethod
@@ -861,8 +863,8 @@ class MAGI2HomeLoadLoRA:
             return str(e)
         return lora_name is None or lora_name in _loras() or _no_lora(lora_name)
 
-    def load(self, model, lora_name, strength_model, skip_layers="", first_step=1, last_step=10000, sound_strength="same", start_percent=0., end_percent=1., sound_when=SOUND_WHEN[0]):
-        if sound_when == SOUND_WHEN[1]:
+    def load(self, model, lora_name, strength_model, skip_layers="", first_step=1, last_step=10000, sound_strength="same", start_percent=0., end_percent=1., sound_when=WITH):
+        if sound_when == AFTER:
             from .engine.lora import sound_number
             at_end = sound_number(sound_strength)
             at_end, sound_strength = strength_model if at_end is None else at_end, "0"
@@ -870,7 +872,10 @@ class MAGI2HomeLoadLoRA:
                 options = model.get("options") or {}
                 wish = options.get("sound_again") or {}
                 model = dict(model, options={**options, "sound_again": {**wish, "loras": _with_lora(wish.get("loras", ()), lora_name, 0., skip_layers, sound_strength=str(at_end))}})
-        return (dict(model, loras=_with_lora(model.get("loras", ()), lora_name, strength_model, skip_layers, first_step, last_step, sound_strength, start_percent, end_percent)),)
+        loras = model.get("loras", ())
+        if sound_when == BESIDE:
+            loras, sound_strength = _own_sound(loras, lora_name, strength_model, skip_layers, first_step, last_step, sound_strength, start_percent, end_percent)
+        return (dict(model, loras=_with_lora(loras, lora_name, strength_model, skip_layers, first_step, last_step, sound_strength, start_percent, end_percent)),)
 
 
 CLIP_WIRE = "Another Qwen3.5-27B, opened by ComfyUI's 'Load CLIP', also with a LoRA. It takes the place of text_encoder. ComfyUI keeps up to 18 GB of it in RAM. Without this wire, one layer at a time is read."
@@ -1002,7 +1007,7 @@ class MAGI2HomeSampler:
             model["options"] = options = {**options, "attention": None}
         if options.get("attention") is not None:                     # it follows the clip's own noise schedule
             ours = short and max(abs(a - b) for a, b in zip(levels[0], schedule(len(levels[0]) - 1, video_shift, audio_shift, short=short)[0])) < 1e-6
-            own = dict(shift=SHIFT if sigmas is not None else float(video_shift), lora=any(l["strength"] for l in model.get("loras", ())), short=short if ours else 0)
+            own = dict(shift=SHIFT if sigmas is not None else float(video_shift), lora=any(l["strength"] and not l.get("beside") for l in model.get("loras", ())), short=short if ours else 0)
             model["options"] = {**options, "attention": replace(options["attention"], **own)}
         self.session = self.session or Session()
         self.session.keep_ram = self.keep_ram                        # for a run that is stopped before the sampler: engine/give_back.py
@@ -1084,10 +1089,12 @@ class MAGI2HomeSampler:
         session, settings = self._begin(node_id=node_id, **settings)
         small = None
         if choice:
-            from .engine.layout import lengths, noise
+            from .engine.layout import lengths
+            from .engine.own_noise import of_clip
             from .engine.small import for_clips
             (t, a), size = lengths(settings["seconds"], settings["fps"]), (settings["height"] // 16, settings["width"] // 16)
-            small = for_clips(choice, noise((48, t, *size), seed, "base_video", "cpu")[None], None, settings["levels"], [noise((a, 64), seed, "base_audio", "cpu")], frames, shifts, mm.get_torch_device(), mm.throw_exception_if_processing_interrupted)
+            pictures, heard = of_clip((t, *size), a, seed, settings.get("refs"), frames)
+            small = for_clips(choice, pictures[None], None, settings["levels"], [heard], frames, shifts, mm.get_torch_device(), mm.throw_exception_if_processing_interrupted)
         check, bar = mm.throw_exception_if_processing_interrupted, ProgressBar(1, node_id=node_id)
 
         def progress(done, total, clean):
@@ -1185,7 +1192,8 @@ class MAGI2HomeDecode:
         picture = video.shape[1] == 1 or drop_last_frames and 4 * video.shape[1] - 3 - samples.lead - samples.still == 1        # a still: it has no sound
         if picture and not samples.lead:                             # the first latent frame is the picture. The others only kept the pattern of dots away
             video = video[:, :1]
-        file, mm = None if picture else _part("ear_vae.pyt", "makes the sound"), _empty_card(direct=False)
+        silent = picture or not len(sound)
+        file, mm = None if silent else _part("ear_vae.pyt", "makes the sound"), _empty_card(direct=False)
         if getattr(vae, "latent_channels", 48) != 48:
             raise ValueError(WRONG_VAE)
         stop, least = mm.throw_exception_if_processing_interrupted, video.shape[1] * 4 * video.shape[2] * video.shape[3] * 256 * 3 * 2 / 1e9            # GB of the frames with 16 bits
@@ -1229,7 +1237,7 @@ class MAGI2HomeDecode:
             _empty_card(direct=not picture)
             try:
                 with torch.inference_mode():
-                    wave = torch.zeros(1, 2, round(44100 / fps)) if picture else decode(file, stats, sound, mm.get_torch_device(), interrupt=stop)
+                    wave = torch.zeros(1, 2, round(44100 * (1 if picture else count) / fps)) if silent else decode(file, stats, sound, mm.get_torch_device(), interrupt=stop)
             finally:
                 mm.soft_empty_cache()
         spent = time.time() - start
@@ -1240,7 +1248,7 @@ class MAGI2HomeDecode:
             images = trimmed(images)
         start = first / fps
         wave = limit(wave, 44100)
-        wave, rate = inputs.own_sound(None if picture else samples.own, sound, wave, start + len(images) / fps)
+        wave, rate = inputs.own_sound(None if silent else samples.own, sound, wave, start + len(images) / fps)
         start = round(start * rate)
         return images, {"waveform": wave[..., start:start + round(len(images) * rate / fps)], "sample_rate": rate}, fps
 

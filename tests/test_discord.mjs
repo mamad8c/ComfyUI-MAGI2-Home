@@ -27,6 +27,11 @@ vm.runInNewContext(source.replace(/^import .*$/gm, ""), env);
 const forbidden = /PRIVATE|192\.0\.2\.1|@|[\\]|\.safetensors|home\/|token|Everyone|<script>|NaN|Infinity|secret/i;
 for (const report of reports) assert.doesNotMatch(env.summary(report), forbidden);
 const base = reports[0];
+assert.match(env.summary(reports[5]), /LoRA: 0.8, 0.4 \(sound 0.2\), 1 for the sound$/m);      // a strength of its own for the sound
+assert.equal(env.summary(reports[5].replace("1 for the sound", "1 for PRIVATE")), null);
+const lora = (lora_name, strength_model, sound_strength) => ({ class_type: "MAGI2HomeLoadLoRA", inputs: { lora_name, strength_model, sound_strength } });
+assert.match(env.guessed({ width: 896, height: 512, seconds: 5, frames: 125, tags: { prompt: { 1: lora("magi2_dmd2_v3_x.safetensors", .8, "same"), 2: lora("a/magi2_sound_lora_v3_mamad8.safetensors", 0, "1"), 3: lora("PRIVATE.safetensors", 0, "same"), 4: lora("PRIVATE.safetensors", 1, "0.5") } } }),
+  /LoRA: v3 0.8, v3 1 for the sound, 1$/);
 assert.match(env.summary(reports.at(-1)), /unknown .*unknown attention/s);
 for (const field of ["RTX 5090", "1-2-4 bit", "LoRA: 0.75", "59.0 GB", "896 x 512", "ComfyUI-MAGI2-Mamad "]) {
   assert.equal(env.summary(base.replace(field, field + " PRIVATE")), null);

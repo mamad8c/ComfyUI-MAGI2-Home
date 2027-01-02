@@ -11,6 +11,8 @@
 
 By hand: put [magi2_ludicrous_preview_lora_bf16.safetensors](https://huggingface.co/RadixArk/MAGI-2-Ludicrous-Preview/resolve/a33239646ec4cd89ea9ab3a4772576298323d793/magi2_ludicrous_preview_lora_bf16.safetensors) into `models/loras`.
 
+*Sound LoRA* (491 MB) makes water, footsteps and other noises cleaner, and the picture stays the same. [More](lora-8-steps.md#a-lora-for-the-sound)
+
 In your own workflow, choose it in *Load LoRA*, between *Load Model* and the sampler. *Download* appears there too.
 
 ## Settings

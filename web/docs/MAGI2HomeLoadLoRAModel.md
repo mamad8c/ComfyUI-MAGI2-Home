@@ -7,4 +7,5 @@ The same as *MAGI-2 Home Load LoRA*, whose page names settings for Alissonerdx's
 - **`last_step`** (advanced, default 10000): the LoRA works up to this step. 10000: to the end
 - **`sound_strength`** (advanced, default same): how strongly the LoRA changes the sound. same: as `strength_model`. Or a number: if the sound is good but the picture too harsh, lower `strength_model` and write the old number here
 - **`start_percent`**, **`end_percent`** (advanced, default 0 and 1): from where to where in the steps the LoRA works, for any number of steps. 0 to 0.75 is steps 1 to 3 of 4, or 1 to 6 of 8. The steps keep their length
+- **`sound_when`** (advanced, default with the picture): for a LoRA of the sound, with `strength_model` 0. *beside the picture*: only the sound changes, and the picture stays exactly as it is without the LoRA. Almost no extra time. Needs `cfg` 1 and the sampler *euler*, *dpmpp_2m*, *res_multistep* or *uni_pc*. With others, the LoRA works with the picture, and the report says so. Experimental
 - **`model`** (wire): from *for KSampler* or another node of this kind

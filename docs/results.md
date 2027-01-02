@@ -95,6 +95,6 @@ Actions, people and speech first, then stains, sharpness and sound. Most rows re
 | Alissonerdx's LoRA, 4 steps | fails in the station and in both clips of the street market |
 | 640×368, with our file and with Alissonerdx's | small faces break in a few frames. For people far from the camera, use 896×512. |
 
-The same seed on the same card gives the same clip to the last bit, also after a stop. Clips with [different settings in one run](workflows/different-clips.md) were identical to the clips made alone.
+The same seed on the same card gives the same clip to the last bit, also after a stop. With [Mamad-Attn](workflows/attention.md), it's very close, but not the same to the last bit. Clips with [different settings in one run](workflows/different-clips.md) were identical to the clips made alone.
 
 What we tried and did not use is in [How it works](reference/how-it-works.md#tried-and-not-used).

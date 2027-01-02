@@ -72,6 +72,7 @@ MAMAD_LONG = 6.1, .237                                                        # 
 MAMAD_SEEN = 15000, 62000                                                     # picture tokens of that table
 EXPERTS_WORK = 2.4                                                            # card seconds of all experts per step at 30,814 tokens, linear: 27 s at 343,755 tokens, and 2.4 s in another kernel's test at 5 s of video
 LORA_GB = .18                                                                 # of the card, told by R
+BESIDE = .2, .1                                                               # card seconds per step for a second sound, see second_sound.py: for any clip (its tokens fill the experts' tiles of 128 badly), and more at 30,814 tokens (calculated). Measured: .25 at 15,990
 LORA = .22                                                                    # card seconds per step at 30,814 tokens, linear. K's kernels of 2.3.3: +0.35 s at 61,650 tokens, +2.37 s at 343,755; before them +1.17 s at 61,650
 ATTENTION, SORTING = 2.32, .56                                                # of settings.gpu_seconds, attention at 30,814 tokens: what grows with the square, and what cheaper attention adds. A's times of one layer, by 40
 EXPERT_WORK = 1.8                                                             # of settings.gpu_seconds, routed MoE experts at 30,814 tokens (top_k=8): 28.99 GFLOPs/tok -> 893 TF / 500 TOPS = 1.79 s on RTX 5090; linear in top_k
@@ -86,7 +87,7 @@ TWICE = ("heun", "exp_heun_2_x0", "exp_heun_2_x0_sde", "dpm_2", "dpm_2_ancestral
 
 
 class DoesNotFit(S.SetupError):
-    pass
+    """Says what is missing: 4.8 GB of card memory and 3.2 GB of RAM"""
 
 
 def cards():
@@ -147,13 +148,15 @@ def lora_gb(loras):
 
 def lora_seconds(loras, tokens):
     """The card's extra seconds per step on an RTX 5090. Measured with one LoRA of rank 32 on 160 matrices. That nearly all of it does not depend on the rank or
-    on a second LoRA is calculated. loras: a number of such LoRAs, or a list as lora() gives. LoRAs of the experts: not counted."""
+    on a second LoRA is calculated. loras: a number of such LoRAs, or a list as lora() gives. LoRAs of the experts: not counted. "beside": one that only a second sound gets, see second_sound.py."""
     if isinstance(loras, (int, float)):
         loras = [{"rank": 32, "matrices": 160}] * int(loras)
     loras = [x for x in loras or () if x and x["matrices"]]
+    second = BESIDE[0] + BESIDE[1] * tokens / 30814 if any(x.get("beside") for x in loras) else 0.
+    loras = [x for x in loras if not x.get("beside")]
     if not loras:
-        return 0.
-    return LORA * tokens / 30814 * min(1.2, max(x["matrices"] for x in loras) / 160) * (.95 + .05 * sum(x["rank"] for x in loras) / 32)
+        return second
+    return second + LORA * tokens / 30814 * min(1.2, max(x["matrices"] for x in loras) / 160) * (.95 + .05 * sum(x["rank"] for x in loras) / 32)
 
 
 def mamad_kernels(card):
@@ -522,7 +525,7 @@ def _passes(c, levels):
     if str(c.min_bits) not in ("auto", "1", "2", "4", "1.0", "2.0", "4.0"):
         raise S.SetupError(f"min_bits: auto, 1, 2 or 4, not '{c.min_bits}'.")
     minimum = None if str(c.min_bits) == "auto" else float(c.min_bits)
-    specs = when.placed(when.behind(c.loras, c.start_at_step), levels)
+    specs = when.placed(when.behind(c.loras, c.start_at_step), levels, c.sampler in SOLVERS and c.cfg == 1 and levels[-1] == 0)          # others cannot make a second sound
     if c.calls != c.steps:
         specs = when.for_passes(specs, levels, c.levels[:-1])
     sets = when.sets(specs)
@@ -573,7 +576,7 @@ def read_clip(wish):
     c.steps = len(levels) - 1
     if c.attention and not c.attention["first"]:
         c.attention["automatic"] = True
-        c.attention["first"] = first_step(c.attention["method"], c.steps, bool(c.loras), c.short)
+        c.attention["first"] = first_step(c.attention["method"], c.steps, any(not x.get("beside") for x in c.loras), c.short)
     _passes(c, levels)
     if c.weights not in (None, "ours", *ONE):
         raise S.SetupError(f"weights: one of {', '.join(ONE)}, not '{c.weights}'.")
@@ -631,7 +634,7 @@ def request(model, positive=None, latent=None, negative=None, sigmas=None, sampl
         clip["small"] = [(one.steps, one.scale) for one in (some if isinstance(some, (list, tuple)) else [some])]
     loras = [lora(str(x["path"]), x.get("strength", 1.), x.get("skip", ()), mine(x)) for x in model.get("loras") or ()]
     if any(loras):
-        clip["loras"] = [{**x, **{k: spec[k] for k in ("first", "last", "noise", "kinds") if k in spec}} for x, spec in zip(loras, model["loras"]) if x]
+        clip["loras"] = [{**x, **{k: spec[k] for k in ("first", "last", "noise", "most", "on_own", "kinds", "beside") if k in spec}} for x, spec in zip(loras, model["loras"]) if x]
         clip.setdefault("short", when.short_steps(model["loras"]))
     if clip.get("bits") == "auto":
         del clip["bits"]
@@ -684,13 +687,13 @@ def plan(c, pc, together=None, bits=None, pictures=None, others=None, least=None
     try:
         share, away = S.choose_card(c.card_gb, c.tokens + 1000, TRUNK, index, None, c.lora_gb + _tables(c, together) + 93e3 * (others or 0) / 1e9, c.trunk_layers, clips=together if others is None else 1, spare=spare, card=card)
     except S.CardFull as e:
-        raise DoesNotFit(str(e).split(" Close other")[0].rstrip(".")) from None
+        raise DoesNotFit(f"{max(.1, e.lack):.1f} GB of card memory") from None
     away_gb = sum(SIZES[i] for i in away) / 1e9
     floor = 1 if c.one else least if least is not None else max(c.least)
     ram = pc.ram_gb if pc.ram_gb is not None else S.auto_ram(index, pc.ram, 0., pictures, S.experts_gb(index, c.tokens, pc.disk, bits, c.quality, slow, c.levels, floor, together, share), away_gb, pc.disk, together)
     need = S.host_gb(ram, index, away_gb)
     if need + S.RAM_RESERVE > pc.ram:
-        raise DoesNotFit(f"Not enough free RAM: this needs {need:.0f} GB and leaves {S.RAM_RESERVE:.0f} GB for the rest, but only {pc.ram:.0f} GB is free")
+        raise DoesNotFit(f"{max(.1, need + S.RAM_RESERVE - pc.ram):.1f} GB of RAM")
     stay, ring = S.split_ram(ram, pc.disk, index, away_gb, together)
     early = S.ahead_now(c.read_ahead, ram, index, away_gb, free=pc.ram, text_gb=S.TEXT_OWN)[0] and not c.same_prompt
     budget = bits if c.one or others is not None and bits and bits != "rise" else _raise(c, None if bits == "rise" else bits, lambda: S.choose_bits(c.tokens, pc.disk, stay + share, c.quality, slow, c.levels, bits == "rise", together))
@@ -743,7 +746,7 @@ def _whole(c, pc, index, bits, slow, spare, pictures, together):
 
     (p,), _ = whole_plan.with_ssd(look, c.disk, lambda: True)
     if not p.fits:
-        raise DoesNotFit(p.why.split("By our calculation ")[-1].split(". Trying")[0])
+        raise DoesNotFit(p.why.split("By our calculation ")[-1].split(" is missing.")[0])
     size = lambda layers: sum(SIZES[i] for i in layers) / 1e9
     budget = usual if bits != "rise" else _raise(c, None, lambda: S.choose_bits(c.tokens, pc.disk, p.stay_gb + p.share_gb, c.quality, slow, c.levels, True, p.together))
     away_gb = size(p.away)
@@ -1235,13 +1238,8 @@ def _apart(several, pc):
             return False
     alone = [fits(one) for one in several]
     bad = [i for i, ok in enumerate(alone) if not ok]
-    why = f"Generation{'s' if bad[1:] else ''} {_and(bad)} probably {'do' if bad[1:] else 'does'} not fit on this PC, not even alone: choose a smaller or shorter clip. You can still try."
+    why = " ".join(f"Generation {i + 1} probably does not fit on this PC, not even alone." for i in bad) + " Choose a smaller or shorter clip. You can still try."
     return {"why": why, "try": True, "generations": [{"done_s": None, "steps": one.steps, "tokens": one.work, "fits": ok} for one, ok in zip(several, alone)]}
-
-
-def _and(places):
-    names = [str(i + 1) for i in places]
-    return ", ".join(names[:-1]) + (" and " if names[1:] else "") + names[-1]
 
 
 def _sweep(c, pc, numbers):
@@ -1336,14 +1334,14 @@ def estimate(request, files=None, where=None, held=0.):
         if several:
             return {**answer, **_apart(several, pc)}
         values = _largest(c, pc)
-        do = "lower the RAM in 'MAGI-2 Home Load Model', or set it to 0" if not values and pc.ram_gb else "close other programs, or use a PC with more memory" if not values else \
-            "make fewer clips at once" if set(values) == {"clips"} else "choose a shorter clip" if "seconds" in values else "choose a smaller picture"
+        do = "Lower ram_gb in 'Load Model', or set it to 0." if not values and pc.ram_gb else "Close other programs, or use a PC with more memory." if not values else \
+            "Make fewer clips at once." if set(values) == {"clips"} else "Choose a shorter clip." if "seconds" in values else "Choose a smaller picture."
         try:                                                                                # what it takes once the other programs are closed
             alone = _seconds(c, SimpleNamespace(**{**vars(pc), "free": max(pc.free, (pc.total or 0) - ALONE[0]), "total": (pc.total or pc.free) + S.DESKTOP, "ram": pc.ram + ALONE[1]}))[3] / c.clips
-            return {**answer, "why": f"Close other programs first: {str(e).removesuffix('.')}. Then it should run, in about {max(1, round(alone / 60))} min per clip.", "try": True, "largest": values and {"clip": values}}
+            return {**answer, "why": f"Close other programs first, then it should run, in about {max(1, round(alone / 60))} min per clip. Missing: {e}.", "try": True, "largest": values and {"clip": values}}
         except DoesNotFit:
             pass
-        return {**answer, "why": f"Probably does not fit. {e}: {do}. You can still try.", "try": True, "largest": values and {"clip": values}}
+        return {**answer, "why": f"Probably does not fit. {do} Missing: {e}. You can still try.", "try": True, "largest": values and {"clip": values}}
     clips = sum(one.clips for one in several) if several else c.clips
     mid = len(p.bits) // 2
     step = steps[mid]

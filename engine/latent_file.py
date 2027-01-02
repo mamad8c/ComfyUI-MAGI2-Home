@@ -145,6 +145,8 @@ def together(clips):
     from .official import RATE, RATES, clip_fps
     one, fps = clips[0], float(clips[0][2])
     own = getattr(one, "own", None)
+    if not len(one[1]):                                               # pictures, made without sound
+        return {"samples": Wan22().process_out(torch.stack([c[0].float().cpu() for c in clips]))}
     return {"samples": NestedTensor([Wan22().process_out(torch.stack([c[0].float().cpu() for c in clips])), torch.stack([c[1].float().cpu().T for c in clips])]),
             "magi2_still": getattr(one, "still", 0), "magi2_lead": getattr(one, "lead", 0), **({} if fps in RATES[:2] and clip_fps(one[0].shape[1], len(one[1])) == fps else {RATE: fps}), **({} if own is None else {OWN: own})}
 

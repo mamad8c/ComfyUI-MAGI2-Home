@@ -145,7 +145,7 @@ def twins(flow, api):
     return wrong
 
 
-LATER = {"magi2_home_lora_6_steps": "2.9.10"}                                                            # an example whose note speaks of buttons that came later than its nodes: name -> version
+LATER = {"magi2_home_edit_picture": "2.9.12", "magi2_home_pictures": "2.9.12"}          # an example that needs more than its nodes: buttons that its note speaks of, or a size that came right later. name -> version
 SAVED = {"MAGI2HomeContinue": 14, "MAGI2HomeScenes": 17, "MAGI2HomeDecode": 7, "MAGI2HomeSmallSteps": 5, "MAGI2HomeEncodeReferences": 9}          # values of the nodes in web/continued.js when they are saved today
 
 

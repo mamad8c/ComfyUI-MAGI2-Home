@@ -4,7 +4,7 @@ import math
 import torch
 from torch.nn.functional import interpolate
 
-from . import actual, ear_vae, improve, kept_inputs, references, settings
+from . import actual, ear_vae, improve, kept_inputs, own_noise, references, settings
 from .continued import Before, pieces, steady, whole
 from .inputs import STATS, _resample, wan
 from .layout import SHIFT, SOUND_SHIFT, STILL, clip_frames, lengths, noise
@@ -146,7 +146,9 @@ def generate(home, model, positive, vae, video, seed, steps, fps, longest_side, 
         with fewer_threads():
             x = old(old_sound, seconds, tokens, file)
         start = levels[1][0]
-        begun = dict(noise=[(torch.zeros(48, frames, h // 16, w // 16), start * noise((tokens, 64), seed + i, "base_audio", "cpu") + (1 - start) * x) for i in range(len(texts))])
+        rough = own_noise.fresh(lambda name: [torch.zeros(len(texts), 0), torch.stack([noise((tokens, 64), seed + i, "base_audio" + name, "cpu").T for i in range(len(texts))])], references.latents(ref_latents),
+                                [[None] * len(texts), [x.T] * len(texts)])[1]
+        begun = dict(noise=[(torch.zeros(48, frames, h // 16, w // 16), start * one.T.contiguous() + (1 - start) * x) for one in rough])
     bar = ProgressBar(steps, node_id=node_id)
     with actual.timed(node_id):
         session, options = home._begin(model, duration, rate, steps, "auto", SHIFT, SOUND_SHIFT, node_id, levels=levels,

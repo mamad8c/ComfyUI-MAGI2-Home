@@ -78,6 +78,7 @@ Not sure? [Just tell me what to use](docs/workflows.md#just-tell-me-what-to-use)
 | the best quality, in 16 steps | [Text to video](docs/workflows/text-to-video.md) |
 | more detail | [1280×720](docs/workflows/720p.md), [1920×1088 at 25 fps](docs/workflows/refiner.md) |
 | to write only one sentence | [The prompt is written for you](docs/workflows/idea.md) |
+| a picture from text, or to change one | [Still pictures](docs/workflows/still-pictures.md), [edit a picture](docs/workflows/edit-picture.md) |
 | my photo to move | [Start or end with your picture](docs/workflows/first-picture.md) |
 | my picture to speak or sing my sound | [With your picture](docs/workflows/your-sound.md#with-your-picture) |
 | to show a person, object, place, movement or voice | [References](docs/workflows/references.md) |

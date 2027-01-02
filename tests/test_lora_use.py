@@ -10,6 +10,8 @@ with tempfile.TemporaryDirectory() as d:
             f.write((struct.pack("<Q", len(head)) + head + bytes(4))[:-cut or None])
         return os.path.join(d, name)
     assert lora_use.use(file("sound.safetensors", {"name": "magi2_sound_lora", "use": "strength_model 0, sound_strength 1"})) == {"strength_model": 0, "sound_strength": 1}
+    assert lora_use.use(file("beside.safetensors", {"use": "strength_model 0, sound_strength 1, sound_when beside the picture"})) == {"strength_model": 0, "sound_strength": 1, "sound_when": "beside the picture"}
+    assert lora_use.use(file("never.safetensors", {"use": "sound_when never, sound_strength 1"})) == {"sound_strength": 1}
     assert lora_use.use(file("other.safetensors", {"use": "strength_model: 0.8; first_step = 5, steps 8, sound_strength same"})) == {"strength_model": .8, "first_step": 5}
     assert lora_use.use(file("silent.safetensors", {"method": "dmd2"})) == lora_use.use(file("words.safetensors", {"use": "as you like"})) == {}
     assert lora_use.use(file("cut.safetensors", {"use": "strength_model 0"}, 3)) == {}, "a file that is cut off"

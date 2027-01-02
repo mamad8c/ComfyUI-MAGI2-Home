@@ -104,6 +104,15 @@ for fps in (12.5, 25., 6.25, 24):
     assert L.lengths((4 * L.ALONE - 3) / fps, fps)[0] == L.ALONE     # what the old sampler asks for
     pictures, *_ = N.MAGI2HomeDecode().decode([make(0., fps)], [Vae()], drop_last_frames=[False])
     assert len(pictures[0]) == 4 * L.ALONE - 3                       # the whole short clip, if somebody wants it
+# pictures in a latent of ComfyUI have no sound: both outputs of the sampler fit Decode. A clip without sound is silent
+node = O.MAGI2HomeKSampler()
+node.home = Home()
+out, samples, _ = node.sample(**settings({"samples": torch.zeros(2, 48, 1, 8, 12)}))
+for some in ([out], samples):
+    pictures, waves, _ = N.MAGI2HomeDecode().decode(some, [Vae()])
+    assert [len(p) for p in pictures] == [1, 1] and all(not w["waveform"].any() and w["waveform"].shape[-1] for w in waves)
+(pictures,), (wave,), (rate,) = N.MAGI2HomeDecode().decode([{"samples": torch.zeros(1, 48, 4, 8, 12)}], [Vae()])
+assert len(pictures) == 13 and rate == 12.5 and not wave["waveform"].any() and wave["waveform"].shape[-1] == round(13 * 44100 / 12.5)
 Vae.encode = staticmethod(lambda x: torch.zeros(1, 48, (len(x) + 3) // 4, x.shape[1] // 16, x.shape[2] // 16))
 photo = torch.rand(1, 128, 192, 3)
 assert "nothing new is made" in make(0., 12.5, first_frame=photo, vae=Vae)[P.NOTES][0]

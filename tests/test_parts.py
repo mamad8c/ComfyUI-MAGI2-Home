@@ -58,12 +58,12 @@ def clip(tokens):
     video = (tokens - 428) // 920 * 920
     sizes = [video, 300, 128]
     empty = lambda *shape, dtype=torch.float32: torch.empty(shape, dtype=dtype, device=META)
-    return NS(T=sum(sizes), V=video, A=300, S=video, sizes=sizes, grid=(video // 920, 23, 40), refs=[None, None], text=empty(128, STREAMS * WIDTH, dtype=torch.bfloat16), rope=empty(sum(sizes), 96), sparse=None, soft=0.,
+    return NS(T=sum(sizes), V=video, A=300, S=video, sizes=sizes, grid=(video // 920, 23, 40), refs=[None, None], frames={}, text=empty(128, STREAMS * WIDTH, dtype=torch.bfloat16), rope=empty(sum(sizes), 96), sparse=None, soft=0.,
               video=empty(48, video // 920, 23, 40), audio=empty(300, 64))
 
 
-def one_step(tokens, piece=0, waiting=0, trouble=None):
-    """(GB beside the trunk, bytes copied, the Parts)"""
+def one_step(tokens, piece=0, waiting=0, trouble=None, dress=None):
+    """(GB beside the trunk, bytes copied, the Parts). dress(layers, clip) gives them more before the step."""
     shapes = json.loads((HERE / "kernels/trunk_shapes.json").read_text())
     file = NS(tensor=lambda key: torch.empty(shapes[key][1], dtype=files.TYPES[shapes[key][0]], device=META))
     with Count() as count:
@@ -75,10 +75,12 @@ def one_step(tokens, piece=0, waiting=0, trouble=None):
         m.embed = {n: tuple(file.tensor(f"pre_adapter.{n}_embedder.{x}") for x in ("weight", "bias")) for n in ("video", "audio")}
         m.final = [file.tensor(f"post_adapter.final_linear_{n}.weight") for n in ("video", "audio")]
         m.layers, c = {i: M.Layer(file, i, META) for i in range(LAYERS)}, clip(tokens)
+        if dress:
+            dress(m.layers, c)
         before, seen, ticks = count.now, [], []
         bank = lambda key: dict(data=None, where=None, level=None, side=None)
-        (video, audio), = m.step([c], [(c.video, c.audio)], 1., 1., NS(saw=lambda layer, e: seen.append((layer, e.shape))), NS(get=bank, release=lambda: None), lambda: ticks.append(1))
-        assert video.shape == c.video.shape and audio.shape == c.audio.shape and len(ticks) == LAYERS and seen == [(i, (16, 3, 256)) for i in range(36)]
+        (video, audio, *second), = m.step([c], [(c.video, c.audio, *([c.audio] if dress else []))], 1., 1., NS(saw=lambda layer, e: seen.append((layer, e.shape))), NS(get=bank, release=lambda: None), lambda: ticks.append(1))
+        assert video.shape == c.video.shape and audio.shape == c.audio.shape and [x.shape for x in second] == [audio.shape] * bool(dress) and len(ticks) == LAYERS and seen == [(i, (16, 3, 256)) for i in range(36)]
         return (count.most - before) / 1e9, parts.copied if parts else 0, parts
 
 
@@ -128,6 +130,32 @@ try:
 except torch.cuda.OutOfMemoryError:
     pass
 print("pieces: OK")
+
+# a second sound beside the picture: only kernels that the files of all cards have, in layers with a matrix for each kind of token and with one for all, with and without LoRAs of the clip, and hardly more memory
+from engine import lora as L, second_sound
+MATRICES = {"attention.linear_qkv": "qkv", "attention.linear_proj": "proj", "mlp.split_linear": "split", "mlp.merge_linear": "merge"}
+def some_lora(f, rank, kinds):
+    """For every matrix of this layer. kinds: 1, one A and B for all tokens, or 3."""
+    there = {name: getattr(f, x) for name, x in MATRICES.items() if hasattr(f, x)}
+    for prefix, pair in zip(("mlp.shared_", "mlp.modality_") if f.moe else ("mlp.",), f.ffn):
+        there |= {prefix + "gate_up_proj": pair[0], prefix + "down_proj": pair[1]}
+    new = lambda *shape: torch.empty(shape, dtype=torch.bfloat16, device=META)
+    return {name: L.Lora([(new(rank, m(j)[0].shape[1]), new(m(j)[0].shape[0], rank)) for j in range(max(kinds, m.mods))]) for name, m in there.items()}
+def dressed(usual, own):
+    def dress(layers, c):
+        for f in layers.values():
+            f.lora = some_lora(f, *usual) if usual else {}
+        c.second = second_sound.Second(c, {i: some_lora(f, own, 1) for i, f in layers.items()} if own else {})
+    return dress
+for name, chip in (("triton.zip", (12, 0)), ("triton.sm86.zip", (8, 6)), ("triton.sm80.zip", (8, 0)), ("triton.sm90.zip", (9, 0))):
+    READY, torch.cuda.get_device_capability = json.loads(zipfile.ZipFile(HERE / "engine" / name).read("index.json")), lambda *a: chip
+    for usual, own in ((None, 0), (None, 32), ((32, 1), 32), ((64, 3), 32)):
+        for tokens, piece, waiting in ((31000, 0, 0), (31000, 8192, 16384)):
+            gb = one_step(tokens, piece, waiting, dress=dressed(usual, own))[0]
+            beside = gb - (S.parts_gb(tokens, piece, waiting) if piece else whole)
+            print(f"{name}, {tokens:,} tokens{f' in pieces of {piece:,}' if piece else ''}, LoRA of the clip {usual}, of the second sound {own}: {beside:+.2f} GB")
+READY, torch.cuda.get_device_capability = json.loads(zipfile.ZipFile(HERE / "engine/triton.zip").read("index.json")), lambda *a: (12, 0)
+print("a second sound: OK")
 
 # ---- Mamad-Attn in pieces: what happens when it cannot go on
 from engine import mamad, mamad05, mamad_check, sparse

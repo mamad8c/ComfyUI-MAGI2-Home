@@ -28,6 +28,11 @@ def _used(specs):
     return [(i, *span(s)) for i, s in enumerate(specs or ()) if float(s["strength"]) and span(s)[0] <= span(s)[1]]
 
 
+def on_own(spec):
+    """Whether this LoRA works on MAGI-2's own sound: one for a second sound whose file asks for that, see second_sound.py."""
+    return "on_own" in spec and bool(spec.get("beside"))
+
+
 def pictured(specs):
     """Those that change the picture. A LoRA for the sound alone, "kinds": (0, its strength), leaves the length of the steps and their bits as they are."""
     return [s for s in specs or () if not s.get("kinds") or float(s["kinds"][0])]
@@ -108,24 +113,32 @@ def level_at(share):
     return SHIFT * (1 - share) / (1 + (SHIFT - 1) * (1 - share))
 
 
-def placed(specs, levels):
-    """LoRAs whose part of the clip is given as noise levels, "noise": (from, to), get the steps that begin there. levels: of all steps, and the end. The others stay as they are."""
+def _between(own, high, low):
+    """The first and the last step that begin between two noise levels."""
+    return 1 + sum(v > high + ROUNDED for v in own), sum(v > low + ROUNDED for v in own) if low > 0 else END
+
+
+def placed(specs, levels, second=True):
+    """LoRAs whose part of the clip is given as noise levels, "noise": (from, to), get the steps that begin there. levels: of all steps, and the end. The others stay as they are.
+    second: whether this sampler can make a second sound."""
     if not any("noise" in s for s in specs or ()):
         return specs
     own, out = distinct(levels[:-1]), []
     for s in specs:
         if "noise" in s:
-            (high, low), (a, b) = s["noise"], span(s)
-            first, last = 1 + sum(v > high + ROUNDED for v in own), sum(v > low + ROUNDED for v in own) if low > 0 else END
+            (high, low), (a, b), (most, *whole) = s["noise"], span(s), (END, 1., 0.) if second and on_own(s) else s.get("most", (END, 1., 0.))
+            (first, last), (c, d) = _between(own, high, low), _between(own, *whole)
+            many = min(d, len(own)) - c + 1 > most                   # in 16 steps, 7 begin where 4 of 8 do
+            last = 0 if many else last
             s = {k: v for k, v in s.items() if k not in ("noise", "first", "last")}
-            s.update(first=max(a, first), last=None if min(b, last) == END else min(b, last), at=(high, low), none=first > min(last, len(own)))
+            s.update(first=max(a, first), last=None if min(b, last) == END else min(b, last), at=(high, low), none=first > min(last, len(own)), many=many)
         out.append(s)
     return out
 
 
 def for_passes(specs, sigmas, calls):
     """For a sampler that also asks the model between two steps. sigmas: levels of its steps and the end, calls: of all its passes. Returns the LoRAs with their steps counted in levels of the passes."""
-    specs = placed(specs, sigmas)
+    specs = placed(specs, sigmas, False)
     if not ranged(specs):
         return specs
     own, steps = distinct(calls), len(sigmas) - 1
@@ -151,19 +164,24 @@ def timed(stages, levels):
 
 def lines(specs, levels):
     """What the report says about LoRAs that leave out steps, or whose sound or layers have a strength of their own."""
-    from .lora import label, line
-    count, out = len(distinct(levels[:-1])), []
-    for s in specs or ():
-        out += [line(s)] if line(s) else []
+    from .lora import as_one, label, line
+    count, out, specs = len(distinct(levels[:-1])), [], list(specs or ())
+    for s in specs:
+        first = as_one(s, specs)
+        if line(s) and first in (None, s):
+            out.append(line({k: v for k, v in s.items() if first is None or k != "set"}))
         (a, b), n, name = span(s), count, label(s)
         if "typed" in s:
             a, b, n = s["typed"]
-        if not float(s["strength"]) or a <= 1 and b >= n:
+        if not float(s["strength"]) or a <= 1 and b >= n and not on_own(s):
             continue
         if a <= min(b, n):
-            out.append(f"{name}: " + (f"only step {a}" if a == min(b, n) else f"steps {a} to {min(b, n)}") + f" of {n}.")
+            own = ", on MAGI-2's own sound" if on_own(s) else ""
+            out.append(f"{name}: " + (f"only step {a}" if a == min(b, n) else f"steps {a} to {min(b, n)}") + f" of {n}{own}.")
         elif s.get("none"):
-            out.append(Changed(f"{name}: not used, because none of the {n} steps begins between its noise levels {s['at'][0]:.3g} and {s['at'][1]:.3g}."))
+            rest = any("set" in x and x["path"] == s["path"] and not x.get("none") for x in specs)               # another set of this file works: nothing is missing
+            why = "it is made for fewer and longer steps" if s["many"] else f"none of the {n} steps begins between its noise levels {s['at'][0]:.3g} and {s['at'][1]:.3g}"
+            out.append((str if rest else Changed)(f"{name}: not used, because {why}."))
         else:
             why = "it ends before this sampler starts" if b < 1 else f"last_step {b} comes before first_step {a}" if b < a else f"it starts at step {a}, and this sampler makes {n}"
             out.append(Changed(f"{name}: not used, because {why}."))

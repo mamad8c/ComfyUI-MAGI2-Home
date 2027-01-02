@@ -38,14 +38,18 @@ def _with_ours(theirs):
 
 
 def add(model, lora, strength, meta=None):
-    """A copy of our MODEL with one more LoRA. lora: {name: tensor}, as ComfyUI read it from the file."""
+    """A copy of our MODEL with one more LoRA. lora: {name: tensor}, as ComfyUI read it from the file. These loaders have one strength: a file that is made for a second sound, by its header, gets it there."""
     from .lora import check, specs_of
+    from .lora_use import use
     from .official import LORAS
+    from ..nodes import BESIDE
     model = model.clone()
     if strength:
         path = file_of(lora, meta)
         check(path)
-        model.model_options[LORAS] = [*model.model_options.get(LORAS, ()), *({**x, "usual": True} for x in specs_of(path, strength))]        # usual: a line in the report, see lora.line()
+        says = use(path)
+        some = [dict(x, beside=True) for x in specs_of(path, 0., str(strength * says.get("sound_strength", 1)))] if says.get("sound_when") == BESIDE else specs_of(path, strength)
+        model.model_options[LORAS] = [*model.model_options.get(LORAS, ()), *({**x, "usual": True} for x in some)]        # usual: a line in the report, see lora.line()
     return model
 
 

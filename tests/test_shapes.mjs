@@ -23,8 +23,8 @@ for (const [w, h] of [[4032, 3024], [1000, 3000], [1, 1], [5000, 700]]) {
   assert(x % 16 === 0 && y % 16 === 0 && Math.abs(x / y / (w / h) - 1) < .02 && Math.abs(x * y / AREAS[2] - 1) < .1, `${w}x${h}: ${x}x${y}`);
 }
 
-// no example starts with 'custom'
-const latents = d => [d, ...(d.definitions?.subgraphs ?? [])].flatMap(g => g.nodes).filter(n => n.type === "MAGI2HomeEmptyLatent");
+// no example starts with 'custom', unless a wire gives the size
+const latents = d => [d, ...(d.definitions?.subgraphs ?? [])].flatMap(g => g.nodes).filter(n => n.type === "MAGI2HomeEmptyLatent" && !n.inputs.some(i => i.name === "width" && i.link != null));
 for (const file of fs.readdirSync(new URL("workflows/", root)).filter(f => f.endsWith(".json")))
   for (const n of latents(JSON.parse(fs.readFileSync(new URL(`workflows/${file}`, root))))) assert(known(...n.widgets_values), `${file}: ${n.widgets_values.slice(0, 2)}`);
 

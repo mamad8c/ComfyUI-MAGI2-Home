@@ -213,7 +213,8 @@ class MAGI2HomeRefiner:
                     out = R.refine(video, words[i % len(words)], weights, width, height, seed[0] + i, device, noise[0], mm.throw_exception_if_processing_interrupted,
                                    lambda done, total, i=i: bar.update_absolute(i * 1000 + done * 1000 // total), say, ram=(free_ram_gb() - (0 if large else after) - 4) * 1e9, pieces=picture_parts[0], large=large, most=round(max(0, seconds_at_once[0]) * fps * 2 / 4))
                     frames = out.shape[1] > 1                        # a still stays a still
-                    clips.append(Samples.of(out, sound, fps * 2 if frames else fps, stats, still=max(0, clip.still * 2 - 1) if frames else clip.still, lead=clip.lead * 2, own=clip.own))
+                    one = 4 * video.shape[1] - 3 - clip.still - clip.lead == 1                # also one that was made with several latent frames
+                    clips.append(Samples.of(out, sound, fps * 2 if frames else fps, stats, still=max(0, clip.still * 2 - 1 + one) if frames else clip.still, lead=clip.lead * 2, own=clip.own))
             except (R.TooLarge, R.Broken) as e:                      # the clip took minutes: it goes on as it is
                 global _unrefined
                 _unrefined += 1

@@ -623,7 +623,7 @@ def _one(graph, at, wires, me):
     more["bits"] = None if text == "auto" else text
 
     # what lies between the files and the sampler
-    loras, late, seen, ways = [], [], set(), above + ([_source(graph, graph[model], "model")] if model else [])
+    loras, late, count, seen, ways = [], [], 0, set(), above + ([_source(graph, graph[model], "model")] if model else [])
     attention_seen = False
     while ways:
         here = ways.pop()
@@ -652,7 +652,7 @@ def _one(graph, at, wires, me):
                 strength, kinds = next((x for x in (_number(of(here, n)[0]) for n in given if n.startswith("strength")) if x is not None), 1.), None
             if strength:
                 name = of(here, "lora_name")[0] or next((v for v in given.values() if isinstance(v, str) and v.endswith(".safetensors")), None)
-                loras.append((name, strength))
+                count += 1
                 spec = dict(strength=strength, skip_layers=of(here, "skip_layers")[0] or "", **({"kinds": kinds} if kinds else {}))
                 for key, slot, default in (("first", "first_step", 1), ("last", "last_step", 10000)):
                     value = _number(of(here, slot)[0])
@@ -666,7 +666,12 @@ def _one(graph, at, wires, me):
                         spec[slot] = min(1., max(0., value))
                     elif slot in given:
                         more["provisional"] = True
-                late.append(spec)
+                some = [spec]
+                if of(here, "sound_when")[0] == "beside the picture":                            # what it does to the picture, and what a second sound gets: engine/second_sound.py
+                    picture, sound = kinds or (strength, strength)
+                    some = [{**spec, "strength": x, "kinds": both, **own} for x, both, own in ((picture, (picture, 0.), {}), (sound, (0., sound), {"beside": True})) if x]
+                loras += [(name, x["strength"]) for x in some]
+                late += some
         if "attention" in kind and not attention_seen:
             attention_seen = True  # full explicitly clears any upstream choice
             method = str(of(here, "method")[0]).partition(" 0")[0]                                # "mamad 0.6" is as fast as "mamad" for the estimate, or faster
@@ -697,7 +702,7 @@ def _one(graph, at, wires, me):
     if loras:
         from .engine.when import short_steps
         more["loras"], more["lora_specs"], more["short"] = loras[::-1], late[::-1], short_steps(late)
-        also.append("1 LoRA" if len(loras) == 1 else f"{len(loras)} LoRAs")
+        also.append("1 LoRA" if count == 1 else f"{count} LoRAs")
     more["read_ahead"] = "auto" if node["class_type"] in OURS and not (_behind(graph, node, me) and wires["positive"]) else "off"       # it reads ahead only if the prompt can wait
     result["loader_at"] = loader
     if loader:
@@ -950,7 +955,7 @@ def _wish(found, typed, real, warm=False, encoded=None, begun=False):
                 header = _lora(path, one["strength"], skip, **({"mine": mine(one)} if "set" in one else {}))
                 if header is None:
                     header = dict(rank=32, matrices=4 * (40 - len(skip)), assumed=True)
-                read.append({**header, **{k: spec[k] for k in ("first", "last", "kinds") if k in spec}, "strength": one["strength"], **{k: one[k] for k in ("noise",) if k in one}})
+                read.append({**header, **{k: spec[k] for k in ("first", "last", "kinds", "beside") if k in spec}, "strength": one["strength"], **{k: one[k] for k in ("noise", "most", "on_own") if k in one}})
         wish["loras"] = read
     counts = [_tokens(p) for p in found["prompts"] if p]
     wish["text_tokens"] = real.get("text_tokens") or (round(sum(counts) / len(counts)) if counts and all(counts) else None)

@@ -15,7 +15,7 @@ from types import SimpleNamespace
 
 import torch
 
-from . import fewer, lora, nearby, precision, references as R, settings as S, when
+from . import fewer, lora, nearby, precision, references as R, second_sound, settings as S, when
 from . import cancel as C, order as places
 from .layout import LAYERS, lengths, token_count
 from .loader import UNIT, Plan, make_plan
@@ -174,7 +174,11 @@ class Seat:
         if any(t.ndim != 2 or t.shape[1] != 5120 or not len(t) for t in texts):
             raise S.SetupError("The prompt was not encoded for MAGI-2. Connect 'MAGI-2 Home Text Encode'.")
         frames, sound = given_parts(frames, sound, width, height, seconds, fps)
-        self.progress, passes, pc = progress, len(levels[0]) - 1, dict(pc, loras=when.placed(pc.get("loras") or (), levels[0]))
+        self.progress, passes, pc = progress, len(levels[0]) - 1, dict(pc, loras=when.placed(pc.get("loras") or (), levels[0], drive is None))
+        if drive and lora.apart(pc["loras"])[1]:
+            from .report import Changed
+            self.notes.append(Changed(second_sound.INSTEAD))
+            pc["loras"] = second_sound.with_picture(pc["loras"])
         with torch.inference_mode(False), torch.no_grad():
             texts = [t.detach().float().clone() for t in texts]
         if pc.get("options"):
@@ -194,9 +198,10 @@ class Seat:
                     clips.append(small.dress(clip, tiny, choice, levels[0], give, *how))
                 else:
                     clips.append(give(clip, choice, levels[0], *how))
-            stages = model.sets[_loras(pc)]
+            stages, second = model.sets[_loras(pc)], model.seconds[_loras(pc, True)]
             for clip, own in [x for y in clips for x in zip(sizes_of(y), [*(s.levels for s in (small.chain() if small else ())), levels[0]])]:
                 clip.loras, clip.stages = stages[0][1] if len(model.sets) > 1 else None, when.timed(stages, own)
+                second_sound.give(clip, second, own)
                 nearby.give(clip, near, fps)
                 if getattr(clip, "sparse", None):
                     clip.sparse.notes = self.notes
@@ -221,11 +226,11 @@ class Seat:
                     def seen(i, clean):
                         ideas[:] = clean
                         show(i, clean)
-                    sound = sample(self, None, None, [sizes_of(clips[0])[0]], (s.levels[:k + 1], levels[1][:k + 1]), after=seen, begin=begun, solver=solver)[0][1].cpu()
+                    sounds = [x.cpu() for x in sample(self, None, None, [sizes_of(clips[0])[0]], (s.levels[:k + 1], levels[1][:k + 1]), after=seen, begin=begun, solver=solver)[0][1:]]
                     idea, sizes_of(clips[0])[1].small = ideas.pop().cpu(), None
-                    begun = k, [[x.to(model.device) for x in change(lambda: s.begin(idea, sound, following[k], 0), s)]]
+                    begun = k, [[x.to(model.device) for x in (change(lambda: s.begin(idea, sounds[0], following[k], 0), s)[0], *sounds)]]
                 states = sample(self, None, None, clips, levels, after=show, begin=begun, solver=solver)
-                result = [tuple(x.cpu() for x in state) for state in states]
+                result = [(state[0].cpu(), state[-1].cpu()) for state in states]                      # the last one is the second sound, if there is one
                 return result if several else result[0]
             count = 0
 
@@ -406,9 +411,9 @@ class Shared:
 
 # ---- the run
 
-def _loras(pc):
-    """What tells the LoRAs of one generation from those of another."""
-    return repr([sorted(spec.items()) for spec in pc.get("loras") or () if spec["strength"]])
+def _loras(pc, second=False):
+    """What tells the LoRAs of one generation from those of another. second: those of its second sound."""
+    return repr([sorted(spec.items()) for spec in lora.apart(pc.get("loras"))[second] if spec["strength"]])
 
 
 def _setup(session, requests, exact, at_once, extra, say, check, device):
@@ -440,7 +445,7 @@ def _setup(session, requests, exact, at_once, extra, say, check, device):
     free = S.free_ram_gb()
     if pc.get("ram_gb") is None and not (held and free > S.leave_gb(pictures) - 2):
         free = S.settled_ram_gb(check)                               # another session may have given its RAM back a moment ago
-    loras = [spec for some in {_loras(g.request.pc): g.request.pc.get("loras") or () for g in requests}.values() for spec in some]       # every set is loaded once
+    loras = [spec for second in (False, True) for some in {_loras(g.request.pc, second): lora.apart(g.request.pc.get("loras"))[second] for g in requests}.values() for spec in some]       # every set is loaded once
     tables = lambda g, clips=1: sessions.tables_gb(g.request.pc.get("options") or {}, g.request.tokens, clips, g.request.refs)       # for Mamad-Attn
     sizes, most = S.layer_sizes(file), max(float(b) for b in index["levels"])
 
@@ -654,7 +659,8 @@ def _run(home, session, crew, jobs, exact, at_once, node_id, check, progress, ex
         check()
         if not here:
             say("Loading the trunk")
-        sets = {_loras(pc): lora.stages(pc.get("loras") or (), c.file, device, log.info) for pc in {_loras(g.request.pc): g.request.pc for g in requests}.values()}
+        sets = {_loras(pc): lora.stages(lora.apart(pc.get("loras"))[0], c.file, device, log.info) for pc in {_loras(g.request.pc): g.request.pc for g in requests}.values()}
+        seconds = {_loras(pc, True): second_sound.load(pc.get("loras"), c.file, device, log.info) for pc in {_loras(g.request.pc, True): g.request.pc for g in requests}.values()}
         if len(sets) > 1:
             log.info("%d different choices of LoRAs in this run: every clip gets its own.", len(sets))
         only = next(iter(sets.values()))
@@ -663,7 +669,7 @@ def _run(home, session, crew, jobs, exact, at_once, node_id, check, progress, ex
             model, here = here.again(c.file, check, always, c.top_k), None
         else:
             model = Model(c.file, device, check, session.trunk, always, **fewer.given(c), **places.given(c.index, c.file), **({"top_k": c.top_k} if c.top_k != 8 else {}))
-        model.sets = sets
+        model.sets, model.seconds = sets, seconds
         model.project(*(t for g in requests for t in g.request.texts))
         model.look = spare = S.Spare(device, c.options["keep_free_gb"], max(c.tokens))
         t0, ready, total, done = time.time(), time.time() - start, sum(g.left for g in requests), 0

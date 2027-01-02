@@ -59,7 +59,7 @@ def _step(device, sizes, check):
     # own modality and generate projected text directly, as during sampling.
     v, a, t = sizes
     angle = normal(sum(sizes), 48) * 3
-    clip = SimpleNamespace(V=v, S=v, A=a, T=sum(sizes), grid=(v, 1, 1), sizes=list(sizes), refs=(None, None), soft=0.,
+    clip = SimpleNamespace(V=v, S=v, A=a, T=sum(sizes), grid=(v, 1, 1), sizes=list(sizes), refs=(None, None), frames={}, soft=0.,
                            sparse=None, text=normal(t, width).bfloat16(), rope=torch.cat((angle.sin(), angle.cos()), 1))
     state = normal(48, *clip.grid), normal(a, 64)
     tick()

@@ -46,7 +46,7 @@ function draw(node, item) {
   item.panel.show([
     line(a.says ?? say("Fast, Good or Best")),
     a.lora ? line(say("The LoRA is missing. Press Download in 'Load Model'."), true) : null,
-    now && !now.fits ? line(now.why, /does not fit/.test(now.why)) : null,
+    now && !now.fits ? line(say.heard(now.why), /does not fit/.test(now.why)) : null,
     line(a.advice),
     a.error ? line(a.error) : a.says && !a.sampler ? line(say("Connect the sampler to see the times.")) : null,
   ]);

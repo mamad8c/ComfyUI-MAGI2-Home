@@ -33,7 +33,7 @@ from .sparse import give
 from .steps import sample, schedule
 from .system import names_the_test
 from .trouble import cancelled
-from . import nearby, sound_steps, stream_int10 as S10, time_left
+from . import nearby, second_sound, sound_steps, stream_int10 as S10, time_left
 from .trunk import Trunk, can_read_each_step, written_first
 
 log = logging.getLogger("MAGI-2 Home")
@@ -255,9 +255,10 @@ class Session:
         """One line in the log: the seconds of all steps by calculation, at every size of the clip. Only a line, so nothing here may stop a clip."""
         try:
             steps, video, way = len(c.budget), lengths(seconds, c.fps)[0], c.options["attention"]
-            way = way and dict(method=way.method, version=way.version, first=way.first or first_step(way.method, steps, bool(c.loras), way.short), last=way.last, tau=way.tau, tau_noise=way.tau_noise, keep=way.keep, extra=way.extra,
+            way = way and dict(method=way.method, version=way.version, first=way.first or first_step(way.method, steps, any(x["strength"] for x in lora.apart(c.loras)[0]), way.short), last=way.last, tau=way.tau, tau_noise=way.tau_noise, keep=way.keep, extra=way.extra,
                                full_layers=len(way.full_layers), automatic=not way.first)
             loras, card, whole = [estimate.lora(x["path"], x["strength"], x["skip"], lora.mine(x)) for x in c.loras], torch.cuda.get_device_name(c.device), video * (width // 16) * (height // 16)
+            loras = [x and dict(x, beside=spec.get("beside")) for x, spec in zip(loras, c.loras)]
             sizes, times = [*((s.steps, s.width, s.height) for s in (small.chain() if small else ())), (steps, width, height)], []
             short = Sh.taken(None if c.piece else c.options["shortcuts"], steps, [s.steps for s in (small.chain() if small else ())])
             for i, read in enumerate(c.reading):
@@ -608,6 +609,9 @@ class Session:
             raise S.SetupError("The prompt was not encoded for MAGI-2. Connect 'MAGI-2 Home Text Encode'.")
         given, sound = given_parts(frames, sound, width, height, seconds, fps)
         levels = levels or schedule()
+        if drive and lora.apart(loras)[1]:
+            S.changed(second_sound.INSTEAD)
+            loras = second_sound.with_picture(loras)
         if drive and options and options.get("shortcuts"):
             options = {**options, "shortcuts": dataclasses.replace(options["shortcuts"], texts=len(texts))}
         clips, self.reports, self.numbers = len(texts) if several else 1, [], None          # numbers: of the clips that come out, if the user stopped some
@@ -751,7 +755,8 @@ class Session:
         try:
             check()
             here = self.taken(c)
-            stages = lora.stages(c.loras, c.file, c.device, log.info)   # the thread reads experts meanwhile
+            stages = lora.stages(lora.apart(c.loras)[0], c.file, c.device, log.info)         # the thread reads experts meanwhile
+            second = second_sound.load(c.loras, c.file, c.device, log.info)
             self.warming = False                                        # now the SSD belongs to the trunk
             if alone:
                 self._opened(check)
@@ -767,7 +772,7 @@ class Session:
             raise
         self._opened(check)
         self._open(say, c)
-        model.stages = stages
+        model.stages, model.second = stages, second
         for line in when.lines(c.loras, c.levels[0]):
             if line not in c.notes:
                 c.notes.append(line)
@@ -813,6 +818,7 @@ class Session:
                     out.append(give(one, c.options["attention"], c.levels[0], *how))
             for one, levels in [x for y in out for x in zip(sizes_of(y), [*(s.levels for s in (small.chain() if small else ())), c.levels[0]])]:
                 one.stages, one.levels = when.timed(model.stages, levels), levels
+                second_sound.give(one, model.second, levels)
                 line = against.give(model, one, c.options, one.words, bool(c.piece)) if c.options.get("against") else None
                 if line and line not in c.notes:
                     c.notes.append(line)
@@ -996,10 +1002,10 @@ class Session:
             torch.cuda.empty_cache()
             for s in chain[chain.index(at):]:
                 try:
-                    states = [[s.finish(video), sound] for video, sound in states]
+                    states = [[s.finish(video), *sounds] for video, *sounds in states]
                 finally:
                     s.rest()
-            for video, _ in states:
+            for video, *_ in states:
                 for i, frame in clips[0].frames.items():
                     video[:, i:i + 1] = frame.cpu()
             at.seconds, at.stayed = time.time() - began, False
@@ -1039,8 +1045,8 @@ class Session:
                 if offer and offer.taken:
                     taken = whole(states, s)
                     break
-                ideas, sounds, states = [x.cpu() for x in ideas], [x[1].cpu() for x in states], None
-                begun = change(lambda: [s.begin(x, y, following[s.steps], group.index(j)) for j, (x, y) in enumerate(zip(ideas, sounds))], s.steps, s, sizes_of(clips[0])[1])
+                ideas, sounds, states = [x.cpu() for x in ideas], [[y.cpu() for y in x[1:]] for x in states], None
+                begun = change(lambda: [(s.begin(x, y[0], following[s.steps], group.index(j))[0], *y) for j, (x, y) in enumerate(zip(ideas, sounds))], s.steps, s, sizes_of(clips[0])[1])
                 begun = s.steps, [[x.to(c.device) for x in state] for state in begun]
                 keep(*begun)
                 for one in clips:
@@ -1102,7 +1108,7 @@ class Session:
                                side=S.L.HEADS * c.index["side_bytes"] / 1e9, away_gb=c.away_gb, threads=THREADS, reader=S.L.library().name, torch_threads=(torch.get_num_threads(), torch.get_num_threads() == S.L.processor_limit()), direct=loader.direct, budget=c.budget, read_ahead=c.read_ahead, tries=c.tries, notes=c.notes,
                                kernels=kernels.named(), ram_whole=S.whole_ram_gb(), max_ram=S.max_ram, rows=[(b, n / 1e9, z[0] - a[0], z[1] - a[1]) for b, n, a, z in zip(means, read, clock, clock[1:])], **c.asked,
                                **({"small": [dict(steps=s.steps, width=s.width, height=s.height, tokens=clips[0].T - clips[0].V + s.grid[0] * s.grid[1] * s.grid[2], change_seconds=s.seconds, stayed=s.stayed) for s in chain]} if small else {}))
-        r["lora_strengths"] = [l.get("kinds") or float(l["strength"]) for l in c.loras if l["strength"]]
+        r["lora_strengths"] = lora.said(c.loras)
         self.reports.append(r)
         log.info(which() + ("Done: " if count > 1 else "Clip done: ") + "%.0f s to load, %.1f s per step (%.1f s of it the card waited for the SSD). Read per step: %s GB. Card: PyTorch took %.1f GB, at least %.1f GB "
                  "stayed free; its pool was emptied %d times, %.1f s in all. RAM of this process: %.1f GB, of which this pack %.1f GB; %.2f GB more pinned by PyTorch. Kernels for %s.", r["load_seconds"], r["step_seconds"],
@@ -1210,7 +1216,7 @@ def _place(c):
 
 
 def _named(loras):
-    return tuple((str(l["path"]), float(l["strength"]), tuple(l.get("skip", ())), *when.span(l), l.get("kinds"), l.get("shares"), *(l[k] for k in ("noise", "set") if k in l)) for l in loras)
+    return tuple((str(l["path"]), float(l["strength"]), tuple(l.get("skip", ())), *when.span(l), l.get("kinds"), l.get("shares"), *(l[k] for k in ("noise", "set", "beside", "most", "on_own") if k in l)) for l in loras)
 
 
 @S.L.fewer_threads()

@@ -51,14 +51,23 @@ The numbers are noise levels, from 1, pure noise, to 0, the finished clip. A set
 
 ## A LoRA for the sound
 
-Experimental v1. It aims at clearer voices and fuller footsteps. In some scenes the gain is still small, and a slightly metallic echo can remain. [Listen to four scenes, before and after](https://huggingface.co/Mamad8/MAGI-2-sound-lora)
+Water, footsteps and other noises come out cleaner. The picture stays exactly the same. [Listen: before and after](https://huggingface.co/Mamad8/MAGI-2-sound-lora)
 
-1. Put [magi2_sound_lora_v1_experimental_mamad8.safetensors](https://huggingface.co/Mamad8/MAGI-2-sound-lora/resolve/0a7f47f6c601e4fbdc458df564be0251fec748ba/magi2_sound_lora_v1_experimental_mamad8.safetensors) (123 MB) into `models/loras` and press R.
-2. Add a second *Load LoRA* behind the first and choose the file. `strength_model` goes to 0 and `sound_strength` to 1 by themselves.
+Our workflows for 8 and for [6 steps](lora-6-steps.md) have it already, as *Sound LoRA*. *Download* fetches it (491 MB). To run without it, press Ctrl+B on it.
 
-The picture changes a little too, because MAGI-2 makes picture and sound together. The loudness can change by up to 5 dB.
+In a workflow of your own:
 
-**To keep the picture exactly as it is,** open the advanced settings of this *Load LoRA* and set `sound_when` to *after the picture* (experimental). The clip is made without the LoRA, then four more steps make only the sound anew with the same file. 5 s at 896×512 took 30 s longer (RTX 5090). Quiet noises, such as paper or the room, can get quieter.
+1. Put [magi2_sound_lora_v3_mamad8.safetensors](https://huggingface.co/Mamad8/MAGI-2-sound-lora/resolve/cda6aa1d42cb3b7be1a7cf2d529503c9f5cc45b5/magi2_sound_lora_v3_mamad8.safetensors) into `models/loras` and press R.
+2. Add a second *Load LoRA* behind the first and choose the file. It sets itself. ComfyUI's own *Load LoRA* works too.
+
+A step takes 0.3 to 0.4 s longer (5 s at 896×512, RTX 5090).
+
+**How it works:** MAGI-2 makes two sounds in the same steps, one without and one with the LoRA. The picture goes with the first, and you get the second.
+
+`sound_when` has two other choices:
+
+- *with the picture*: one sound for both, so the picture changes a little. ComfyUI's other samplers and a `cfg` above 1 always work like this for now
+- *after the picture*: four more steps at the end make only the sound anew. 5 s at 896×512 took 30 s longer (RTX 5090)
 
 ## Other LoRAs
 
@@ -68,7 +77,7 @@ The picture changes a little too, because MAGI-2 makes picture and sound togethe
 
 Alissonerdx's newer v4, `magi2_dmd2_v4_4-6step_WIP_g0120`, makes darker clips than v3. The [current v3](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main/loras), 113 MB, has the same name as ours and lacks layers 0, 1, 38 and 39.
 
-If you make LoRAs: write `"use": "strength_model 0.8, first_step 5"` into the header of the file (`__metadata__`), and *Load LoRA* fills these values in when somebody chooses it.
+If you make LoRAs: write `"use": "strength_model 0.8, first_step 5"` into the header of the file (`__metadata__`), and *Load LoRA* fills these values in when somebody chooses it. For a LoRA of the sound: `"strength_model 0, sound_strength 1, sound_when beside the picture"`.
 
 ## Problems
 

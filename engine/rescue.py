@@ -179,7 +179,8 @@ class MAGI2HomeLoadLatent:
             clip = load(file)
             return [clip], latent_file.together([clip])
         latent = latent_file.read(os.path.join(folder, file))
-        if not latent_file.fits(latent):
-            return [None], latent                                     # without sound, as from the sampler
+        x = latent["samples"]
+        if not latent_file.fits(latent) and not (x.ndim == 5 and x.shape[1] == 48):
+            return [None], latent                                     # of another model
         from ..nodes import _samples
         return _samples(latent), latent

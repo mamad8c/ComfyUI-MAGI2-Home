@@ -1424,7 +1424,7 @@
     "tooltip": "LoRA 對聲音的改變強度：人聲、雜音、音樂。same：與 strength_model 相同。也可以單獨填數字：只想減弱畫面時，降低 strength_model，並在這裡填它原來的數字。"
    },
    "sound_when": {
-    "tooltip": "after the picture：再多走四步，用這個 LoRA 只重新產生聲音，讓說話更清晰。畫面完全不變，不需要第二個檔案，896 x 512、5 秒的影片多用了 30 秒（RTX 5090）。實驗性。"
+    "tooltip": "用於聲音的 LoRA，strength_model 設為 0。beside the picture：只有聲音改變，畫面與不用該 LoRA 時完全一樣。幾乎不增加時間。after the picture：畫面同樣不變，但會再多走四步，重新產生聲音。896 x 512、5 秒的影片多用了 30 秒（RTX 5090）。實驗性。"
    },
    "start_percent": {
     "tooltip": "LoRA 在步驟中的哪裡開始，適用於任何步數。0：第一步。0.75：4 步中的第 4 步，或 8 步中的第 7 步。與 first_step 不同，每步的長度不變。"
@@ -1459,6 +1459,9 @@
    },
    "sound_strength": {
     "tooltip": "LoRA 對聲音的改變強度：人聲、雜音、音樂。same：與 strength_model 相同。也可以單獨填數字：只想減弱畫面時，降低 strength_model，並在這裡填它原來的數字。"
+   },
+   "sound_when": {
+    "tooltip": "用於聲音的 LoRA，strength_model 設為 0。beside the picture：只有聲音改變，畫面與不用該 LoRA 時完全一樣。幾乎不增加時間。需要 cfg 1，以及取樣器 euler、dpmpp_2m、res_multistep 或 uni_pc。實驗性。"
    },
    "start_percent": {
     "tooltip": "LoRA 在步驟中的哪裡開始，適用於任何步數。0：第一步。0.75：4 步中的第 4 步，或 8 步中的第 7 步。與 first_step 不同，每步的長度不變。"

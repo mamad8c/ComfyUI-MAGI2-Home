@@ -407,9 +407,9 @@ To keep the whole sound, make the sound latent as long as the video.
 
 The empty latent of another model is connected.
 
-### This latent has no sound. Use 'VAE Decode', or connect the latent of a MAGI-2 sampler.
+### This latent is not from MAGI-2. Connect the latent of a MAGI-2 sampler.
 
-*MAGI-2 Home Decode* needs video and sound together.
+The latent of another model is connected to *MAGI-2 Home Decode* or *Refiner*.
 
 ### cfg … has no effect without a negative prompt. Going on with cfg 1.
 

@@ -19,7 +19,9 @@ from .cu import moved
 from .layout import HEADS, LAYERS, ROUTE_SCALE, STREAMS, WIDTH, time_features, tokens
 from .loader import lock, locked
 from .order import places
+from .second_sound import InPieces
 from .when import looks
+from .sharper import sharper
 
 CHUNK = 8192                                                        # as in model.py: 32-bit products may depend on how many rows they have
 LEAVE = 1.5                                                         # GB of RAM that stay free when more of a clip has to wait there
@@ -73,6 +75,7 @@ class Parts:
     trouble = staticmethod(lambda layer, tries: None)               # only for tests: may raise torch.cuda.OutOfMemoryError before any part of the work
     layer = -1                                                      # the layer at work, -1 at both ends of a step
     bias = want = None                                              # the plan's, for a clip that chooses its own experts: see loader.Plan
+    beside = ()                                                     # for every clip its second sound in this step, or None: second_sound.InPieces
 
     def __init__(self, piece, waiting=0, device="cuda", memory=None, stream_int10=None, together=0):
         if piece < TILE or piece % TILE:
@@ -696,14 +699,19 @@ class Parts:
         cut, self.look = self.cut(clips), self._make_look(model)      # keeps a part of the card free without ~9,700 redundant driver queries
         try:
             for c, some, state, *t in zip(clips, cut, states, each(tv), each(ta)):
-                self.embed(model, c, some, *state, *t)
+                self.embed(model, c, some, *state[:2], *t)
+            self.beside = [InPieces(self, model, c.second, c.second.begins(state), t) if getattr(c, "second", None) else None for c, state, t in zip(clips, states, each(ta))]
             for i in range(LAYERS):
                 self.layer, layer = i, model.layer(i)
                 shared = layer.lora
-                for c, some in zip(clips, cut):
+                for c, some, second in zip(clips, cut, self.beside):
                     if getattr(c, "loras", None) is not None:               # all clips of a pass have the same
                         layer.lora = c.loras.get(i, {})
-                    attention(self, layer, c, some)
+                    if second:
+                        second.begin(layer)
+                    attention(self, sharper(layer, c), c, some, second=second)
+                    if second:
+                        second.forward(layer, self.bias)
                     if c.sparse and i == LAYERS - 1:
                         if self._d2h_stream is not None:
                             self._d2h_stream.synchronize()
@@ -715,10 +723,10 @@ class Parts:
                 model.layer_done(i)
                 tick()
             self.layer = -1
-            out = [self.velocities(model, c, some) for c, some in zip(clips, cut)]
+            out = [(*self.velocities(model, c, some), *([self.safe(lambda: model.velocity(second.s, 1))] if second else [])) for c, some, second in zip(clips, cut, self.beside)]
         finally:
             self.layer = -1
-            self._spare = None
+            self._spare, self.beside = None, ()
             self._drain_async()
             for p in (p for some in cut for p in some):
                 p.s = p.sq = p.ssc = p.last = None
@@ -781,6 +789,8 @@ class Parts:
                                     grp_now[j][g_idx:g_idx + 1] = [None] * len(grp)
                         found[j] = energies_grouped(calls, clips[j].sizes)
                         del calls
+                        if self.beside[j]:
+                            self.beside[j].head(layer, weights, h)
                     weights = None
                 note(layer.i - 2, h, found) if note else model.note(plan, layer.i, h, found)
                 loader.release()
@@ -792,6 +802,8 @@ class Parts:
                         self._reap_d2h()
         finally:
             grp_now.clear()
+        for second in filter(None, self.beside):
+            second.merge(layer)
         for p in pieces:
             p.last = self.safe(lambda: finish(layer, p.hidden, p.sizes, p), p), p.post, p.res
             p.hidden = p.results = p.tok = p.w = p.counts = p.post = p.res = p.raw = p.after = None
@@ -800,9 +812,9 @@ class Parts:
             self.look(True)
 
 
-def attention(parts, layer, c, pieces, may=True):
+def attention(parts, layer, c, pieces, may=True, second=None):
     """The streams get what the last layer's experts gave and this layer's attention. Leaves in every piece the input of its experts, and what its
-    feed-forward part has made so far; in a layer without experts that is finished. may: whether it can be Mamad-Attn."""
+    feed-forward part has made so far; in a layer without experts that is finished. may: whether it can be Mamad-Attn. second: the clip's second sound."""
     T, n, d = c.T, k.cdiv(c.T, TILE), parts.device
     lora, lora_out = layer.lora.get("attention.linear_qkv"), layer.lora.get("attention.linear_proj")
     plain = layer.qkv.mods == 1 and layer.proj.mods == 1 and len(layer.q_norm) == 1
@@ -855,6 +867,8 @@ def attention(parts, layer, c, pieces, may=True):
         x = parts.safe(begin, p)
         if getattr(c, "look", None) and c.look.on:
             parts.safe(lambda: c.look.see(layer, x, p.a), p)
+        if second:
+            second.see(x, p.a)
         if next_w is not None:
             parts.prefetch(next_w)
         elif p.room is not None:
@@ -892,6 +906,8 @@ def attention(parts, layer, c, pieces, may=True):
             p.xq = p.sx = p.more = None
         parts.look()
     parts.release_slots()
+    if second:
+        second.attention(layer, key, sk, v)
 
     if chosen:
         whole += [key, v]
@@ -907,7 +923,7 @@ def attention(parts, layer, c, pieces, may=True):
             torch.cuda.empty_cache()
             for p in pieces:
                 p.g = p.xq = p.sx = p.more = None
-            return attention(parts, layer, c, pieces, False)            # the streams have the last branch already (p.last is None), so the input comes out of them once more
+            return attention(parts, layer, c, pieces, False, second)    # the streams have the last branch already (p.last is None), so the input comes out of them once more
     elif not plain:
         key, sk = parts.safe(lambda: k.pack(key, False))
     if not chosen:

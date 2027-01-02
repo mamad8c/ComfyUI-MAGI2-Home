@@ -5,11 +5,12 @@ the trunk, is there in 8 bits: on the card, or in RAM as far as it does not fit 
 import torch
 import torch.nn.functional as F
 
-from . import alike, experts, fewer, kernels as k, nearby
+from . import alike, experts, fewer, kernels as k, nearby, own_noise
 from .trunk import Shuttle, layer_keys, layer_sizes
 from .layout import EXPERT_LAYERS, HEADS, LAYERS, ROUTE_SCALE, STREAMS, WIDTH, FPS, lengths, noise, rope, time_features, tokens
 from .order import follow, places
 from .when import forgets, hides, looks
+from .sharper import sharper
 
 CHUNK = 8192
 
@@ -165,6 +166,7 @@ class Clip:
     hidden, pictures, pictures_after = False, 0, 0.                  # whether this step sees only noise in the place of the reference pictures: when.hides()
     near, close = None, False                                        # which keys the queries of a long clip see, and whether they do in this step: nearby.py
     against = None                                                   # its negative prompt, against.Against
+    second = None                                                    # a second sound that the picture doesn't hear, second_sound.Second
     forgot = False                                                   # whether this step sees only noise in the place of the memory: when.forgets()
     look = None                                                      # what the sound's own steps need of a step, sound_steps.Look
     new = None                                                       # [T, H, W] cells that begin from pure noise, where the others begin from a given clip: steps.sample()
@@ -183,7 +185,7 @@ class Clip:
         self.rope = alike.positions(rope(self.grid, a, len(text), model.device, fps, refs), refs, self.V)
         self.words, self.text = text, model.project(text)
         if start is None:
-            self.video, self.audio = noise((48, *self.grid), seed, "base_video", model.device), noise((a, 64), seed, "base_audio", model.device)
+            self.video, self.audio = own_noise.of_clip(self.grid, a, seed, refs, frames, sound, model.device)
         else:
             self.video, self.audio = (x.detach().to(model.device, torch.float32, copy=True) for x in start)
             if tuple(self.video.shape) != (48, *self.grid) or tuple(self.audio.shape) != (a, 64):
@@ -230,9 +232,9 @@ class Model:
                 if getattr(c, "kept", None) is not None:
                     c.kept.clear()
             self.short = None
-        self.text, self.energy, self.loras, self.stages, self.parts, self.known = {}, {}, {}, None, None, ()
+        self.text, self.energy, self.loras, self.stages, self.second, self.parts, self.known = {}, {}, {}, None, None, None, ()
         self.embed.pop("text", None)
-        for name in ("look", "sets"):
+        for name in ("look", "sets", "seconds"):
             self.__dict__.pop(name, None)
         for layer in self.layers.values():
             layer.lora = {}
@@ -278,6 +280,7 @@ class Model:
         return self.text[id(texts[0])]
 
     parts = None                                                    # parts.Parts for clips that are computed in pieces
+    second = None                                                   # the LoRAs of a second sound, see second_sound.load()
     short = None                                                    # shortcuts.Shortcuts: steps that take results of an earlier one
     active = None                                                   # the experts that all clips use, see fewer.py. None: all
     top_k = 8                                                       # experts per token per head (8, 7 or 6)
@@ -312,14 +315,16 @@ class Model:
         return s
 
     def step(self, clips, states, tv, ta, plan, loader, tick, schedule_level=None):
-        """One pass over the whole model: the velocities of video and sound of every clip. The clips take turns in every layer and share
-        each head of experts. `tick` runs after every layer and may raise. tv, ta: the noise levels of video and sound, or lists with those of
+        """One pass over the whole model: the velocities of video and sound of every clip, and of its second sound if it has one. The clips take turns in
+        every layer and share each head of experts. `tick` runs after every layer and may raise. tv, ta: the noise levels of video and sound, or lists with those of
         every clip. schedule_level gives the generation's video noise level when given frames have noise of their own or cover the whole video.
         A plan with split() and note() gives every clip bits of its own."""
         each = lambda t: t if isinstance(t, list) else [t] * len(clips)
         for c, t, level in zip(clips, each(tv), each(schedule_level)):
             level = t if level is None else level
             turn(c, level)
+            if getattr(c, "second", None):
+                turn(c.second, level)
             c.forgot, c.hidden = forgets(c, level), hides(c, level)
             nearby.begin(c, level)
             if getattr(c, "look", None):
@@ -328,9 +333,11 @@ class Model:
                 c.sparse.begin(level, getattr(c, "close", False))
         if self.parts:
             return self.parts.step(self, clips, states, tv, ta, plan, loader, tick)
-        streams = [self.embed_state(c, *state, *t) for c, state, *t in zip(clips, states, each(tv), each(ta))]
+        streams = [self.embed_state(c, *state[:2], *t) for c, state, *t in zip(clips, states, each(tv), each(ta))]
         crew = [*clips, *(c.against for c, t in zip(clips, each(tv)) if getattr(c, "against", None) and c.against.on(t))]      # negative prompts go through the layers behind the clips
         streams += [c.streams() for c in crew[len(clips):]]
+        more = {c.second: c.second.streams(self, c.second.begins(state), t) for c, state, t in zip(clips, states, each(ta)) if getattr(c, "second", None)}         # and second sounds
+        crew, streams, more = [*crew, *more], [*streams, *more.values()], list(more)
         short = self.short and self.short.begin(clips, level, crew)  # all clips of one call are at the same step
         split, note, bias = getattr(plan, "split", None), getattr(plan, "note", None), getattr(plan, "bias", None)
         want = plan.want if getattr(plan, "own", None) else None     # auto of 'experts': see fewer.py
@@ -345,7 +352,8 @@ class Model:
                 continue
             again = short and layer.moe and short.reuse              # the experts' results of an earlier step
             shared, waiting, asked = layer.lora, [], []
-            own = [shared if getattr(c, "loras", None) is None else c.loras.get(i, {}) for c in crew]
+            has = lambda c: shared if getattr(c, "loras", None) is None else c.loras.get(i, {})
+            own = [c.lora(i, has(c.clip)) if c in more else has(c) for c in crew]
 
             def mixed(j):
                 last, done[j] = done[j] or (None, None), None
@@ -361,9 +369,13 @@ class Model:
                     x, post, res = mixed(j)
                     if getattr(c, "look", None) and c.look.on:
                         c.look.see(layer, x)
-                    usual = lambda: c.sparse(layer, x, c, attention) if c.sparse else attention(layer, x, c)
+                    seen = sharper(layer, c)
+                    if more and c.second:
+                        at = crew.index(c.second)
+                        c.second.attention(seen, x, mixed(at), own[at])
+                    usual = lambda: c.sparse(seen, x, c, attention) if c.sparse else attention(seen, x, c)
                     beside = crew.index(c.against) if getattr(c, "against", None) in crew[len(clips):] else None
-                    usual() if beside is None else c.against.attention(layer, x, c, mixed(beside), usual)
+                    usual() if beside is None else c.against.attention(seen, x, c, mixed(beside), usual)
                 else:
                     (x, post, res), c.first = c.first, None
                 first = x, post, res
@@ -398,6 +410,8 @@ class Model:
                     changed, found = [o["experts"] if "experts" in o and h in o["experts"].heads else None for o in own], [None] * len(crew)
                     for level, some in split(layer.i - 2, h, bank["level"]) if split and "decode" not in bank else [(bank["level"], range(len(crew)))]:
                         weights = bank["decode"]() if "decode" in bank else experts.decode_planes(bank["data"], bank["where"], level, bank["side"])
+                        if more:                                      # a second sound gets the same bits as its clip
+                            some = sorted({*some, *(crew.index(clips[j].second) for j in some if j < len(clips) and clips[j].second)})
                         before = {j: waiting[j][0][:, h].clone() for j in some if changed[j]}
                         for j in some:
                             src, tok, w, counts = waiting[j]
@@ -428,14 +442,15 @@ class Model:
             tick()
         if short:
             short.end()
-        return [self.velocities(c, s) for c, s in zip(clips, streams)]
+        return [(*self.velocities(c, s), *([self.velocity(streams[crew.index(c.second)], 1)] if more and c.second else [])) for c, s in zip(clips, streams)]
 
     def velocities(self, c, s):
+        return self.velocity(s[:c.V], 0).reshape(*c.grid, -1).permute(3, 0, 1, 2), self.velocity(s[c.S:c.S + c.A], 1)
+
+    def velocity(self, s, kind):
+        """From the streams of some tokens at the end of a step. kind: 0 for video, 1 for sound."""
         out = []
-        for w, first, n in ((self.final[0], 0, c.V), (self.final[1], c.S, c.A)):
-            parts = []
-            for p in range(first, first + n, CHUNK):
-                t = s[p:min(first + n, p + CHUNK)].float()
-                parts.append(F.linear(t * torch.rsqrt(t.pow(2).mean(-1, keepdim=True) + 1e-6), w))
-            out.append(torch.cat(parts))
-        return out[0].reshape(*c.grid, -1).permute(3, 0, 1, 2), out[1]
+        for p in range(0, len(s), CHUNK):
+            t = s[p:p + CHUNK].float()
+            out.append(F.linear(t * torch.rsqrt(t.pow(2).mean(-1, keepdim=True) + 1e-6), self.final[kind]))
+        return torch.cat(out)

@@ -360,14 +360,18 @@ def keys8(xq, sx, w, sw, k_norm, rope, lora=None):
     return k, sk
 
 
-def attend_part(q, sq, k, sk, v, sv, sinks, T, gate):
-    """attend8 for the queries of some tokens, with the keys and values of all T. gate [tokens, 64] -> [tokens, 64 * 128]."""
+def attend_part(q, sq, k, sk, v, sv, sinks, T, gate, whole=False):
+    """attend8 for the queries of some tokens, with the keys and values of all T. gate [tokens, 64] -> [tokens, 64 * 128].
+    whole: exactly the bits that attend8 gives these tokens. Without it, RTX 50 takes a faster kernel for pieces, which rounds its sums in another way."""
     rows, H, G = len(gate), len(q), len(k)
     out = torch.empty((rows, H * 128), dtype=torch.bfloat16, device=q.device)
-    if cards() == "RTX 50":
-        cuda("part512")("attend_512", (cdiv(rows, 128) * (H // G), G), 512, 100160, q, sq, k, sk, v, sv, sinks, gate, out, T, H, H // G, rows)
+    given = q, sq, k, sk, v, sv, sinks, gate, out, T, H, H // G, rows
+    if cards() != "RTX 50":
+        cuda("part")("attend2", H * cdiv(rows, 128), 512, 99840, *given)
+    elif whole:
+        cuda("part")("attend", H * cdiv(rows, 128), 256, 100160, *given)
     else:
-        cuda("part")("attend2", H * cdiv(rows, 128), 512, 99840, q, sq, k, sk, v, sv, sinks, gate, out, T, H, H // G, rows)
+        cuda("part512")("attend_512", (cdiv(rows, 128) * (H // G), G), 512, 100160, *given)
     return out
 
 

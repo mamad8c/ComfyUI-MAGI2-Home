@@ -190,6 +190,8 @@ x = torch.randn(48, 1, 20, 36); whole = R.refine(x, text, weights, 36 * 32, 20 *
 tiled = R.refine(x, text, weights, 36 * 32, 20 * 32, 1, "cpu", pieces=4, progress=lambda done, total: some.append((done, total)))
 assert some[-1][0] == some[-1][1] >= 12 and 0 < far(tiled, whole) < .3, (some[-1], far(tiled, whole))
 print(f"the picture in parts against one, with random weights: {far(tiled, whole):.4f}")
+still = torch.randn(48, 1, 4, 7); three = still.expand(-1, R.STILL, -1, -1)       # a still goes through as a clip of equal pictures: alone it comes out as dabs of paint
+alone = R.refine(still, text, weights, 64, 48, 1, "cpu"); assert tuple(alone.shape) == (48, 1, 3, 4) and torch.equal(alone, R.refine(three, text, weights, 64, 48, 1, "cpu")[:, :1]) and R.most(still, 64, 48) == R.most(three, 64, 48)
 
 real, sizes_, lines = R.predict, [], []                              # a card too small for the whole picture and for halves of it: smaller parts, never an end
 def small_card(x, *a, **k):
@@ -242,6 +244,8 @@ if len(sys.argv) > 1:
     assert [(c.still, c.lead) for c in out] == [(3, 2), (3, 0), (0, 0)] and all(torch.equal(a[1], b[1]) for a, b in zip(out, clips)) and asked == [[[1, 2]]] and not given[0]
     free = 1.; again, = tool.refine(clips, [words], **wait); assert given[0] and len(asked) == 1 and all(torch.equal(a[0], b[0]) for a, b in zip(out, again))        # a second run: RAM given back, no second encoding, the same clips
     alone, = tool.refine([clips[0]], [words], **wait); assert torch.equal(alone[0][0], out[0][0])
+    still, = tool.refine([make(4, 12.5, still=12)], [words], **wait); assert still[0][0].shape[1] == 7 and 4 * 7 - 3 - still[0].still - still[0].lead == 1      # one picture, as 'Empty Latent' makes it, stays one picture
+    plain, = tool.refine([{"samples": torch.randn(2, 48, 1, 4, 7)}], [words], **wait); assert len(plain) == 2 and tuple(plain[0][0].shape) == (48, 1, 8, 15) and tuple(plain[0][1].shape) == (0, 64) and plain[0].still == 0      # two pictures from ComfyUI's own latent: no sound
     theirs = dict(video_lat=clips[0][0], audio_lat=clips[0][1], fps=12.5); one, = tool.refine([theirs], [words], **wait); assert torch.equal(one[0][0], out[0][0]) and one[0].still == 0
     same, = tool.refine([clips[0]], [words], **{**wait, "size": ["same size"]}); assert tuple(same[0][0].shape) == (48, 5, 4, 7) and same[0][2] == 25.
     assert node.SIZES == X.SIZES

@@ -25,6 +25,7 @@ LAYERS, WIDTH, HEADS, SHARED, DIM = 30, 4096, 32, 8, 128              # four hea
 MIXED = 0, 1, 28, 29                                                 # layers with weights of their own for video, sound and text
 BLOCK, REACH = (8, 4, 4), 2                                          # tokens of a block in time, rows and columns, and how many blocks it sees to every side
 NOISE, SCALE = 220, ".weight.convrot_scale"
+STILL = 3                                                            # a still goes through as so many equal latent frames, and the first is kept: the refiner knows only clips, a frame alone comes out as dabs of paint
 PARTS = "attention.linear_qkv", "attention.linear_g", "attention.linear_proj", "mlp.up_gate_proj", "mlp.down_proj"
 NORMS = "attention.pre_norm", "attention.q_norm", "attention.k_norm", "mlp.pre_norm"
 ENDS = [f"pre_adapter.{kind}_embedder.{part}" for kind in ("video", "text") for part in ("weight", "bias")] + ["pre_adapter.rope.bands", "post_adapter.final_norm_video.weight", "post_adapter.final_linear_video.weight"]
@@ -340,7 +341,8 @@ def sizes(tokens, plane):
 def most(video, width, height):
     """Bytes of the card with which nothing has to wait in RAM. video: the latent that comes in."""
     plane = width * height // 256
-    return sum(sizes((2 * video.shape[1] - 1) * plane, plane)) + LAYER + NEAR + SPARE + 5.5e9
+    length = video.shape[1] if video.shape[1] > 1 else STILL
+    return sum(sizes((2 * length - 1) * plane, plane)) + LAYER + NEAR + SPARE + 5.5e9
 
 
 def ways(tokens, plane, free, row=0):
@@ -447,6 +449,8 @@ def predict(x, text, weights, device, way, check=lambda: None, progress=lambda l
 def refine(video, text, weights, width, height, seed, device, noise=NOISE, check=lambda: None, progress=lambda done, total: None, say=log.info, free=None, ram=float("inf"), most=0, pieces=0, large=False):
     """video [48, T, h, w] normalised -> [48, 2T - 1, height / 16, width / 16]. free, ram: bytes of the card and of the RAM that it may take. most: latent frames that are computed together, pieces: parts of
     the picture, 0: chosen here if `large`, for the sizes in BOXES. The other sizes keep the plan that they always had, so that a workflow gives the same clip again."""
+    if video.shape[1] == 1:
+        return refine(video.expand(-1, STILL, -1, -1), text, weights, width, height, seed, device, noise, check, progress, say, free, ram, most, pieces, large)[:, :1]
     x = start(video.cpu(), width, height, seed, noise)               # noise of the whole picture: its parts get their share of the same
     free, (t, h, w) = free_card(device) if free is None else free, x.shape[1:]
     large = large or pieces > 0

@@ -37,6 +37,10 @@ assert comfy.sd.load_lora_for_models is once                         # not wrapp
 own = O.MAGI2HomeLoadLoRAModel().load(model, "magi_test_two.safetensors", .8)[0].model_options[O.LORAS]
 made, = nodes.LoraLoaderModelOnly().load_lora_model_only(model, "magi_test_two.safetensors", .8)
 assert [{k: v for k, v in s.items() if k != "usual"} for s in made.model_options[O.LORAS]] == list(own) and own[0]["path"] == path("two") and O.LORAS not in model.model_options, (made.model_options[O.LORAS], own)
+for node, start, of in ((O.MAGI2HomeLoadLoRAModel, model, lambda m: m.model_options[O.LORAS]), (nodes.NODE_CLASS_MAPPINGS["MAGI2HomeLoadLoRA"], {}, lambda m: m["loras"])):           # beside the picture: a second sound gets what the LoRA does to the sound
+    look = lambda *given, **more: [(s["strength"], s.get("kinds"), s.get("beside"), s.get("first")) for s in of(node().load(start, "magi_test_two.safetensors", *given, sound_when="beside the picture", **more)[0]) if s["strength"]]
+    assert look(0., sound_strength="0.7", first_step=3) == [(.7, (0., .7), True, 3)] and look(.8) == [(.8, (0., .8), True, None), (.8, (.8, 0.), None, None)], (look(0., sound_strength="0.7", first_step=3), look(.8))
+    assert "after the picture" not in O.MAGI2HomeLoadLoRAModel.INPUT_TYPES()["optional"]["sound_when"][0]
 clip = O.Clip("x")
 made, same = nodes.LoraLoader().load_lora(made, clip, "magi_test_one.safetensors", .5, 1.)
 assert same is clip and [(s["path"], s["strength"]) for s in made.model_options[O.LORAS]] == [(path("two"), .8), (path("one"), .5)]
@@ -46,6 +50,14 @@ try:
     raise SystemExit("a LoRA for another model was taken without a word")
 except ValueError as e:
     assert "is not a LoRA for MAGI-2" in str(e), e
+
+# the sound LoRA through ComfyUI's loader: only the sound, in a second sound, with the one strength that this node has. A file without that line in its header: as before
+says = {"lora_alpha": "4", "use": "strength_model 0, sound_strength 1, sound_when beside the picture"}
+save_file(make(3), os.path.join(folder, "magi_test_sound.safetensors"), metadata=says)
+save_file(make(4), os.path.join(folder, "magi_test_older.safetensors"), metadata={**says, "use": "strength_model 0, sound_strength 1"})
+for name, want in (("sound", (.8, (0., .8), True)), ("older", (.8, None, None))):
+    made_, = nodes.LoraLoaderModelOnly().load_lora_model_only(model, f"magi_test_{name}.safetensors", .8)
+    assert [(s["strength"], s.get("kinds"), s.get("beside")) for s in made_.model_options[O.LORAS]] == [want], made_.model_options[O.LORAS]
 
 # a loader that changes the tensors: they get a file of their own, once
 some = make(1); some[layer + ".lora_B"] = some[layer + ".lora_B"] * 2

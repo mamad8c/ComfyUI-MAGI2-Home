@@ -105,6 +105,8 @@ WRITER = {                                                           # for 'MAGI
 LORAS = {                                                            # for 'MAGI-2 Home Load LoRA', if a workflow names one of them and it is not there. Alissonerdx's LoRA for 8 steps is in FILES
     "ludicrous": _file("magi2_ludicrous_preview_lora_bf16.safetensors", "loras", 1226907976, "b51401505aa5dc5c89f389bfdc57cb54393c187045197b5d5f889e5c7ef4e9c3", ("RadixArk/MAGI-2-Ludicrous-Preview", "a33239646ec4cd89ea9ab3a4772576298323d793"),
                        "6 steps instead of 16"),
+    "sound_lora": _file("magi2_sound_lora_v3_mamad8.safetensors", "loras", 490910568, "c1c59bae94a6388b1c2cee83de50bf68ad286ab56d67a79dc45fbee33c4a9e2a", ("Mamad8/MAGI-2-sound-lora", "cda6aa1d42cb3b7be1a7cf2d529503c9f5cc45b5"),
+                   "cleaner noises, the same picture"),
 }
 NEWEST = next(iter(UPSCALER.values())).name                          # also what 'Choose Quality' takes. web/download.js and the examples are compared with it in tests/test_download.py
 CRISP = UPSCALER["upscaler_v1"].name                                 # what `detail` of 'Small Steps' mixes into v2 and later ones, if somebody sets it by hand

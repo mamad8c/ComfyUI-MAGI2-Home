@@ -24,6 +24,8 @@ for bit, label in ((1.583,"QTIP 1.5 Mix"), (2,"QTIP 2 bit"), (4,"4 bit"), (3.5,"
     out.append(report.text(test))
 assert "LoRA: 0.75, -0.5." in report.hardware(r)
 assert "LoRA: off." in report.hardware(test)
+out.append(report.text(dict(r,lora_strengths=[.8,(.4,.2),(0.,1.)])))
+assert "LoRA: 0.8, 0.4 (sound 0.2), 1 for the sound." in report.hardware(dict(r,lora_strengths=[.8,(.4,.2),(0.,1.)]))
 assert "LoRA: unknown." in report.hardware(dict(r,lora_strengths=[secret]))
 card.name = secret
 assert secret not in report.hardware(dict(r,attention=secret))

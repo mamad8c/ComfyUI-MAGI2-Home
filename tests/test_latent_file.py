@@ -90,6 +90,14 @@ with tempfile.TemporaryDirectory() as out:
     assert len(samples) == 2 and "prompt" not in L.about(path(given)) and samples[0].lead == 5
     assert all((x - y).abs().max() < 1e-4 for x, y in zip(decoded(clips)[0], decoded(samples)[0]))
 
+    # pictures without sound, on both wires of the sampler
+    picture = {"samples": torch.randn(2, 48, 1, 8, 12)}
+    for some in ([picture], N._samples(picture)):
+        Save().save(some, ["still/take"], [False])
+        samples, back = Load().load(next(n for n in names() if "still" in n))
+        assert len(samples) == 2 and tuple(samples[0][1].shape) == (0, 64) and back.keys() == {"samples"} and (back["samples"] - picture["samples"]).abs().max() < 1e-4
+        assert [len(x) for x in decoded(samples)[0]] == [1] * 4
+
     # a sampler makes the same of both: from noise that is left over, and with a denoise below 1
     class Session:
         reports, numbers = (), None
@@ -151,5 +159,5 @@ with tempfile.TemporaryDirectory() as out:
         try: Load().load(wrong); raise SystemExit(wrong)
         except FileNotFoundError: pass
     alone = {"samples": video}                                         # without sound
-    Save().save([alone], ["silent"]); (none,), back = Load().load(names()[0]); assert none is None; same(alone, back)
+    Save().save([alone], ["silent"]); silent, back = Load().load(names()[0]); assert {len(x[1]) for x in silent} == {0}; same(alone, back)
 print("a saved latent is the same clip, for our nodes and for ComfyUI's own")

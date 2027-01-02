@@ -8,7 +8,7 @@ Faster, but below the quality of 16 steps. With this LoRA and fewer than 8 steps
 
 **Start without the LoRA:** with `steps` 10 and `first_step` 5, steps 1 to 4 run without it and 5 to 10 with it. Movements and hard cuts then stay closer to those without the LoRA.
 
-**A better sound, experimental:** `magi2_sound_lora_v1_experimental_mamad8.safetensors` from [our page](https://huggingface.co/Mamad8/MAGI-2-sound-lora) (123 MB), in a second *Load LoRA* behind the first. `strength_model` goes to 0 and `sound_strength` to 1 by themselves.
+**A better sound:** `magi2_sound_lora_v3_mamad8.safetensors` (491 MB) makes water, footsteps and other noises cleaner, and the picture stays exactly the same. Choose it in a second *Load LoRA* behind the first: it sets itself, and *Download* appears in this node if the file is missing.
 
 **Several sets in one file:** some LoRAs hold other weights for the first steps than for the last. Load the file once: every step gets its set, and the report names them. `strength_model` counts for all of them.
 
@@ -22,4 +22,4 @@ Below 10 steps, every expert gets at least 2 bits (`min_bits` in *Load Model*), 
 - **`last_step`** (advanced, default 10000): the LoRA works up to this step. 10000: to the end
 - **`sound_strength`** (advanced, default same): how strongly the LoRA changes the sound: voices, noises, music. same: as `strength_model`. Or a number from -100 to 100. Sound good, picture too harsh: lower `strength_model` and write the old number here. With `strength_model` 0, it works on the sound alone. The picture can still change a little, because the model makes both together
 - **`start_percent`**, **`end_percent`** (advanced, default 0 and 1): from where to where in the steps the LoRA works, for any number of steps. 0 to 0.75 is steps 1 to 3 of 4, or 1 to 6 of 8. The steps keep their length
-- **`sound_when`** (advanced, default with the picture): when the LoRA changes the sound. *after the picture*: after the last step, four more steps make only the sound anew, and the picture stays exactly the same. 5 s at 896×512 took 30 s longer (RTX 5090). Experimental
+- **`sound_when`** (advanced, default with the picture): when the LoRA changes the sound. For a LoRA of the sound, with `strength_model` 0. *beside the picture*: in the same steps, but only the sound changes, and the picture stays exactly as it is without the LoRA. Almost no extra time. *after the picture*: the same picture too, but after the last step, four more steps make the sound anew. 5 s at 896×512 took 30 s longer (RTX 5090). Experimental

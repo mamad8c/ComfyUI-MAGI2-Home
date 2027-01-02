@@ -401,7 +401,7 @@ class Group:
             return [None] * self.size
         if self.ctl is not None and self.ctl.total:
             self.ctl.mark_done(self.indices())
-        out = [tuple(x.cpu() for x in state) for state in states]
+        out = [(state[0].cpu(), state[-1].cpu()) for state in states]      # the last one is the second sound, if there is one
         if self.pos is None:
             return out
         # Keep the original slots so Session.run can report the surviving clip numbers.
@@ -425,7 +425,7 @@ def drop(ctl, clips, states, active, step):
 
     for k, clip in enumerate(clips):
         if k not in keep:
-            for x in (clip, getattr(clip, "against", None)):
+            for x in (clip, getattr(clip, "against", None), getattr(clip, "second", None)):
                 if getattr(x, "kept", None) is not None:
                     x.kept.clear()
     clips = [clips[k] for k in keep]

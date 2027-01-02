@@ -76,7 +76,7 @@
     "class_type": "MAGI2HomeKSampler",
     "inputs": {
       "model": [
-        "5",
+        "12",
         0
       ],
       "seed": 42,
@@ -168,6 +168,24 @@
     },
     "_meta": {
       "title": "Save Video"
+    }
+  },
+  "12": {
+    "class_type": "MAGI2HomeLoadLoRA",
+    "inputs": {
+      "model": [
+        "5",
+        0
+      ],
+      "lora_name": "magi2_sound_lora_v3_mamad8.safetensors",
+      "strength_model": 0,
+      "skip_layers": "",
+      "first_step": 1,
+      "sound_strength": "1",
+      "sound_when": "beside the picture"
+    },
+    "_meta": {
+      "title": "Sound LoRA"
     }
   }
 }

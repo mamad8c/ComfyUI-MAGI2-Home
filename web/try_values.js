@@ -41,7 +41,7 @@ export function lines(a) {
   return [
     ...a.tries.filter(t => t.mine).map(t => [`${t.name}: ${t.shown.join(", ")}`]),
     a.clips ? [a.seconds && !a.partly ? `${clips}, ${say`about ${time(a.seconds, true)}`}` : clips] : [say`${a.tries.reduce((n, t) => n * t.count, 1)} results`],
-    ...(a.why ? [[a.why, /does not fit/.test(a.why)]] : []),
+    ...(a.why ? [[say.heard(a.why), /does not fit/.test(a.why)]] : []),
   ];
 }
 

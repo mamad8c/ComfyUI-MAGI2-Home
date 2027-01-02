@@ -153,7 +153,9 @@ Yes, with the *Refiner*: 896×512 at 12.5 frames per second becomes 1920×1088 a
 
 ### Can it make a single picture?
 
-Yes: set `seconds` to 0, or open the workflow [*A still picture*](workflows.md#from-a-text). Use our *Decode*: the model makes about a second of video for it, and *Decode* keeps the first picture.
+Yes, up to 4096×4096 and several at once: [Still pictures](workflows/still-pictures.md). It also [changes a picture](workflows/edit-picture.md) as you write.
+
+In any other workflow, set `seconds` to 0 and use our *Decode*: the model makes about a second of video, and *Decode* keeps the first picture.
 
 ### Why does a clip of 5 seconds have 65 frames?
 

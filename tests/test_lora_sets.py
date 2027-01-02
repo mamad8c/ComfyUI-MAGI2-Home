@@ -9,7 +9,7 @@ from safetensors.torch import load_file, save_file
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT.parent))
 get = lambda name: __import__(f"{ROOT.name}.engine.{name}", fromlist=["x"])
-E, improve, L, lora_sets, M, resume, session, S, when, steps = map(get, ("estimate", "improve", "lora", "lora_sets", "model", "resume", "session", "settings", "when", "steps"))
+E, improve, L, lora_sets, M, resume, session, S, when, steps, Y = map(get, ("estimate", "improve", "lora", "lora_sets", "model", "resume", "session", "settings", "when", "steps", "second_sound"))
 schedule = steps.schedule
 
 torch.manual_seed(1)
@@ -123,6 +123,15 @@ plain = L.specs_of(three, 1.)
 assert say(plain, levels) == [f"three.safetensors (set {i}): {t} of 4." for i, t in ((1, "only step 1"), (2, "steps 2 to 3"), (3, "only step 4"))], say(plain, levels)
 assert say(plain, schedule(2)[0])[2] == "three.safetensors (set 3): not used, because none of the 2 steps begins between its noise levels 0.79 and 0."
 assert [str(x) for x in when.lines(when.for_passes(plain, levels, between), (*between, 0.))] == say(plain, levels)
+Changed = get("report").Changed                                      # sets with the same strengths are one LoRA, and a set that no step reaches is no warning as long as another one works
+steps_of = [f"three.safetensors (set {i}): {t} of 4." for i, t in ((1, "only step 1"), (2, "steps 2 to 3"), (3, "only step 4"))]
+assert say(specs, levels) == ["three.safetensors: strength 0.8 for the picture, 1 for the sound; layers 9 at 0.5 times the strength.", *steps_of] and L.said(specs) == [(.8, 1.)] and L.said(plain) == [1.], say(specs, levels)
+other = [dict(specs[0], kinds=(.4, 1.)), *specs[1:]]
+assert say(other, levels)[:2] == ["three.safetensors (set 1): strength 0.4 for the picture, 1 for the sound; layers 9 at 0.5 times the strength.", steps_of[0]] and len(say(other, levels)) == 6 and len(L.said(other)) == 3
+both = [*(dict(s, beside=True, kinds=(0., 1.)) for s in plain), *(dict(s, kinds=(.8, 0.)) for s in plain)]              # 'beside the picture' with a strength for the picture too
+assert L.said(both) == [(0., 1.), (.8, 0.)] and len([x for x in say(both, levels) if "strength" in x]) == 2 and L.said([*style, *plain, dict(plain[0], strength=0.)]) == [.3, 1.]
+warned = lambda some, levels: [str(x) for x in when.lines(when.placed(some, levels), levels) if isinstance(x, Changed)]
+assert not warned(plain, schedule(2)[0]) and not warned(plain, schedule(8)[0][5:]) and len(warned(plain[:1], schedule(8)[0][5:])) == 1, warned(plain, schedule(8)[0][5:])
 
 # memory, bits, time
 trunk = lambda path: L.size_gb([L.spec_of(path, 1.)])
@@ -148,7 +157,55 @@ save_file({**a, **{"late." + k: v for k, v in b.items()}}, bare, metadata=meta({
 found = L.specs_of(bare, .8)
 assert [L.label(s) for s in found] == ["bare.safetensors (set 1)", "bare.safetensors (end)"] and [s["strength"] for s in found] == [.8, .4]
 assert same(L.load(found[1:], Trunk, cpu), L.load([L.spec_of(parts[2], .4)], Trunk, cpu)) and sorted(L.load(found[:1], Trunk, cpu)) == [7, 9]
-for text in ("{", "[]", "[1]", "3", json.dumps([{"prefix": "a", "from": 0, "to": 1}]), json.dumps([{"prefix": "a", "from": 1}]), json.dumps([{"prefix": "a", "from": 1, "to": 0}] * 2)):
+few = file("few.safetensors")                                        # a set made for few, long steps: it stays out where more than 4 begin between its levels
+save_file({**{"early." + k: v for k, v in a.items()}, **b}, few, metadata=meta({"prefix": "early.", "from": 1, "to": .906, "name": "first steps", "most_steps": 4}, {"prefix": "", "from": .906, "to": 0, "name": "later steps"}))
+found = L.specs_of(few, 1.)
+for n, there in ((6, 3), (8, 4), (10, 5), (11, 5), (12, 6), (16, 7), (20, 9)):
+    assert active(found, schedule(n)[0]) == [(0,) if there <= 4 else ()] * there + [(1,)] * (n - there), n
+long, paced = schedule(16)[0], schedule(11, short=8)[0]              # two samplers with half of the 16 steps each; 11 steps, of which the first 8 are as long as in a clip of 16
+assert active(found, long[:9]) == [()] * 7 + [(1,)] and active(when.behind(found, 8), long[8:]) == [(1,)] * 8 and active(found, paced) == [()] * 7 + [(1,)] * 4
+cut = L.specs_of(few, 1., start=.2)                                  # the user cuts the set: what counts is still how long its steps are
+assert active(cut, schedule(8)[0]) == [()] * 2 + [(0,)] * 2 + [(1,)] * 4 and active(cut, long) == [()] * 7 + [(1,)] * 9
+assert say(found, long) == ["few.safetensors (first steps): not used, because it is made for fewer and longer steps.", "few.safetensors (later steps): steps 8 to 16 of 16."], say(found, long)
+assert not warned(found, long) and len(warned(found[:1], long)) == 1 and say(found, schedule(8)[0]) == ["few.safetensors (first steps): steps 1 to 4 of 8.", "few.safetensors (later steps): steps 5 to 8 of 8."]
+assert session._named(when.placed(found, long)) != session._named(when.placed(found, schedule(8)[0])) and L.size_gb([s for s in when.placed(found, long) if when._used([s])]) < L.size_gb(found)
+for n, there in ((8, [(0,)] * 4), (16, [()] * 7)):                   # the estimate counts what the run uses
+    assert E.read_clip(E.request(dict(experts="x", trunk="y", loras=found), steps=n)[0]["clip"]).active == there + [(1,)] * (n - len(there)), n
+
+# a set that works on MAGI-2's own sound beside the picture: with a strength of its own and in any number of steps. Anywhere else the file is as it was
+own = file("own.safetensors")
+save_file(load_file(few), own, metadata=meta({"prefix": "early.", "from": 1, "to": .906, "strength": .5, "alpha": 4, "name": "first steps", "most_steps": 4, "on_own_sound": 2}, {"prefix": "", "from": .906, "to": 0, "name": "later steps"}))
+found = L.specs_of(own, 0., "1")
+aside = [dict(s, beside=True) for s in found]
+for n, there in ((6, 3), (8, 4), (12, 6), (16, 7), (20, 9)):
+    levels, late = schedule(n)[0], [(1,)] * (n - there)
+    assert active(found, levels) == [(0,) if there <= 4 else ()] * there + late and active(aside, levels) == [(0,)] * there + late, n
+    led, usual = when.for_passes(aside, levels, levels[:-1]), when.for_passes(found, levels, levels[:-1])                        # a sampler that leads cannot make a second sound
+    assert active(Y.with_picture(led), None, levels[:-1]) == active(usual, None, levels[:-1]) == active(found, levels) and Y.with_picture(led) == Y.with_picture(usual), n
+    for specs, sampler, cfg, want in ((aside, "euler", 1, (0,)), (aside, "uni_pc", 1, (0,)), (found, "euler", 1, None), (aside, "lcm", 1, None), (aside, "euler", 2, None)):      # the estimate counts what the run uses
+        c = E.read_clip(E.request(dict(experts="x", trunk="y", loras=specs), sampler=sampler, steps=n, cfg=cfg, same_negative=True)[0]["clip"])
+        assert c.active == [want or ((0,) if there <= 4 else ())] * there + late, (n, sampler, cfg, c.active)
+when_ = lambda some, levels: [x for x in say(some, levels) if "strength" not in x]
+assert when_(aside, long) == ["own.safetensors (first steps): steps 1 to 7 of 16, on MAGI-2's own sound.", "own.safetensors (later steps): steps 8 to 16 of 16."], say(aside, long)
+assert when_(found, long) == ["own.safetensors (first steps): not used, because it is made for fewer and longer steps.", "own.safetensors (later steps): steps 8 to 16 of 16."], say(found, long)
+every = [dict(s, noise=(1., 0.)) for s in aside[:1]]                 # in all steps: the line stays, because it says more than the steps
+assert when_(every, schedule(8)[0]) == ["own.safetensors (first steps): steps 1 to 8 of 8, on MAGI-2's own sound."] and not when_([dict(s, noise=(1., 0.)) for s in found[1:]], schedule(8)[0])
+sound = lambda found: {i: {name: L.Lora([x.part(1)]) for name, x in some.items()} for i, some in found.items()}
+there = lambda some: [(step, x.on_own) for step, x in Y.load(when.placed(some, long), Trunk, cpu, lambda line: None)]
+now = Y.load(when.placed(aside, long), Trunk, cpu, lambda line: None)
+assert [(step, x.on_own) for step, x in now] == [(1, True), (8, False)] and same(now[0][1], sound(L.load([L.spec_of(parts[0], 0., "2")], Trunk, cpu))) and same(now[1][1], sound(L.load([L.spec_of(parts[2], 0., "1")], Trunk, cpu)))
+assert there(aside[1:]) == [(1, False), (8, False)] and there([dict(s, beside=True) for s in L.specs_of(few, 0., "1")]) == [(1, False), (8, False)] and Y.load(found, Trunk, cpu, None) is None
+style = dict(L.spec_of(parts[1], 0., "0.3"), beside=True)            # another LoRA beside the picture: one that asks for the own sound is enough, and each keeps its strength
+assert there([style, *aside]) == there([*aside, style]) == [(1, True), (8, False)] and there([dict(style, last=3), *aside[:1]]) == [(1, True), (4, True), (8, False)]
+mixed = sound(L.load([L.spec_of(parts[0], 0., "2"), L.spec_of(parts[1], 0., "0.3")], Trunk, cpu))
+assert same(Y.load(when.placed([*aside, style], long), Trunk, cpu, lambda line: None)[0][1], mixed)
+state = "video", "the own sound", "the second sound"
+for some, want in ((now[0][1], state[1]), (now[1][1], state[2]), ({}, state[2])):
+    assert Y.Second(SimpleNamespace(A=3), some).begins(state) == want
+different = found, aside, [{k: v for k, v in s.items() if k != "on_own"} for s in aside]
+assert len({session._named(x) for x in different}) == len({resume.key(parts[0], parts[1], when.placed(x, long), None) for x in different}) == 3
+for text in ("{", "[]", "[1]", "3", json.dumps([{"prefix": "a", "from": 0, "to": 1}]), json.dumps([{"prefix": "a", "from": 1}]), json.dumps([{"prefix": "a", "from": 1, "to": 0}] * 2), json.dumps([{"prefix": "a", "from": 1, "to": 0, "most_steps": "x"}]),
+             json.dumps([{"prefix": "a", "from": 1, "to": 0, "on_own_sound": "x"}]), json.dumps([{"prefix": "a", "from": 1, "to": 0, "on_own_sound": 2, "strength": 0}])):
     save_file(a, bare, metadata={"lora_sets": text})
     try:
         L.specs_of(bare, 1.)

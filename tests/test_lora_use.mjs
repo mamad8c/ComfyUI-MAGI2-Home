@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
 let extension, asked = 0;
-const SOUND = "magi2_sound_lora.safetensors", USE = { [SOUND]: { strength_model: 0, sound_strength: 1 }, "half.safetensors": { strength_model: .5 }, "six.safetensors": { strength_model: 1, first_step: 1 } }, OURS = { "eight.safetensors": { strength_model: .8, first_step: 5 } };
+const SOUND = "magi2_sound_lora.safetensors", USE = { [SOUND]: { strength_model: 0, sound_strength: 1 }, "half.safetensors": { strength_model: .5 }, "beside.safetensors": { strength_model: 0, sound_strength: 1, sound_when: "beside the picture" }, "six.safetensors": { strength_model: 1, first_step: 1 } }, OURS = { "eight.safetensors": { strength_model: .8, first_step: 5 } };
 globalThis.app = { registerExtension: e => { extension = e; } };
 globalThis.api = { fetchApi: async url => { asked++; return { status: 200, json: async () => { const name = decodeURIComponent(url.split("name=")[1]); return { use: USE[name] ?? {}, ours: OURS[name] ?? {} }; } }; } };
 globalThis.change = (node, ...pairs) => { for (const [w, value] of pairs) w.value = value; };
@@ -40,6 +40,14 @@ assert.deepEqual(await choose(typed, "dmd2.safetensors"), [.7, "", "0.6"]);
 assert.deepEqual(values(await make({ lora_name: SOUND })), [1, "", "same"]);                                              // a saved workflow stays as it is
 assert.deepEqual(await choose(await make({ lora_name: SOUND, strength_model: 0, sound_strength: "1" }), "dmd2.safetensors"), [1, "", "same"]);
 assert.deepEqual(values(await make(null, SOUND)), [0, "", "1"]);     // the first one of the list
+const WITH = "with the picture", when = values => ({ name: "sound_when", value: WITH, options: { values: [WITH, ...values] } });
+for (const [choices, chosen] of [[["beside the picture"], "beside the picture"], [["after the picture"], WITH]]) {      // a choice that this node has, and one that it lacks
+  const beside = { comfyClass: "MAGI2HomeLoadLoRA", widgets: [...(await make()).widgets, when(choices)] };
+  extension.nodeCreated(beside);
+  await soon();
+  assert.deepEqual(await choose(beside, "beside.safetensors"), [0, "", "1", chosen]);
+  assert.deepEqual(await choose(beside, "dmd2.safetensors"), [1, "", "same", WITH]);
+}
 
 const eight = { lora_name: "eight.safetensors", strength_model: .8, skip_layers: "0,1", first_step: 5 }, turns = await make(eight);                 // our workflow for 8 steps: its values make room, and come back
 assert.deepEqual(values(turns), [.8, "0,1", "same", 5]);

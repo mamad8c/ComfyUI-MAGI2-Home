@@ -128,12 +128,13 @@ def keep(graph, node, run, reports):
 
 
 def _versions(graph, nodes, count):
-    """v3 for a file like magi2_dmd2_v3_….safetensors, Ludicrous for magi2_ludicrous_…. Other names stay private. Empty if it isn't clear which strength belongs to which file."""
+    """v3 for a file like magi2_dmd2_v3_….safetensors or magi2_sound_lora_v3_…, Ludicrous for magi2_ludicrous_…. Other names stay private. Empty if it isn't clear which strength belongs to which file."""
     names = []
     for node in nodes:
         inputs = graph[node].get("inputs", {})
-        if isinstance(inputs.get("lora_name"), str) and inputs.get("strength_model", 1) != 0:
-            found = re.match(r"magi2_(?:dmd2_(v\d{1,2})(?!\d)|ludicrous_)", re.split(r"[\\/]", inputs["lora_name"])[-1])
+        sound = re.fullmatch(r"\s*[-+]?[\d.]+\s*", str(inputs.get("sound_strength", ""))) and str(inputs["sound_strength"]).strip("+-0. ")          # a number other than 0
+        if isinstance(inputs.get("lora_name"), str) and (inputs.get("strength_model", 1) != 0 or sound):
+            found = re.match(r"magi2_(?:(?:dmd2|sound_lora)_(v\d{1,2})(?!\d)|ludicrous_)", re.split(r"[\\/]", inputs["lora_name"])[-1])
             names.append("" if not found else found[1] or "Ludicrous")
     return names if len(names) == count else [""] * count
 
@@ -159,7 +160,9 @@ def about(graph, link, width, height, seconds, seed=False):
     for lora in each("lora"):
         if lora not in ("off", "unknown"):
             some = lora.split(", ")
-            parts += [f"LoRA {name + ' ' if name else ''}at {strength}" for name, strength in zip(_versions(graph, nodes, len(some)), some)]
+            for name, strength in zip(_versions(graph, nodes, len(some)), some):
+                at = strength.removesuffix(" for the sound")
+                parts.append(f"{'sound ' * (at != strength)}LoRA {name + ' ' if name else ''}at {at}")
     parts += [x for x in (*each("attention"), *each("card")) if x and x != "unknown"]
     joined = seconds > 1.5 * max(c["seconds"] for c in clips)        # several clips in one film
     several = 1 if joined else max(sum(len(c["seeds"]) for c in one["clips"]) for one in made)

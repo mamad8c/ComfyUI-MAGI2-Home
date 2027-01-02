@@ -1,4 +1,4 @@
-"""A LoRA can say in its own header how strong it wants to be: "use": "strength_model 0, sound_strength 1". 'Load LoRA' fills that in when somebody chooses the file, see web/lora_use.js."""
+"""A LoRA can say in its own header how strong it wants to be: "use": "strength_model 0, sound_strength 1, sound_when beside the picture". 'Load LoRA' fills that in when somebody chooses the file, see web/lora_use.js."""
 import re
 
 NAMES = "strength_model", "sound_strength", "first_step", "last_step", "start_percent", "end_percent"
@@ -7,13 +7,14 @@ OURS = {"magi2_dmd2_v3_4-6step_WIP_g0042.safetensors": {"strength_model": .8, "f
 
 
 def use(path):
-    """{name of an input: number}, {} if the file says nothing. Only numbers, and only for these inputs."""
+    """{name of an input: number}, {} if the file says nothing. Only numbers, and only for these inputs, and the choices of sound_when."""
     from .lora import _open
     try:
         says = str(_open(path)[1].get("use") or "")[:500]
     except ValueError:                                               # not a LoRA, or cut off: the Run says so
         return {}
-    return {name: float(value) for name, value in re.findall(r"(\w+)\s*[:=]?\s*(-?\d{1,5}(?:\.\d{1,4})?)(?![\w.])", says) if name in NAMES}
+    when = re.search(r"\bsound_when\s*[:=]?\s*((?:with|beside|after) the picture)\b", says)
+    return {**{name: float(value) for name, value in re.findall(r"(\w+)\s*[:=]?\s*(-?\d{1,5}(?:\.\d{1,4})?)(?![\w.])", says) if name in NAMES}, **({"sound_when": when[1]} if when else {})}
 
 
 def routes(server, loras):

@@ -1424,7 +1424,7 @@
     "tooltip": "Cuánto cambia el LoRA el sonido: voces, ruidos, música. same: como strength_model. O un número propio: para suavizar solo la imagen, baja strength_model y escribe aquí el número que tenía antes."
    },
    "sound_when": {
-    "tooltip": "after the picture: cuatro pasos más rehacen solo el sonido con este LoRA, para que el habla sea más clara. La imagen queda exactamente igual, no hace falta otro archivo, y 5 s a 896 x 512 tardaron 30 s más (RTX 5090). Experimental."
+    "tooltip": "Para un LoRA del sonido, con strength_model en 0. beside the picture: solo cambia el sonido, y la imagen queda exactamente como sin el LoRA. Casi sin tiempo extra. after the picture: también la misma imagen, pero cuatro pasos más rehacen el sonido. 5 s a 896 x 512 tardaron 30 s más (RTX 5090). Experimental."
    },
    "start_percent": {
     "tooltip": "En qué paso empieza el LoRA, con cualquier número de pasos. 0: en el primero. 0.75: en el paso 4 de 4, o 7 de 8. Los pasos conservan su longitud, a diferencia de first_step."
@@ -1459,6 +1459,9 @@
    },
    "sound_strength": {
     "tooltip": "Cuánto cambia el LoRA el sonido: voces, ruidos, música. same: como strength_model. O un número propio: para suavizar solo la imagen, baja strength_model y escribe aquí el número que tenía antes."
+   },
+   "sound_when": {
+    "tooltip": "Para un LoRA del sonido, con strength_model en 0. beside the picture: solo cambia el sonido, y la imagen queda exactamente como sin el LoRA. Casi sin tiempo extra. Necesita cfg 1 y el sampler euler, dpmpp_2m, res_multistep o uni_pc. Experimental."
    },
    "start_percent": {
     "tooltip": "En qué paso empieza el LoRA, con cualquier número de pasos. 0: en el primero. 0.75: en el paso 4 de 4, o 7 de 8. Los pasos conservan su longitud, a diferencia de first_step."

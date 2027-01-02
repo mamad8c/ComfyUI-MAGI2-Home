@@ -1,0 +1,157 @@
+{
+  "1": {
+    "class_type": "MAGI2HomeLoadModel",
+    "inputs": {
+      "experts": "auto",
+      "trunk": "auto",
+      "ram_gb": 0,
+      "trunk_layers": -1,
+      "card_gb": -1.0,
+      "ssd_gb_s": 0.0,
+      "read_ahead": "auto",
+      "retries": 3,
+      "unload_models": true,
+      "self_test": true,
+      "keep_timings": true,
+      "keep_free_gb": 1.0,
+      "min_bits": "auto",
+      "piece_tokens": 0,
+      "waiting_tokens": -1,
+      "trunk_from_ssd": "auto"
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Load Model"
+    }
+  },
+  "2": {
+    "class_type": "MAGI2HomeTextEncode",
+    "inputs": {
+      "text_encoder": "qwen3.5_27b_w4a8_int.safetensors",
+      "prompt": "A natural documentary photograph, 35 mm lens, soft morning light from a window on the left. A woman of about sixty with short grey hair, freckles and round wire glasses stands behind the counter of a small flower shop and ties a cream ribbon around a bouquet of yellow tulips with both hands. She wears a rust-red knitted cardigan over a white linen shirt and looks down at her hands with a slight smile. On the worn wooden counter lie scissors, green stems and a roll of brown paper. Real skin with fine wrinkles and pores, sharp wool, no retouching."
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Text Encode"
+    }
+  },
+  "3": {
+    "class_type": "Wan22ImageToVideoLatent",
+    "inputs": {
+      "width": 2048,
+      "height": 2048,
+      "length": 1,
+      "batch_size": 1,
+      "vae": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Size, up to 4096×4096"
+    }
+  },
+  "4": {
+    "class_type": "RepeatLatentBatch",
+    "inputs": {
+      "amount": 4,
+      "samples": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "How many pictures"
+    }
+  },
+  "5": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "wan2.2_vae.safetensors"
+    },
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "6": {
+    "class_type": "MAGI2HomeKSampler",
+    "inputs": {
+      "seed": 42,
+      "steps": 8,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0,
+      "quality": "balanced",
+      "model": [
+        "8",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Sampler"
+    }
+  },
+  "7": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "6",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Report"
+    }
+  },
+  "8": {
+    "class_type": "MAGI2HomeLoadLoRA",
+    "inputs": {
+      "lora_name": "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+      "strength_model": 0.4,
+      "skip_layers": "0,1",
+      "first_step": 1,
+      "model": [
+        "1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "MAGI-2 Home Load LoRA"
+    }
+  },
+  "9": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "6",
+        0
+      ],
+      "vae": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "10": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "MAGI-2",
+      "images": [
+        "9",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Save Image"
+    }
+  }
+}

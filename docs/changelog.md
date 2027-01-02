@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.9.12
+
+**New**
+
+- [A LoRA for the sound, v3](workflows/lora-8-steps.md#a-lora-for-the-sound): water, footsteps and other noises come out cleaner, and the picture stays exactly the same. It is in our workflows for 8 and 6 steps, and *Download* fetches it (491 MB)
+- *Load LoRA* and *Load LoRA (KSampler)*: with `sound_when` *beside the picture*, a LoRA changes only the sound. Our LoRA for the sound sets this by itself, in ComfyUI's own *Load LoRA* too
+- [*Edit a picture by text*](workflows/edit-picture.md), a workflow in *Templates*: changes what you ask for and keeps the rest as it is, in 8 steps
+- [*Text to picture, several at once*](workflows/still-pictures.md#several-at-once), a workflow in *Templates*: 4 pictures of 2048×2048 in 135 s, on an RTX 5090 with 94 GB of RAM
+- Pictures up to 4096×4096. Before, everything came again after 1,920 pixels, for example a poster's title
+- [*Refiner*](workflows/refiner.md) makes a single picture larger too: 896×512 becomes 1920×1088
+
+**Better**
+
+- Edits above 1 megapixel stay close to your picture. Before, they came out harder, more so the larger they were
+- A picture that MAGI-2 made, as a reference or first picture with the same seed: every detail came out exaggerated, with hard edges and black dots. Such a run now gets other noise by itself, and so does *New Sound* with the seed of the old sound. The report says so
+- If a clip doesn't fit, the sampler says in your language what is missing. It was always English
+- *Copy for Discord* and the line of *Save Clip* work with a LoRA that only changes the sound
+- *Refiner* and *Decode* also take pictures made with a latent of ComfyUI's own nodes
+- *References* no longer says that nothing is connected although something is
+
 ## 2.9.10
 
 **New**

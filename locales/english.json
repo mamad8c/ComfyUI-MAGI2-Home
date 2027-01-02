@@ -591,7 +591,7 @@
    "lora_name": "A LoRA made for MAGI-2, from models/loras or models/magi2/loras.",
    "skip_layers": "Layers, 0 to 39, that the LoRA leaves unchanged, such as 0,1 or 0-1,38-39. 38:0.5 gives layer 38 half of the strength. auto: 0 and 1 for Alissonerdx's DMD2 v3 and v4, which gives a cleaner picture, none for other files. Empty: none.",
    "sound_strength": "How strongly the LoRA changes the sound: voices, noises, music. same: as strength_model. Or a number of its own: to soften only the picture, lower strength_model and write here the number it had before.",
-   "sound_when": "after the picture: four more steps make only the sound anew with this LoRA, for clearer speech. The picture stays exactly the same, no second file is needed, and 5 s at 896 x 512 took 30 s longer (RTX 5090). Experimental.",
+   "sound_when": "For a LoRA of the sound, with strength_model 0. beside the picture: only the sound changes, and the picture stays exactly as it is without the LoRA. Almost no extra time. after the picture: the same picture too, but four more steps make the sound anew. 5 s at 896 x 512 took 30 s longer (RTX 5090). Experimental.",
    "start_percent": "Where in the steps the LoRA begins, for any number of steps. 0: at the first step. 0.75: at step 4 of 4, or 7 of 8. The steps keep their length, unlike with first_step.",
    "strength_model": "How strongly the LoRA changes the clip. Lower it if the picture gets harsh. 0 switches it off. Costs no time."
   },
@@ -608,6 +608,7 @@
    "lora_name": "A LoRA made for MAGI-2, from models/loras or models/magi2/loras.",
    "skip_layers": "Layers, 0 to 39, that the LoRA leaves unchanged, such as 0,1 or 0-1,38-39. 38:0.5 gives layer 38 half of the strength. auto: 0 and 1 for Alissonerdx's DMD2 v3 and v4, which gives a cleaner picture, none for other files. Empty: none.",
    "sound_strength": "How strongly the LoRA changes the sound: voices, noises, music. same: as strength_model. Or a number of its own: to soften only the picture, lower strength_model and write here the number it had before.",
+   "sound_when": "For a LoRA of the sound, with strength_model 0. beside the picture: only the sound changes, and the picture stays exactly as it is without the LoRA. Almost no extra time. Needs cfg 1 and the sampler euler, dpmpp_2m, res_multistep or uni_pc. Experimental.",
    "start_percent": "Where in the steps the LoRA begins, for any number of steps. 0: at the first step. 0.75: at step 4 of 4, or 7 of 8. The steps keep their length, unlike with first_step.",
    "strength_model": "How strongly the LoRA changes the clip. Lower it if the picture gets harsh. 0 switches it off. Costs no time."
   },

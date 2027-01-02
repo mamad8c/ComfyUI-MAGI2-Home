@@ -33,8 +33,8 @@ app.registerExtension({
         const w = node.widgets.find(x => x.name === key), mine = value => typeof usual[key] === "string" ? String(value) : value;
         const filled = [before, ...key in now ? [was.ours] : []].some(values => key in values && w?.value === mine(values[key]));
         if (!w || w.value !== usual[key] && !filled) continue;       // somebody typed it
-        const value = key in now ? mine(now[key]) : usual[key];
-        if (w.value === value) continue;
+        const value = key in now ? mine(now[key]) : usual[key], choices = w.options?.values;
+        if (w.value === value || Array.isArray(choices) && !choices.includes(value)) continue;
         pairs.push([w, value]);
         old[key] = w.value;
       }

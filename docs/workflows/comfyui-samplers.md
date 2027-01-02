@@ -19,7 +19,7 @@ Both workflows are ready to run. In your own:
 
 | Pack | How it fits |
 |---|---|
-| ComfyUI's *Load LoRA*, rgthree's *Power Lora Loader* | Between *for KSampler* and your sampler. `strength_clip` changes nothing. [*Load LoRA (KSampler)*](lora-8-steps.md) can also leave out layers, which Alissonerdx's LoRA needs |
+| ComfyUI's *Load LoRA*, rgthree's *Power Lora Loader* | Between *for KSampler* and your sampler. `strength_clip` changes nothing. [*Load LoRA (KSampler)*](lora-8-steps.md) can also leave out layers, which Alissonerdx's LoRA needs. A LoRA of the sound whose header says *beside the picture* changes only the sound here too |
 | VideoHelperSuite | *Video Combine* takes `images`, `audio` and `fps` of *Decode*, the last one as `frame_rate`. *Load Video* gives `IMAGE` and `audio` to *Continue Clip* and *References*: set their `fps` to that of the video |
 | KJNodes | Its nodes for pictures, sizes and masks fit before and after ours. Its *DiT Block Lora Loader* has no effect on MAGI-2: use one of the loaders above |
 

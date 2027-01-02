@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.10</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.12</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -66,6 +66,7 @@
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
     <li><a href="workflows/still-pictures.html">Still pictures</a></li>
     <li><a href="workflows/night-list.html">Many clips overnight</a></li>
+    <li><a href="workflows/edit-picture.html">Edit a picture</a></li>
     <li><a href="workflows/fewer-experts.html">Less to read with fewer experts</a></li>
     <li><a href="workflows/lora-6-steps.html">6 steps with MAGI-2-Ludicrous</a></li>
    </ul>
@@ -137,6 +138,7 @@
 <p class="where reference">Reference</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#2912">2.9.12</a></li>
 <li class="l2"><a href="#2910">2.9.10</a></li>
 <li class="l2"><a href="#299">2.9.9</a></li>
 <li class="l2"><a href="#298">2.9.8</a></li>
@@ -175,6 +177,25 @@
 </ul>
 </details><div class="text">
 
+<h2 id="2912">2.9.12<a class="anchor" href="#2912" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li><a href="workflows/lora-8-steps.html#a-lora-for-the-sound">A LoRA for the sound, v3</a>: water, footsteps and other noises come out cleaner, and the picture stays exactly the same. It is in our workflows for 8 and 6 steps, and <em>Download</em> fetches it (491 MB)</li>
+<li><em>Load LoRA</em> and <em>Load LoRA (KSampler)</em>: with <code>sound_when</code> <em>beside the picture</em>, a LoRA changes only the sound. Our LoRA for the sound sets this by itself, in ComfyUI's own <em>Load LoRA</em> too</li>
+<li><a href="workflows/edit-picture.html"><em>Edit a picture by text</em></a>, a workflow in <em>Templates</em>: changes what you ask for and keeps the rest as it is, in 8 steps</li>
+<li><a href="workflows/still-pictures.html#several-at-once"><em>Text to picture, several at once</em></a>, a workflow in <em>Templates</em>: 4 pictures of 2048×2048 in 135 s, on an RTX 5090 with 94 GB of RAM</li>
+<li>Pictures up to 4096×4096. Before, everything came again after 1,920 pixels, for example a poster's title</li>
+<li><a href="workflows/refiner.html"><em>Refiner</em></a> makes a single picture larger too: 896×512 becomes 1920×1088</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>Edits above 1 megapixel stay close to your picture. Before, they came out harder, more so the larger they were</li>
+<li>A picture that MAGI-2 made, as a reference or first picture with the same seed: every detail came out exaggerated, with hard edges and black dots. Such a run now gets other noise by itself, and so does <em>New Sound</em> with the seed of the old sound. The report says so</li>
+<li>If a clip doesn't fit, the sampler says in your language what is missing. It was always English</li>
+<li><em>Copy for Discord</em> and the line of <em>Save Clip</em> work with a LoRA that only changes the sound</li>
+<li><em>Refiner</em> and <em>Decode</em> also take pictures made with a latent of ComfyUI's own nodes</li>
+<li><em>References</em> no longer says that nothing is connected although something is</li>
+</ul>
 <h2 id="2910">2.9.10<a class="anchor" href="#2910" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
@@ -875,6 +896,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#2912">2.9.12</a></li>
 <li class="l2"><a href="#2910">2.9.10</a></li>
 <li class="l2"><a href="#299">2.9.9</a></li>
 <li class="l2"><a href="#298">2.9.8</a></li>

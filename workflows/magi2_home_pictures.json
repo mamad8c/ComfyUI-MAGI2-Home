@@ -1,0 +1,600 @@
+{
+ "last_node_id": 11,
+ "last_link_id": 10,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MAGI2HomeLoadModel",
+   "pos": [
+    600,
+    110
+   ],
+   "size": [
+    520,
+    114
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeLoadModel"
+   },
+   "widgets_values": [
+    "auto",
+    "auto",
+    0,
+    -1,
+    -1.0,
+    0.0,
+    "auto",
+    3,
+    true,
+    true,
+    true,
+    1.0,
+    "auto"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "MAGI2HomeTextEncode",
+   "pos": [
+    60,
+    110
+   ],
+   "size": [
+    460,
+    560
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "references",
+     "type": "MAGI2_REFERENCES,MAGI2_REF_SPEC",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "text",
+     "type": "CONDITIONING,MAGI2_COND,MAGI2_TEXT",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeTextEncode"
+   },
+   "widgets_values": [
+    "qwen3.5_27b_w4a8_int.safetensors",
+    "A natural documentary photograph, 35 mm lens, soft morning light from a window on the left. A woman of about sixty with short grey hair, freckles and round wire glasses stands behind the counter of a small flower shop and ties a cream ribbon around a bouquet of yellow tulips with both hands. She wears a rust-red knitted cardigan over a white linen shirt and looks down at her hands with a slight smile. On the worn wooden counter lie scissors, green stems and a roll of brown paper. Real skin with fine wrinkles and pores, sharp wool, no retouching."
+   ]
+  },
+  {
+   "id": 3,
+   "type": "Wan22ImageToVideoLatent",
+   "pos": [
+    60,
+    740
+   ],
+   "size": [
+    460,
+    200
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 4
+    },
+    {
+     "name": "start_image",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Wan22ImageToVideoLatent"
+   },
+   "widgets_values": [
+    2048,
+    2048,
+    1,
+    1
+   ],
+   "title": "Size, up to 4096×4096"
+  },
+  {
+   "id": 4,
+   "type": "RepeatLatentBatch",
+   "pos": [
+    60,
+    990
+   ],
+   "size": [
+    460,
+    60
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RepeatLatentBatch"
+   },
+   "widgets_values": [
+    4
+   ],
+   "title": "How many pictures"
+  },
+  {
+   "id": 5,
+   "type": "VAELoader",
+   "pos": [
+    1200,
+    110
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      4,
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "wan2.2_vae.safetensors"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "MAGI2HomeKSampler",
+   "pos": [
+    1560,
+    110
+   ],
+   "size": [
+    360,
+    320
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "link": 2
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING,MAGI2_TEXT,MAGI2_COND",
+     "link": 3
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 6
+    },
+    {
+     "name": "ref_latents",
+     "type": "MAGI2_REF_LATENTS",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      7
+     ]
+    },
+    {
+     "name": "samples",
+     "type": "MAGI2_SAMPLES",
+     "links": []
+    },
+    {
+     "name": "report",
+     "type": "STRING",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeKSampler"
+   },
+   "widgets_values": [
+    42,
+    "fixed",
+    8,
+    "euler",
+    "simple",
+    1.0,
+    "balanced"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "PreviewAny",
+   "pos": [
+    1980,
+    355
+   ],
+   "size": [
+    380,
+    300
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "title": "Report"
+  },
+  {
+   "id": 8,
+   "type": "MAGI2HomeLoadLoRA",
+   "pos": [
+    1200,
+    230
+   ],
+   "size": [
+    320,
+    160
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeLoadLoRA"
+   },
+   "widgets_values": [
+    "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+    0.4,
+    "0,1",
+    1
+   ]
+  },
+  {
+   "id": 9,
+   "type": "VAEDecode",
+   "pos": [
+    1980,
+    110
+   ],
+   "size": [
+    380,
+    60
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 7
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 10,
+   "type": "SaveImage",
+   "pos": [
+    600,
+    560
+   ],
+   "size": [
+    520,
+    460
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 9
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "MAGI-2"
+   ]
+  },
+  {
+   "id": 11,
+   "type": "MarkdownNote",
+   "pos": [
+    -380,
+    100
+   ],
+   "size": [
+    380,
+    480
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "**4 pictures of 2048×2048 in one run**, each with its own seed: 42, 43, 44 and 45. 135 s on an RTX 5090 with 94 GB of RAM.\n\n**How many:** more at once take less time each, because they share the reading from the SSD.\n\n**To make one again:** its seed in *Sampler*, and 1 in *How many pictures*.\n\n**Size:** up to 4096×4096.\n\n**Clearer small writing in the background:** `steps` 16, and `strength_model` 0 in *Load LoRA*. Takes 235 s.\n\n**Cleaner wool and hair at full size:** choose *EntroPack 3.4* (213 GB) in *Load Model* if you have it. *QTIP Mix* (113 GB) makes them look slightly woven.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.9.12 of these nodes or newer."
+   ],
+   "title": "Note"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   8,
+   0,
+   "MAGI2_HOME_MODEL"
+  ],
+  [
+   2,
+   8,
+   0,
+   6,
+   0,
+   "MAGI2_HOME_MODEL"
+  ],
+  [
+   3,
+   2,
+   0,
+   6,
+   1,
+   "CONDITIONING,MAGI2_COND,MAGI2_TEXT"
+  ],
+  [
+   4,
+   5,
+   0,
+   3,
+   0,
+   "VAE"
+  ],
+  [
+   5,
+   3,
+   0,
+   4,
+   0,
+   "LATENT"
+  ],
+  [
+   6,
+   4,
+   0,
+   6,
+   2,
+   "LATENT"
+  ],
+  [
+   7,
+   6,
+   0,
+   9,
+   0,
+   "LATENT"
+  ],
+  [
+   8,
+   5,
+   0,
+   9,
+   1,
+   "VAE"
+  ],
+  [
+   9,
+   9,
+   0,
+   10,
+   0,
+   "IMAGE"
+  ],
+  [
+   10,
+   6,
+   2,
+   7,
+   0,
+   "STRING"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Write your prompt, choose size and number",
+   "bounding": [
+    40,
+    20,
+    500,
+    1060
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Press Download, then Run. Your pictures appear here",
+   "bounding": [
+    580,
+    20,
+    560,
+    1060
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Settings: leave these as they are for your first picture",
+   "bounding": [
+    1180,
+    20,
+    1200,
+    1060
+   ],
+   "color": "#444444",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "linearData": {
+   "inputs": [
+    [
+     2,
+     "prompt",
+     {
+      "height": 220
+     }
+    ],
+    [
+     3,
+     "width"
+    ],
+    [
+     3,
+     "height"
+    ],
+    [
+     4,
+     "amount"
+    ],
+    [
+     6,
+     "seed"
+    ],
+    [
+     6,
+     "steps"
+    ],
+    [
+     6,
+     "magi2_advisor"
+    ]
+   ],
+   "outputs": [
+    10
+   ]
+  }
+ },
+ "version": 0.4
+}

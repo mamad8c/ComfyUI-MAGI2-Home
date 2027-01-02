@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.10</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.12</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -66,6 +66,7 @@
     <li><a href="workflows/different-clips.html">Clips with different settings in one run</a></li>
     <li><a href="workflows/still-pictures.html">Still pictures</a></li>
     <li><a href="workflows/night-list.html">Many clips overnight</a></li>
+    <li><a href="workflows/edit-picture.html">Edit a picture</a></li>
     <li><a href="workflows/fewer-experts.html">Less to read with fewer experts</a></li>
     <li><a href="workflows/lora-6-steps.html">6 steps with MAGI-2-Ludicrous</a></li>
    </ul>
@@ -195,6 +196,7 @@
 </tbody>
 </table></div>
 <p>¹ RTX 5090 limited to 8 GB. A slower card takes longer. ² Limited to 24 GB. <a href="your-pc.html">Your PC</a> shows what fits.</p>
+<p><strong>A picture instead of a clip:</strong> <a href="workflows/still-pictures.html">from text</a>, or <a href="workflows/edit-picture.html">a change in yours</a>.</p>
 <p><strong>Seen a clip you like?</strong> The <a href="clips.html">gallery</a> has the prompt, the settings and the workflow of each.</p>
 <p><strong>On your own PC:</strong> <a href="workflows/text-to-video.html#fast-good-or-best"><em>Choose Quality</em></a> shows how long your clip takes with Fast, Good and Best.</p>
 <h2 id="from-a-text">From a text<a class="anchor" href="#from-a-text" aria-label="Link to this section">#</a></h2>
@@ -287,9 +289,15 @@
 <td role="cell" data-column="File"><a href="workflows/magi2_home_storyboard.json">Download</a></td>
 </tr>
 <tr role="row">
+<td role="cell" data-column=""><img src="workflows/magi2_home_pictures.webp" width="120" height="120" loading="lazy" alt=""></td>
+<td role="cell" data-column="Workflow"><strong><a href="workflows/still-pictures.html#several-at-once">Pictures from text, several at once</a></strong></td>
+<td role="cell" data-column="What it makes">up to 4096×4096, 8 steps</td>
+<td role="cell" data-column="File"><a href="workflows/magi2_home_pictures.json">Download</a></td>
+</tr>
+<tr role="row">
 <td role="cell" data-column=""><img src="workflows/magi2_home_still_picture.webp" width="120" height="120" loading="lazy" alt=""></td>
-<td role="cell" data-column="Workflow"><strong><a href="workflows/text-to-video.html">A still picture</a></strong></td>
-<td role="cell" data-column="What it makes">one picture: <code>seconds</code> at 0</td>
+<td role="cell" data-column="Workflow"><strong><a href="workflows/still-pictures.html#one-picture">A still picture</a></strong></td>
+<td role="cell" data-column="What it makes">one picture in 16 steps</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_still_picture.json">Download</a></td>
 </tr>
 <tr role="row">
@@ -316,6 +324,12 @@
 <td role="cell" data-column="Workflow"><strong><a href="workflows/first-picture.html">Image to video, from your photo</a></strong></td>
 <td role="cell" data-column="What it makes">your picture begins to move, 16 steps</td>
 <td role="cell" data-column="File"><a href="workflows/magi2_home_first_frame.json">Download</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column=""><img src="workflows/magi2_home_edit_picture.webp" width="120" height="120" loading="lazy" alt=""></td>
+<td role="cell" data-column="Workflow"><strong><a href="workflows/edit-picture.html">Edit a picture</a></strong></td>
+<td role="cell" data-column="What it makes">write what changes, the rest of your picture stays. 8 steps</td>
+<td role="cell" data-column="File"><a href="workflows/magi2_home_edit_picture.json">Download</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column=""><img src="workflows/magi2_home_first_frame_small_steps.webp" width="120" height="120" loading="lazy" alt=""></td>

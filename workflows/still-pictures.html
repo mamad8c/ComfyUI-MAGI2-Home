@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Still pictures · MAGI-2 Home</title>
-<meta name="description" content="MAGI-2 makes a picture instead of a clip when seconds in Empty Latent is 0. Several in one Run share the reading from the SSD: on an RTX 5090, two at...">
+<meta name="description" content="MAGI-2 also makes pictures from text, up to 4096×4096.">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/still-pictures.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Still pictures">
-<meta property="og:description" content="MAGI-2 makes a picture instead of a clip when seconds in Empty Latent is 0. Several in one Run share the reading from the SSD: on an RTX 5090, two at...">
+<meta property="og:description" content="MAGI-2 also makes pictures from text, up to 4096×4096.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css?46f12dab">
 <script src="../site.js?46f12dab" data-root="../"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.10</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.12</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -66,6 +66,7 @@
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
     <li><a href="still-pictures.html" aria-current="page">Still pictures</a></li>
     <li><a href="night-list.html">Many clips overnight</a></li>
+    <li><a href="edit-picture.html">Edit a picture</a></li>
     <li><a href="fewer-experts.html">Less to read with fewer experts</a></li>
     <li><a href="lora-6-steps.html">6 steps with MAGI-2-Ludicrous</a></li>
    </ul>
@@ -137,17 +138,80 @@
 <p class="where workflows">Make a clip</p>
 <h1 id="still-pictures">Still pictures</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#several-at-once">Several at once</a></li>
 <li class="l2"><a href="#one-picture">One picture</a></li>
 <li class="l2"><a href="#several-and-the-best-becomes-a-clip">Several, and the best becomes a clip</a></li>
 <li class="l2"><a href="#as-a-reference">As a reference</a></li>
 </ul>
 </details><div class="text">
 
-<p>MAGI-2 makes a picture instead of a clip when <code>seconds</code> in <em>Empty Latent</em> is 0. Several in one Run share the reading from the SSD: on an RTX 5090, two at 896×512 took 14.6 s per step, one took 14.3 s.</p>
-<p><img src="../samples/still_picture.webp" alt="A woman in a green wool hat smiles at the camera, behind her stands a moose in a snowy forest" /></p>
-<p><em>896×512, 16 steps, seed 42. RTX 5090: 4 min 6 s.</em></p>
+<p>MAGI-2 also makes pictures from text, up to 4096×4096.</p>
+<p><img src="../samples/pictures.webp" alt="A florist with short grey hair and round glasses ties a ribbon around yellow tulips" /></p>
+<p><em>Made at 4096×4096 in 8 steps.</em></p>
+<div class="table" tabindex="0" role="region" aria-label="Table: You want, Workflow"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">You want</th>
+<th role="columnheader">Workflow</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="You want">several pictures, or large ones</td>
+<td role="cell" data-column="Workflow"><a href="#several-at-once">Text to picture, several at once</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="You want">one picture with the small weights, <em>QTIP Mix</em></td>
+<td role="cell" data-column="Workflow"><a href="#one-picture">One still picture</a>: it takes longer, and wool and hair look cleaner</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="You want">a picture that becomes a clip</td>
+<td role="cell" data-column="Workflow"><a href="#several-and-the-best-becomes-a-clip">Pictures first, then a clip</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="You want">to change a picture</td>
+<td role="cell" data-column="Workflow"><a href="edit-picture.html">Edit a picture</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="several-at-once">Several at once<a class="anchor" href="#several-at-once" aria-label="Link to this section">#</a></h2>
+<div class="get"><a class="button" href="magi2_home_pictures.json" download aria-label="Download workflow magi2_home_pictures.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_pictures.json</code> In <em>Templates</em>: <em>MAGI-2 Text to picture, several at once</em></span></div>
+<ol>
+<li>Write your prompt.</li>
+<li>Choose the size, and the number in <em>How many pictures</em>.</li>
+<li>Press Run.</li>
+</ol>
+<p>4 pictures of 2048×2048 take 135 s on an RTX 5090 with 94 GB of RAM, with the weights <a href="../weights.html#entropack"><em>EntroPack 3.4</em></a>.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: To get, Change"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">To get</th>
+<th role="columnheader">Change</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="To get">Other pictures</td>
+<td role="cell" data-column="Change"><code>seed</code> in <em>Sampler</em>. The first picture gets this number, the next ones the numbers after it</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="To get">One of them again</td>
+<td role="cell" data-column="Change">Its seed in <em>Sampler</em>, and 1 in <em>How many pictures</em></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="To get">Clearer small writing in the background</td>
+<td role="cell" data-column="Change"><code>steps</code> 16, and <code>strength_model</code> 0 in <em>Load LoRA</em>: 235 s instead of 135 s</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="To get">Cleaner wool and hair at full size</td>
+<td role="cell" data-column="Change"><em>EntroPack 3.4</em> (213 GB) in <em>Load Model</em>, if you have it. <em>QTIP Mix</em> (113 GB) makes them look slightly woven</td>
+</tr>
+</tbody>
+</table></div>
+<p>It needs 8 steps instead of 16 thanks to a <a href="lora-8-steps.html">LoRA</a>, a small file that changes the model, here at a strength of 0.4.</p>
 <h2 id="one-picture">One picture<a class="anchor" href="#one-picture" aria-label="Link to this section">#</a></h2>
 <div class="get"><a class="button" href="magi2_home_still_picture.json" download aria-label="Download workflow magi2_home_still_picture.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_still_picture.json</code> In <em>Templates</em>: <em>MAGI-2 One still picture</em></span></div><a class="shot" href="../pictures/magi2_home_still_picture-large.webp"><img src="../pictures/magi2_home_still_picture.webp" width="3000" height="1164" alt="magi2_home_still_picture.json as it looks in ComfyUI"><span>Open large picture</span></a>
+<p>16 steps without a LoRA. In any other workflow, <code>seconds</code> at 0 in <em>Empty Latent</em> makes a picture instead of a clip.</p>
 <h2 id="several-and-the-best-becomes-a-clip">Several, and the best becomes a clip<a class="anchor" href="#several-and-the-best-becomes-a-clip" aria-label="Link to this section">#</a></h2>
 <div class="get"><a class="button" href="magi2_home_choose_picture.json" download aria-label="Download workflow magi2_home_choose_picture.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_choose_picture.json</code> In <em>Templates</em>: <em>MAGI-2 Pictures first, then a clip</em></span></div>
 <ol>
@@ -197,6 +261,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/workflows/still-pictures.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#several-at-once">Several at once</a></li>
 <li class="l2"><a href="#one-picture">One picture</a></li>
 <li class="l2"><a href="#several-and-the-best-becomes-a-clip">Several, and the best becomes a clip</a></li>
 <li class="l2"><a href="#as-a-reference">As a reference</a></li>

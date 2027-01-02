@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.10</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.12</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -66,6 +66,7 @@
     <li><a href="different-clips.html">Clips with different settings in one run</a></li>
     <li><a href="still-pictures.html">Still pictures</a></li>
     <li><a href="night-list.html">Many clips overnight</a></li>
+    <li><a href="edit-picture.html">Edit a picture</a></li>
     <li><a href="fewer-experts.html">Less to read with fewer experts</a></li>
     <li><a href="lora-6-steps.html">6 steps with MAGI-2-Ludicrous</a></li>
    </ul>
@@ -208,18 +209,25 @@
 </code></pre>
 <p>The numbers are noise levels, from 1, pure noise, to 0, the finished clip. A set works in the steps that begin between its two numbers. With 4 steps, these begin at 1, 0.955, 0.875 and 0.7, so here <code>last.safetensors</code> makes step 4. The top of <code>engine/lora_sets.py</code> describes the format.</p>
 <h2 id="a-lora-for-the-sound">A LoRA for the sound<a class="anchor" href="#a-lora-for-the-sound" aria-label="Link to this section">#</a></h2>
-<p>Experimental v1. It aims at clearer voices and fuller footsteps. In some scenes the gain is still small, and a slightly metallic echo can remain. <a href="https://huggingface.co/Mamad8/MAGI-2-sound-lora">Listen to four scenes, before and after</a></p>
+<p>Water, footsteps and other noises come out cleaner. The picture stays exactly the same. <a href="https://huggingface.co/Mamad8/MAGI-2-sound-lora">Listen: before and after</a></p>
+<p>Our workflows for 8 and for <a href="lora-6-steps.html">6 steps</a> have it already, as <em>Sound LoRA</em>. <em>Download</em> fetches it (491 MB). To run without it, press Ctrl+B on it.</p>
+<p>In a workflow of your own:</p>
 <ol>
-<li>Put <a href="https://huggingface.co/Mamad8/MAGI-2-sound-lora/resolve/0a7f47f6c601e4fbdc458df564be0251fec748ba/magi2_sound_lora_v1_experimental_mamad8.safetensors">magi2_sound_lora_v1_experimental_mamad8.safetensors</a> (123 MB) into <code>models/loras</code> and press R.</li>
-<li>Add a second <em>Load LoRA</em> behind the first and choose the file. <code>strength_model</code> goes to 0 and <code>sound_strength</code> to 1 by themselves.</li>
+<li>Put <a href="https://huggingface.co/Mamad8/MAGI-2-sound-lora/resolve/cda6aa1d42cb3b7be1a7cf2d529503c9f5cc45b5/magi2_sound_lora_v3_mamad8.safetensors">magi2_sound_lora_v3_mamad8.safetensors</a> into <code>models/loras</code> and press R.</li>
+<li>Add a second <em>Load LoRA</em> behind the first and choose the file. It sets itself. ComfyUI's own <em>Load LoRA</em> works too.</li>
 </ol>
-<p>The picture changes a little too, because MAGI-2 makes picture and sound together. The loudness can change by up to 5 dB.</p>
-<p><strong>To keep the picture exactly as it is,</strong> open the advanced settings of this <em>Load LoRA</em> and set <code>sound_when</code> to <em>after the picture</em> (experimental). The clip is made without the LoRA, then four more steps make only the sound anew with the same file. 5 s at 896×512 took 30 s longer (RTX 5090). Quiet noises, such as paper or the room, can get quieter.</p>
+<p>A step takes 0.3 to 0.4 s longer (5 s at 896×512, RTX 5090).</p>
+<p><strong>How it works:</strong> MAGI-2 makes two sounds in the same steps, one without and one with the LoRA. The picture goes with the first, and you get the second.</p>
+<p><code>sound_when</code> has two other choices:</p>
+<ul>
+<li><em>with the picture</em>: one sound for both, so the picture changes a little. ComfyUI's other samplers and a <code>cfg</code> above 1 always work like this for now</li>
+<li><em>after the picture</em>: four more steps at the end make only the sound anew. 5 s at 896×512 took 30 s longer (RTX 5090)</li>
+</ul>
 <h2 id="other-loras">Other LoRAs<a class="anchor" href="#other-loras" aria-label="Link to this section">#</a></h2>
 <p><em>Load LoRA</em> takes every LoRA made for MAGI-2, without converting it. Put several nodes in a row to combine them. For ComfyUI's <em>KSampler</em>, use <em>MAGI-2 Home Load LoRA (KSampler)</em>.</p>
 <p><a href="lora-6-steps.html">MAGI-2-Ludicrous</a> by RadixArk needs only 6 steps.</p>
 <p>Alissonerdx's newer v4, <code>magi2_dmd2_v4_4-6step_WIP_g0120</code>, makes darker clips than v3. The <a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main/loras">current v3</a>, 113 MB, has the same name as ours and lacks layers 0, 1, 38 and 39.</p>
-<p>If you make LoRAs: write <code>&quot;use&quot;: &quot;strength_model 0.8, first_step 5&quot;</code> into the header of the file (<code>__metadata__</code>), and <em>Load LoRA</em> fills these values in when somebody chooses it.</p>
+<p>If you make LoRAs: write <code>&quot;use&quot;: &quot;strength_model 0.8, first_step 5&quot;</code> into the header of the file (<code>__metadata__</code>), and <em>Load LoRA</em> fills these values in when somebody chooses it. For a LoRA of the sound: <code>&quot;strength_model 0, sound_strength 1, sound_when beside the picture&quot;</code>.</p>
 <h2 id="problems">Problems<a class="anchor" href="#problems" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Skin looks like plastic.</strong> That's the LoRA. Press Ctrl+B on <em>Load LoRA</em> and set <code>steps</code> to 16. If that takes too long, keep 8 steps and try <code>strength_model</code> 0.4.</li>

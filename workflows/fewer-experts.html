@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.12</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.13</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -165,8 +165,12 @@
 <td role="cell" data-column="What it does">every expert, as before</td>
 </tr>
 <tr role="row">
+<td role="cell" data-column="experts">half</td>
+<td role="cell" data-column="What it does">every step uses half: those that the step before asked for most, in any 2 seconds of the picture, in the sound or in the text. What is still needed stays in RAM, so only new ones are read. The first step uses those that other clips needed most, or all if there are references or given pictures</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="experts">auto</td>
-<td role="cell" data-column="What it does">the first two steps use all. Every other one uses half: those that the step before asked for most, in any 2 seconds of the picture, in the sound or in the text. What is still needed stays in RAM, so only new ones are read</td>
+<td role="cell" data-column="What it does">the same as half, but the first two steps use all</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="experts">75%, 50%</td>
@@ -208,7 +212,35 @@
 </tbody>
 </table></div>
 <p>For a single shot, take <em>auto</em>: in this clip, nothing was lost to the eye or ear. With 50%, skin gets smoother, and eyes and hair lose detail.</p>
-<p>A film of 30 seconds with several shots at 720×512, with <em>Small Steps</em>, took 258 instead of 298 seconds with auto. But one hard cut became a dissolve, a fast movement blurred, and a second ribbon crossed the picture. For such films, stay with <em>all</em>.</p>
+<p>Another clip with INT8 ConvRot and MAGI-2-Ludicrous in 6 steps: 5 seconds at 896×512, RTX 5090, 94 GB of RAM.</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: experts, From Run to the video, Read in a step"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader"><code>experts</code></th>
+<th style="text-align:right">From Run to the video</th>
+<th style="text-align:right">Read in a step</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="experts">all</td>
+<td role="cell" data-column="From Run to the video" style="text-align:right">189 s</td>
+<td role="cell" data-column="Read in a step" style="text-align:right">407 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="experts">auto</td>
+<td role="cell" data-column="From Run to the video" style="text-align:right">133 s</td>
+<td role="cell" data-column="Read in a step" style="text-align:right">443 and 409, then 179 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="experts">half</td>
+<td role="cell" data-column="From Run to the video" style="text-align:right">90 s</td>
+<td role="cell" data-column="Read in a step" style="text-align:right">181 GB</td>
+</tr>
+</tbody>
+</table></div>
+<p>Of eight clips with <em>half</em>, seven were about as good as with all experts, with a little less contrast. In the other one, the face of a running woman broke.</p>
+<p>A film of 30 seconds with several shots at 720×512, with <em>Small Steps</em>, took 258 instead of 298 seconds with auto. But one hard cut became a dissolve, a fast movement blurred, and a second ribbon crossed the picture. With half, five cuts became dissolves. For such films, stay with <em>all</em>.</p>
 <p>If the card sets the pace on your PC, or all weights fit in RAM, fewer experts save little. The report says how long the card waited for the SSD.</p>
 <p>With more RAM, <em>auto</em> reads less, because what is still needed stays there. Calculated, not measured: with 57 GB of RAM for experts, a step reads 10 to 13 GB from the third step on.</p>
 <h2 id="a-smaller-download">A smaller download<a class="anchor" href="#a-smaller-download" aria-label="Link to this section">#</a></h2>

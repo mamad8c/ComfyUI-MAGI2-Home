@@ -1,6 +1,6 @@
 {
- "last_node_id": 24,
- "last_link_id": 28,
+ "last_node_id": 25,
+ "last_link_id": 29,
  "nodes": [
   {
    "id": 1,
@@ -147,7 +147,7 @@
    "type": "VAELoader",
    "pos": [
     1560,
-    640
+    850
    ],
    "size": [
     420,
@@ -185,7 +185,7 @@
    ],
    "size": [
     420,
-    120
+    160
    ],
    "flags": {},
    "order": 4,
@@ -210,10 +210,57 @@
     "Node name for S&R": "MAGI2HomeLoadLoRA"
    },
    "widgets_values": [
-    "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
-    0.8,
-    "0,1,38,39"
+    "magi2_ludicrous_preview_lora_bf16.safetensors",
+    1.0,
+    "",
+    1
    ]
+  },
+  {
+   "id": 25,
+   "type": "MAGI2HomeLoadLoRA",
+   "pos": [
+    1560,
+    310
+   ],
+   "size": [
+    420,
+    190
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MAGI2_HOME_MODEL",
+     "links": [
+      29
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MAGI2HomeLoadLoRA"
+   },
+   "widgets_values": [
+    "magi2_sound_lora_v3_mamad8.safetensors",
+    0,
+    "",
+    1,
+    10000,
+    "1",
+    0,
+    1,
+    "beside the picture"
+   ],
+   "title": "Sound LoRA"
   },
   {
    "id": 6,
@@ -299,14 +346,14 @@
      "sampler_name": "euler",
      "scheduler": "simple",
      "quality": "balanced",
-     "bits": "2.25*8"
+     "bits": "4*6"
     }
    },
    "widgets_values": [
     "enable",
     42,
     "fixed",
-    8,
+    6,
     1.0,
     "euler",
     "simple",
@@ -314,7 +361,7 @@
     10000,
     "disable",
     "balanced",
-    "2.25*8",
+    "4*6",
     7.0,
     3.0
    ]
@@ -516,7 +563,7 @@
    ],
    "size": [
     320,
-    620
+    740
    ],
    "flags": {},
    "order": 10,
@@ -526,7 +573,7 @@
    "title": "Note",
    "properties": {},
    "widgets_values": [
-    "Our best workflow: 30 seconds with sound in one go, 720×512, 8 steps.\n\n**Your first clip**\n\n1. Press *Download* in *Load Model*.\n2. Press *Only shot 1* in *Empty Latent*: 8 of the 30 seconds.\n3. Press *Run*. *Sampler* shows how long it takes on your PC.\n\nThe video appears in *Save Video* and in ComfyUI's folder `output/video`.\n\n**Your own clip:** keep the form of the prompt. Say who is in it, where, what one hears, then each shot with its times.\n\n**Your own people and voice:** press a name under the prompt and choose a picture or a sound. Then press *Use the picture*.\n\n**Your own first picture, last picture or sound:** press it in *Empty Latent*.\n\n**Go on from a clip:** press *Continue it* under the finished clip.\n\n**Faster:** `first_step` 2 in *Attention*, or fewer seconds.\n\n**More detail:** 1280×720.\n\n**More natural skin:** press Ctrl+B on *Load LoRA* and set `steps` to 16. It takes about twice as long.\n\nNeeds version 2.9.6 of these nodes or newer."
+    "Our best workflow: 30 seconds with sound in one go, 720×512, 6 steps.\n\n**Your first clip**\n\n1. Press *Download* in *Load Model*.\n2. Press *Only shot 1* in *Empty Latent*: 8 of the 30 seconds.\n3. Press *Run*. *Sampler* shows how long it takes on your PC.\n\nThe video appears in *Save Video* and in ComfyUI's folder `output/video`.\n\n**Your own clip:** keep the form of the prompt. Say who is in it, where, what one hears, then each shot with its times.\n\n**Your own people and voice:** press a name under the prompt and choose a picture or a sound. Then press *Use the picture*.\n\n**Your own first picture, last picture or sound:** press it in *Empty Latent*.\n\n**Go on from a clip:** press *Continue it* under the finished clip.\n\n**Faster:** `first_step` 2 in *Attention*, or fewer seconds.\n\n**More detail:** 1280×720.\n\n**More natural skin:** press Ctrl+B on *Load LoRA* and set `steps` to 16. It takes about three times as long.\n\n**Slow SSD and our own weights:** set `bits` in *Sampler* to 2.25*6.\n\n*Sound LoRA* makes water, footsteps and other noises cleaner. The picture stays exactly the same. To run without it, press Ctrl+B on it.\n\nNeeds version 2.9.12 of these nodes or newer."
    ]
   },
   {
@@ -534,20 +581,20 @@
    "type": "MAGI2HomeAttention",
    "pos": [
     1560,
-    300
+    540
    ],
    "size": [
     420,
     270
    ],
    "flags": {},
-   "order": 11,
+   "order": 12,
    "mode": 0,
    "inputs": [
     {
      "name": "model",
      "type": "MAGI2_HOME_MODEL",
-     "link": 11
+     "link": 29
     }
    ],
    "outputs": [
@@ -568,7 +615,7 @@
     -1.0,
     0.0,
     "auto",
-    5,
+    4,
     10000,
     "auto"
    ]
@@ -658,7 +705,7 @@
     "Node name for S&R": "MAGI2HomeSmallSteps"
    },
    "widgets_values": [
-    6,
+    4,
     0.75,
     "wan2.2_latent_upscaler_v4_mamad8.safetensors",
     0.0,
@@ -1165,7 +1212,7 @@
    11,
    5,
    0,
-   12,
+   25,
    0,
    "MAGI2_HOME_MODEL"
   ],
@@ -1304,6 +1351,14 @@
    19,
    4,
    "AUDIO"
+  ],
+  [
+   29,
+   25,
+   0,
+   12,
+   0,
+   "MAGI2_HOME_MODEL"
   ]
  ],
  "groups": [

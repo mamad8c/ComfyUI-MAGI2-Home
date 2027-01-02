@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.12</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.13</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -365,7 +365,7 @@
 <td role="cell" data-column="Setting"><code>ssd_gb_s</code> ᴬ</td>
 <td role="cell" data-column="Default">0</td>
 <td role="cell" data-column="Range">0 to 100, steps of 0.1</td>
-<td role="cell" data-column="What it does">The SSD's speed, for planning. 0: measured for 1.5 s, once, and remembered in <code>user/magi2_home/ssd.json</code>. If a clip shows another speed, the next one measures again</td>
+<td role="cell" data-column="What it does">The SSD's speed, for planning. 0: measured once, in a few seconds, and remembered in <code>user/magi2_home/ssd.json</code>. The test also finds the fastest way to read your SSD. If a clip shows another speed, the next one measures again</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>read_ahead</code> ᴬ</td>
@@ -442,8 +442,8 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>experts</code> ᴬ (<code>keep_experts</code>)</td>
 <td role="cell" data-column="Default">all</td>
-<td role="cell" data-column="Range">all, auto, 75%, 50%</td>
-<td role="cell" data-column="What it does">Experimental. How many of the model's experts are used. With fewer, less is read from the SSD, but the clip comes out differently and details may suffer. For single shots. In stories with several shots, cuts can blur. Clips that go on from another one can get light dots with 50%: take 75% or more there. auto: the first two steps use all, every other one the half that the step before asked for most. 75%, 50%: those that other clips needed most. Not with EntroPack. <a href="../workflows/fewer-experts.html">Fewer experts</a></td>
+<td role="cell" data-column="Range">all, half, auto, 75%, 50%</td>
+<td role="cell" data-column="What it does">Experimental. How many of the model's experts are used. With fewer, less is read from the SSD, but the clip comes out differently and details may suffer. For single shots. In stories with several shots, cuts can blur. Clips that go on from another one can get light dots with 50%: take 75% or more there. half: every step uses the half that it needs most. auto: the same, but the first two steps use all. 75%, 50%: those that other clips needed most. Not with EntroPack. <a href="../workflows/fewer-experts.html">Fewer experts</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>experts_per_token</code> ᴬ (<code>top_k</code>)</td>
@@ -3156,7 +3156,7 @@
 <td role="cell" data-column="Setting"><code>clean_cuts</code> ᴬ</td>
 <td role="cell" data-column="Default">on, in older workflows off</td>
 <td role="cell" data-column="Range">on, off</td>
-<td role="cell" data-column="What it does">Where one shot changes to the next, up to 7 pictures can show both over each other: where that is clear, the nearest clean picture takes their place. Off keeps short dissolves</td>
+<td role="cell" data-column="What it does">Where one shot changes to the next, some pictures can show both over each other, or a crossfade of up to a second comes that nobody asked for: where that is clear, clean pictures beside them take their place. A crossfade that your prompt asks for stays. Off keeps them all</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>tile_size</code> ᴬ</td>

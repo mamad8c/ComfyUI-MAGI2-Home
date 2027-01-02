@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.12</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.13</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -216,7 +216,7 @@
 <li>Put <a href="https://huggingface.co/Mamad8/MAGI-2-sound-lora/resolve/cda6aa1d42cb3b7be1a7cf2d529503c9f5cc45b5/magi2_sound_lora_v3_mamad8.safetensors">magi2_sound_lora_v3_mamad8.safetensors</a> into <code>models/loras</code> and press R.</li>
 <li>Add a second <em>Load LoRA</em> behind the first and choose the file. It sets itself. ComfyUI's own <em>Load LoRA</em> works too.</li>
 </ol>
-<p>A step takes 0.3 to 0.4 s longer (5 s at 896×512, RTX 5090).</p>
+<p>8 steps take 1.4 s longer (5 s at 896×512, RTX 5090).</p>
 <p><strong>How it works:</strong> MAGI-2 makes two sounds in the same steps, one without and one with the LoRA. The picture goes with the first, and you get the second.</p>
 <p><code>sound_when</code> has two other choices:</p>
 <ul>

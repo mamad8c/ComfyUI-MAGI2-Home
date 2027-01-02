@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>The main workflow · MAGI-2 Home</title>
-<meta name="description" content="You write what happens, MAGI-2 makes up to 30 seconds of video with sound in one go: 720×512, 8 steps with Alissonerdx&#39;s LoRA.">
+<meta name="description" content="You write what happens, MAGI-2 makes up to 30 seconds of video with sound in one go: 720×512, 6 steps with MAGI-2-Ludicrous, and our LoRA for the sound.">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/workflows/main.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The main workflow">
-<meta property="og:description" content="You write what happens, MAGI-2 makes up to 30 seconds of video with sound in one go: 720×512, 8 steps with Alissonerdx&#39;s LoRA.">
+<meta property="og:description" content="You write what happens, MAGI-2 makes up to 30 seconds of video with sound in one go: 720×512, 6 steps with MAGI-2-Ludicrous, and our LoRA for the sound.">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css?46f12dab">
 <script src="../site.js?46f12dab" data-root="../"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.12</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.13</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -149,9 +149,9 @@
 </ul>
 </details><div class="text">
 
-<p>You write what happens, MAGI-2 makes up to 30 seconds of video with sound in one go: 720×512, 8 steps with <a href="lora-8-steps.html">Alissonerdx's LoRA</a>.</p>
+<p>You write what happens, MAGI-2 makes up to 30 seconds of video with sound in one go: 720×512, 6 steps with <a href="lora-6-steps.html">MAGI-2-Ludicrous</a>, and our <a href="lora-8-steps.html#a-lora-for-the-sound">LoRA for the sound</a>.</p>
 <video controls loop playsinline preload="none" width="720" height="512" poster="../samples/summer_games-still.webp" aria-label="Four neighbours blow soap bubbles, race on office chairs and catch a rubber duck as big as an armchair" src="../samples/summer_games.mp4"></video>
-<p>Made with this workflow in 5 minutes on an RTX 5090. <a href="../clips.html#neighbours-summer-games-30-seconds">Settings</a></p>
+<p>Made with this workflow in 4 min 33 s on an RTX 5090. <a href="../clips.html#neighbours-summer-games-30-seconds">Settings</a></p>
 <div class="get"><a class="button" href="magi2_home_main.json" download aria-label="Download workflow magi2_home_main.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download workflow</a><span><code>magi2_home_main.json</code> In <em>Templates</em>: <em>MAGI-2 Main workflow</em></span></div><a class="shot" href="../pictures/magi2_home_main-large.webp"><img src="../pictures/magi2_home_main.webp" width="3000" height="1515" alt="magi2_home_main.json as it looks in ComfyUI"><span>Open large picture</span></a>
 <p><strong>You need</strong> an NVIDIA card with 12 GB or more, 24 GB of RAM and 140 GB on an SSD. <a href="../weights.html">Other weights</a></p>
 <h2 id="steps">Steps<a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
@@ -174,43 +174,43 @@
 <tbody>
 <tr role="row">
 <td role="cell" data-column="Card">RTX 5090</td>
-<td role="cell" data-column="8 seconds">2 min 20 s</td>
-<td role="cell" data-column="30 seconds">4 min 40 s</td>
+<td role="cell" data-column="8 seconds">1 min 30 s</td>
+<td role="cell" data-column="30 seconds">4 min</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">RTX 4090</td>
-<td role="cell" data-column="8 seconds">2 min 45 s</td>
-<td role="cell" data-column="30 seconds">6 min 20 s</td>
+<td role="cell" data-column="8 seconds">1 min 55 s</td>
+<td role="cell" data-column="30 seconds">5 min 20 s</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">RTX 5080</td>
-<td role="cell" data-column="8 seconds">2 min 45 s</td>
-<td role="cell" data-column="30 seconds">10 min</td>
+<td role="cell" data-column="8 seconds">2 min 10 s</td>
+<td role="cell" data-column="30 seconds">8 min</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">RTX 5070 Ti</td>
-<td role="cell" data-column="8 seconds">2 min 55 s</td>
-<td role="cell" data-column="30 seconds">11 min</td>
+<td role="cell" data-column="8 seconds">2 min 30 s</td>
+<td role="cell" data-column="30 seconds">9 min</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">RTX 4080</td>
-<td role="cell" data-column="8 seconds">3 min 30 s</td>
-<td role="cell" data-column="30 seconds">14 min</td>
+<td role="cell" data-column="8 seconds">2 min 50 s</td>
+<td role="cell" data-column="30 seconds">11 min</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">RTX 3090</td>
-<td role="cell" data-column="8 seconds">4 min 5 s</td>
-<td role="cell" data-column="30 seconds">15 min</td>
+<td role="cell" data-column="8 seconds">3 min 25 s</td>
+<td role="cell" data-column="30 seconds">12 min</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">RTX 4060 Ti, 16 GB</td>
-<td role="cell" data-column="8 seconds">6 min</td>
-<td role="cell" data-column="30 seconds">29 min</td>
+<td role="cell" data-column="8 seconds">5 min</td>
+<td role="cell" data-column="30 seconds">22 min</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Card">RTX 3060, 12 GB</td>
-<td role="cell" data-column="8 seconds">11 min</td>
-<td role="cell" data-column="30 seconds">55 min, with nothing else on the card</td>
+<td role="cell" data-column="8 seconds">9 min</td>
+<td role="cell" data-column="30 seconds">with nothing else on the card</td>
 </tr>
 </tbody>
 </table></div>
@@ -329,7 +329,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="">more natural skin</td>
-<td role="cell" data-column="Setting"><code>steps</code> 16, and <em>Load LoRA</em> switched off with Ctrl+B: about twice the time</td>
+<td role="cell" data-column="Setting"><code>steps</code> 16, and <em>Load LoRA</em> switched off with Ctrl+B: about three times the time</td>
 <td role="cell" data-column="Node"><em>Sampler (Advanced)</em></td>
 </tr>
 <tr role="row">
@@ -359,20 +359,26 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>strength_model</code>, <code>skip_layers</code></td>
 <td role="cell" data-column="Node"><em>Load LoRA</em></td>
-<td role="cell" data-column="Value">0.8, <code>0,1,38,39</code></td>
-<td role="cell" data-column="Why">with the LoRA, 8 steps are enough</td>
+<td role="cell" data-column="Value">1, empty</td>
+<td role="cell" data-column="Why">with <a href="lora-6-steps.html">MAGI-2-Ludicrous</a>, 6 steps are enough</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Setting"><code>strength_model</code>, <code>sound_when</code></td>
+<td role="cell" data-column="Node"><em>Sound LoRA</em></td>
+<td role="cell" data-column="Value">1, <em>beside the picture</em></td>
+<td role="cell" data-column="Why">cleaner water, footsteps and other noises. The picture stays the same</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>method</code>, <code>first_step</code></td>
 <td role="cell" data-column="Node"><em>Attention</em></td>
-<td role="cell" data-column="Value"><code>mamad 0.5</code>, 5</td>
-<td role="cell" data-column="Why">the early steps decide what happens and see everything, <a href="attention.html#mamad-attn">Mamad-Attn</a> from step 5 saves time</td>
+<td role="cell" data-column="Value"><code>mamad 0.5</code>, 4</td>
+<td role="cell" data-column="Why">the early steps decide what happens and see everything, <a href="attention.html#mamad-attn">Mamad-Attn</a> from step 4 saves time</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>small_steps</code>, <code>scale</code></td>
 <td role="cell" data-column="Node">the two <em>Small Steps</em></td>
-<td role="cell" data-column="Value">1 and 0.5, then 6 and 0.75</td>
-<td role="cell" data-column="Why">step 1 at half the size, steps 2 to 6 at three quarters: this saves time too</td>
+<td role="cell" data-column="Value">1 and 0.5, then 4 and 0.75</td>
+<td role="cell" data-column="Why">step 1 at half the size, steps 2 to 4 at three quarters: this saves time too</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>upscaler</code></td>
@@ -389,8 +395,8 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>steps</code>, <code>bits</code></td>
 <td role="cell" data-column="Node"><em>Sampler (Advanced)</em></td>
-<td role="cell" data-column="Value">8, <code>2.25*8</code></td>
-<td role="cell" data-column="Why">2.25 bits per weight in every step</td>
+<td role="cell" data-column="Value">6, <code>4*6</code></td>
+<td role="cell" data-column="Why">4 bits per weight in every step, if the file has them. On a slow SSD: <code>2.25*6</code></td>
 </tr>
 </tbody>
 </table></div>

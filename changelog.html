@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.12</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.13</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -138,6 +138,7 @@
 <p class="where reference">Reference</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#2913">2.9.13</a></li>
 <li class="l2"><a href="#2912">2.9.12</a></li>
 <li class="l2"><a href="#2910">2.9.10</a></li>
 <li class="l2"><a href="#299">2.9.9</a></li>
@@ -177,6 +178,21 @@
 </ul>
 </details><div class="text">
 
+<h2 id="2913">2.9.13<a class="anchor" href="#2913" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li><em>Load Model</em>: with <code>experts</code> on <em>half</em>, every step reads only the half of the experts that it needs most. 5 seconds at 896×512 took 90 instead of 189 seconds, with INT8 ConvRot and MAGI-2-Ludicrous on an RTX 5090. For single shots: fast faces can break, and cuts can blur. <a href="workflows/fewer-experts.html">Fewer experts</a></li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>The main workflow makes 30 seconds in 6 steps instead of 8, with MAGI-2-Ludicrous, and has the LoRA for the sound. It's faster, and water, footsteps and other noises are cleaner. Workflows that you saved stay as they are</li>
+<li>The SSD is read in the way that is fastest on your PC. The first clip tries several ways, and the console shows their speeds</li>
+<li><em>Decode</em>: a crossfade between two shots that nobody asked for becomes a clean cut, up to a second long. One that your prompt asks for stays. To keep them all: <code>clean_cuts</code> off</li>
+<li>The line of each step says what the SSD really gave in it, such as <em>SSD 3.8 GB/s in this step (6.7 measured)</em>. Until now it was the speed from the test or from <code>ssd_gb_s</code>. The line that opens in the sampler shows it too</li>
+<li>The list of <em>Download</em> says in your language what each file does</li>
+<li>Notes and titles of our workflows are in your language again after a slow start of the page. One slow answer had left them in English until the next reload</li>
+<li><em>8 steps</em> and <em>6 steps</em>: <em>Load VAE</em> is no longer hidden while the sound LoRA is missing</li>
+</ul>
 <h2 id="2912">2.9.12<a class="anchor" href="#2912" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
@@ -896,6 +912,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#2913">2.9.13</a></li>
 <li class="l2"><a href="#2912">2.9.12</a></li>
 <li class="l2"><a href="#2910">2.9.10</a></li>
 <li class="l2"><a href="#299">2.9.9</a></li>

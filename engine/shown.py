@@ -128,13 +128,13 @@ def keep(graph, node, run, reports):
 
 
 def _versions(graph, nodes, count):
-    """v3 for a file like magi2_dmd2_v3_….safetensors. Other names stay private. Empty if it isn't clear which strength belongs to which file."""
+    """v3 for a file like magi2_dmd2_v3_….safetensors, Ludicrous for magi2_ludicrous_…. Other names stay private. Empty if it isn't clear which strength belongs to which file."""
     names = []
     for node in nodes:
         inputs = graph[node].get("inputs", {})
         if isinstance(inputs.get("lora_name"), str) and inputs.get("strength_model", 1) != 0:
-            found = re.match(r"magi2_dmd2_(v\d{1,2})(?!\d)", re.split(r"[\\/]", inputs["lora_name"])[-1])
-            names.append(found[1] if found else "")
+            found = re.match(r"magi2_(?:dmd2_(v\d{1,2})(?!\d)|ludicrous_)", re.split(r"[\\/]", inputs["lora_name"])[-1])
+            names.append("" if not found else found[1] or "Ludicrous")
     return names if len(names) == count else [""] * count
 
 

@@ -175,7 +175,7 @@ function guessed(film) {                                              // older c
   const steps = all(/^MAGI2Home(Sampler|KSampler|KSamplerAdvanced|Generation|GenerationAdvanced|Quality)$/, x => plain(x.steps, 1000));
   const quality = all(/^MAGI2HomeQuality$/, x => ["Fast", "Good", "Best"].includes(x.quality) && x.quality);
   const lora = all(/^MAGI2HomeLoadLoRA(Model)?$/, x => typeof x.strength_model === "number" && x.strength_model && Math.abs(x.strength_model) <= 100 &&
-    `${/(?:^|[\\/])magi2_dmd2_(v\d{1,2})(?!\d)/.exec(String(x.lora_name))?.[1] ?? ""} ${+x.strength_model.toFixed(3)}`.trim());
+    `${/(?:^|[\\/])magi2_dmd2_(v\d{1,2})(?!\d)/.exec(String(x.lora_name))?.[1] ?? (/(?:^|[\\/])magi2_ludicrous_/.test(String(x.lora_name)) ? "Ludicrous" : "")} ${+x.strength_model.toFixed(3)}`.trim());
   const attention = all(/^MAGI2HomeAttention$/, x => ["full", "mamad 0.7", "mamad", "sol", "spark", "spark adaptive", "flash (exact)", "sageattention 2 (8-bit)", "sageattention 3 (4-bit)", "kitchen (8-bit)"].includes(x.method) && x.method);
   const small = all(/^MAGI2HomeSmallSteps$/, x => plain(x.small_steps, 1000));
   const seconds = plain(film.seconds, 1e5, 1), fps = film.frames && plain(film.frames / film.seconds, 1000, 2);

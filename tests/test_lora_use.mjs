@@ -3,16 +3,16 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
 let extension, asked = 0;
-const SOUND = "magi2_sound_lora.safetensors", USE = { [SOUND]: { strength_model: 0, sound_strength: 1 }, "half.safetensors": { strength_model: .5 } };
+const SOUND = "magi2_sound_lora.safetensors", USE = { [SOUND]: { strength_model: 0, sound_strength: 1 }, "half.safetensors": { strength_model: .5 }, "six.safetensors": { strength_model: 1, first_step: 1 } }, OURS = { "eight.safetensors": { strength_model: .8, first_step: 5 } };
 globalThis.app = { registerExtension: e => { extension = e; } };
-globalThis.api = { fetchApi: async url => { asked++; return { status: 200, json: async () => ({ use: USE[decodeURIComponent(url.split("name=")[1])] ?? {} }) }; } };
+globalThis.api = { fetchApi: async url => { asked++; return { status: 200, json: async () => { const name = decodeURIComponent(url.split("name=")[1]); return { use: USE[name] ?? {}, ours: OURS[name] ?? {} }; } }; } };
 globalThis.change = (node, ...pairs) => { for (const [w, value] of pairs) w.value = value; };
 await import("data:text/javascript," + encodeURIComponent(readFileSync(new URL("../web/lora_use.js", import.meta.url), "utf-8").replace(/^import .*$/gm, "")));
 
 const soon = () => new Promise(done => setTimeout(done, 5));
 async function make(saved, first = "dmd2.safetensors") {
   const node = { comfyClass: "MAGI2HomeLoadLoRA", folded: 0, magi2Fold() { this.folded++; },
-    widgets: [["lora_name", first], ["strength_model", 1], ["skip_layers", ""], ["sound_strength", "same"]].map(([name, value]) => ({ name, value })) };
+    widgets: [["lora_name", first], ["strength_model", 1], ["skip_layers", ""], ["sound_strength", "same"], ...saved && "first_step" in saved ? [["first_step", 1]] : []].map(([name, value]) => ({ name, value })) };
   extension.nodeCreated(node);
   if (saved) { for (const w of node.widgets) w.value = saved[w.name] ?? w.value; node.onConfigure(saved); }
   await soon();
@@ -40,6 +40,14 @@ assert.deepEqual(await choose(typed, "dmd2.safetensors"), [.7, "", "0.6"]);
 assert.deepEqual(values(await make({ lora_name: SOUND })), [1, "", "same"]);                                              // a saved workflow stays as it is
 assert.deepEqual(await choose(await make({ lora_name: SOUND, strength_model: 0, sound_strength: "1" }), "dmd2.safetensors"), [1, "", "same"]);
 assert.deepEqual(values(await make(null, SOUND)), [0, "", "1"]);     // the first one of the list
+
+const eight = { lora_name: "eight.safetensors", strength_model: .8, skip_layers: "0,1", first_step: 5 }, turns = await make(eight);                 // our workflow for 8 steps: its values make room, and come back
+assert.deepEqual(values(turns), [.8, "0,1", "same", 5]);
+assert.deepEqual(await choose(turns, "six.safetensors"), [1, "0,1", "same", 1]);
+assert.deepEqual(await choose(turns, "eight.safetensors"), [.8, "0,1", "same", 5]);
+assert.deepEqual(await choose(turns, "eight.safetensors"), [.8, "0,1", "same", 5]);                                       // chosen once more
+assert.deepEqual(await choose(turns, "dmd2.safetensors"), [.8, "0,1", "same", 5]);                                        // one that asks for nothing
+assert.deepEqual(await choose(await make({ ...eight, strength_model: .6 }), "six.safetensors"), [.6, "0,1", "same", 1]);
 api.fetchApi = async () => { throw new Error("no answer"); };
 assert.deepEqual(await choose(await make(), "new.safetensors"), [1, "", "same"]);
 console.log("ok");

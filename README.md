@@ -64,7 +64,7 @@ With 8 GB on the card: in *Templates*, open *MAGI-2 Faster, 8 steps* instead, an
 | RTX 5090 | 60 GB | 896×512 | 16 | **2 min 4 s** |
 | RTX 5090 | 60 GB | 896×512 | 8 | **1 min 24 s** |
 
-At 12.5 frames per second: 5 seconds are 65 frames. SSD at 6.4 to 10.3 GB/s; a slower one takes longer. 16 steps give the best quality, 8 need [Alissonerdx's LoRA](docs/workflows/lora-8-steps.md). [Your PC](docs/your-pc.md), [all times](docs/results.md)
+At 12.5 frames per second: 5 seconds are 65 frames. SSD at 6.4 to 10.3 GB/s; a slower one takes longer. 16 steps give the best quality. [8](docs/workflows/lora-8-steps.md) and [6](docs/workflows/lora-6-steps.md) need a LoRA. [Your PC](docs/your-pc.md), [all times](docs/results.md)
 
 ¹ RTX 5090 limited to this memory. A slower card takes longer.
 
@@ -120,6 +120,7 @@ Not sure? [Just tell me what to use](docs/workflows.md#just-tell-me-what-to-use)
 
 - **MAGI-2:** Sand.ai
 - **Text encoder file, 4-bit and QTIP weights, LoRA for fewer steps, converted refiner:** Alissonerdx. Their [nodes](https://github.com/alisson-anjos/MAGI-2-ComfyUI) work together with ours
+- **LoRA for 6 steps,** [MAGI-2-Ludicrous](https://huggingface.co/RadixArk/MAGI-2-Ludicrous-Preview): RadixArk
 - **Sizes and rules for references:** Sand.ai's code, through mesmerlord's [ComfyUI-MAGI2Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper)
 - **Decoders:** Wan 2.2 for pictures, earlab's EAR_VAE for sound
 - **[1, 2 and 4-bit weights](https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit) and these nodes:** mamad8

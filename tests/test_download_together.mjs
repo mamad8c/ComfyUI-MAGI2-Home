@@ -87,4 +87,19 @@ const other = { comfyClass: "MAGI2HomeSmallSteps", widgets: [widget("upscaler", 
 app.graph.nodes = [{ comfyClass: "block", subgraph: { nodes: [other] } }]; extension.nodeCreated(other); asked = []; extension.afterConfigureGraph(); await ready();
 assert.deepEqual(sent, ["other.safetensors"]); assert.deepEqual(asked.map(([, path]) => path), ["/magi2_home/files?for=upscaler"]);
 app.graph.nodes = []; asked = []; extension.afterConfigureGraph(); await ready(); assert.deepEqual(asked, []);
+
+// 'Load LoRA' fetches the LoRA that the workflow names, in the node that names it. Then ComfyUI's red frame goes, also from a loader of ComfyUI whose file came along
+const six = "magi2_ludicrous_preview_lora_bf16.safetensors", touched = [], red = (node, ...lists) => Object.assign(node, { has_errors: true, onWidgetChanged: (name, value, old) => touched.push([name, value, old]) }, node.widgets.forEach((w, i) => { w.options = { values: lists[i] }; }));
+missing.lora = { missing: true, need: 1226907976, choices: [], files: [file(six, 1226907976)] };
+const lora = node("MAGI2HomeLoadLoRA", [widget("lora_name", "sub/" + six)]), mine = node("MAGI2HomeLoadLoRA", [widget("lora_name", "mine.safetensors")]), vae = { comfyClass: "VAELoader", widgets: [widget("vae_name", "wan2.2_vae.safetensors")] };
+app.graph.nodes.push(vae); red(vae, ["wan2.2_vae.safetensors"]); red(mine, () => ["other.safetensors"]);
+await ready(); assert.match(lora.box.text, /Download 1\.2 GB/); assert(!mine.widgets.some(w => w.name.startsWith("magi2_files")));
+const usual = api.fetchApi, job = state => ({ state, files: [six], file: six, done: 1, total: 2 });
+api.fetchApi = async (path, how) => {
+  if (!path.endsWith("download?for=lora")) return usual(path, how);
+  return { status: 200, json: async () => how.method ? { ...missing.lora, job: job("running") } : { job: job("done") } };
+};
+app.refreshComboInNodes = async () => { red(lora, [six, "sub/" + six]); missing.lora = { ...missing.lora, missing: false, need: 0, files: [] }; };
+lora.box.all("button").find(b => /^Download/.test(b.textContent)).onclick(); await ready(); assert.deepEqual(touched, []);
+await new Promise(r => setTimeout(r, 1000)); assert.deepEqual(touched, [["lora_name", "sub/" + six, "sub/" + six], ["vae_name", "wan2.2_vae.safetensors", "wan2.2_vae.safetensors"]]);
 console.log("all right");

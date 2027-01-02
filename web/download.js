@@ -1,5 +1,5 @@
 // 'Load Model' says which files are missing and fetches them: engine/download.py does the work, so it goes on when this page is closed. If nothing is missing, nothing is shown;
-// other weights are under "Download weights" in the node's right-click menu. 'Refiner', 'Small Steps' and 'Idea' do the same for their own files.
+// other weights are under "Download weights" in the node's right-click menu. 'Refiner', 'Small Steps', 'Idea' and 'Load LoRA' do the same for their own files.
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 import { addFiles } from "./anywhere.js";
@@ -49,6 +49,16 @@ const LORA = "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors";          // as in en
 const NEWEST = "wan2.2_latent_upscaler_v4_mamad8.safetensors", CRISP = "wan2.2_latent_upscaler_v1_mamad8.safetensors";     // as there: the upscaler of 'Choose Quality', and what `detail` of 'Small Steps' needs beside the chosen one
 
 /** The missing files of some kinds of nodes, and their download. name: one of EXTRAS in engine/download.py, "" for 'Load Model'. widget: the input that chooses the file. own: every node shows only the file that it chose. */
+/** ComfyUI keeps its red frame around a node whose file was missing, also when it is there now, until one of its values is touched. */
+function arrived() {
+  for (const node of nodes(app.rootGraph ?? app.graph)) for (const w of node.has_errors ? [...node.widgets ?? []] : []) {
+    const list = typeof w.options?.values === "function" ? w.options.values() : w.options?.values;
+    if (!Array.isArray(list) || !list.includes(w.value)) continue;
+    node.onWidgetChanged?.(w.name, w.value, w.value, w);
+    node.setDirtyCanvas?.(true, true);
+  }
+}
+
 class Files {
   constructor(types, name = "", widget = null, own = false) {
     Object.assign(this, { types, name, widget, own });
@@ -133,6 +143,7 @@ class Files {
     if (this.answer.job?.state === "done") {
       Object.assign(this.choice, { weights: null, where: null });
       await app.refreshComboInNodes?.();                             // the lists of all loaders, for the new files
+      arrived();
     }
     this.look();
   }
@@ -327,6 +338,7 @@ const all = [
   new Files(["MAGI2HomeRefiner"], "refiner", "refiner"),
   new Files(["MAGI2HomeSmallSteps", "MAGI2HomeQuality"], "upscaler", "upscaler", true),
   new Files(["MAGI2HomeIdea"], "writer", "writer"),
+  new Files(LORAS, "lora", "lora_name", true),
   Object.assign(new Files(["MAGI2HomeEntroPackMix"], "entropack", "gb"), { details: false }),          // 42 files: folded
 ];
 export const look = () => all.forEach(files => files.look());

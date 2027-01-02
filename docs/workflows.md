@@ -31,6 +31,7 @@ In ComfyUI, open *Templates* and search for *magi*. Or get one here and drop the
 | <img src="../workflows/magi2_home_quality.jpg" width="120" alt=""> | **[Fast, Good or Best](workflows/text-to-video.md#fast-good-or-best)** | one menu, with the time on your PC | [Download](../workflows/magi2_home_quality.json) |
 | <img src="../workflows/magi2_home_idea.jpg" width="120" alt=""> | **[From one sentence](workflows/idea.md)** | *Idea* writes the long prompt for you, 8 steps. Experimental | [Download](../workflows/magi2_home_idea.json) |
 | <img src="../workflows/magi2_home_lora_8_steps.jpg" width="120" alt=""> | **[8 steps](workflows/lora-8-steps.md)** | the same in half the steps | [Download](../workflows/magi2_home_lora_8_steps.json) |
+| <img src="../workflows/magi2_home_lora_6_steps.jpg" width="120" alt=""> | **[6 steps](workflows/lora-6-steps.md)** | with MAGI-2-Ludicrous by RadixArk, a preview | [Download](../workflows/magi2_home_lora_6_steps.json) |
 | <img src="../workflows/magi2_home_small_steps.jpg" width="120" alt=""> | **[1280×720](workflows/720p.md#faster)** | more detail, 8 steps | [Download](../workflows/magi2_home_small_steps.json) |
 | <img src="../workflows/magi2_home_tall_small_steps.jpg" width="120" alt=""> | **[Tall, for phones](workflows/720p.md#faster)** | 720×1280, 8 steps | [Download](../workflows/magi2_home_tall_small_steps.json) |
 | <img src="../workflows/magi2_home_25_fps.jpg" width="120" alt=""> | **[25 fps](faq.md#125-or-25-frames-per-second)** | smoother movement, 8 steps | [Download](../workflows/magi2_home_25_fps.json) |

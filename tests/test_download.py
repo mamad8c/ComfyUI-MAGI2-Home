@@ -295,7 +295,7 @@ try:
     print("the files of 'Refiner' and 'Small Steps': only there, beside another download, stop and go on, right folders")
 
     # ---- the workflows
-    links = {f.name: (D.link(f, D.HUB), f.kind) for f in (*REAL.values(), *D.UPSCALER.values())}
+    links = {f.name: (D.link(f, D.HUB), f.kind) for f in (*REAL.values(), *D.UPSCALER.values(), *D.LORAS.values())}
     for path in sorted((ROOT / "workflows").glob("*.json")):
         flow = json.loads(path.read_text("utf-8"))
         for x in [*flow["nodes"], *(x for g in flow.get("definitions", {}).get("subgraphs", ()) for x in g["nodes"])]:

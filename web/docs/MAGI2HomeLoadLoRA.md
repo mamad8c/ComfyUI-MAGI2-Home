@@ -2,7 +2,9 @@ Adds a LoRA made for MAGI-2, between *Load Model* and the sampler. Several in a 
 
 **8 steps instead of 16:** `magi2_dmd2_v3_4-6step_WIP_g0042.safetensors` by Alissonerdx, a work in progress. *Download* in *Load Model* fetches it (184 MB). Set `strength_model` 0.8, `skip_layers` 0,1, `steps` 8, euler. Alissonerdx's newer file with the same name (113 MB) already lacks layers 0, 1, 38 and 39.
 
-Faster, but below the quality of 16 steps. With fewer than 8 steps, movement and detail suffer.
+Faster, but below the quality of 16 steps. With this LoRA and fewer than 8 steps, movement and detail suffer.
+
+**6 steps instead of 16:** `magi2_ludicrous_preview_lora_bf16.safetensors` by RadixArk, a preview (1.2 GB). Choose it, and *Download* appears in this node if it is missing. Set `strength_model` 1, `first_step` 1, `steps` 6, euler.
 
 **Start without the LoRA:** with `steps` 10 and `first_step` 5, steps 1 to 4 run without it and 5 to 10 with it. Movements and hard cuts then stay closer to those without the LoRA.
 

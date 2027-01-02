@@ -64,6 +64,8 @@ The picture changes a little too, because MAGI-2 makes picture and sound togethe
 
 *Load LoRA* takes every LoRA made for MAGI-2, without converting it. Put several nodes in a row to combine them. For ComfyUI's *KSampler*, use *MAGI-2 Home Load LoRA (KSampler)*.
 
+[MAGI-2-Ludicrous](lora-6-steps.md) by RadixArk needs only 6 steps.
+
 Alissonerdx's newer v4, `magi2_dmd2_v4_4-6step_WIP_g0120`, makes darker clips than v3. The [current v3](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main/loras), 113 MB, has the same name as ours and lacks layers 0, 1, 38 and 39.
 
 If you make LoRAs: write `"use": "strength_model 0.8, first_step 5"` into the header of the file (`__metadata__`), and *Load LoRA* fills these values in when somebody chooses it.

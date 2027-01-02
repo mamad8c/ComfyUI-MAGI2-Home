@@ -110,7 +110,7 @@ export const CASES = [
     return [w && [say("Set trunk to auto"), () => change(at, [w, "auto"]), UNDO]];
   }],
   [/is incomplete: [\d.]+ of [\d.]+ GB/, () => say("A file is missing or incomplete."), () => [loader() && [say("Go to Load Model"), () => show(loader()), say("Download is there.")]]],
-  [/Press Download in 'MAGI-2 Home (Small Steps|Refiner)'/, () => say("A file is missing. Press Download in this node."), () => []],
+  [/Press Download in 'MAGI-2 Home (Small Steps|Refiner|Load LoRA)'/, () => say("A file is missing. Press Download in this node."), () => []],
   [/Press Download/, () => say("A file is missing or incomplete."), () => [loader() && [say("Go to Load Model"), () => show(loader()), say("Download is there.")]]],
 ];
 

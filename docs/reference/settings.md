@@ -31,7 +31,7 @@ The defaults work as they are. ComfyUI shows the same texts beside each node: se
 | a longer or larger clip | nothing: [the nodes plan the memory](../your-pc.md#how-the-nodes-use-your-memory) | time |
 | cheaper attention | [*Attention*](../workflows/attention.md) | small changes in the picture |
 | a faster large clip | [*Small Steps*](../workflows/small-steps.md) | a little softer |
-| a clip in fewer steps | *Load LoRA*, `steps` at 8 | quality: see [the page](../workflows/lora-8-steps.md) |
+| a clip in fewer steps | *Load LoRA*, `steps` at [8](../workflows/lora-8-steps.md) or [6](../workflows/lora-6-steps.md) | quality: see the pages |
 | a sharper preview, or none | [see here](../workflows/text-to-video.md#the-preview) | — |
 | faster references | `image_scale` at 0.5: [times](../workflows/references.md#time); `video_scale` at 0.5 | detail |
 
@@ -69,7 +69,7 @@ Only *MAGI-2 Home* samplers and *for KSampler* accept this `model`.
 
 Adds a LoRA made for MAGI-2, between *Load Model* and the sampler. Several in a row are combined.
 
-For 8 steps instead of 16, see [8 steps with a LoRA](../workflows/lora-8-steps.md).
+For fewer steps than 16, see [8 steps](../workflows/lora-8-steps.md) and [6 steps](../workflows/lora-6-steps.md).
 
 | Setting | Default | Range | What it does |
 |---|---|---|---|

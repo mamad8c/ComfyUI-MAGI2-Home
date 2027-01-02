@@ -31,6 +31,7 @@ const NAMES = {                                                     // file name
   still_picture: say("One still picture"),
   choose_picture: say("Pictures first, then a clip"),
   lora_8_steps: say("Faster, 8 steps"),
+  lora_6_steps: say("Faster, 6 steps"),
   idea: say("The prompt from one sentence"),
   small_steps: say("1280x720, 8 steps"),
   refiner: say("1920x1088 at 25 fps"),

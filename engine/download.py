@@ -102,12 +102,16 @@ WRITER = {                                                           # for 'MAGI
     "writer_9b": _file("qwen3.5_9b_w4a8_gptq.safetensors", "text_encoders", 7343591088, "4cc6a1543ad2061806da46f35f90cadb4801dcba246c44782cf42ec0feb6407c", ("Comfy-Org/Qwen3.5", "a3f61d217d07c6936174625ce5d06e6079e9393e"), "writes the prompts",
                        "text_encoders/qwen3.5_9b_w4a8_gptq.safetensors"),
 }
+LORAS = {                                                            # for 'MAGI-2 Home Load LoRA', if a workflow names one of them and it is not there. Alissonerdx's LoRA for 8 steps is in FILES
+    "ludicrous": _file("magi2_ludicrous_preview_lora_bf16.safetensors", "loras", 1226907976, "b51401505aa5dc5c89f389bfdc57cb54393c187045197b5d5f889e5c7ef4e9c3", ("RadixArk/MAGI-2-Ludicrous-Preview", "a33239646ec4cd89ea9ab3a4772576298323d793"),
+                       "6 steps instead of 16"),
+}
 NEWEST = next(iter(UPSCALER.values())).name                          # also what 'Choose Quality' takes. web/download.js and the examples are compared with it in tests/test_download.py
 CRISP = UPSCALER["upscaler_v1"].name                                 # what `detail` of 'Small Steps' mixes into v2 and later ones, if somebody sets it by hand
 
 
 # The files of single nodes, offered only there: name -> (files, what the page says about those to choose from)
-EXTRAS = {"refiner": (REFINER, {"refiner_int8": "INT8", "refiner_bf16": "BF16, unpacked"}), "upscaler": (UPSCALER, {}), "writer": (WRITER, {})}
+EXTRAS = {"refiner": (REFINER, {"refiner_int8": "INT8", "refiner_bf16": "BF16, unpacked"}), "upscaler": (UPSCALER, {}), "writer": (WRITER, {}), "lora": (LORAS, {})}
 finders = {}                                                         # name -> its node's function: (what is chosen there) -> dict(one=keys of which one is needed, others=keys, folders=as in installed(), cut={key: folder}, and offer=a title if everything runs without them)
 before = {}                                                          # name -> what is done with the same values before its download starts
 # In the page's order: files, what the page says, whether we propose them by ourselves, and one more sentence (translated: HEARD in locales/words.py)

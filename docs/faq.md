@@ -91,6 +91,8 @@ No, an update changes only the nodes. If a workflow needs another file, *Downloa
 
 For 8 steps: `magi2_dmd2_v3_4-6step_WIP_g0042.safetensors` by Alissonerdx. *Download* has it. *MAGI-2 Home Load LoRA* goes between *Load Model* and the sampler. [8 steps with Alissonerdx's LoRA](workflows/lora-8-steps.md)
 
+For 6 steps: `magi2_ludicrous_preview_lora_bf16.safetensors` by RadixArk. Choose it in *Load LoRA*, and *Download* appears there. [6 steps with MAGI-2-Ludicrous](workflows/lora-6-steps.md)
+
 ### Does your file work in other nodes?
 
 It is made for ours.
@@ -115,7 +117,7 @@ A token uses only 8 of the 256 experts of a head, but other tokens use others. [
 
 ### How few steps can I use?
 
-8, with [Alissonerdx's LoRA](workflows/lora-8-steps.md). With fewer, movement and detail suffer. Without a LoRA, keep 16, or set `sampler_name` to *uni_pc*: its 8 steps are cleaner than those of *euler*, but people who walk fast can dissolve.
+6, with [MAGI-2-Ludicrous](workflows/lora-6-steps.md) by RadixArk, or 8, with [Alissonerdx's LoRA](workflows/lora-8-steps.md). Without a LoRA, keep 16, or set `sampler_name` to *uni_pc*: its 8 steps are cleaner than those of *euler*, but people who walk fast can dissolve.
 
 ### Why does a longer clip sometimes take hardly longer?
 

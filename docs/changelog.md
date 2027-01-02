@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.9.10
+
+**New**
+
+- [6 steps](workflows/lora-6-steps.md) with MAGI-2-Ludicrous, RadixArk's new LoRA: a workflow in *Templates*, *MAGI-2 Faster, 6 steps*. 5 seconds at 896×512 took 1 min 12 s on an RTX 5090, loading included
+- *Load LoRA* offers MAGI-2-Ludicrous for download (1.2 GB) as soon as a workflow names it. If you choose it in place of Alissonerdx's LoRA, the strength changes by itself, and comes back when you change back
+
+**Better**
+
+- After *Download*, ComfyUI's red frame around the node goes away
+
 ## 2.9.9
 
 **New**

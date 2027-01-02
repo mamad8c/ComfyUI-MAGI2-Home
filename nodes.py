@@ -755,7 +755,10 @@ class MAGI2HomeLoadModel:
                      min_bits=None if min_bits == "auto" else int(min_bits), **({"max_ram_gb": max_ram_gb} if max_ram_gb else {})),)
 
 
-NO_LORA = "The LoRA {} was not found. Put it in models/loras or models/magi2/loras and refresh the page, or choose another one."
+def _no_lora(name):
+    known = next((f for f in download.LORAS.values() if f.name == Path(_plain(name)).name), None)
+    return (f"{known.name} is missing. Press Download in 'MAGI-2 Home Load LoRA', or put it in models/loras yourself: {download.link(known)}" if known
+            else f"The LoRA {name} was not found. Put it in models/loras or models/magi2/loras and refresh the page, or choose another one.")
 
 
 class _Loras(dict):
@@ -791,12 +794,26 @@ def _loras():
     return result
 
 
+def _missing_loras(values):
+    """For engine/download.py: which of the chosen LoRAs have to come."""
+    paths, chosen, lost, cut = _loras(), {Path(_plain(v)).name for v in values}, [], {}
+    for key, f in download.LORAS.items():
+        there = [paths.get(name) or "" for name in paths if Path(_plain(name)).name == f.name] if f.name in chosen else []
+        if f.name in chosen and not any(download.whole(path, f.size) for path in there):
+            lost.append(key)
+            cut.update({key: os.path.dirname(path) for path in there if path})              # it is cut off: the new one takes its place
+    return dict(one=[], others=lost, folders={"loras": _places("loras")}, cut=cut)
+
+
+download.finders["lora"] = _missing_loras
+
+
 def _with_lora(loras, lora_name, strength_model, skip_layers="", first_step=1, last_step=10000, sound_strength="same", start_percent=0., end_percent=1.):
     """The list of LoRAs with one more. A file with several sets gives one entry for each."""
     from .engine.lora import check, specs_of
     path = _loras().get(lora_name)
     if path is None:
-        raise FileNotFoundError(NO_LORA.format(lora_name))
+        raise FileNotFoundError(_no_lora(lora_name))
     check(path)
     steps = dict(first=int(first_step)) if first_step > 1 else {}
     if last_step < 10000:
@@ -842,7 +859,7 @@ class MAGI2HomeLoadLoRA:
             sound_number("same" if sound_strength is None else sound_strength)
         except ValueError as e:
             return str(e)
-        return lora_name is None or lora_name in _loras() or NO_LORA.format(lora_name)
+        return lora_name is None or lora_name in _loras() or _no_lora(lora_name)
 
     def load(self, model, lora_name, strength_model, skip_layers="", first_step=1, last_step=10000, sound_strength="same", start_percent=0., end_percent=1., sound_when=SOUND_WHEN[0]):
         if sound_when == SOUND_WHEN[1]:
